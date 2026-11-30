@@ -1,0 +1,4850 @@
+<USER_REQUEST>
+Compiler and Theory of Computations Chapter (Position this chapter before Programming chapter, ch11_programming): "# **Compiler Design and Theory of Computation — Comprehensive Study Notes**
+
+This chapter covers two closely connected areas of computer science:
+
+- **Compiler Design:** How a programming language is translated into machine-executable instructions, including lexical analysis, parsing, semantic analysis, intermediate code generation, optimization, and code generation.
+- **Theory of Computation:** The mathematical foundations of computation, including formal languages, grammars, regular expressions, finite automata, context-free languages, pushdown automata, Turing machines, and computability.
+
+The chapter is structured for technical recruitment examinations, particularly questions involving definitions, comparisons, grammar construction, regular-expression interpretation, automata tracing, ambiguity detection, parsing, and numerical problem-solving.
+
+# **Part 1: Compiler Design**
+
+## **1. What is a Compiler?**
+
+A **compiler** is system software that translates a program written in a source programming language into an equivalent program in a target language, usually machine code or assembly language.
+
+For example:
+
+```
+int main() {
+    int a = 10, b = 20;
+    int sum = a + b;
+    return 0;
+}
+```
+
+A compiler analyzes the source code, checks whether it follows the language rules, and translates it into a lower-level representation that can eventually execute on the target machine.
+
+### **Main objectives of a compiler**
+
+1. Detect errors in the source program.
+2. Translate source-language instructions into target-language instructions.
+3. Preserve the meaning of the original program.
+4. Optimize the generated code where possible.
+5. Produce efficient executable code for the target platform.
+
+### **Important terminology**
+
+| Term                             | Meaning                                                       |
+| -------------------------------- | ------------------------------------------------------------- |
+| Source code                      | Program written in the source language                        |
+| Source language                  | Language from which translation occurs                        |
+| Target code                      | Output produced by the compiler                               |
+| Target language                  | Language into which the source is translated                  |
+| Object code                      | Machine-level or relocatable code produced during compilation |
+| Executable                       | Program prepared for execution by the operating system        |
+| Token                            | A meaningful lexical unit, such as an identifier or operator  |
+| Lexeme                           | Actual character sequence matching a token pattern            |
+| Pattern                          | Rule describing the character sequences belonging to a token  |
+| Symbol table                     | Data structure storing information about identifiers          |
+| Intermediate representation (IR) | Machine-independent representation of the source program      |
+
+**Token vs Lexeme vs Pattern**
+
+Consider:
+
+```
+total = price + 100;
+```
+
+| Lexeme  | Token category      | Pattern                                       |
+| ------- | ------------------- | --------------------------------------------- |
+| `total` | Identifier          | Letter followed by letters/digits/underscores |
+| `=`     | Assignment operator | `=`                                           |
+| `price` | Identifier          | Identifier pattern                            |
+| `+`     | Arithmetic operator | `+`                                           |
+| `100`   | Integer literal     | One or more digits                            |
+| `;`     | Delimiter           | `;`                                           |
+
+The lexeme is the actual text, the token is its category, and the pattern defines which lexemes belong to that category.
+
+## **2. Compiler vs Interpreter vs Assembler**
+
+These are frequently compared in objective and descriptive examinations.
+
+### **Compiler**
+
+A compiler generally translates a source program into target code before the program is executed.
+
+Example: A C compiler translates C source code into object code and eventually an executable.
+
+### **Interpreter**
+
+An interpreter executes a program by analyzing and carrying out its instructions at runtime. It may process the source directly or execute an intermediate representation such as bytecode.
+
+Example: A traditional Python implementation executes Python bytecode using a virtual machine.
+
+### **Assembler**
+
+An assembler translates assembly-language instructions into machine code.
+
+Example:
+
+```
+MOV AX, 10
+ADD AX, 20
+```
+
+An assembler translates these symbolic instructions into their corresponding machine instructions.
+
+### **Comparative analysis**
+
+| Feature         | Compiler                                | Interpreter                                                | Assembler                                         |
+| --------------- | --------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| Input           | High-level language                     | Usually high-level language or intermediate code           | Assembly language                                 |
+| Output          | Target code or intermediate code        | Runtime execution, possibly with intermediate code         | Machine/object code                               |
+| Translation     | Usually before execution                | During execution or runtime processing                     | Assembly to machine code                          |
+| Error reporting | Often reports errors during compilation | Often reports errors when relevant statements are executed | Reports invalid assembly instructions or operands |
+| Execution speed | Compiled native code can be fast        | Depends on implementation; often has runtime overhead      | Assembled machine code executes directly          |
+| Example         | GCC, Clang                              | Python interpreter, Ruby interpreter                       | NASM, MASM                                        |
+
+**Important exam distinction:** Compiled versus interpreted is not an absolute classification of a programming language. A language can have multiple implementations with different execution strategies.
+
+For example, Java source code is normally compiled into bytecode, which runs on the Java Virtual Machine (JVM). The JVM may interpret bytecode and use Just-In-Time (JIT) compilation to generate native machine code.
+
+## **3. Compiler Architecture and Phases**
+
+A conventional compiler is divided into several logical phases.
+
+**Typical compiler pipeline**
+
+**Source Program**
+
+**Lexical Analysis**
+
+Characters → Tokens
+
+**Syntax Analysis**
+
+Tokens → Parse Tree / Syntax Tree
+
+**Semantic Analysis**
+
+Meaning and type-rule verification
+
+**Intermediate Code Generation**
+
+Source program → IR
+
+**Code Optimization**
+
+Improve code efficiency
+
+**Code Generation**
+
+IR → Target code
+
+**Target Program**
+
+The symbol table and error-handling mechanism support multiple phases rather than operating as isolated final phases.
+
+### **3.1 Lexical Analysis — Scanner**
+
+Lexical analysis is the first major phase of a compiler.
+
+It reads the source program as a stream of characters and groups them into meaningful units called **tokens**.
+
+Consider:
+
+```
+int result = a + 15;
+```
+
+The lexical analyzer identifies:
+
+```
+KEYWORD(int)
+IDENTIFIER(result)
+ASSIGNMENT_OPERATOR(=)
+IDENTIFIER(a)
+ARITHMETIC_OPERATOR(+)
+INTEGER_LITERAL(15)
+DELIMITER(;)
+```
+
+The lexical analyzer typically:
+
+- Removes or ignores whitespace and comments when they are not significant.
+- Recognizes keywords, identifiers, operators, constants, and delimiters.
+- Associates lexemes with token categories.
+- Reports lexical errors, such as illegal characters.
+- Supplies tokens to the syntax analyzer.
+
+**Example of a lexical error:**
+
+```
+int x = 10 @ 20;
+```
+
+If `@` is not a valid token in the language at that location, the scanner may report a lexical error.
+
+#### **Important concepts**
+
+**Token:** A category such as `IDENTIFIER`, `NUMBER`, or `PLUS`.
+
+**Lexeme:** The actual character sequence, such as `amount`, `250`, or `+`.
+
+**Pattern:** The rule describing valid lexemes for a token.
+
+**Regular expression:** Commonly used to define patterns for tokens.
+
+**Finite automaton:** Commonly used to recognize token patterns.
+
+**Common question: Which compiler phase recognizes identifiers and keywords?**
+
+**Answer:** Lexical analysis.
+
+### **3.2 Syntax Analysis — Parser**
+
+Syntax analysis checks whether the sequence of tokens follows the grammatical structure of the programming language.
+
+The syntax analyzer receives tokens from the lexical analyzer and constructs a parse tree or an abstract syntax tree.
+
+Example:
+
+```
+a = b + c * d;
+```
+
+The parser recognizes that multiplication has higher precedence than addition.
+
+The expression is therefore interpreted as:
+
+```
+a = b + (c * d)
+```
+
+It does not interpret it as:
+
+```
+a = (b + c) * d
+```
+
+A syntax analyzer detects errors such as:
+
+```
+int x = ;
+```
+
+The assignment lacks a valid expression.
+
+**Important:** A program can contain valid tokens but still have invalid syntax.
+
+For example:
+
+```
+int = x 10;
+```
+
+The individual symbols may all be recognizable tokens, but their arrangement violates the grammar.
+
+### **3.3 Semantic Analysis**
+
+Semantic analysis checks whether a syntactically valid program also follows the language's meaning-related rules.
+
+Example:
+
+```
+int x;
+x = "hello";
+```
+
+The syntax may be valid, but assigning a string value to an integer variable violates ordinary C type rules.
+
+Other semantic checks include:
+
+- Whether variables have been declared before use, where the language requires it.
+- Whether an identifier is used within its valid scope.
+- Whether function arguments match the function's parameter requirements.
+- Whether operations are compatible with operand types.
+- Whether a function call refers to a valid function.
+- Whether return statements are compatible with the declared return type.
+
+**Syntax error vs Semantic error**
+
+| Syntax error                         | Semantic error                               |
+| ------------------------------------ | -------------------------------------------- |
+| Violates grammatical structure       | Violates meaning-related language rules      |
+| Detected primarily by parser         | Detected primarily by semantic analyzer      |
+| Example: missing closing parenthesis | Example: incompatible operand types          |
+| Token arrangement is invalid         | Token arrangement may be grammatically valid |
+
+Note that some language rules are checked during compilation and others at runtime. The exact boundary depends on the language.
+
+### **3.4 Intermediate Code Generation**
+
+After semantic analysis, the compiler may translate the program into an intermediate representation.
+
+An intermediate representation (IR) is a form of code between the source language and the target machine language.
+
+Example source expression:
+
+```
+x = a + b * c;
+```
+
+Possible three-address intermediate code:
+
+```
+t1 = b * c
+t2 = a + t1
+x  = t2
+```
+
+Here, `t1` and `t2` are temporary variables.
+
+#### **Three-address code (TAC)**
+
+Three-address code is an intermediate representation in which each instruction generally contains no more than three addresses: two operands and one result.
+
+Examples:
+
+```
+t1 = a + b
+t2 = t1 * c
+x  = t2
+```
+
+Common TAC instruction forms:
+
+| Form                  | Meaning                        |
+| --------------------- | ------------------------------ |
+| `x = y op z`          | Binary operation               |
+| `x = op y`            | Unary operation                |
+| `x = y`               | Copy assignment                |
+| `if x relop y goto L` | Conditional jump               |
+| `goto L`              | Unconditional jump             |
+| `param x`             | Pass parameter                 |
+| `call f, n`           | Call function with n arguments |
+| `return x`            | Return a value                 |
+
+#### **Other common intermediate representations**
+
+- **Quadruples:** Represent each instruction using operator, argument 1, argument 2, and result.
+- **Triples:** Store operator and operands, referring to results by instruction positions.
+- **Indirect triples:** Use a separate pointer list to refer to triples.
+- **Syntax trees:** Represent the hierarchical structure of expressions.
+- **Static Single Assignment (SSA):** Each variable is assigned exactly once; new versions are created for subsequent assignments.
+
+Example of quadruple representation:
+
+For:
+
+```
+x = a + b * c
+```
+
+| Operator | Argument 1 | Argument 2 | Result |
+| -------- | ---------- | ---------- | ------ |
+| `*`      | `b`        | `c`        | `t1`   |
+| `+`      | `a`        | `t1`       | `t2`   |
+| `=`      | `t2`       | —          | `x`    |
+
+### **3.5 Code Optimization**
+
+Code optimization improves the generated program while preserving its observable behavior.
+
+The goals include:
+
+- Reducing execution time.
+- Reducing memory usage.
+- Eliminating unnecessary computations.
+- Reducing redundant memory access.
+- Improving instruction selection and register usage.
+
+#### **Common optimization techniques**
+
+**1. Constant Folding**
+
+Evaluates constant expressions at compile time.
+
+Before:
+
+```
+int x = 10 * 20 + 5;
+```
+
+After:
+
+```
+int x = 205;
+```
+
+**2. Constant Propagation**
+
+Replaces variables whose values are known constants.
+
+Before:
+
+```
+int a = 10;
+int b = a + 5;
+```
+
+After:
+
+```
+int a = 10;
+int b = 15;
+```
+
+**3. Common Subexpression Elimination**
+
+Avoids calculating the same expression repeatedly when its operands have not changed.
+
+Before:
+
+```
+x = a * b + c
+y = a * b + d
+```
+
+After:
+
+```
+t = a * b
+x = t + c
+y = t + d
+```
+
+**4. Dead Code Elimination**
+
+Removes computations whose results do not affect program output or any other observable behavior.
+
+Before:
+
+```
+int x = 10;
+x = 20;
+printf("%d", x);
+```
+
+The first assignment may be eliminated because its result is overwritten before being used.
+
+**5. Loop-Invariant Code Motion**
+
+Moves calculations that do not change during loop execution outside the loop, when doing so preserves program behavior.
+
+Before:
+
+```
+for (int i = 0; i < n; i++) {
+    int x = a * b;
+    result[i] = x + i;
+}
+```
+
+Possible optimized form:
+
+```
+int x = a * b;
+
+for (int i = 0; i < n; i++) {
+    result[i] = x + i;
+}
+```
+
+**6. Strength Reduction**
+
+Replaces an expensive operation with a cheaper equivalent operation where valid.
+
+Example: replacing repeated multiplication by a constant with an incrementing computation in a suitable loop.
+
+**7. Loop Unrolling**
+
+Reduces loop-control overhead by executing multiple iterations within a single loop body.
+
+Original:
+
+```
+for (int i = 0; i < 4; i++) {
+    sum += a[i];
+}
+```
+
+Unrolled equivalent:
+
+```
+sum += a[0];
+sum += a[1];
+sum += a[2];
+sum += a[3];
+```
+
+**8. Register Allocation**
+
+Assigns frequently used values to CPU registers to reduce slower memory accesses.
+
+| Optimization                     | Main purpose                                   |
+| -------------------------------- | ---------------------------------------------- |
+| Constant folding                 | Evaluate constants at compile time             |
+| Constant propagation             | Substitute known constant values               |
+| Common subexpression elimination | Avoid repeated calculations                    |
+| Dead code elimination            | Remove unnecessary code                        |
+| Loop-invariant code motion       | Move invariant calculations outside loops      |
+| Strength reduction               | Replace expensive operations with cheaper ones |
+| Loop unrolling                   | Reduce loop-control overhead                   |
+| Register allocation              | Use CPU registers efficiently                  |
+
+### **3.6 Code Generation**
+
+Code generation translates the intermediate representation into target instructions.
+
+The target may be:
+
+- Machine code.
+- Assembly language.
+- Bytecode.
+- Another intermediate or lower-level representation.
+
+For a typical native compiler, code generation includes:
+
+- Instruction selection.
+- Register allocation.
+- Register assignment.
+- Address calculation.
+- Instruction ordering.
+- Machine-specific code emission.
+
+Example:
+
+Intermediate code:
+
+```
+t1 = a + b
+```
+
+Possible assembly-like representation:
+
+```
+MOV R1, a
+ADD R1, b
+```
+
+Actual assembly instructions depend on the processor architecture and compiler.
+
+### **3.7 Symbol Table**
+
+A **symbol table** is a data structure maintained by a compiler to store information about identifiers.
+
+For example:
+
+```
+int age;
+float salary;
+```
+
+A symbol table may contain:
+
+| Identifier | Data type | Scope         | Other information |
+| ---------- | --------- | ------------- | ----------------- |
+| `age`      | `int`     | Current scope | Address, size     |
+| `salary`   | `float`   | Current scope | Address, size     |
+
+It may store:
+
+- Identifier name.
+- Data type.
+- Scope.
+- Storage location or offset.
+- Size.
+- Parameter information.
+- Return type for functions.
+- Linkage and visibility information.
+
+**Why is the symbol table important?**
+
+It helps the compiler check whether an identifier is declared, determine its type, enforce scope rules, and generate appropriate code.
+
+### **3.8 Error Handling in Compiler Phases**
+
+| Error type | Meaning                        | Example                                                |
+| ---------- | ------------------------------ | ------------------------------------------------------ |
+| Lexical    | Invalid token or character     | Invalid symbol in an expression                        |
+| Syntax     | Grammar violation              | Missing `)` or `;`                                     |
+| Semantic   | Meaning or type-rule violation | Invalid type assignment                                |
+| Linker     | Unresolved external reference  | Missing function definition                            |
+| Runtime    | Error during execution         | Division by zero in a language/runtime that detects it |
+
+**Important distinction:** A compiler's diagnostic categories do not always match the stage at which every error is detected. For example, an undefined external function may be detected by the linker rather than the compiler's semantic analyzer.
+
+## **4. Compiler Front End vs Back End**
+
+Compiler architecture is often divided into front-end and back-end components.
+
+| Front End                                   | Back End                               |
+| ------------------------------------------- | -------------------------------------- |
+| Analyzes source code                        | Produces target-specific code          |
+| Includes lexical analysis                   | Includes machine instruction selection |
+| Includes syntax analysis                    | Includes register allocation           |
+| Includes semantic analysis                  | Includes target code generation        |
+| Often generates intermediate representation | Translates IR into target instructions |
+| More dependent on source language           | More dependent on target architecture  |
+
+The **middle end** is sometimes used to describe intermediate-representation analysis and optimization between the front end and back end.
+
+### **Compiler vs Linker vs Loader**
+
+These terms are commonly confused.
+
+| Component | Main responsibility                                                   |
+| --------- | --------------------------------------------------------------------- |
+| Compiler  | Translates source code into target/object code                        |
+| Assembler | Translates assembly language into machine/object code                 |
+| Linker    | Combines object files and libraries; resolves symbols and relocations |
+| Loader    | Loads an executable into memory and prepares it for execution         |
+
+Example workflow:
+
+```
+Source Code
+    ↓
+Compiler
+    ↓
+Assembly Code (if generated)
+    ↓
+Assembler
+    ↓
+Object File
+    ↓
+Linker + Libraries
+    ↓
+Executable File
+    ↓
+Loader
+    ↓
+Program Execution
+```
+
+Some toolchains combine or automate several of these stages.
+
+# **Part 2: Formal Languages and Grammars**
+
+## **5. Basic Concepts of Theory of Computation**
+
+Theory of Computation studies the mathematical models of computation and the problems that computers can solve.
+
+It provides the theoretical foundation for:
+
+- Compiler construction.
+- Pattern matching and regular expressions.
+- Text processing.
+- Formal verification.
+- Programming-language syntax.
+- Automata and state machines.
+- Computability and decidability.
+
+### **5.1 Alphabet**
+
+An **alphabet**, usually represented by \\(\Sigma\\), is a finite, non-empty set of symbols.
+
+Examples:
+
+\\[ \Sigma = \\{0,1\\} \\]
+
+\\[ \Sigma = \\{a,b\\} \\]
+
+\\[ \Sigma = \\{a,b,c\\} \\]
+
+For a binary alphabet, only `0` and `1` are allowed as symbols.
+
+### **5.2 String**
+
+A string is a finite sequence of symbols taken from an alphabet.
+
+For:
+
+\\[ \Sigma = \\{a,b\\} \\]
+
+Possible strings include:
+
+\\[ a,\ b,\ ab,\ ba,\ aab,\ bba,\ abab \\]
+
+The string containing no symbols is called the **empty string**, represented by:
+
+\\[ \epsilon \\]
+
+Its length is zero:
+
+\\[ |\epsilon|=0 \\]
+
+**Important:** The empty string \\(\epsilon\\) is different from the empty set \\(\varnothing\\).
+
+- \\(\epsilon\\) is a string containing zero symbols.
+- \\(\varnothing\\) is a set containing no elements.
+
+### **5.3 Length of a String**
+
+The length of a string \\(w\\), denoted by \\(|w|\\), is the number of symbols in it.
+
+Example:
+
+\\[ w=10110 \\]
+
+\\[ |w|=5 \\]
+
+For an empty string:
+
+\\[ |\epsilon|=0 \\]
+
+### **5.4 Concatenation**
+
+Concatenation combines two strings.
+
+If:
+
+\\[ x=ab,\quad y=ba \\]
+
+Then:
+
+\\[ xy=abba \\]
+
+Concatenation is associative:
+
+\\[ (xy)z=x(yz) \\]
+
+But it is generally not commutative:
+
+\\[ xy\ne yx \\]
+
+For example:
+
+\\[ ab \ne ba \\]
+
+The empty string is the identity element for concatenation:
+
+\\[ x\epsilon=\epsilon x=x \\]
+
+### **5.5 Powers of a String**
+
+For a string \\(w\\):
+
+\\[ w^0=\epsilon \\]
+
+\\[ w^1=w \\]
+
+\\[ w^2=ww \\]
+
+\\[ w^3=www \\]
+
+Example, if \\(w=ab\\):
+
+\\[ w^0=\epsilon \\]
+
+\\[ w^2=abab \\]
+
+\\[ w^3=ababab \\]
+
+### **5.6 Kleene Star**
+
+For an alphabet or language \\(L\\), the Kleene star is represented by:
+
+\\[ L^\* \\]
+
+It means zero or more concatenations of elements from \\(L\\).
+
+For:
+
+\\[ \Sigma=\\{a,b\\} \\]
+
+We have:
+
+\\[ \Sigma^\*=\\{\epsilon,a,b,aa,ab,ba,bb,aaa,\ldots\\} \\]
+
+The empty string is always included in \\(L^\*\\).
+
+### **5.7 Positive Closure**
+
+Positive closure is represented by:
+
+\\[ L^+ \\]
+
+It means one or more concatenations of elements from \\(L\\).
+
+For:
+
+\\[ \Sigma=\\{a,b\\} \\]
+
+\\[ \Sigma^+=\\{a,b,aa,ab,ba,bb,\ldots\\} \\]
+
+Unlike Kleene star, positive closure does not necessarily include the empty string.
+
+The relationship is:
+
+\\[ L^+=LL^\* \\]
+
+\\[ L^\*=\\{\epsilon\\}\cup L^+ \\]
+
+### **5.8 Language**
+
+A **formal language** is a set of strings formed from an alphabet.
+
+For example:
+
+\\[ L=\\{a,ab,abb,abbb,abbbb,\ldots\\} \\]
+
+This language can be described as:
+
+\\[ L=\\{ab^n\mid n\geq 0\\} \\]
+
+Another example:
+
+\\[ L=\\{w\in\\{0,1\\}^\*\mid w\text{ ends in }01\\} \\]
+
+Some valid strings are:
+
+\\[ 01,\ 001,\ 101,\ 1101,\ 0001 \\]
+
+The language does not include `10`, `111`, or `100`.
+
+### **5.9 Language Operations**
+
+Let:
+
+\\[ L_1=\\{a,ab\\} \\]
+
+\\[ L_2=\\{b,ba\\} \\]
+
+**Union:**
+
+\\[ L_1\cup L_2=\\{a,ab,b,ba\\} \\]
+
+**Intersection:**
+
+\\[ L_1\cap L_2=\varnothing \\]
+
+**Difference:**
+
+\\[ L_1-L_2=\\{a,ab\\} \\]
+
+**Concatenation:**
+
+\\[ L_1L_2=\\{ab,aba,abb,abba\\} \\]
+
+**Complement:**
+
+The complement of a language is defined relative to a specified universe, usually \\(\Sigma^\*\\).
+
+\\[ \overline{L}=\Sigma^\*-L \\]
+
+**Exam trap:** The complement cannot be determined correctly unless the alphabet or universe is specified.
+
+## **6. Formal Grammar**
+
+A formal grammar defines the rules used to generate strings in a language.
+
+A grammar is represented by:
+
+\\[ G=(V,T,P,S) \\]
+
+Where:
+
+| Symbol  | Meaning                           |
+| ------- | --------------------------------- |
+| \\(V\\) | Set of variables or non-terminals |
+| \\(T\\) | Set of terminal symbols           |
+| \\(P\\) | Set of production rules           |
+| \\(S\\) | Start symbol                      |
+
+### **6.1 Terminal and Non-terminal Symbols**
+
+**Terminal symbols** appear in the generated strings and cannot be expanded further through grammar productions.
+
+**Non-terminal symbols** represent grammatical structures and can be replaced using production rules.
+
+Example:
+
+\\[ S\rightarrow aSb \\]
+
+\\[ S\rightarrow \epsilon \\]
+
+Here:
+
+- \\(S\\) is a non-terminal.
+- \\(a\\) and \\(b\\) are terminals.
+- \\(S\\) is the start symbol.
+
+### **6.2 Derivation**
+
+A derivation is the process of applying production rules to generate a string.
+
+Consider:
+
+\\[ S\rightarrow aSb\mid\epsilon \\]
+
+Possible derivations:
+
+**Generate the empty string:**
+
+\\[ S\Rightarrow\epsilon \\]
+
+**Generate&#x20;**`ab`**:**
+
+\\[ S\Rightarrow aSb \\]
+
+\\[ \Rightarrow a\epsilon b \\]
+
+\\[ =ab \\]
+
+**Generate&#x20;**`aabb`**:**
+
+\\[ S\Rightarrow aSb \\]
+
+\\[ \Rightarrow aaSbb \\]
+
+\\[ \Rightarrow aa\epsilon bb \\]
+
+\\[ =aabb \\]
+
+**Generate&#x20;**`aaabbb`**:**
+
+\\[ S\Rightarrow aSb \Rightarrow aaSbb \Rightarrow aaaSbbb \Rightarrow aaa\epsilon bbb \\]
+
+\\[ =aaabbb \\]
+
+Therefore, this grammar generates:
+
+\\[ L=\\{a^nb^n\mid n\geq0\\} \\]
+
+It generates equal numbers of `a` symbols followed by the same number of `b` symbols.
+
+### **6.3 Leftmost and Rightmost Derivation**
+
+A **leftmost derivation** always replaces the leftmost non-terminal first.
+
+A **rightmost derivation** always replaces the rightmost non-terminal first.
+
+Consider:
+
+\\[ E\rightarrow E+E\mid E\*E\mid id \\]
+
+To derive:
+
+\\[ id+id\*id \\]
+
+One possible leftmost derivation is:
+
+\\[ E\Rightarrow E+E \\]
+
+\\[ \Rightarrow id+E \\]
+
+\\[ \Rightarrow id+E\*E \\]
+
+\\[ \Rightarrow id+id\*E \\]
+
+\\[ \Rightarrow id+id\*id \\]
+
+A rightmost derivation expands the rightmost non-terminal at every step instead.
+
+### **6.4 Sentential Form**
+
+A sentential form is any string of terminals and non-terminals that can be derived from the start symbol.
+
+For example:
+
+\\[ S\Rightarrow aSb \\]
+
+The string `aSb` is a sentential form.
+
+A string containing only terminals is called a **sentence** of the grammar.
+
+### **6.5 Parse Tree**
+
+A parse tree visually represents how a string is generated using a grammar.
+
+For:
+
+\\[ S\rightarrow aSb\mid\epsilon \\]
+
+The derivation of `aabb` is represented structurally as:
+
+```
+             S
+          /  |  \
+         a   S   b
+            / | \
+           a  S  b
+              |
+              ε
+```
+
+The leaves, read from left to right while ignoring \\(\epsilon\\), produce:
+
+```
+aabb
+```
+
+A parse tree shows the hierarchical structure of a derivation. Different derivation orders may produce the same parse tree.
+
+## **7. Chomsky Hierarchy of Grammars**
+
+The Chomsky hierarchy classifies formal grammars according to the restrictions imposed on their production rules.
+
+It contains four major types:
+
+1. Type 0 — Unrestricted Grammar
+2. Type 1 — Context-Sensitive Grammar
+3. Type 2 — Context-Free Grammar
+4. Type 3 — Regular Grammar
+
+**Hierarchy of language classes**
+
+**Type 0 — Recursively Enumerable Languages**
+
+Contains
+
+**Type 1 — Context-Sensitive Languages**
+
+Contains
+
+**Type 2 — Context-Free Languages**
+
+Contains
+
+**Type 3 — Regular Languages**
+
+The inclusion relationship is:
+
+\\[ \text{Regular}\subset\text{Context-Free} \subset\text{Context-Sensitive} \subset\text{Recursively Enumerable} \\]
+
+### **7.1 Type 3 — Regular Grammar**
+
+A regular grammar is the most restricted grammar in the hierarchy.
+
+Its productions are typically right-linear or left-linear.
+
+Right-linear forms:
+
+\\[ A\rightarrow aB \\]
+
+\\[ A\rightarrow a \\]
+
+\\[ A\rightarrow\epsilon \\]
+
+Here, \\(A\\) and \\(B\\) are non-terminals and \\(a\\) is a terminal.
+
+Example:
+
+\\[ S\rightarrow aS\mid b \\]
+
+This generates:
+
+\\[ b,\ ab,\ aab,\ aaab,\ldots \\]
+
+The language is:
+
+\\[ L=\\{a^nb\mid n\geq0\\} \\]
+
+**Recognized by:** Finite Automata (DFA or NFA).
+
+**Common applications:** Token recognition, simple pattern matching, lexical analysis.
+
+### **7.2 Type 2 — Context-Free Grammar**
+
+A context-free grammar (CFG) has production rules of the form:
+
+\\[ A\rightarrow\gamma \\]
+
+Where \\(A\\) is a single non-terminal and \\(\gamma\\) is any string of terminals and/or non-terminals, including the empty string.
+
+Example:
+
+\\[ S\rightarrow aSb\mid\epsilon \\]
+
+This generates:
+
+\\[ L=\\{a^nb^n\mid n\geq0\\} \\]
+
+It can generate nested and recursive structures.
+
+**Recognized by:** Pushdown Automata (PDA).
+
+**Applications:**
+
+- Programming-language syntax.
+- Nested parentheses.
+- Arithmetic expressions.
+- Block structures.
+- Balanced delimiters.
+
+### **7.3 Type 1 — Context-Sensitive Grammar**
+
+A context-sensitive grammar generally permits productions where replacing a non-terminal may depend on its surrounding context.
+
+A common restriction is that productions must not decrease string length:
+
+\\[ |\text{RHS}|\geq|\text{LHS}| \\]
+
+A production such as:
+
+\\[ AB\rightarrow ABC \\]
+
+does not decrease length.
+
+A typical context-sensitive production can be written:
+
+\\[ \alpha A\beta\rightarrow\alpha\gamma\beta \\]
+
+Where \\(\gamma\ne\epsilon\\).
+
+There is a special convention: the empty-string production \\(S\rightarrow\epsilon\\) may be allowed if the start symbol \\(S\\) does not appear on the right-hand side of any production.
+
+**Recognized by:** Linear Bounded Automaton (LBA).
+
+**Example language:**
+
+\\[ L=\\{a^nb^nc^n\mid n\geq1\\} \\]
+
+It requires equal counts of three different symbols in the specified order.
+
+This language is context-sensitive but not context-free.
+
+### **7.4 Type 0 — Unrestricted Grammar**
+
+An unrestricted grammar permits the broadest class of production rules, subject to the condition that the left-hand side contains at least one non-terminal.
+
+General form:
+
+\\[ \alpha\rightarrow\beta \\]
+
+Here, \\(\alpha\\) must contain at least one non-terminal.
+
+**Recognized by:** Turing Machine.
+
+**Language class:** Recursively enumerable languages.
+
+### **7.5 Comparative Table: Chomsky Hierarchy**
+
+| Type   | Grammar           | Typical production restriction                               | Recognizing machine      |
+| ------ | ----------------- | ------------------------------------------------------------ | ------------------------ |
+| Type 3 | Regular           | Right-linear or left-linear                                  | DFA / NFA                |
+| Type 2 | Context-free      | Single non-terminal on LHS                                   | Pushdown Automaton       |
+| Type 1 | Context-sensitive | Non-contracting productions, with the start-symbol exception | Linear Bounded Automaton |
+| Type 0 | Unrestricted      | LHS must contain at least one non-terminal                   | Turing Machine           |
+
+**Exam memory aid:**
+
+- Type 3 → Finite Automaton.
+- Type 2 → Pushdown Automaton.
+- Type 1 → Linear Bounded Automaton.
+- Type 0 → Turing Machine.
+
+# **Part 3: Regular Expressions and Regular Languages**
+
+## **8. What is a Regular Expression?**
+
+A **regular expression (RE)** is a formal notation used to describe a regular language.
+
+It defines a pattern that a string must satisfy.
+
+Regular expressions are used in:
+
+- Compiler lexical analysis.
+- Input validation.
+- Text searching.
+- Search-and-replace operations.
+- Log processing.
+- Pattern recognition.
+- Data extraction.
+
+### **8.1 Fundamental Regular Expression Operators**
+
+Three fundamental operations are:
+
+1. Union or alternation.
+2. Concatenation.
+3. Kleene star.
+
+Consider an alphabet:
+
+\\[ \Sigma=\\{a,b\\} \\]
+
+| Expression                 | Meaning                                   |
+| -------------------------- | ----------------------------------------- |
+| \\(a\\)                    | Exactly the string `a`                    |
+| \\(a+b\\) or \\(a\mid b\\) | Either `a` or `b`                         |
+| \\(ab\\)                   | `a` followed by `b`                       |
+| \\(a^\*\\)                 | Zero or more `a` symbols                  |
+| \\(a^+\\)                  | One or more `a` symbols                   |
+| \\((ab)^\*\\)              | Zero or more repetitions of `ab`          |
+| \\(a^\*b\\)                | Any number of `a` symbols followed by `b` |
+
+In formal-language notation, `+` commonly represents union; many practical regex engines use `|` for alternation.
+
+### **8.2 Operator Precedence**
+
+The usual precedence from highest to lowest is:
+
+1. Kleene star `*`
+2. Concatenation
+3. Union or alternation `+` or `|`
+
+For example:
+
+\\[ a+b^\* \\]
+
+means:
+
+\\[ a\cup b^\* \\]
+
+It does not mean:
+
+\\[ (a+b)^\* \\]
+
+Parentheses should be used to make grouping explicit.
+
+### **8.3 Common Regular Expression Patterns**
+
+Assume:
+
+\\[ \Sigma=\\{0,1\\} \\]
+
+| Language requirement                             | Regular expression             | Explanation                            |
+| ------------------------------------------------ | ------------------------------ | -------------------------------------- |
+| All binary strings                               | \\((0+1)^\*\\)                 | Any sequence of 0s and 1s              |
+| Binary strings ending in 0                       | \\((0+1)^\*0\\)                | Any binary prefix followed by 0        |
+| Binary strings ending in 1                       | \\((0+1)^\*1\\)                | Any binary prefix followed by 1        |
+| Binary strings starting with 1                   | \\(1(0+1)^\*\\)                | First symbol must be 1                 |
+| Binary strings starting with 0 and ending with 1 | \\(0(0+1)^\*1\\)               | First 0, final 1                       |
+| Strings containing at least one 1                | \\((0+1)^\*1(0+1)^\*\\)        | At least one 1 occurs                  |
+| Strings containing exactly one 1                 | \\(0^\*10^\*\\)                | One 1 surrounded by any number of 0s   |
+| Strings containing no 1                          | \\(0^\*\\)                     | Only zeroes, including empty string    |
+| Strings with an even number of 1s                | \\(0^\*(10^\*10^\*)^\*\\)      | Each repeated block contributes two 1s |
+| Strings with an odd number of 1s                 | \\(0^\*10^\*(10^\*10^\*)^\*\\) | One initial 1 plus pairs               |
+| Strings with an even number of symbols           | \\(((0+1)(0+1))^\*\\)          | Symbols occur in pairs                 |
+| Strings with an odd number of symbols            | \\((0+1)((0+1)(0+1))^\*\\)     | One symbol followed by pairs           |
+
+### **8.4 Solved Regular Expression Problems**
+
+**Problem 1: Construct a regular expression for all binary strings ending in&#x20;**`01`**.**
+
+Required condition:
+
+- Any number of binary symbols may occur before the ending.
+- The final two symbols must be `01`.
+
+Solution:
+
+\\[ \boxed{(0+1)^\*01} \\]
+
+Accepted strings:
+
+```
+01
+001
+101
+1101
+0001
+```
+
+Rejected strings:
+
+```
+10
+011
+100
+111
+```
+
+**Problem 2: Construct a regular expression for strings containing at least one&#x20;**`a`**.**
+
+Alphabet:
+
+\\[ \Sigma=\\{a,b\\} \\]
+
+Solution:
+
+\\[ \boxed{(a+b)^\*a(a+b)^\*} \\]
+
+There may be any sequence of `a` and `b` before and after the required `a`.
+
+**Problem 3: Construct a regular expression for strings containing exactly two&#x20;**`1`**s.**
+
+Alphabet:
+
+\\[ \Sigma=\\{0,1\\} \\]
+
+Solution:
+
+\\[ \boxed{0^\*10^\*10^\*} \\]
+
+This expression permits any number of zeroes before, between, and after the two ones, but no additional ones.
+
+Accepted:
+
+```
+11
+101
+1001
+010010
+```
+
+Rejected:
+
+```
+1
+111
+10101
+```
+
+**Problem 4: Construct a regular expression for binary strings with no consecutive&#x20;**`1`**s.**
+
+One valid expression is:
+
+\\[ \boxed{(0+10)^\*(\epsilon+1)} \\]
+
+Explanation:
+
+- Each repeated block is either `0` or `10`.
+- An optional final `1` is allowed.
+- Therefore, no two `1`s can occur consecutively.
+
+Accepted:
+
+```
+ε
+0
+1
+10
+01
+1010
+01010
+```
+
+Rejected:
+
+```
+11
+110
+0110
+1011
+```
+
+### **8.5 Formal Regex vs Practical Regex**
+
+There is an important distinction between theoretical regular expressions and practical programming-language regex engines.
+
+Traditional formal regular expressions describe regular languages.
+
+However, practical regex implementations may support additional features, including:
+
+- Backreferences.
+- Lookahead.
+- Lookbehind.
+- Recursion or subroutine calls in some engines.
+
+Some of these features can recognize patterns beyond the regular-language class.
+
+For instance, the language:
+
+\\[ L=\\{a^nb^n\mid n\geq0\\} \\]
+
+is not regular. A theoretical regular expression cannot recognize it for arbitrary \\(n\\), even though some practical regex engines can match certain equal-count patterns using additional non-regular features.
+
+**Exam point:** A regular expression in Theory of Computation is not necessarily equivalent in expressive power to every feature offered by a modern regex library.
+
+### **8.6 Regular Expression Quantifiers in Practical Regex**
+
+Many programming languages use syntax such as:
+
+| Syntax   | Meaning                                                             |
+| -------- | ------------------------------------------------------------------- |
+| `a*`     | Zero or more `a`                                                    |
+| `a+`     | One or more `a`                                                     |
+| `a?`     | Zero or one `a`                                                     |
+| `a{3}`   | Exactly three `a`                                                   |
+| `a{2,5}` | Between two and five `a`                                            |
+| `[0-9]`  | Any digit from 0 to 9                                               |
+| `[a-z]`  | Any lowercase English letter                                        |
+| `[^0-9]` | Any character other than a digit                                    |
+| `.`      | Usually any character except newline, depending on engine and flags |
+| `^`      | Beginning-of-input or line anchor, depending on mode                |
+| `$`      | End-of-input or line anchor, depending on mode                      |
+
+Example: A simple pattern for a sequence of one or more decimal digits is:
+
+```
+^[0-9]+$
+```
+
+It matches:
+
+```
+123
+7
+90045
+```
+
+It does not match:
+
+```
+12a
+-45
+```
+
+A pattern such as:
+
+```
+^[A-Za-z][A-Za-z0-9_]*$
+```
+
+matches an identifier-like string that begins with a letter and is followed by letters, digits, or underscores. A programming language may impose additional restrictions, such as reserving keywords.
+
+## **9. Regular Languages and Finite Automata**
+
+A regular language can be represented in equivalent ways:
+
+- Regular expression.
+- Regular grammar.
+- Deterministic Finite Automaton.
+- Non-deterministic Finite Automaton.
+
+This equivalence is fundamental to Theory of Computation.
+
+### **9.1 What is a Finite Automaton?**
+
+A finite automaton is a mathematical model of computation that consists of:
+
+- A finite set of states.
+- An input alphabet.
+- A transition function.
+- An initial state.
+- A set of accepting states.
+
+Formally, a DFA is represented by:
+
+\\[ M=(Q,\Sigma,\delta,q_0,F) \\]
+
+Where:
+
+| Symbol       | Meaning                       |
+| ------------ | ----------------------------- |
+| \\(Q\\)      | Finite set of states          |
+| \\(\Sigma\\) | Input alphabet                |
+| \\(\delta\\) | Transition function           |
+| \\(q_0\\)    | Initial state                 |
+| \\(F\\)      | Set of final/accepting states |
+
+### **9.2 Deterministic Finite Automaton (DFA)**
+
+A DFA has exactly one transition for each state and each input symbol.
+
+Its transition function is:
+
+\\[ \delta:Q\times\Sigma\rightarrow Q \\]
+
+It cannot have:
+
+- Multiple transitions from the same state on the same input symbol.
+- An \\(\epsilon\\)-transition.
+
+A string is accepted if, after processing all input symbols, the automaton ends in an accepting state.
+
+#### **Example: DFA accepting binary strings ending in&#x20;**`1`
+
+Let:
+
+\\[ \Sigma=\\{0,1\\} \\]
+
+Define two states:
+
+- \\(q_0\\): The input is empty or the last symbol read is 0.
+- \\(q_1\\): The last symbol read is 1.
+
+Initial state: \\(q_0\\)
+
+Final state: \\(q_1\\)
+
+Transition table:
+
+| Current state | Input `0` | Input `1` |
+| ------------- | --------- | --------- |
+| \\(q_0\\)     | \\(q_0\\) | \\(q_1\\) |
+| \\(q_1\\)     | \\(q_0\\) | \\(q_1\\) |
+
+Now trace the string `1011`.
+
+| Input processed | State     |
+| --------------- | --------- |
+| Start           | \\(q_0\\) |
+| `1`             | \\(q_1\\) |
+| `10`            | \\(q_0\\) |
+| `101`           | \\(q_1\\) |
+| `1011`          | \\(q_1\\) |
+
+The final state is \\(q_1\\), an accepting state.
+
+Therefore:
+
+\\[ \boxed{1011\text{ is accepted}} \\]
+
+The string `1010` ends in \\(q_0\\), so it is rejected.
+
+### **9.3 Non-Deterministic Finite Automaton (NFA)**
+
+An NFA may have:
+
+- Zero transitions for an input symbol.
+- One transition for an input symbol.
+- Multiple transitions for the same input symbol.
+- \\(\epsilon\\)-transitions, if it is an \\(\epsilon\\)-NFA.
+
+Its transition function can be represented as:
+
+\\[ \delta:Q\times\Sigma\rightarrow 2^Q \\]
+
+Here, \\(2^Q\\) denotes the power set of \\(Q\\), meaning the result can be a set of states.
+
+An NFA accepts an input string if at least one possible path ends in an accepting state after consuming the entire input.
+
+### **9.4 DFA vs NFA**
+
+| Feature                         | DFA                                       | NFA                                           |
+| ------------------------------- | ----------------------------------------- | --------------------------------------------- |
+| Transition per state/input pair | Exactly one                               | Zero, one, or multiple                        |
+| \\(\epsilon\\)-transitions      | Not allowed                               | Allowed in \\(\epsilon\\)-NFA                 |
+| Computation paths               | One                                       | Potentially multiple                          |
+| Acceptance                      | Single final state after processing input | At least one accepting path                   |
+| Implementation                  | Direct state transition                   | Often simulated using a set of current states |
+| Expressive power                | Regular languages                         | Regular languages                             |
+
+**Most important point:** DFA and NFA have equal expressive power. Every NFA has an equivalent DFA, although the equivalent DFA may contain exponentially more states in the worst case.
+
+## **10. Conversion Between NFA and DFA**
+
+The standard technique for converting an NFA into a DFA is called **subset construction** or the **powerset construction**.
+
+Each DFA state represents a set of NFA states.
+
+### **Example**
+
+Suppose an NFA has:
+
+\\[ Q=\\{q_0,q_1\\} \\]
+
+The DFA states may include:
+
+\\[ \varnothing,\\{q_0\\},\\{q_1\\},\\{q_0,q_1\\} \\]
+
+For an \\(\epsilon\\)-NFA, the construction also uses \\(\epsilon\\)-closures.
+
+The maximum possible number of DFA states for an NFA containing \\(n\\) states is:
+
+\\[ \boxed{2^n} \\]
+
+For an NFA with 3 states:
+
+\\[ 2^3=8 \\]
+
+For an NFA with 4 states:
+
+\\[ 2^4=16 \\]
+
+For an NFA with 5 states:
+
+\\[ 2^5=32 \\]
+
+**Exam trap:** \\(2^n\\) is the upper bound on the number of subset states, not a guarantee that all those states will be reachable or necessary.
+
+### **10.1 Epsilon Closure**
+
+The \\(\epsilon\\)-closure of a state is the set of all states reachable from it using zero or more \\(\epsilon\\)-transitions.
+
+It always includes the original state.
+
+For example, suppose:
+
+\\[ q_0\xrightarrow{\epsilon}q_1 \\]
+
+and:
+
+\\[ q_1\xrightarrow{\epsilon}q_2 \\]
+
+Then:
+
+\\[ \epsilon\text{-closure}(q_0)=\\{q_0,q_1,q_2\\} \\]
+
+Also:
+
+\\[ \epsilon\text{-closure}(q_1)=\\{q_1,q_2\\} \\]
+
+\\[ \epsilon\text{-closure}(q_2)=\\{q_2\\} \\]
+
+A common NFA-to-DFA conversion method is:
+
+1. Compute the \\(\epsilon\\)-closure of the initial NFA state.
+2. Treat that closure as the initial DFA state.
+3. For every input symbol, find all reachable NFA states.
+4. Compute the \\(\epsilon\\)-closure of the resulting set.
+5. Repeat until no new DFA state sets are produced.
+6. Mark a DFA state as accepting if its set contains at least one accepting NFA state.
+
+### **10.2 DFA Minimization**
+
+DFA minimization reduces the number of states while preserving the language accepted by the automaton.
+
+Two states are equivalent if no possible input string can distinguish them with respect to acceptance.
+
+A standard minimization approach:
+
+1. Remove unreachable states.
+2. Partition states into accepting and non-accepting groups.
+3. Refine groups by checking transitions for each input symbol.
+4. Split states when their transitions lead to distinguishable groups.
+5. Repeat until no more splitting is possible.
+6. Merge equivalent states.
+
+The minimized DFA has the fewest possible states among all DFAs recognizing the same language.
+
+**Important:** DFA minimization is different from converting an NFA into a DFA. Subset construction may increase the number of states; minimization reduces redundant states.
+
+# **Part 4: Grammar Ambiguity and Grammar Transformation**
+
+## **11. Ambiguous Grammar**
+
+A grammar is called **ambiguous** if at least one string generated by that grammar has more than one distinct parse tree.
+
+Equivalently, an ambiguous grammar has at least one generated string with:
+
+- More than one distinct leftmost derivation, or
+- More than one distinct rightmost derivation.
+
+### **11.1 Example of an Ambiguous Grammar**
+
+Consider:
+
+\\[ E\rightarrow E+E\mid E\*E\mid id \\]
+
+Consider the input:
+
+\\[ id+id\*id \\]
+
+There are two possible interpretations.
+
+**Interpretation 1: Multiplication has higher precedence**
+
+\\[ id+(id\*id) \\]
+
+**Interpretation 2: Addition is performed first**
+
+\\[ (id+id)\*id \\]
+
+The grammar does not specify which operator has higher precedence. Therefore, the same input can have two different parse trees.
+
+**Parse tree 1:&#x20;**`id + (id * id)`
+
+Conceptually, the right-hand expression is grouped as a multiplication before addition.
+
+**Parse tree 2:&#x20;**`(id + id) * id`
+
+Here, addition is grouped first and the resulting expression is multiplied by the final identifier. The same token sequence therefore admits a different structure.
+
+The important exam conclusion is:
+
+\\[ \boxed{\text{More than one parse tree for the same string}\Rightarrow\text{Ambiguous grammar}} \\]
+
+### **11.2 How to Check Whether a Grammar Is Ambiguous**
+
+For an examination problem, use the following method:
+
+1. Identify a string that can be generated by the grammar.
+2. Try to construct two different parse trees for it.
+3. Alternatively, construct two distinct leftmost derivations or two distinct rightmost derivations.
+4. If two distinct parse trees are found, the grammar is ambiguous.
+
+**Important limitation:** Finding two derivations is not enough if they differ only in the order of expanding non-terminals. They must represent genuinely different parse trees.
+
+Also, ambiguity is a property of a grammar, not simply of a string. A language may have both ambiguous and unambiguous grammars.
+
+### **11.3 Unambiguous Expression Grammar**
+
+The ambiguity in the previous grammar can be addressed by defining separate levels for different operator precedences.
+
+Consider:
+
+\\[ E\rightarrow E+T\mid T \\]
+
+\\[ T\rightarrow T\*F\mid F \\]
+
+\\[ F\rightarrow(E)\mid id \\]
+
+Here:
+
+- \\(E\\) represents an expression.
+- \\(T\\) represents a term.
+- \\(F\\) represents a factor.
+
+This grammar gives multiplication higher precedence than addition.
+
+For:
+
+\\[ id+id\*id \\]
+
+the interpretation is uniquely:
+
+\\[ id+(id\*id) \\]
+
+It also makes `+` and `*` left-associative.
+
+For example:
+
+\\[ a-b-c \\]
+
+is interpreted as:
+
+\\[ (a-b)-c \\]
+
+### **11.4 Ambiguity and Operator Associativity**
+
+**Precedence** determines which operator is evaluated first when different operators appear.
+
+**Associativity** determines grouping when operators of equal precedence appear.
+
+For example:
+
+| Expression                                                 | Typical interpretation |
+| ---------------------------------------------------------- | ---------------------- |
+| `a + b * c`                                                | `a + (b * c)`          |
+| `a - b - c`                                                | `(a - b) - c`          |
+| `a / b / c`                                                | `(a / b) / c`          |
+| `a = b = c` in languages with right-associative assignment | `a = (b = c)`          |
+
+A grammar can encode precedence and associativity through its production structure.
+
+### **11.5 Dangling Else Problem**
+
+The dangling `else` problem is a classic ambiguity in programming-language grammar.
+
+Consider:
+
+```
+if (a)
+    if (b)
+        statement1;
+    else
+        statement2;
+```
+
+Which `if` does the `else` belong to?
+
+The conventional language rule is that `else` binds to the **nearest unmatched&#x20;**`if`.
+
+Thus, the structure is:
+
+```
+if (a) {
+    if (b)
+        statement1;
+    else
+        statement2;
+}
+```
+
+A simplified ambiguous grammar may be:
+
+\\[ S\rightarrow if(E)S \\]
+
+\\[ S\rightarrow if(E)S\ else\ S \\]
+
+\\[ S\rightarrow statement \\]
+
+A string with nested `if` statements can have two different attachment structures under such a grammar.
+
+Grammar designers remove this ambiguity by separating statements into categories such as matched and unmatched statements, or by applying a rule that associates `else` with the nearest unmatched `if`.
+
+**Exam answer:** The dangling else problem is resolved in common languages by associating an `else` with the nearest preceding unmatched `if`.
+
+## **12. Left Recursion**
+
+A grammar is left-recursive if a non-terminal can derive a string beginning with itself.
+
+A direct left-recursive production has the form:
+
+\\[ A\rightarrow A\alpha\mid\beta \\]
+
+Example:
+
+\\[ E\rightarrow E+T\mid T \\]
+
+This is directly left-recursive because the right-hand side of one production starts with \\(E\\).
+
+### **12.1 Why is Left Recursion a Problem?**
+
+A top-down parser such as a straightforward recursive-descent parser may enter infinite recursion while parsing a left-recursive grammar.
+
+For:
+
+\\[ E\rightarrow E+T\mid T \\]
+
+The parser may try to expand:
+
+\\[ E\Rightarrow E+T \\]
+
+To parse the new \\(E\\), it again expands:
+
+\\[ E\Rightarrow E+T \\]
+
+This can continue indefinitely without consuming input.
+
+### **12.2 Elimination of Immediate Left Recursion**
+
+General form:
+
+\\[ A\rightarrow A\alpha_1\mid A\alpha_2\mid\beta_1\mid\beta_2 \\]
+
+Transform into:
+
+\\[ A\rightarrow\beta_1A'\mid\beta_2A' \\]
+
+\\[ A'\rightarrow\alpha_1A'\mid\alpha_2A'\mid\epsilon \\]
+
+Here, the \\(\beta\\) alternatives must not begin with \\(A\\).
+
+**Solved example**
+
+Given:
+
+\\[ E\rightarrow E+T\mid T \\]
+
+Identify:
+
+\\[ \alpha=+T \\]
+
+\\[ \beta=T \\]
+
+After eliminating immediate left recursion:
+
+\\[ \boxed{E\rightarrow TE'} \\]
+
+\\[ \boxed{E'\rightarrow+TE'\mid\epsilon} \\]
+
+This transformed grammar is suitable for a top-down parsing approach.
+
+**Another example**
+
+Given:
+
+\\[ A\rightarrow Aa\mid Ab\mid c \\]
+
+Here:
+
+- Left-recursive alternatives: \\(Aa\\), \\(Ab\\).
+- Non-left-recursive alternative: \\(c\\).
+
+The transformed grammar is:
+
+\\[ A\rightarrow cA' \\]
+
+\\[ A'\rightarrow aA'\mid bA'\mid\epsilon \\]
+
+### **12.3 Indirect Left Recursion**
+
+Indirect left recursion occurs when a non-terminal derives itself through one or more other non-terminals.
+
+Example:
+
+\\[ A\rightarrow Ba\mid c \\]
+
+\\[ B\rightarrow Ab\mid d \\]
+
+Starting with \\(A\\):
+
+\\[ A\Rightarrow Ba \Rightarrow Aba \\]
+
+The derivation starts with \\(A\\), so \\(A\\) is indirectly left-recursive.
+
+Indirect left recursion can be removed by systematically substituting earlier non-terminals' productions and then eliminating any resulting direct left recursion.
+
+**Exam distinction:**
+
+| Direct left recursion                            | Indirect left recursion                                 |
+| ------------------------------------------------ | ------------------------------------------------------- |
+| Non-terminal appears first in its own production | Non-terminal derives itself through other non-terminals |
+| Example: \\(A\rightarrow Aa\\)                   | Example: \\(A\rightarrow Ba,\ B\rightarrow Ab\\)        |
+| Usually easier to eliminate                      | Requires substitution and systematic processing         |
+
+## **13. Left Factoring**
+
+Left factoring is a grammar transformation used when two or more alternatives begin with the same prefix.
+
+It helps a predictive parser decide which production to select by examining the next input symbols.
+
+### **Example**
+
+Given:
+
+\\[ A\rightarrow ab\mid ac \\]
+
+Both alternatives begin with `a`.
+
+Factor out the common prefix:
+
+\\[ \boxed{A\rightarrow aA'} \\]
+
+\\[ \boxed{A'\rightarrow b\mid c} \\]
+
+Another example:
+
+\\[ S\rightarrow if\ E\ then\ S\ else\ S\mid if\ E\ then\ S \\]
+
+The common prefix is:
+
+```
+if E then S
+```
+
+Left factoring separates that common prefix from the alternatives.
+
+**Left factoring vs Left Recursion Removal**
+
+| Left factoring                                               | Left recursion removal                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Removes common prefixes                                      | Removes recursive productions beginning with the same non-terminal |
+| Helps a parser choose alternatives                           | Prevents infinite recursion in a simple top-down parser            |
+| Example: \\(A\rightarrow ab\mid ac\\)                        | Example: \\(A\rightarrow Aa\mid b\\)                               |
+| Introduces a new non-terminal for the remaining alternatives | Introduces a new non-terminal for the recursive suffix             |
+
+## **14. FIRST and FOLLOW Sets**
+
+FIRST and FOLLOW are central concepts in predictive parsing and LL(1) grammar construction.
+
+### **14.1 FIRST Set**
+
+The FIRST set of a grammar symbol or sequence is the set of terminals that can appear first in strings derived from it.
+
+It is denoted by:
+
+\\[ FIRST(X) \\]
+
+Rules:
+
+1. If \\(X\\) is a terminal, then:
+
+   \\[\
+   FIRST(X)={X}\
+   \\]
+2. If:
+
+   \\[\
+   X\rightarrow\epsilon\
+   \\]
+
+   then \\(\epsilon\in FIRST(X)\\).
+3. If:
+
+   \\[\
+   X\rightarrow Y_1Y_2\ldots Y_n\
+   \\]
+
+   add \\(FIRST(Y_1)-\\{\epsilon\\}\\) to \\(FIRST(X)\\).
+4. If \\(Y_1\\) can derive \\(\epsilon\\), consider \\(Y_2\\), and continue.
+5. If every symbol can derive \\(\epsilon\\), include \\(\epsilon\\).
+
+### **14.2 FOLLOW Set**
+
+The FOLLOW set of a non-terminal is the set of terminals that can appear immediately to its right in some sentential form.
+
+It is denoted by:
+
+\\[ FOLLOW(A) \\]
+
+Important rules:
+
+1. Put the end marker `$` in the FOLLOW set of the start symbol.
+
+   \\[\
+   $\in FOLLOW(S)\
+   \\]
+2. If a production has:
+
+   \\[\
+   A\rightarrow\alpha B\beta\
+   \\]
+
+   then add:
+
+   \\[\
+   FIRST(\beta)-{\epsilon}\
+   \\]
+
+   to \\(FOLLOW(B)\\).
+3. If \\(\beta\\) can derive \\(\epsilon\\), or if the production ends in \\(B\\), add \\(FOLLOW(A)\\) to \\(FOLLOW(B)\\).
+4. Repeat until no set changes.
+
+**Important:** \\(\epsilon\\) can appear in FIRST sets, but it never appears in FOLLOW sets.
+
+### **14.3 Solved FIRST and FOLLOW Problem**
+
+Consider:
+
+\\[ S\rightarrow AB \\]
+
+\\[ A\rightarrow aA\mid\epsilon \\]
+
+\\[ B\rightarrow bB\mid c \\]
+
+Find the FIRST and FOLLOW sets.
+
+**Step 1: FIRST(A)**
+
+From:
+
+\\[ A\rightarrow aA\mid\epsilon \\]
+
+The alternatives begin with `a` and \\(\epsilon\\).
+
+Therefore:
+
+\\[ \boxed{FIRST(A)=\\{a,\epsilon\\}} \\]
+
+**Step 2: FIRST(B)**
+
+From:
+
+\\[ B\rightarrow bB\mid c \\]
+
+The alternatives begin with `b` and `c`.
+
+Therefore:
+
+\\[ \boxed{FIRST(B)=\\{b,c\\}} \\]
+
+**Step 3: FIRST(S)**
+
+\\[ S\rightarrow AB \\]
+
+Since:
+
+\\[ FIRST(A)=\\{a,\epsilon\\} \\]
+
+the strings derived from \\(S\\) may begin with:
+
+- `a`, if \\(A\\) begins with `a`.
+- A symbol from FIRST(B), if \\(A\\) derives \\(\epsilon\\).
+
+Thus:
+
+\\[ \boxed{FIRST(S)=\\{a,b,c\\}} \\]
+
+**Step 4: FOLLOW(S)**
+
+\\(S\\) is the start symbol.
+
+\\[ \boxed{FOLLOW(S)=\\{\\$\\}} \\]
+
+**Step 5: FOLLOW(A)**
+
+In:
+
+\\[ S\rightarrow AB \\]
+
+The symbol \\(B\\) follows \\(A\\).
+
+Therefore:
+
+\\[ FOLLOW(A)=FIRST(B) \\]
+
+\\[ \boxed{FOLLOW(A)=\\{b,c\\}} \\]
+
+**Step 6: FOLLOW(B)**
+
+In the production:
+
+\\[ S\rightarrow AB \\]
+
+\\(B\\) appears at the end, so:
+
+\\[ FOLLOW(S)\subseteq FOLLOW(B) \\]
+
+Therefore:
+
+\\[ \boxed{FOLLOW(B)=\\{\\$\\}} \\]
+
+**Final answer**
+
+| Non-terminal | FIRST                  | FOLLOW          |
+| ------------ | ---------------------- | --------------- |
+| \\(S\\)      | \\(\\{a,b,c\\}\\)      | \\(\\{\\$\\}\\) |
+| \\(A\\)      | \\(\\{a,\epsilon\\}\\) | \\(\\{b,c\\}\\) |
+| \\(B\\)      | \\(\\{b,c\\}\\)        | \\(\\{\\$\\}\\) |
+
+### **14.4 Another Important FIRST/FOLLOW Example**
+
+Consider the standard expression grammar:
+
+\\[ E\rightarrow TE' \\]
+
+\\[ E'\rightarrow+TE'\mid\epsilon \\]
+
+\\[ T\rightarrow FT' \\]
+
+\\[ T'\rightarrow\*FT'\mid\epsilon \\]
+
+\\[ F\rightarrow(E)\mid id \\]
+
+Its FIRST sets are:
+
+\\[ FIRST(E)=FIRST(T)=FIRST(F)=\\{(,id\\} \\]
+
+\\[ FIRST(E')=\\{+,\epsilon\\} \\]
+
+\\[ FIRST(T')=\\{\*,\epsilon\\} \\]
+
+Its FOLLOW sets are:
+
+\\[ FOLLOW(E)=\\{),\\$\\} \\]
+
+\\[ FOLLOW(E')=\\{),\\$\\} \\]
+
+\\[ FOLLOW(T)=\\{+,),\\$\\} \\]
+
+\\[ FOLLOW(T')=\\{+,),\\$\\} \\]
+
+\\[ FOLLOW(F)=\\{\*,+,),\\$\\} \\]
+
+The `$` symbol marks the end of the input.
+
+# **Part 5: Syntax Analysis and Parsing Techniques**
+
+## **15. What is Parsing?**
+
+Parsing is the process of analyzing a sequence of tokens according to a grammar and determining its syntactic structure.
+
+A parser is a major component of a compiler's syntax-analysis phase.
+
+For example:
+
+```
+a + b * c
+```
+
+The parser determines the hierarchical structure of the expression according to operator precedence and associativity.
+
+### **15.1 Parse Tree vs Abstract Syntax Tree**
+
+A **parse tree** represents the complete grammatical derivation of an input string.
+
+An **Abstract Syntax Tree (AST)** represents the essential structure of the program while omitting unnecessary grammatical details.
+
+For example:
+
+```
+a + b * c
+```
+
+A simplified AST is:
+
+```
+        +
+       / \
+      a   *
+         / \
+        b   c
+```
+
+The multiplication node is a child of the addition node, representing:
+
+\\[ a+(b\*c) \\]
+
+| Parse Tree                           | Abstract Syntax Tree                   |
+| ------------------------------------ | -------------------------------------- |
+| Shows grammar productions explicitly | Shows essential program structure      |
+| Contains more grammatical details    | Removes unnecessary grammar symbols    |
+| Often used to analyze parsing        | Commonly used in later compiler phases |
+| Usually larger                       | Usually more compact                   |
+
+## **16. Top-Down Parsing vs Bottom-Up Parsing**
+
+There are two broad categories of parsing methods.
+
+### **16.1 Top-Down Parsing**
+
+Top-down parsing begins with the start symbol and attempts to derive the input string.
+
+It builds the parse tree from the root toward the leaves.
+
+It generally follows a leftmost derivation.
+
+Common techniques:
+
+- Recursive-descent parsing.
+- Predictive parsing.
+- LL(1) parsing.
+
+### **16.2 Bottom-Up Parsing**
+
+Bottom-up parsing starts with the input string and attempts to reduce it to the start symbol.
+
+It builds the parse tree from the leaves toward the root.
+
+It generally performs a reverse of a rightmost derivation.
+
+Common techniques:
+
+- Shift-reduce parsing.
+- LR parsing.
+- SLR parsing.
+- Canonical LR parsing.
+- LALR parsing.
+
+### **Comparative Table**
+
+| Feature           | Top-Down Parsing                                       | Bottom-Up Parsing                        |
+| ----------------- | ------------------------------------------------------ | ---------------------------------------- |
+| Starting point    | Start symbol                                           | Input string                             |
+| Tree construction | Root to leaves                                         | Leaves to root                           |
+| Derivation        | Leftmost derivation                                    | Reverse of rightmost derivation          |
+| Common method     | Predictive parsing                                     | Shift-reduce parsing                     |
+| Left recursion    | Must generally be removed for basic predictive parsing | Can often handle left-recursive grammars |
+| Grammar handling  | More restricted in common predictive methods           | Handles a broader class of grammars      |
+| Implementation    | Often simpler                                          | Usually more complex                     |
+
+## **17. Recursive-Descent Parsing**
+
+Recursive-descent parsing is a top-down parsing technique in which each non-terminal is implemented as a recursive procedure or function.
+
+For a grammar:
+
+\\[ S\rightarrow aA \\]
+
+\\[ A\rightarrow b\mid c \\]
+
+A simplified parser might have:
+
+- A procedure for \\(S\\), which expects `a` and then calls the procedure for \\(A\\).
+- A procedure for \\(A\\), which accepts either `b` or `c`.
+
+Recursive-descent parsing can use backtracking when it tries one production and later discovers that it does not work.
+
+**Advantages:**
+
+- Simple to understand.
+- Relatively easy to implement for suitable grammars.
+- Procedures correspond naturally to grammar non-terminals.
+
+**Disadvantages:**
+
+- Backtracking can be inefficient.
+- Left recursion can cause infinite recursive calls.
+- Some grammars require transformation before parsing.
+
+## **18. Predictive Parsing and LL(1)**
+
+Predictive parsing is a top-down parsing method that selects a production using the next input token without backtracking.
+
+The common LL(1) parser is a predictive parser.
+
+### **Meaning of LL(1)**
+
+| Letter   | Meaning                         |
+| -------- | ------------------------------- |
+| First L  | Scan input from Left to right   |
+| Second L | Construct a Leftmost derivation |
+| 1        | Use one lookahead symbol        |
+
+Thus:
+
+\\[ \boxed{LL(1)=\text{Left-to-right scan, Leftmost derivation, one lookahead}} \\]
+
+### **18.1 Conditions for LL(1) Grammar**
+
+A grammar can be represented by an LL(1) parsing table if the production alternatives can be distinguished using a single lookahead token.
+
+For:
+
+\\[ A\rightarrow\alpha\mid\beta \\]
+
+the relevant conditions are:
+
+1. The FIRST sets of the alternatives must not overlap:
+
+   \\[\
+   FIRST(\alpha)\cap FIRST(\beta)=\varnothing\
+   \\]
+2. If one alternative can derive \\(\epsilon\\), the FIRST set of the other alternative must not conflict with FOLLOW(A).
+3. More generally, the SELECT sets of distinct alternatives for the same non-terminal must be disjoint.
+
+A grammar with left recursion commonly needs transformation before it can be used by an LL(1) parser.
+
+### **18.2 Constructing an LL(1) Parsing Table**
+
+For each production:
+
+\\[ A\rightarrow\alpha \\]
+
+1. For every terminal \\(a\in FIRST(\alpha)\\), except \\(\epsilon\\), place the production in \\(M[A,a]\\).
+2. If \\(\epsilon\in FIRST(\alpha)\\), place the production in \\(M[A,b]\\) for every \\(b\in FOLLOW(A)\\), including `$` where appropriate.
+3. If a table cell receives more than one production, a conflict exists.
+
+A conflict indicates that the grammar is not LL(1) in its current form.
+
+### **18.3 Solved LL(1) Example**
+
+Consider:
+
+\\[ S\rightarrow aA\mid bB \\]
+
+\\[ A\rightarrow c \\]
+
+\\[ B\rightarrow d \\]
+
+The FIRST sets are:
+
+\\[ FIRST(aA)=\\{a\\} \\]
+
+\\[ FIRST(bB)=\\{b\\} \\]
+
+They do not overlap.
+
+An input beginning with `a` selects the first production. An input beginning with `b` selects the second.
+
+The parsing table is:
+
+| Non-terminal | `a`                   | `b`                   | `c`                  | `d`                  | `$` |
+| ------------ | --------------------- | --------------------- | -------------------- | -------------------- | --- |
+| \\(S\\)      | \\(S\rightarrow aA\\) | \\(S\rightarrow bB\\) | —                    | —                    | —   |
+| \\(A\\)      | —                     | —                     | \\(A\rightarrow c\\) | —                    | —   |
+| \\(B\\)      | —                     | —                     | —                    | \\(B\rightarrow d\\) | —   |
+
+Consider the input:
+
+```
+ac$
+```
+
+Parsing:
+
+1. Start with \\(S\\).
+2. Lookahead is `a`.
+3. Apply \\(S\rightarrow aA\\).
+4. Match `a`.
+5. Lookahead is `c`.
+6. Apply \\(A\rightarrow c\\).
+7. Match `c`.
+8. Input ends successfully.
+
+Therefore, `ac` is accepted.
+
+## **19. Shift-Reduce Parsing**
+
+Shift-reduce parsing is a bottom-up parsing technique.
+
+It uses a stack and an input buffer.
+
+The parser performs four major actions:
+
+| Action | Meaning                                                              |
+| ------ | -------------------------------------------------------------------- |
+| Shift  | Move the next input symbol onto the stack                            |
+| Reduce | Replace a recognized handle with its corresponding non-terminal      |
+| Accept | Successfully parse the input                                         |
+| Error  | The input cannot be parsed according to the grammar and parser rules |
+
+### **19.1 Example**
+
+Consider:
+
+\\[ E\rightarrow E+E \\]
+
+\\[ E\rightarrow id \\]
+
+Input:
+
+```
+id + id
+```
+
+A conceptual shift-reduce sequence is:
+
+| Stack      | Remaining input | Action                      |
+| ---------- | --------------- | --------------------------- |
+| Empty      | `id + id`       | Shift                       |
+| `id`       | `+ id`          | Reduce `id` to \\(E\\)      |
+| \\(E\\)    | `+ id`          | Shift `+`                   |
+| \\(E+\\)   | `id`            | Shift                       |
+| \\(E+id\\) | Empty           | Reduce `id` to \\(E\\)      |
+| \\(E+E\\)  | Empty           | Reduce \\(E+E\\) to \\(E\\) |
+| \\(E\\)    | Empty           | Accept                      |
+
+### **19.2 Shift-Reduce Conflicts**
+
+Two important conflicts can occur.
+
+**Shift-reduce conflict:** The parser cannot decide whether to shift the next input symbol or reduce the current stack contents.
+
+**Reduce-reduce conflict:** The parser cannot decide which of two possible productions should be used for reduction.
+
+Ambiguous grammars often create parsing conflicts, but a conflict can also occur because of the limitations of a particular parsing method or parser construction.
+
+## **20. LR Parsing**
+
+LR parsers are bottom-up parsers widely used in compiler construction.
+
+The notation:
+
+\\[ LR(k) \\]
+
+means:
+
+- `L`: Scan input from left to right.
+- `R`: Construct the reverse of a rightmost derivation.
+- `k`: Use \\(k\\) lookahead symbols.
+
+The most common forms are:
+
+- SLR(1)
+- Canonical LR(1), also called CLR(1) or LR(1)
+- LALR(1)
+
+### **20.1 SLR(1) — Simple LR**
+
+SLR stands for Simple LR.
+
+It constructs parsing tables using LR(0) items and FOLLOW sets to determine reduction actions.
+
+It is relatively simple but less powerful than canonical LR(1).
+
+### **20.2 CLR(1) — Canonical LR(1)**
+
+Canonical LR(1) uses LR(1) items containing a lookahead symbol.
+
+It has greater parsing power than SLR(1), but its parsing tables can become much larger.
+
+### **20.3 LALR(1) — Look-Ahead LR**
+
+LALR combines certain LR(1) states that share the same LR(0) core.
+
+This often produces substantially smaller parsing tables than canonical LR(1), while retaining considerable parsing power.
+
+### **Comparison of SLR, CLR and LALR**
+
+| Feature                 | SLR(1)                          | CLR(1)                                  | LALR(1)                                        |
+| ----------------------- | ------------------------------- | --------------------------------------- | ---------------------------------------------- |
+| Full name               | Simple LR                       | Canonical LR                            | Look-Ahead LR                                  |
+| Items used              | LR(0) items                     | LR(1) items                             | Merged LR(1) states                            |
+| Lookahead handling      | Uses FOLLOW sets for reductions | Uses item-specific lookahead            | Uses lookahead information after state merging |
+| Parsing power           | Lowest of the three             | Highest                                 | Usually between SLR and CLR                    |
+| Table size              | Generally small                 | Often large                             | Generally close to SLR                         |
+| Construction complexity | Relatively simple               | More complex                            | More complex than SLR                          |
+| Typical use             | Simple parser construction      | Grammars requiring stronger recognition | Practical parser generators                    |
+
+For the common LR(1)-based comparison:
+
+\\[ \boxed{SLR(1)\subseteq LALR(1)\subseteq LR(1)} \\]
+
+Here, the notation describes relative grammar recognition power.
+
+### **20.4 LL vs LR Parsing**
+
+| Feature               | LL                                         | LR                         |
+| --------------------- | ------------------------------------------ | -------------------------- |
+| Parsing direction     | Top-down                                   | Bottom-up                  |
+| Derivation            | Leftmost                                   | Reverse rightmost          |
+| Left recursion        | Basic LL methods cannot directly handle it | Can handle left recursion  |
+| Common implementation | Predictive or recursive descent            | Shift-reduce               |
+| Grammar power         | More restricted                            | More powerful              |
+| Complexity            | Often simpler                              | Often more complex         |
+| Common use            | Hand-written parsers for suitable grammars | Compiler parser generators |
+
+**High-value exam question:** Which is more powerful, LL(1) or LR(1)?
+
+**Answer:** LR(1) can recognize a broader class of grammars than LL(1).
+
+## **21. Parsing Error Recovery**
+
+A parser should not necessarily stop after finding the first syntax error. Compiler parsers may use recovery strategies to detect further errors.
+
+Common strategies include:
+
+**1. Panic-Mode Recovery**
+
+The parser discards input symbols until it finds a synchronizing token, such as `;` or `}`.
+
+**2. Phrase-Level Recovery**
+
+The parser makes a local correction, such as inserting, deleting, or replacing a token.
+
+**3. Error Productions**
+
+The grammar includes special productions to handle frequently encountered errors.
+
+**4. Global Correction**
+
+The parser seeks a minimal change to the input that would make the input syntactically valid. This is generally more expensive.
+
+### **Comparison**
+
+| Method            | Main idea                                           |
+| ----------------- | --------------------------------------------------- |
+| Panic mode        | Skip symbols until a synchronization token is found |
+| Phrase level      | Make a local correction                             |
+| Error productions | Explicitly model common errors                      |
+| Global correction | Find a minimal correction to the input              |
+
+## **22. Grammar Ambiguity: Important Theoretical Facts**
+
+These facts are valuable for more analytical examinations.
+
+### **22.1 Is Every Ambiguous Grammar's Language Inherently Ambiguous?**
+
+No.
+
+A language is **inherently ambiguous** if every context-free grammar that generates it is ambiguous.
+
+A language that has at least one unambiguous CFG is not inherently ambiguous.
+
+Therefore:
+
+- An ambiguous grammar does not necessarily generate an inherently ambiguous language.
+- A language may have an ambiguous grammar and another unambiguous grammar.
+
+### **22.2 Can Every Ambiguous CFG Be Converted into an Equivalent Unambiguous CFG?**
+
+No.
+
+Some context-free languages are inherently ambiguous, so no equivalent unambiguous CFG exists for them.
+
+### **22.3 Is Ambiguity of an Arbitrary CFG Decidable?**
+
+No.
+
+The problem of deciding whether an arbitrary context-free grammar is ambiguous is undecidable.
+
+This means there is no general algorithm that always terminates and correctly determines whether every possible CFG is ambiguous.
+
+**Important distinction:** It is still possible to prove that a specific grammar is ambiguous by finding one string with two distinct parse trees.
+
+# **Part 6: Pushdown Automata and Context-Free Languages**
+
+## **23. Pushdown Automaton (PDA)**
+
+A **Pushdown Automaton** is a computational model similar to a finite automaton, but with an additional memory structure called a stack.
+
+A finite automaton has only a finite number of states and cannot remember an arbitrary amount of previously read input.
+
+A PDA can use its stack to remember information, making it capable of recognizing certain languages that finite automata cannot recognize.
+
+### **23.1 Formal Definition**
+
+A PDA can be represented as:
+
+\\[ M=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F) \\]
+
+Where:
+
+| Symbol       | Meaning                 |
+| ------------ | ----------------------- |
+| \\(Q\\)      | Set of states           |
+| \\(\Sigma\\) | Input alphabet          |
+| \\(\Gamma\\) | Stack alphabet          |
+| \\(\delta\\) | Transition function     |
+| \\(q_0\\)    | Initial state           |
+| \\(Z_0\\)    | Initial stack symbol    |
+| \\(F\\)      | Set of accepting states |
+
+The stack follows the **Last In, First Out (LIFO)** principle.
+
+The PDA can perform operations such as:
+
+- Push a symbol onto the stack.
+- Pop a symbol from the stack.
+- Read an input symbol.
+- Change state.
+- Perform a transition without consuming input through an \\(\epsilon\\)-transition.
+
+### **23.2 Why is a Stack Necessary?**
+
+Consider:
+
+\\[ L=\\{a^nb^n\mid n\geq0\\} \\]
+
+Valid strings:
+
+```
+ε
+ab
+aabb
+aaabbb
+aaaabbbb
+```
+
+Invalid strings:
+
+```
+aab
+abb
+abab
+aabbb
+```
+
+A finite automaton cannot recognize this language for arbitrary \\(n\\), because it has no unbounded memory with which to remember how many `a` symbols were read.
+
+A PDA can recognize it by:
+
+1. Reading each `a` and pushing a marker onto the stack.
+2. When the first `b` appears, changing to a state that matches `b` symbols against the stack markers.
+3. Popping one marker for each `b`.
+4. Accepting when all input has been consumed and the stack markers have been matched.
+
+Thus, a PDA can match an arbitrary number of `a` symbols with an equal number of following `b` symbols.
+
+### **23.3 Types of PDA Acceptance**
+
+A PDA can accept a language in two common ways:
+
+**Acceptance by final state:** The input is completely consumed and the PDA enters a designated final state.
+
+**Acceptance by empty stack:** The input is completely consumed and the stack becomes empty.
+
+For nondeterministic PDAs, these two acceptance methods are equivalent in expressive power: both characterize context-free languages.
+
+### **23.4 DFA vs PDA**
+
+| Feature              | DFA                                | PDA                                  |
+| -------------------- | ---------------------------------- | ------------------------------------ |
+| Memory               | Finite states only                 | Finite states plus stack             |
+| Memory capacity      | Fixed finite control               | Stack can grow with input            |
+| Recognized languages | Regular                            | Context-free                         |
+| Nested structures    | Cannot recognize arbitrary nesting | Can recognize many nested structures |
+| Example language     | Binary strings ending in `01`      | Balanced parentheses                 |
+| Typical application  | Lexical analysis                   | Syntax analysis                      |
+
+### **23.5 Balanced Parentheses Problem**
+
+Consider:
+
+```
+((()))
+```
+
+The parentheses are balanced because each opening parenthesis has a corresponding closing parenthesis and the nesting order is correct.
+
+A PDA can recognize balanced parentheses using a stack:
+
+- Push an opening-parenthesis marker for each `(`.
+- Pop one marker for each `)`.
+- Reject if a closing parenthesis appears when the stack has no corresponding opening parenthesis.
+- Accept if the input is consumed and all opening-parenthesis markers are matched.
+
+Examples:
+
+| String     | Result   | Reason                                            |
+| ---------- | -------- | ------------------------------------------------- |
+| `()`       | Accepted | One matching pair                                 |
+| `(())`     | Accepted | Correct nesting                                   |
+| `()()`     | Accepted | Two correctly matched pairs                       |
+| `(()`      | Rejected | An opening parenthesis remains unmatched          |
+| `())`      | Rejected | Extra closing parenthesis                         |
+| `)(`       | Rejected | Closing parenthesis appears before an opening one |
+| `((())())` | Accepted | Properly nested                                   |
+
+## **24. Regular Language vs Context-Free Language**
+
+This comparison is particularly important in Theory of Computation.
+
+| Feature             | Regular Language                   | Context-Free Language                                 |
+| ------------------- | ---------------------------------- | ----------------------------------------------------- |
+| Grammar type        | Type 3                             | Type 2                                                |
+| Recognizing machine | Finite Automaton                   | Pushdown Automaton                                    |
+| Memory              | Finite states                      | Stack                                                 |
+| Grammar production  | Right-linear or left-linear        | Single non-terminal on LHS                            |
+| Nested structures   | Cannot recognize arbitrary nesting | Can recognize arbitrary nesting of certain structures |
+| Example             | \\((0+1)^\*01\\)                   | \\(\\{a^nb^n\mid n\geq0\\}\\)                         |
+| Compiler use        | Token recognition                  | Programming-language syntax                           |
+
+Every regular language is context-free, but not every context-free language is regular.
+
+\\[ \boxed{REG\subset CFL} \\]
+
+### **Examples of Language Classification**
+
+| Language                         | Classification                      | Explanation                              |
+| -------------------------------- | ----------------------------------- | ---------------------------------------- |
+| \\(\\{0^n\mid n\geq0\\}\\)       | Regular                             | Any number of zeroes                     |
+| \\(\\{a^nb\mid n\geq0\\}\\)      | Regular                             | Arbitrary number of `a`, followed by `b` |
+| \\(\\{a^nb^n\mid n\geq0\\}\\)    | Context-free, not regular           | Requires matching two arbitrary counts   |
+| Balanced parentheses             | Context-free, not regular           | Requires arbitrary nesting               |
+| \\(\\{a^nb^nc^n\mid n\geq1\\}\\) | Context-sensitive, not context-free | Requires matching three arbitrary counts |
+
+# **Part 7: Pumping Lemmas**
+
+## **25. Pumping Lemma for Regular Languages**
+
+The pumping lemma is a theoretical property used mainly to prove that a language is **not regular**.
+
+It states that if a language \\(L\\) is regular, there exists a positive integer \\(p\\), called the pumping length, such that every string \\(w\in L\\) with:
+
+\\[ |w|\geq p \\]
+
+can be divided into three parts:
+
+\\[ w=xyz \\]
+
+satisfying:
+
+1. \\(|xy|\leq p\\)
+2. \\(|y|>0\\)
+3. For every \\(i\geq0\\):
+
+   \\[\
+   xy^iz\in L\
+   \\]
+
+The substring \\(y\\) can be repeated or removed while the resulting string remains in the language.
+
+### **25.1 Solved Example: Prove that&#x20;**\\(\\{0^n1^n\mid n\geq0\\}\\)**&#x20;Is Not Regular**
+
+Assume, for contradiction, that:
+
+\\[ L=\\{0^n1^n\mid n\geq0\\} \\]
+
+is regular.
+
+Then a pumping length \\(p\\) exists.
+
+Choose:
+
+\\[ w=0^p1^p \\]
+
+According to the pumping lemma:
+
+\\[ w=xyz \\]
+
+and:
+
+\\[ |xy|\leq p \\]
+
+\\[ |y|>0 \\]
+
+Since the first \\(p\\) characters are all zeros, both \\(x\\) and \\(y\\) must be within the initial block of zeros.
+
+Therefore:
+
+\\[ y=0^k,\quad k>0 \\]
+
+Now pump down using:
+
+\\[ i=0 \\]
+
+The resulting string is:
+
+\\[ xz=0^{p-k}1^p \\]
+
+This string contains fewer zeros than ones.
+
+Therefore:
+
+\\[ xz\notin L \\]
+
+This contradicts the pumping lemma's requirement that every pumped string belongs to \\(L\\).
+
+Hence:
+
+\\[ \boxed{L\text{ is not regular}} \\]
+
+### **25.2 What the Pumping Lemma Can and Cannot Prove**
+
+The pumping lemma is commonly used to demonstrate that a language is not regular.
+
+However:
+
+- Satisfying the pumping lemma does not prove that a language is regular.
+- Failing the required pumping property proves that a language is not regular.
+
+For proving regularity, use an explicit DFA, NFA, regular expression, or regular grammar.
+
+## **26. Pumping Lemma for Context-Free Languages**
+
+The pumping lemma for context-free languages is different from the regular-language pumping lemma.
+
+If \\(L\\) is context-free, there exists a positive integer \\(p\\) such that every sufficiently long string \\(w\in L\\) can be represented as:
+
+\\[ w=uvxyz \\]
+
+where:
+
+1. \\(|vxy|\leq p\\)
+2. \\(|vy|>0\\)
+3. For every \\(i\geq0\\):
+
+   \\[\
+   uv^ixy^iz\in L\
+   \\]
+
+Here, two parts, \\(v\\) and \\(y\\), are pumped together.
+
+**Difference between the two pumping lemmas:**
+
+| Regular-language pumping lemma | Context-free-language pumping lemma |
+| ------------------------------ | ----------------------------------- |
+| Three parts: \\(xyz\\)         | Five parts: \\(uvxyz\\)             |
+| Pump \\(y\\)                   | Pump \\(v\\) and \\(y\\) together   |
+| \\(\|xy\|\leq p\\)             | \\(\|vxy\|\leq p\\)                 |
+| \\(\|y\|>0\\)                  | \\(\|vy\|>0\\)                      |
+| Used to prove non-regularity   | Used to prove non-context-freeness  |
+
+### **Example: What Can Be Proved With the CFL Pumping Lemma?**
+
+The language:
+
+\\[ L=\\{a^nb^nc^n\mid n\geq0\\} \\]
+
+is not context-free.
+
+Intuitively, a context-free grammar with one stack cannot generally enforce equality among three independently separated, arbitrarily long groups of symbols.
+
+The CFL pumping lemma can be used to establish this result rigorously.
+
+**Exam warning:** Do not apply the three-part regular-language pumping lemma to prove a language is not context-free. Use the appropriate five-part lemma.
+
+## **27. Closure Properties of Language Classes**
+
+A language class is closed under an operation if applying that operation to languages in the class always produces another language in the same class.
+
+### **27.1 Closure Properties of Regular Languages**
+
+Regular languages are closed under:
+
+- Union.
+- Intersection.
+- Complement.
+- Difference.
+- Concatenation.
+- Kleene star.
+- Reversal.
+
+For example, if \\(L_1\\) and \\(L_2\\) are regular, then:
+
+\\[ L_1\cup L_2 \\]
+
+is also regular.
+
+Similarly:
+
+\\[ L_1\cap L_2 \\]
+
+is also regular.
+
+### **27.2 Closure Properties of Context-Free Languages**
+
+Context-free languages are closed under:
+
+- Union.
+- Concatenation.
+- Kleene star.
+- Reversal.
+
+They are also closed under intersection with a regular language.
+
+However, context-free languages are **not closed in general** under:
+
+- Intersection with another context-free language.
+- Complement.
+- Difference.
+
+### **27.3 Comparative Table**
+
+| Operation     | Regular languages | Context-free languages |
+| ------------- | ----------------- | ---------------------- |
+| Union         | Closed            | Closed                 |
+| Concatenation | Closed            | Closed                 |
+| Kleene star   | Closed            | Closed                 |
+| Reversal      | Closed            | Closed                 |
+| Intersection  | Closed            | Not closed in general  |
+| Complement    | Closed            | Not closed in general  |
+| Difference    | Closed            | Not closed in general  |
+
+**Important example:**
+
+Let:
+
+\\[ L_1=\\{a^nb^nc^m\mid n,m\geq0\\} \\]
+
+\\[ L_2=\\{a^mb^nc^n\mid m,n\geq0\\} \\]
+
+Both are context-free.
+
+Their intersection is:
+
+\\[ L_1\cap L_2=\\{a^nb^nc^n\mid n\geq0\\} \\]
+
+This language is not context-free.
+
+Therefore, context-free languages are not closed under general intersection.
+
+# **Part 8: Turing Machines and Computability**
+
+## **28. Turing Machine**
+
+A **Turing Machine (TM)** is a mathematical model of computation that provides a more general computational framework than finite automata and pushdown automata.
+
+It consists of:
+
+- An infinite or unbounded tape, depending on the formal model.
+- A read/write head.
+- A finite set of states.
+- A transition function.
+- An initial state.
+- Accepting and rejecting states.
+
+Unlike a finite automaton, a Turing machine can read and write symbols on its tape and move its head to different positions.
+
+### **28.1 Formal Definition**
+
+A common definition is:
+
+\\[ M=(Q,\Sigma,\Gamma,\delta,q_0,B,F) \\]
+
+Where:
+
+| Symbol       | Meaning                 |
+| ------------ | ----------------------- |
+| \\(Q\\)      | Finite set of states    |
+| \\(\Sigma\\) | Input alphabet          |
+| \\(\Gamma\\) | Tape alphabet           |
+| \\(\delta\\) | Transition function     |
+| \\(q_0\\)    | Initial state           |
+| \\(B\\)      | Blank symbol            |
+| \\(F\\)      | Set of accepting states |
+
+A transition generally specifies:
+
+- The next state.
+- The symbol to write.
+- The direction in which the tape head moves.
+
+### **28.2 Example**
+
+Suppose a Turing machine reads:
+
+```
+111
+```
+
+and is designed to mark each input `1` as `X`.
+
+A simplified conceptual process:
+
+```
+111
+↓
+X11
+↓
+XX1
+↓
+XXX
+```
+
+The machine repeatedly:
+
+1. Reads the current symbol.
+2. Writes a replacement symbol.
+3. Moves the tape head.
+4. Changes state if necessary.
+5. Continues until the required condition is satisfied.
+
+### **28.3 Variants of Turing Machines**
+
+Important theoretical variants include:
+
+- Multi-tape Turing Machine.
+- Multi-track Turing Machine.
+- Non-deterministic Turing Machine.
+- Universal Turing Machine.
+- Enumerator.
+
+These variants do not change the class of languages recognizable by ordinary Turing machines, although they can change the efficiency or convenience of computation.
+
+### **28.4 Universal Turing Machine**
+
+A Universal Turing Machine (UTM) can simulate another Turing machine using:
+
+- The encoded description of that machine.
+- The input to that machine.
+
+This is a theoretical foundation for the idea of a general-purpose programmable computer.
+
+It is one reason the stored-program model of computing is so important.
+
+## **29. Comparison of Computational Models**
+
+| Model                    | Memory                       | Language class         | Relative computational capability    |
+| ------------------------ | ---------------------------- | ---------------------- | ------------------------------------ |
+| Finite Automaton         | Finite states                | Regular                | Lowest                               |
+| Pushdown Automaton       | Stack                        | Context-free           | More powerful than finite automata   |
+| Linear Bounded Automaton | Tape bounded by input length | Context-sensitive      | More powerful than PDA               |
+| Turing Machine           | Unbounded tape               | Recursively enumerable | Most general model in this hierarchy |
+
+The standard inclusion relationship is:
+
+\\[ REG\subset CFL\subset CSL\subset RE \\]
+
+Where:
+
+- \\(REG\\): Regular languages.
+- \\(CFL\\): Context-free languages.
+- \\(CSL\\): Context-sensitive languages.
+- \\(RE\\): Recursively enumerable languages.
+
+## **30. Decidability and Undecidability**
+
+This is a foundational topic in computability theory.
+
+### **30.1 Decidable Problem**
+
+A problem is decidable if there exists an algorithm or Turing machine that:
+
+1. Produces the correct answer for every valid input.
+2. Always halts.
+
+A decidable language is also called a **recursive language**.
+
+Examples:
+
+- Checking whether a binary string ends in `01`.
+- Checking whether a number is prime.
+- Determining whether a finite DFA accepts a particular string.
+- Determining whether two DFAs accept the same language.
+
+### **30.2 Undecidable Problem**
+
+A problem is undecidable if no algorithm can correctly decide every possible input while always halting.
+
+An undecidable problem is not necessarily impossible to solve for individual instances. Rather, no general algorithm can solve all instances under the specified requirements.
+
+### **30.3 Recognizable vs Decidable Languages**
+
+A language is **Turing-recognizable** if some Turing machine:
+
+- Accepts every string that belongs to the language.
+- May reject or loop forever on strings that do not belong to the language.
+
+A language is **decidable** if a Turing machine:
+
+- Accepts every string that belongs to the language.
+- Rejects every string that does not belong to the language.
+- Always halts.
+
+Every decidable language is recognizable, but not every recognizable language is decidable.
+
+### **30.4 Halting Problem**
+
+The Halting Problem asks:
+
+> Given a program and an input, can we determine whether the program eventually halts or continues running forever?
+
+Alan Turing proved that no general algorithm can solve this problem for every possible program and input.
+
+Therefore, the Halting Problem is undecidable.
+
+**Exam answer:** The Halting Problem is a classic example of an undecidable problem.
+
+### **30.5 Other Important Problems**
+
+| Problem                                                         | Decidability |
+| --------------------------------------------------------------- | ------------ |
+| DFA membership problem                                          | Decidable    |
+| DFA emptiness problem                                           | Decidable    |
+| DFA equivalence problem                                         | Decidable    |
+| CFG membership problem                                          | Decidable    |
+| Whether an arbitrary CFG is ambiguous                           | Undecidable  |
+| Whether a Turing machine halts on a given input                 | Undecidable  |
+| Whether an arbitrary Turing machine accepts at least one string | Undecidable  |
+
+**Important distinction:** An undecidable problem does not necessarily require an impossibly long computation. It means that no algorithm can solve every instance correctly while always terminating.
+
+## **31. P, NP, NP-Complete and NP-Hard**
+
+These concepts belong to computational complexity theory. They classify problems according to how computational resources, particularly time, grow with input size.
+
+### **31.1 P Class**
+
+P is the class of decision problems solvable by a deterministic algorithm in polynomial time.
+
+Examples of polynomial time complexities:
+
+\\[ O(n),\quad O(n^2),\quad O(n^3),\quad O(n^{10}) \\]
+
+Examples of problems in P include:
+
+- Graph connectivity.
+- Shortest path in a suitable graph setting.
+- Sorting, as a computational problem related to polynomial-time algorithms.
+- Primality testing.
+
+### **31.2 NP Class**
+
+NP is the class of decision problems for which a proposed solution can be verified in polynomial time by a deterministic algorithm.
+
+The term NP means **Nondeterministic Polynomial Time**.
+
+It does not mean "Non-Polynomial."
+
+Example: Consider the Hamiltonian Cycle decision problem.
+
+Given a candidate cycle, we can verify in polynomial time whether:
+
+- Every required vertex occurs exactly once in the cycle.
+- Consecutive vertices have the required edges.
+- The cycle returns to its starting vertex.
+
+This verification is polynomial in the input size.
+
+### **31.3 NP-Complete**
+
+A problem is NP-complete if:
+
+1. It belongs to NP.
+2. Every problem in NP can be polynomial-time reduced to it.
+
+These are the hardest problems within NP, in the sense of polynomial-time reductions.
+
+Examples include:
+
+- Boolean Satisfiability (SAT).
+- 3-SAT.
+- Vertex Cover decision problem.
+- Hamiltonian Cycle decision problem.
+- Travelling Salesperson decision problem.
+
+### **31.4 NP-Hard**
+
+An NP-hard problem is at least as hard as every problem in NP under the relevant polynomial-time reduction.
+
+It does not necessarily have to belong to NP.
+
+Therefore:
+
+- Every NP-complete problem is NP-hard.
+- Not every NP-hard problem is NP-complete.
+
+### **31.5 P vs NP**
+
+The relationship is:
+
+\\[ P\subseteq NP \\]
+
+It is unknown whether:
+
+\\[ P=NP \\]
+
+or:
+
+\\[ P\ne NP \\]
+
+The P versus NP question remains a major open problem in theoretical computer science.
+
+### **Comparative Table**
+
+| Class       | Meaning                                                         | Must be in NP?                   | Polynomial-time verification? |
+| ----------- | --------------------------------------------------------------- | -------------------------------- | ----------------------------- |
+| P           | Solvable in polynomial time                                     | Yes, because \\(P\subseteq NP\\) | Yes                           |
+| NP          | Solutions verifiable in polynomial time                         | Yes                              | Yes                           |
+| NP-complete | In NP and NP-hard                                               | Yes                              | Yes                           |
+| NP-hard     | At least as hard as every NP problem under polynomial reduction | Not necessarily                  | Not necessarily               |
+
+### **Common Exam Traps**
+
+- NP does not mean non-polynomial.
+- P is a subset of NP.
+- Every NP-complete problem is NP-hard.
+- An NP-hard problem does not necessarily belong to NP.
+- P versus NP has not been resolved.
+
+# **Part 9: Advanced Compiler Concepts**
+
+## **32. Lexical Analyzer Generators: Lex and Flex**
+
+A lexical analyzer can be written manually, but compiler developers often use a lexical analyzer generator.
+
+**Lex** is a tool that generates lexical analyzers from regular-expression-based token specifications.
+
+**Flex** (Fast Lexical Analyzer Generator) is a widely used, faster alternative to traditional Lex.
+
+A Lex/Flex specification generally has three sections:
+
+```
+Definitions
+%%
+Rules
+%%
+User subroutines
+```
+
+- **Definitions:** Declarations and reusable patterns.
+- **Rules:** Regular expressions paired with actions.
+- **User subroutines:** Supporting code.
+
+Example conceptual rules:
+
+```
+[0-9]+      { return NUMBER; }
+[a-zA-Z]+   { return IDENTIFIER; }
+"+"         { return PLUS; }
+[ \t\n]+    { /* Ignore whitespace */ }
+```
+
+A generated scanner recognizes input patterns and returns tokens to the parser.
+
+**Exam distinction:**
+
+- Lex/Flex generates lexical analyzers.
+- Yacc/Bison generates syntax analyzers.
+
+## **33. Parser Generators: Yacc and Bison**
+
+**Yacc** stands for Yet Another Compiler Compiler.
+
+It is a parser generator that accepts a grammar specification and produces a parser, traditionally using an LALR(1) parsing technique.
+
+**Bison** is a GNU parser generator that is compatible with Yacc specifications and supports several parsing techniques.
+
+A Yacc/Bison specification generally contains:
+
+1. Declarations.
+2. Grammar rules and semantic actions.
+3. Supporting program code.
+
+Example grammar:
+
+```
+expression:
+      expression '+' term
+    | term
+    ;
+```
+
+Here, the grammar defines how an expression can be constructed.
+
+### **Lex/Flex vs Yacc/Bison**
+
+| Feature                     | Lex/Flex                 | Yacc/Bison                       |
+| --------------------------- | ------------------------ | -------------------------------- |
+| Purpose                     | Lexical analysis         | Syntax analysis                  |
+| Input specification         | Regular-expression rules | Grammar productions              |
+| Output                      | Scanner/tokenizer        | Parser                           |
+| Recognizes                  | Tokens                   | Grammatical structure            |
+| Main theoretical foundation | Finite automata          | Context-free grammar and parsing |
+| Common output function      | `yylex()`                | `yyparse()`                      |
+
+A common compiler-construction arrangement is:
+
+```
+Source Code
+    ↓
+Flex Scanner
+    ↓ Tokens
+Bison Parser
+    ↓
+Parse Tree / Semantic Actions
+```
+
+## **34. Syntax-Directed Translation**
+
+Syntax-directed translation associates semantic actions or computations with grammar productions.
+
+It is used to perform activities such as:
+
+- Constructing syntax trees.
+- Generating intermediate code.
+- Calculating expression values.
+- Type checking.
+- Translating expressions into another representation.
+
+### **34.1 Syntax-Directed Definition (SDD)**
+
+A Syntax-Directed Definition associates attributes with grammar symbols and uses semantic rules to calculate those attributes.
+
+Attributes are broadly classified into:
+
+1. Synthesized attributes.
+2. Inherited attributes.
+
+### **34.2 Synthesized Attributes**
+
+A synthesized attribute is calculated using information from the children of a node in the parse tree.
+
+Example:
+
+\\[ E\rightarrow E_1+T \\]
+
+A possible semantic rule is:
+
+\\[ E.val=E_1.val+T.val \\]
+
+The parent expression's value is calculated using the values of its children.
+
+### **34.3 Inherited Attributes**
+
+An inherited attribute receives information from a parent node or a sibling node.
+
+For example, a declaration grammar may pass a declared data type to the identifiers being processed.
+
+Conceptually:
+
+\\[ D\rightarrow T\ L \\]
+
+The type calculated by \\(T\\) can be passed as an inherited attribute to \\(L\\).
+
+### **Comparison**
+
+| Synthesized Attribute                      | Inherited Attribute                                             |
+| ------------------------------------------ | --------------------------------------------------------------- |
+| Information flows upward from children     | Information flows from parent or sibling                        |
+| Calculated using child information         | Calculated using surrounding context                            |
+| Often associated with bottom-up evaluation | Often used in top-down or left-to-right information propagation |
+| Example: expression value                  | Example: declared type passed to identifiers                    |
+
+### **34.4 S-Attributed and L-Attributed Definitions**
+
+**S-attributed definition:** Uses only synthesized attributes.
+
+It can be evaluated naturally using a bottom-up traversal.
+
+**L-attributed definition:** Allows inherited attributes under restrictions that make a left-to-right evaluation possible.
+
+These are important in compiler syntax-directed translation.
+
+## **35. Intermediate Code Representations: Further Comparison**
+
+A compiler may use different intermediate representations depending on its design.
+
+### **35.1 Syntax Tree**
+
+Represents an expression as a hierarchical structure.
+
+For:
+
+```
+a + b * c
+```
+
+The tree represents the multiplication as a child operation under addition.
+
+### **35.2 DAG — Directed Acyclic Graph**
+
+A Directed Acyclic Graph can represent expressions while sharing common subexpressions.
+
+Consider:
+
+```
+x = a * b
+y = a * b + c
+```
+
+Instead of independently representing `a * b` twice, a DAG can use a single shared node.
+
+This supports common-subexpression elimination.
+
+### **35.3 Three-Address Code**
+
+As explained earlier, three-address code divides complex expressions into simpler instructions.
+
+For:
+
+```
+x = a + b * c
+```
+
+The TAC is:
+
+```
+t1 = b * c
+t2 = a + t1
+x  = t2
+```
+
+### **35.4 Quadruples vs Triples**
+
+**Quadruple representation:**
+
+Contains four fields:
+
+\\[ (op,arg_1,arg_2,result) \\]
+
+**Triple representation:**
+
+Contains three fields:
+
+\\[ (op,arg_1,arg_2) \\]
+
+The result is referred to by the position or index of the triple.
+
+| Feature               | Quadruples                               | Triples                                              |
+| --------------------- | ---------------------------------------- | ---------------------------------------------------- |
+| Number of fields      | Four                                     | Three                                                |
+| Result representation | Explicit result field                    | Implicit instruction position                        |
+| Instruction movement  | Easier because result names are explicit | Can be inconvenient because references use positions |
+| Temporary variables   | Commonly represented explicitly          | Not necessarily required as named temporaries        |
+
+### **35.5 Static Single Assignment (SSA)**
+
+In SSA form, every variable is assigned exactly once.
+
+Example, original code:
+
+```
+x = 10
+x = x + 5
+x = x * 2
+```
+
+Possible SSA form:
+
+```
+x1 = 10
+x2 = x1 + 5
+x3 = x2 * 2
+```
+
+At a control-flow merge point, SSA can use a special \\(\phi\\)-function.
+
+Example:
+
+```
+if condition:
+    x = 10
+else:
+    x = 20
+
+y = x + 5
+```
+
+SSA-like representation:
+
+```
+if condition:
+    x1 = 10
+else:
+    x2 = 20
+
+x3 = φ(x1, x2)
+y1 = x3 + 5
+```
+
+The \\(\phi\\)-function selects the value coming from the appropriate incoming control-flow path.
+
+## **36. Compiler Passes**
+
+A **compiler pass** is a traversal or processing stage over the source program or an intermediate representation.
+
+A compiler may contain multiple passes.
+
+### **Single-Pass Compiler**
+
+A single-pass compiler processes the source program in one major pass.
+
+Advantages:
+
+- Relatively simple.
+- May compile quickly.
+- Can require fewer resources.
+
+Limitations:
+
+- More restricted optimization opportunities.
+- Forward references may be more difficult to handle, depending on language design.
+
+### **Multi-Pass Compiler**
+
+A multi-pass compiler processes the program through several stages.
+
+Advantages:
+
+- Better separation of concerns.
+- More sophisticated optimization.
+- Easier use of intermediate representations.
+- Better opportunities for global analysis.
+
+Limitations:
+
+- More processing overhead.
+- More intermediate data may need to be stored.
+
+| Single-Pass Compiler                           | Multi-Pass Compiler                                  |
+| ---------------------------------------------- | ---------------------------------------------------- |
+| One major pass                                 | Multiple passes                                      |
+| Usually simpler                                | Generally more complex                               |
+| Limited opportunities for some global analyses | Better support for complex analysis and optimization |
+| Can be suitable for simple languages           | Common in modern compiler implementations            |
+
+**Important:** A multi-phase compiler does not necessarily mean a multi-pass compiler. A compiler can have distinct logical phases and still process data in one or more passes.
+
+## **37. Types of Compilers**
+
+### **37.1 Native Compiler**
+
+Generates machine code for the platform on which the compiled program is intended to run.
+
+### **37.2 Cross Compiler**
+
+Runs on one system but generates code for another target system.
+
+Example:
+
+A compiler running on an x86 computer that generates machine code for an ARM-based embedded device.
+
+### **37.3 Just-In-Time Compiler (JIT)**
+
+Compiles code during runtime, often translating frequently executed portions into native machine instructions.
+
+Benefits can include:
+
+- Runtime profiling.
+- Optimization based on actual execution behavior.
+- Improved performance for frequently executed code.
+
+### **37.4 Ahead-of-Time Compiler (AOT)**
+
+Compiles code before program execution.
+
+It generates target code or another executable representation in advance.
+
+### **37.5 Source-to-Source Compiler / Transpiler**
+
+Translates one high-level programming language or source representation into another.
+
+Example:
+
+A TypeScript-to-JavaScript compiler translates TypeScript into JavaScript.
+
+### **37.6 Bytecode Compiler**
+
+Generates an intermediate instruction format called bytecode, which is executed by a virtual machine or runtime.
+
+Java is a common example:
+
+```
+Java Source
+    ↓
+Java Compiler
+    ↓
+Bytecode (.class)
+    ↓
+JVM
+    ↓
+Interpretation / JIT Compilation
+    ↓
+Machine Instructions
+```
+
+### **Compiler Type Comparison**
+
+| Compiler type     | Main characteristic                              |
+| ----------------- | ------------------------------------------------ |
+| Native            | Generates native code for a target platform      |
+| Cross             | Runs on one platform, generates code for another |
+| JIT               | Compiles during runtime                          |
+| AOT               | Compiles before runtime                          |
+| Transpiler        | Translates one source language into another      |
+| Bytecode compiler | Generates virtual-machine instructions           |
+
+## **38. Compilation vs Linking**
+
+Compilation and linking are different stages of program construction.
+
+Suppose a project contains:
+
+```
+main.c
+math.c
+```
+
+`main.c` calls a function defined in `math.c`.
+
+A typical separate compilation process is:
+
+```
+main.c → main.o
+math.c → math.o
+```
+
+The linker combines the object files and resolves external references.
+
+```
+main.o + math.o + libraries
+              ↓
+           Linker
+              ↓
+          Executable
+```
+
+### **Static Linking vs Dynamic Linking**
+
+| Static Linking                                                                                                | Dynamic Linking                                                      |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Required library code is incorporated into the executable during linking                                      | Required shared libraries are loaded or resolved at runtime          |
+| Often results in larger executables                                                                           | Often reduces executable size                                        |
+| May provide easier deployment without a separate copy of the linked library                                   | Requires compatible shared libraries at runtime                      |
+| Library updates generally require rebuilding or replacing the application                                     | A compatible library can sometimes be updated independently          |
+| Common static library extensions include `.a` on many Unix-like systems and `.lib` in some Windows toolchains | Common shared library extensions include `.so`, `.dll`, and `.dylib` |
+
+**Important:** Static and dynamic linking are not the same as static and dynamic typing.
+
+## **39. Runtime Environment and Memory Organization**
+
+A compiler must consider how variables, functions, and data are represented during program execution.
+
+### **39.1 Memory Areas**
+
+A typical process memory model includes:
+
+| Memory area              | Purpose                                                           |
+| ------------------------ | ----------------------------------------------------------------- |
+| Text/code segment        | Executable instructions                                           |
+| Initialized data segment | Initialized global and static variables                           |
+| BSS segment              | Zero-initialized or uninitialized static-storage-duration objects |
+| Heap                     | Dynamically allocated memory                                      |
+| Stack                    | Function calls, local automatic variables, return information     |
+
+Exact organization depends on the operating system, processor, runtime, and executable format.
+
+### **39.2 Stack Allocation**
+
+Function calls commonly use stack frames or activation records.
+
+An activation record may contain:
+
+- Parameters.
+- Return address.
+- Saved registers.
+- Local variables.
+- Temporary values.
+- Control and access links, where required by a language implementation.
+
+Example:
+
+```
+int add(int a, int b) {
+    int result = a + b;
+    return result;
+}
+```
+
+When `add()` is called, the runtime maintains the necessary execution state for that call.
+
+Recursive function calls create separate activation records for each active call.
+
+### **39.3 Heap Allocation**
+
+Heap memory is used for dynamic allocation.
+
+In C:
+
+```
+int *p = malloc(sizeof(int));
+```
+
+In C++:
+
+```
+int *p = new int(10);
+```
+
+In Java:
+
+```
+int[] values = new int[10];
+```
+
+Java uses automatic memory management for objects, whereas C and conventional C++ code often require explicit memory-management responsibility or ownership abstractions.
+
+### **39.4 Static vs Stack vs Heap Allocation**
+
+| Feature         | Static allocation                                         | Stack allocation                           | Heap allocation                                         |
+| --------------- | --------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------- |
+| Allocation time | Usually before execution or during program initialization | During function execution/calls            | At runtime when requested                               |
+| Lifetime        | Usually entire program or defined static-storage period   | Usually limited by function/block lifetime | Depends on allocation and reclamation                   |
+| Typical use     | Global and static variables                               | Local variables and function-call data     | Dynamically sized or long-lived objects                 |
+| Management      | Runtime/linker/program initialization                     | Automatic stack management                 | Explicit allocation/free or automatic memory management |
+| Flexibility     | Less flexible                                             | Well suited to nested calls                | Highly flexible                                         |
+
+### **39.5 Garbage Collection**
+
+Garbage collection automatically reclaims memory occupied by objects that are no longer reachable under the language runtime's memory-management rules.
+
+Java uses garbage collection.
+
+C does not provide automatic garbage collection as part of the standard language.
+
+C++ permits manual memory management and also provides smart-pointer and RAII techniques for safer resource management.
+
+**Important distinction:** Garbage collection manages memory. It does not automatically guarantee timely release of every external resource such as files, network connections, or database connections. Resource-management mechanisms such as Java's try-with-resources and C++ RAII are designed for those responsibilities.
+
+## **40. Compiler Error Categories: Additional Comparison**
+
+A common examination task is to identify the phase in which an error is detected.
+
+| Code/problem                      | Error category                                                                     | Relevant phase                          |
+| --------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------- |
+| Illegal character in a token      | Lexical                                                                            | Lexical analysis                        |
+| Missing semicolon                 | Syntax                                                                             | Syntax analysis                         |
+| Undeclared variable               | Semantic                                                                           | Semantic analysis                       |
+| Incompatible type assignment      | Semantic                                                                           | Semantic analysis                       |
+| Undefined external symbol         | Linking                                                                            | Linker                                  |
+| Division by zero during execution | Runtime                                                                            | Runtime system / execution              |
+| Array access outside valid bounds | Runtime in languages/runtimes that check it; otherwise possibly undefined behavior | Runtime or language execution semantics |
+
+Example:
+
+```
+int x = 10
+printf("%d", x);
+```
+
+A missing semicolon after `10` is a syntax error.
+
+Example:
+
+```
+int x = "hello";
+```
+
+This is a semantic type error in C, although compilers may report it during a later compilation substage.
+
+Example:
+
+```
+int x;
+printf("%d", x);
+```
+
+The behavior of reading an uninitialized automatic `int` in C is undefined. This is not the same as a syntax error.
+
+# **Part 10: Additional High-Yield Topics**
+
+## **41. Converting Regular Expressions into Automata**
+
+A regular expression can be converted into an equivalent finite automaton.
+
+A common construction is **Thompson's construction**, which converts regular expressions into an \\(\epsilon\\)-NFA.
+
+The construction uses basic building blocks.
+
+### **41.1 Symbol**
+
+For the regular expression:
+
+\\[ a \\]
+
+Create an initial state and a final state with a transition labeled `a`.
+
+Conceptually:
+
+```
+q0 ──a──> q1
+```
+
+### **41.2 Union**
+
+For:
+
+\\[ a+b \\]
+
+Create a new start state and a new final state.
+
+The start state has \\(\epsilon\\)-transitions to the two alternatives. Each alternative leads to the final state through an \\(\epsilon\\)-transition.
+
+The automaton accepts either alternative.
+
+### **41.3 Concatenation**
+
+For:
+
+\\[ ab \\]
+
+Connect the final state of the automaton for `a` to the initial state of the automaton for `b` using an \\(\epsilon\\)-transition, or merge suitable states.
+
+The resulting automaton accepts `a` followed by `b`.
+
+### **41.4 Kleene Star**
+
+For:
+
+\\[ a^\* \\]
+
+Create a new start state and final state with \\(\epsilon\\)-transitions that allow:
+
+- Zero repetitions.
+- Entry into the automaton for `a`.
+- Repetition of `a`.
+- Exit from the repetition.
+
+Zero repetitions are important because:
+
+\\[ a^\* \\]
+
+includes:
+
+\\[ \epsilon \\]
+
+### **Important Conversion Relationships**
+
+\\[ \boxed{RE\equiv NFA\equiv DFA\equiv Regular\ Grammar} \\]
+
+Here, the equivalence means all these models describe exactly the regular languages.
+
+A typical conversion chain is:
+
+```
+Regular Expression
+        ↓
+     ε-NFA
+        ↓
+       DFA
+        ↓
+  Minimized DFA
+```
+
+## **42. Constructing a DFA for a Given Language**
+
+A common examination question gives a condition and asks for a DFA.
+
+### **Problem: Construct a DFA over&#x20;**\\(\\{0,1\\}\\)**&#x20;that accepts strings ending in&#x20;**`01`**.**
+
+The automaton must remember enough information about the recent input to determine whether the final two symbols are `01`.
+
+Define three states:
+
+- \\(q_0\\): No useful trailing prefix of `01` has been matched.
+- \\(q_1\\): The most recent symbol is `0`.
+- \\(q_2\\): The most recent two symbols are `01`.
+
+Initial state:
+
+\\[ q_0 \\]
+
+Final state:
+
+\\[ F=\\{q_2\\} \\]
+
+Transition table:
+
+| Current state | Input `0` | Input `1` |
+| ------------- | --------- | --------- |
+| \\(q_0\\)     | \\(q_1\\) | \\(q_0\\) |
+| \\(q_1\\)     | \\(q_1\\) | \\(q_2\\) |
+| \\(q_2\\)     | \\(q_1\\) | \\(q_0\\) |
+
+Now test the string:
+
+```
+1101
+```
+
+| Step | Input read | State     |
+| ---- | ---------- | --------- |
+| 0    | Empty      | \\(q_0\\) |
+| 1    | `1`        | \\(q_0\\) |
+| 2    | `11`       | \\(q_0\\) |
+| 3    | `110`      | \\(q_1\\) |
+| 4    | `1101`     | \\(q_2\\) |
+
+Since the automaton ends in its final state:
+
+\\[ \boxed{1101\text{ is accepted}} \\]
+
+Test:
+
+```
+1100
+```
+
+The final state is \\(q_1\\), so it is rejected.
+
+### **42.1 Minimum Number of States**
+
+For a DFA accepting binary strings ending in `01`, three states are necessary.
+
+The DFA needs to distinguish:
+
+1. No relevant trailing `0`.
+2. A trailing `0`, which may begin the required suffix.
+3. A completed suffix `01`.
+
+Thus, the minimal DFA has:
+
+\\[ \boxed{3\text{ states}} \\]
+
+A common trap is creating only two states by remembering whether the latest symbol is `0` or `1`. That information is insufficient to distinguish all required situations.
+
+## **43. Moore Machine vs Mealy Machine**
+
+Moore and Mealy machines are finite-state transducers. Unlike a conventional language-accepting DFA, they produce outputs.
+
+### **Moore Machine**
+
+A Moore machine's output depends only on the current state.
+
+\\[ \text{Output}=f(\text{Current State}) \\]
+
+### **Mealy Machine**
+
+A Mealy machine's output depends on both the current state and current input.
+
+\\[ \text{Output}=f(\text{Current State},\text{Current Input}) \\]
+
+### **Comparison**
+
+| Feature               | Moore Machine                        | Mealy Machine                                          |
+| --------------------- | ------------------------------------ | ------------------------------------------------------ |
+| Output depends on     | Current state                        | Current state and input                                |
+| Output assignment     | States                               | Transitions                                            |
+| Output timing         | Generally changes when state changes | Can change immediately with input transition           |
+| Number of states      | May require more states              | Often requires fewer states for an equivalent behavior |
+| Output representation | State/output labels                  | Transition/input-output labels                         |
+
+**Important distinction:** A DFA is primarily an acceptor that decides whether an input string belongs to a language. Moore and Mealy machines are transducers that produce output sequences.
+
+## **44. Regular Grammar vs Context-Free Grammar: More Examples**
+
+Consider the following languages.
+
+### **Example 1**
+
+\\[ L_1=\\{a^nb\mid n\geq0\\} \\]
+
+Regular expression:
+
+\\[ a^\*b \\]
+
+This is regular and therefore also context-free.
+
+### **Example 2**
+
+\\[ L_2=\\{a^nb^n\mid n\geq0\\} \\]
+
+A context-free grammar is:
+
+\\[ S\rightarrow aSb\mid\epsilon \\]
+
+This is context-free but not regular.
+
+### **Example 3**
+
+\\[ L_3=\\{a^nb^nc^n\mid n\geq1\\} \\]
+
+This is context-sensitive but not context-free.
+
+### **Summary**
+
+| Language                         | Regular? | Context-free? | Context-sensitive? |
+| -------------------------------- | -------- | ------------- | ------------------ |
+| \\(a^\*b\\)                      | Yes      | Yes           | Yes                |
+| \\(\\{a^nb^n\mid n\geq0\\}\\)    | No       | Yes           | Yes                |
+| \\(\\{a^nb^nc^n\mid n\geq1\\}\\) | No       | No            | Yes                |
+
+If a language is regular, it automatically belongs to all broader classes in the hierarchy.
+
+# **Part 11: Solved Examination Problems**
+
+The following problems cover common theoretical, analytical, and compiler-design question patterns.
+
+## **45. Compiler Phase Identification**
+
+**Problem:** Identify the compiler phase most directly responsible for each task.
+
+| Task                                                          | Correct phase                |
+| ------------------------------------------------------------- | ---------------------------- |
+| Identifying `while` as a keyword                              | Lexical analysis             |
+| Recognizing `a + b` as an expression                          | Syntax analysis              |
+| Checking whether `a` is declared                              | Semantic analysis            |
+| Checking whether an expression has compatible data types      | Semantic analysis            |
+| Generating three-address code                                 | Intermediate code generation |
+| Eliminating repeated calculations                             | Code optimization            |
+| Choosing CPU instructions                                     | Code generation              |
+| Resolving an external function reference between object files | Linking                      |
+
+**Exam trap:** Syntax analysis determines grammatical structure; semantic analysis checks meaning-related constraints.
+
+## **46. Generate Three-Address Code**
+
+**Problem:** Generate three-address code for:
+
+\\[ x=(a+b)\*(c-d) \\]
+
+**Step 1:** Calculate \\(a+b\\).
+
+\\[ t_1=a+b \\]
+
+**Step 2:** Calculate \\(c-d\\).
+
+\\[ t_2=c-d \\]
+
+**Step 3:** Multiply the intermediate results.
+
+\\[ t_3=t_1\*t_2 \\]
+
+**Step 4:** Assign the result.
+
+\\[ x=t_3 \\]
+
+Final answer:
+
+```
+t1 = a + b
+t2 = c - d
+t3 = t1 * t2
+x  = t3
+```
+
+## **47. Identify an Optimization Technique**
+
+**Problem:** Identify the optimization used in each case.
+
+**A.**
+
+Before:
+
+```
+x = 5 * 10
+```
+
+After:
+
+```
+x = 50
+```
+
+Answer: Constant folding.
+
+**B.**
+
+Before:
+
+```
+a = 5
+b = a + 10
+```
+
+After:
+
+```
+a = 5
+b = 15
+```
+
+Answer: Constant propagation, with the expression also evaluated.
+
+**C.**
+
+Before:
+
+```
+t1 = a * b
+x = t1 + c
+t2 = a * b
+y = t2 + d
+```
+
+After:
+
+```
+t1 = a * b
+x = t1 + c
+y = t1 + d
+```
+
+Answer: Common subexpression elimination.
+
+**D.**
+
+Before:
+
+```
+int x = 10;
+x = 20;
+printf("%d", x);
+```
+
+The first assignment is removed.
+
+Answer: Dead code elimination.
+
+**E.**
+
+A constant calculation that does not change across loop iterations is moved outside the loop.
+
+Answer: Loop-invariant code motion.
+
+## **48. Construct a Regular Expression for Different Conditions**
+
+**Problem A:** All strings over \\(\\{a,b\\}\\) that end in `b`.
+
+Solution:
+
+\\[ \boxed{(a+b)^\*b} \\]
+
+**Problem B:** Strings over \\(\\{0,1\\}\\) that start with `1` and end in `0`.
+
+Solution:
+
+\\[ \boxed{1(0+1)^\*0} \\]
+
+**Problem C:** Strings over \\(\\{a,b\\}\\) containing exactly one `a`.
+
+Solution:
+
+\\[ \boxed{b^\*ab^\*} \\]
+
+**Problem D:** Binary strings containing at least one `0`.
+
+Solution:
+
+\\[ \boxed{(0+1)^\*0(0+1)^\*} \\]
+
+**Problem E:** Binary strings with exactly two `0`s.
+
+Solution:
+
+\\[ \boxed{1^\*01^\*01^\*} \\]
+
+**Problem F:** Binary strings containing no consecutive zeroes.
+
+Solution:
+
+\\[ \boxed{(1+01)^\*(\epsilon+0)} \\]
+
+The expression allows a `0` only when followed by a `1`, except for an optional final `0`.
+
+**Problem G:** Strings over \\(\\{a,b\\}\\) with an even number of `a` symbols.
+
+Solution:
+
+\\[ \boxed{b^\*(ab^\*ab^\*)^\*} \\]
+
+This expression allows any number of `b` symbols while ensuring that `a` symbols appear in pairs.
+
+## **49. Identify Whether a Language Is Regular or Context-Free**
+
+**Problem:** Classify these languages.
+
+**A.**
+
+\\[ L=\\{0^n1^m\mid n,m\geq0\\} \\]
+
+A regular expression is:
+
+\\[ 0^\*1^\* \\]
+
+Answer: Regular.
+
+**B.**
+
+\\[ L=\\{a^nb^n\mid n\geq0\\} \\]
+
+Answer: Context-free but not regular.
+
+**C.**
+
+\\[ L=\\{a^nb^nc^n\mid n\geq1\\} \\]
+
+Answer: Context-sensitive but not context-free.
+
+**D.**
+
+\\[ L=\\{w\in\\{0,1\\}^\*\mid w\text{ contains an even number of }1s\\} \\]
+
+Answer: Regular. A DFA can track whether the number of ones seen so far is even or odd.
+
+**E.**
+
+\\[ L=\\{ww\mid w\in\\{0,1\\}^\*\\} \\]
+
+Answer: Not context-free for an alphabet containing at least two symbols.
+
+The key distinction is that the language requires the second half of the string to match an arbitrarily long first half exactly.
+
+## **50. Ambiguity Checking**
+
+**Problem:** Determine whether the following grammar is ambiguous:
+
+\\[ E\rightarrow E+E\mid id \\]
+
+Consider the string:
+
+\\[ id+id+id \\]
+
+Two possible interpretations:
+
+\\[ (id+id)+id \\]
+
+and:
+
+\\[ id+(id+id) \\]
+
+These have different parse trees.
+
+Therefore:
+
+\\[ \boxed{\text{The grammar is ambiguous}} \\]
+
+**Further question:** Does this prove that the language is inherently ambiguous?
+
+No. It proves only that this particular grammar is ambiguous. Another grammar may generate the same language unambiguously.
+
+## **51. Eliminate Left Recursion**
+
+**Problem:**
+
+\\[ A\rightarrow Aa\mid Ab\mid c\mid d \\]
+
+Identify:
+
+\\[ \alpha_1=a,\quad\alpha_2=b \\]
+
+\\[ \beta_1=c,\quad\beta_2=d \\]
+
+Apply the transformation:
+
+\\[ A\rightarrow cA'\mid dA' \\]
+
+\\[ \boxed{A'\rightarrow aA'\mid bA'\mid\epsilon} \\]
+
+There is no longer immediate left recursion.
+
+## **52. Left Factoring**
+
+**Problem:**
+
+\\[ S\rightarrow abc\mid abd\mid ae \\]
+
+The common prefix is `a`.
+
+After factoring:
+
+\\[ \boxed{S\rightarrow aS'} \\]
+
+\\[ \boxed{S'\rightarrow bc\mid bd\mid e} \\]
+
+The parser first matches `a`, then uses the remaining input to select the alternative.
+
+## **53. NFA to DFA: Maximum Number of States**
+
+**Problem:** An NFA has 6 states. What is the maximum number of states in an equivalent DFA obtained by subset construction?
+
+Formula:
+
+\\[ 2^n \\]
+
+Substitute:
+
+\\[ 2^6=64 \\]
+
+Answer:
+
+\\[ \boxed{64\text{ states maximum}} \\]
+
+**Important:** The equivalent DFA may have fewer than 64 reachable states.
+
+## **54. Find FIRST and FOLLOW Sets**
+
+Consider:
+
+\\[ S\rightarrow AB \\]
+
+\\[ A\rightarrow a\mid\epsilon \\]
+
+\\[ B\rightarrow b \\]
+
+**FIRST(A):**
+
+\\[ FIRST(A)=\\{a,\epsilon\\} \\]
+
+**FIRST(B):**
+
+\\[ FIRST(B)=\\{b\\} \\]
+
+**FIRST(S):**
+
+Since \\(A\\) may derive \\(\epsilon\\), \\(S\\) may begin with `a` or `b`.
+
+\\[ FIRST(S)=\\{a,b\\} \\]
+
+**FOLLOW(S):**
+
+\\[ FOLLOW(S)=\\{\\$\\} \\]
+
+**FOLLOW(A):**
+
+\\(B\\) appears after \\(A\\), so:
+
+\\[ FOLLOW(A)=FIRST(B)=\\{b\\} \\]
+
+**FOLLOW(B):**
+
+\\(B\\) is at the end of the production:
+
+\\[ FOLLOW(B)=FOLLOW(S)=\\{\\$\\} \\]
+
+Final result:
+
+| Non-terminal | FIRST                  | FOLLOW          |
+| ------------ | ---------------------- | --------------- |
+| \\(S\\)      | \\(\\{a,b\\}\\)        | \\(\\{\\$\\}\\) |
+| \\(A\\)      | \\(\\{a,\epsilon\\}\\) | \\(\\{b\\}\\)   |
+| \\(B\\)      | \\(\\{b\\}\\)          | \\(\\{\\$\\}\\) |
+
+## **55. DFA String Acceptance**
+
+Consider a DFA with transition table:
+
+| State     | Input `0` | Input `1` |
+| --------- | --------- | --------- |
+| \\(q_0\\) | \\(q_0\\) | \\(q_1\\) |
+| \\(q_1\\) | \\(q_1\\) | \\(q_0\\) |
+
+Initial state:
+
+\\[ q_0 \\]
+
+Final states:
+
+\\[ F=\\{q_0\\} \\]
+
+**Question:** Does the DFA accept `1010`?
+
+Trace:
+
+| Input consumed | State     |
+| -------------- | --------- |
+| Empty          | \\(q_0\\) |
+| `1`            | \\(q_1\\) |
+| `10`           | \\(q_1\\) |
+| `101`          | \\(q_0\\) |
+| `1010`         | \\(q_0\\) |
+
+The final state is accepting.
+
+Answer:
+
+\\[ \boxed{\text{Accepted}} \\]
+
+**What language does this DFA recognize?**
+
+It accepts all binary strings containing an even number of ones, including the empty string.
+
+## **56. Identify the Automaton**
+
+**Question:** Select the most suitable computational model.
+
+| Requirement                                              | Correct model            |
+| -------------------------------------------------------- | ------------------------ |
+| Recognize identifiers and integer literals               | Finite Automaton         |
+| Recognize strings ending in `101`                        | DFA / NFA                |
+| Recognize balanced parentheses                           | PDA                      |
+| Recognize equal numbers of `a`s followed by `b`s         | PDA                      |
+| Recognize equal numbers of `a`s, `b`s, and `c`s in order | Linear Bounded Automaton |
+| General-purpose model of computability                   | Turing Machine           |
+
+## **57. Decidability Questions**
+
+**A. Can a DFA membership problem be decided?**
+
+Yes. Simulate the DFA on the input string and check its final state.
+
+**B. Is the Halting Problem decidable?**
+
+No. There is no general algorithm that always determines whether every program/input pair halts.
+
+**C. Is every decidable language recognizable?**
+
+Yes. A decider is also a recognizer because it accepts members and halts on non-members.
+
+**D. Is every recognizable language decidable?**
+
+No. Some recognizable languages have Turing machines that may run forever on non-members.
+
+**E. Is the equivalence problem for two DFAs decidable?**
+
+Yes. Construct an automaton representing their symmetric difference and test whether that automaton accepts any string. If its language is empty, the DFAs are equivalent.
+
+## **58. P, NP and NP-Complete Questions**
+
+**A. Which is the stronger statement: a problem is in NP or a problem is in P?**
+
+Being in P establishes that the problem can be solved in polynomial time. Every P problem is also in NP.
+
+**B. Does NP mean non-polynomial?**
+
+No. It means nondeterministic polynomial time.
+
+**C. Must an NP-complete problem belong to NP?**
+
+Yes.
+
+**D. Must an NP-hard problem belong to NP?**
+
+No.
+
+**E. Is it known whether&#x20;**\\(P=NP\\)**?**
+
+No. This remains an open problem.
+
+# **Part 12: Additional Concepts Frequently Tested**
+
+## **59. Lexical Analysis — Important Practical Rules**
+
+### **59.1 Longest-Match Rule (Maximal Munch)**
+
+A lexer generally selects the longest character sequence that can form a valid token, subject to the language's lexical rules.
+
+Example:
+
+```
+ifx = 10;
+```
+
+Suppose `if` is a reserved keyword and `ifx` is a valid identifier.
+
+The lexer recognizes:
+
+```
+IDENTIFIER(ifx)
+ASSIGNMENT(=)
+INTEGER(10)
+SEMICOLON(;)
+```
+
+It does not split `ifx` into the keyword `if` and identifier `x`, because the longest valid lexeme is `ifx`.
+
+### **59.2 Keyword vs Identifier**
+
+A keyword is a reserved word with a predefined language meaning.
+
+An identifier is a programmer-defined name.
+
+Examples:
+
+```
+int number;
+```
+
+- `int`: Keyword.
+- `number`: Identifier.
+
+A common implementation strategy is:
+
+1. Recognize a lexeme matching the identifier pattern.
+2. Look it up in a reserved-word table.
+3. Return a keyword token if it is reserved.
+4. Otherwise, return an identifier token.
+
+### **59.3 Lexical Lookahead**
+
+A lexer may examine the next character to distinguish tokens.
+
+For example:
+
+```
+<
+<=
+```
+
+The first character is `<`, but the next character determines whether the operator is less-than or less-than-or-equal.
+
+Similarly:
+
+```
+=
+==
+```
+
+The scanner needs to distinguish assignment from equality comparison.
+
+### **59.4 Lexical Errors vs Syntax Errors**
+
+Consider:
+
+```
+int value = 10;
+```
+
+This can be tokenized normally.
+
+Now consider:
+
+```
+int value = 10 @ 5;
+```
+
+If `@` is not a valid token in the language, the scanner may report a lexical error.
+
+Consider:
+
+```
+int value = ;
+```
+
+Every character may be a valid token, but the sequence is grammatically incorrect. This is a syntax error.
+
+## **60. Linear Grammar vs Regular Grammar**
+
+These terms are sometimes confused.
+
+A **linear grammar** is a grammar whose production right-hand side contains at most one non-terminal.
+
+For example:
+
+\\[ A\rightarrow aBb \\]
+
+This is linear because there is only one non-terminal, \\(B\\), on the right-hand side.
+
+A **regular grammar** is more restricted. Its productions must be consistently right-linear or left-linear.
+
+Right-linear form:
+
+\\[ A\rightarrow aB\mid a\mid\epsilon \\]
+
+Left-linear form:
+
+\\[ A\rightarrow Ba\mid a\mid\epsilon \\]
+
+A grammar that mixes left-linear and right-linear productions is not automatically regular.
+
+**Comparison:**
+
+| Linear Grammar                              | Regular Grammar                                    |
+| ------------------------------------------- | -------------------------------------------------- |
+| At most one non-terminal on RHS             | Has stricter left-linear or right-linear structure |
+| Can describe some non-regular languages     | Generates only regular languages                   |
+| Example: \\(S\rightarrow aSb\mid\epsilon\\) | Example: \\(S\rightarrow aS\mid b\\)               |
+| More general                                | More restricted                                    |
+
+The grammar:
+
+\\[ S\rightarrow aSb\mid\epsilon \\]
+
+is linear but not regular because it generates:
+
+\\[ \\{a^nb^n\mid n\geq0\\} \\]
+
+which is not a regular language.
+
+## **61. Compiler Bootstrapping and Self-Hosting**
+
+### **61.1 Bootstrapping**
+
+Bootstrapping is the process of developing a compiler using an existing compiler or another available compilation mechanism.
+
+For example:
+
+- A compiler for a new language may initially be written in C.
+- It can later be rewritten in the language that it compiles.
+- The existing compiler can compile the new compiler.
+
+### **61.2 Self-Hosting Compiler**
+
+A self-hosting compiler is a compiler written in the same programming language that it compiles.
+
+For example, a compiler for language X may itself be written in language X.
+
+### **61.3 Cross Compilation vs Bootstrapping**
+
+| Cross Compilation                                    | Bootstrapping                                                        |
+| ---------------------------------------------------- | -------------------------------------------------------------------- |
+| Focuses on compiling for a different target platform | Focuses on building a compiler using an existing compilation process |
+| Host and target may be different                     | May involve an initial compiler to build a later compiler            |
+| Common in embedded development                       | Common in compiler development                                       |
+| Example: x86 host generating ARM code                | Using an existing compiler to build a new self-hosting compiler      |
+
+## **62. Compiler Correctness**
+
+A compiler is considered correct when the generated target program preserves the required meaning of the source program.
+
+This is commonly described as **semantic preservation**.
+
+For example:
+
+```
+int result = 5 + 10;
+```
+
+An optimizer may replace the expression with:
+
+```
+int result = 15;
+```
+
+This is valid when the transformation preserves the program's observable behavior under the language's rules.
+
+Optimization must not change required behavior, including behavior involving:
+
+- Input and output.
+- Exceptions.
+- Memory access.
+- Function calls with side effects.
+- Observable state changes.
+
+**Important:** A compiler does not merely need to generate code that looks similar to the source. It must preserve the source program's specified semantics.
+
+## **63. Important Compiler and Computation Terminology**
+
+| Term                   | Exam-ready meaning                                                            |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| Scanner                | Another name for lexical analyzer                                             |
+| Parser                 | Component responsible for syntax analysis                                     |
+| Token                  | Category of a lexical unit                                                    |
+| Lexeme                 | Actual character sequence forming a token                                     |
+| AST                    | Abstract Syntax Tree                                                          |
+| IR                     | Intermediate Representation                                                   |
+| TAC                    | Three-Address Code                                                            |
+| DFA                    | Deterministic Finite Automaton                                                |
+| NFA                    | Non-deterministic Finite Automaton                                            |
+| PDA                    | Pushdown Automaton                                                            |
+| CFG                    | Context-Free Grammar                                                          |
+| RE                     | Regular Expression                                                            |
+| LBA                    | Linear Bounded Automaton                                                      |
+| TM                     | Turing Machine                                                                |
+| FIRST                  | Set of possible first terminals in a derivation                               |
+| FOLLOW                 | Set of terminals that may appear immediately after a non-terminal             |
+| Ambiguous grammar      | A grammar allowing more than one parse tree for at least one generated string |
+| Left recursion         | A non-terminal derives a string beginning with itself                         |
+| Left factoring         | Extracting common prefixes from alternatives                                  |
+| LL(1)                  | Left-to-right scan, leftmost derivation, one lookahead                        |
+| LR(1)                  | Left-to-right scan, reverse rightmost derivation, one lookahead               |
+| Shift-reduce conflict  | Parser cannot decide between shifting and reducing                            |
+| Reduce-reduce conflict | Parser cannot decide which production to reduce                               |
+| Pumping lemma          | Property used to prove non-regularity or non-context-freeness                 |
+| Decidable language     | Membership can be decided by an algorithm that always halts                   |
+| Recognizable language  | A Turing machine accepts its members but may not halt on non-members          |
+| Halting Problem        | Determining whether an arbitrary program/input pair eventually halts          |
+| NP-complete            | A problem in NP to which every NP problem can be polynomially reduced         |
+
+# **Part 13: Comprehensive Comparative Revision Tables**
+
+These are especially useful for MCQs, short questions, and written examinations.
+
+## **64. Compiler Components — Complete Comparison**
+
+| Component                   | Input                                       | Output                                   | Primary responsibility                        |
+| --------------------------- | ------------------------------------------- | ---------------------------------------- | --------------------------------------------- |
+| Lexical analyzer            | Character stream                            | Tokens                                   | Recognize lexical units                       |
+| Syntax analyzer             | Tokens                                      | Parse tree / AST                         | Check grammatical structure                   |
+| Semantic analyzer           | Syntax structure and symbol information     | Annotated syntax/semantic representation | Check meaning-related rules                   |
+| Intermediate code generator | Semantically checked representation         | IR                                       | Generate intermediate instructions            |
+| Code optimizer              | IR                                          | Optimized IR                             | Improve efficiency                            |
+| Code generator              | Optimized IR                                | Target code                              | Generate machine-specific instructions        |
+| Symbol table                | Identifier information from multiple phases | Identifier metadata                      | Maintain scope, type, and storage information |
+| Error handler               | Error information from compiler phases      | Diagnostics and recovery actions         | Report and help recover from errors           |
+
+## **65. Compiler vs Other Language Processing Tools**
+
+| Tool         | Function                                                                        |
+| ------------ | ------------------------------------------------------------------------------- |
+| Compiler     | Translates high-level source code                                               |
+| Interpreter  | Executes or evaluates program instructions at runtime                           |
+| Assembler    | Translates assembly into machine/object code                                    |
+| Linker       | Combines object files and resolves external symbols                             |
+| Loader       | Loads program into memory for execution                                         |
+| Debugger     | Helps inspect and control program execution                                     |
+| Profiler     | Measures runtime performance characteristics                                    |
+| Preprocessor | Processes source directives such as macro expansion and conditional compilation |
+| Lex/Flex     | Generates a lexical analyzer                                                    |
+| Yacc/Bison   | Generates a parser                                                              |
+
+## **66. Automata — Complete Comparison**
+
+| Model              | Memory                                                | Recognized language class |
+| ------------------ | ----------------------------------------------------- | ------------------------- |
+| DFA                | Finite control states                                 | Regular                   |
+| NFA                | Finite control states                                 | Regular                   |
+| \\(\epsilon\\)-NFA | Finite control states with \\(\epsilon\\)-transitions | Regular                   |
+| PDA                | Stack                                                 | Context-free              |
+| LBA                | Input-bounded tape                                    | Context-sensitive         |
+| Turing Machine     | Unbounded tape                                        | Recursively enumerable    |
+
+## **67. Parsing — Complete Comparison**
+
+| Method             | Direction | Grammar/Parser family                  |
+| ------------------ | --------- | -------------------------------------- |
+| Recursive descent  | Top-down  | Top-down                               |
+| Predictive parsing | Top-down  | LL-family                              |
+| LL(1)              | Top-down  | Leftmost derivation with one lookahead |
+| Shift-reduce       | Bottom-up | Bottom-up                              |
+| SLR(1)             | Bottom-up | LR-family                              |
+| CLR(1)             | Bottom-up | Canonical LR                           |
+| LALR(1)            | Bottom-up | Look-Ahead LR                          |
+
+## **68. Common Grammar Transformations**
+
+| Problem                       | Transformation or technique                                | Example                                 |
+| ----------------------------- | ---------------------------------------------------------- | --------------------------------------- |
+| Immediate left recursion      | Introduce a new non-terminal                               | \\(A\rightarrow Aa\mid b\\)             |
+| Indirect left recursion       | Substitution followed by direct left-recursion elimination | \\(A\rightarrow Ba,\ B\rightarrow Ab\\) |
+| Common prefixes               | Left factoring                                             | \\(A\rightarrow ab\mid ac\\)            |
+| Operator precedence ambiguity | Separate expression, term, and factor levels               | \\(E\rightarrow E+T\\)                  |
+| Dangling else ambiguity       | Matched/unmatched grammar or nearest unmatched `if` rule   | Nested `if-else`                        |
+
+# **Part 14: Final Exam-Ready Revision Sheet**
+
+## **69. Important Formulas and Relationships**
+
+| Concept                                                     | Formula / Relationship                                     |
+| ----------------------------------------------------------- | ---------------------------------------------------------- |
+| Empty string length                                         | \\(\|\epsilon\|=0\\)                                       |
+| Kleene star                                                 | \\(L^\*=\\{\epsilon\\}\cup L^+\\)                          |
+| Positive closure                                            | \\(L^+=LL^\*\\)                                            |
+| Maximum possible DFA states from an NFA with \\(n\\) states | \\(2^n\\)                                                  |
+| DFA/NFA equivalence                                         | Both recognize regular languages                           |
+| Regular language inclusion                                  | \\(REG\subset CFL\\)                                       |
+| Chomsky hierarchy                                           | \\(REG\subset CFL\subset CSL\subset RE\\)                  |
+| Regular-language pumping decomposition                      | \\(w=xyz\\)                                                |
+| Context-free pumping decomposition                          | \\(w=uvxyz\\)                                              |
+| LL(1)                                                       | Left-to-right, leftmost derivation, one lookahead          |
+| LR(1)                                                       | Left-to-right, reverse rightmost derivation, one lookahead |
+| Three-address code                                          | Usually no more than three addresses per instruction       |
+| SSA                                                         | Each variable version is assigned exactly once             |
+| NP relationship                                             | \\(P\subseteq NP\\)                                        |
+| NP vs NP-complete                                           | NP-complete = NP membership + NP-hardness                  |
+| Decidable language                                          | Always halts with an accept/reject answer                  |
+| Recognizable language                                       | Accepts members; may not halt on non-members               |
+
+## **70. Frequently Asked Direct Questions and Answers**
+
+| Question                                                                  | Answer                                                         |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Which phase converts characters into tokens?                              | Lexical analysis                                               |
+| Which phase checks grammatical structure?                                 | Syntax analysis                                                |
+| Which phase checks type compatibility?                                    | Semantic analysis                                              |
+| What is the output of lexical analysis?                                   | Tokens                                                         |
+| What is the output of syntax analysis?                                    | Parse tree or AST                                              |
+| Which phase produces intermediate code?                                   | Intermediate code generation                                   |
+| Which phase removes redundant computations?                               | Code optimization                                              |
+| What is a compiler's symbol table?                                        | A data structure holding identifier information                |
+| What does TAC stand for?                                                  | Three-Address Code                                             |
+| Which tool generates lexical analyzers?                                   | Lex/Flex                                                       |
+| Which tool generates parsers?                                             | Yacc/Bison                                                     |
+| What is the most powerful grammar type in Chomsky's hierarchy?            | Type 0                                                         |
+| Which machine recognizes regular languages?                               | DFA or NFA                                                     |
+| Which machine recognizes context-free languages?                          | PDA                                                            |
+| Which machine recognizes context-sensitive languages?                     | LBA                                                            |
+| Which machine recognizes recursively enumerable languages?                | Turing Machine                                                 |
+| Can a DFA use \\(\epsilon\\)-transitions?                                 | No                                                             |
+| Can an NFA use \\(\epsilon\\)-transitions?                                | Yes, in an \\(\epsilon\\)-NFA                                  |
+| Are DFA and NFA equally powerful?                                         | Yes                                                            |
+| What is the maximum number of DFA states from an NFA with \\(n\\) states? | \\(2^n\\)                                                      |
+| What is an ambiguous grammar?                                             | A grammar with at least one string having multiple parse trees |
+| What is left recursion?                                                   | A non-terminal deriving a string beginning with itself         |
+| Why eliminate left recursion in basic predictive parsing?                 | To prevent infinite recursion                                  |
+| What is left factoring used for?                                          | Removing common prefixes                                       |
+| What is FIRST?                                                            | Possible first terminals of a derivation                       |
+| What is FOLLOW?                                                           | Terminals that can appear immediately after a non-terminal     |
+| Can \\(\epsilon\\) appear in FOLLOW?                                      | No                                                             |
+| What does `$` represent in parsing?                                       | End-of-input marker                                            |
+| What is a shift-reduce conflict?                                          | Inability to choose between shifting and reducing              |
+| Which is generally more powerful, LL(1) or LR(1)?                         | LR(1)                                                          |
+| What does a PDA use as additional memory?                                 | Stack                                                          |
+| Can a finite automaton recognize arbitrary balanced parentheses?          | No                                                             |
+| Which lemma is commonly used to prove a language is not regular?          | Pumping lemma for regular languages                            |
+| Is every context-free language regular?                                   | No                                                             |
+| Is every regular language context-free?                                   | Yes                                                            |
+| What is the Halting Problem?                                              | Determining whether an arbitrary program/input pair halts      |
+| Is the Halting Problem decidable?                                         | No                                                             |
+| Is every decidable language recognizable?                                 | Yes                                                            |
+| Is every recognizable language decidable?                                 | No                                                             |
+| What is a self-hosting compiler?                                          | A compiler written in the language it compiles                 |
+| What is cross compilation?                                                | Compiling on one platform for another target platform          |
+| What is JIT compilation?                                                  | Compilation during runtime                                     |
+| What is AOT compilation?                                                  | Compilation before runtime                                     |
+
+## **71. Common Examination Traps**
+
+These distinctions deserve particular attention because they are easy to confuse.
+
+**1. Empty string vs empty language**
+
+\\[ \epsilon\ne\varnothing \\]
+
+The empty string has length zero. The empty language contains no strings.
+
+**2. Kleene star vs positive closure**
+
+\\[ L^\* \\]
+
+means zero or more repetitions, whereas:
+
+\\[ L^+ \\]
+
+means one or more repetitions. The empty string is always in \\(L^\*\\), but not necessarily in \\(L^+\\).
+
+**3. Regular expression vs regular grammar**
+
+Both describe regular languages, but they are different representations. A regular grammar is constrained to be left-linear or right-linear.
+
+**4. DFA vs NFA**
+
+An NFA may have multiple possible transitions for the same state and symbol. A DFA has exactly one. They nevertheless recognize the same class of languages.
+
+**5. Regular vs context-free**
+
+A finite automaton cannot recognize arbitrary equal-count dependencies such as:
+
+\\[ \\{a^nb^n\mid n\geq0\\} \\]
+
+A PDA can recognize this language.
+
+**6. Ambiguous grammar vs inherently ambiguous language**
+
+An ambiguous grammar may have an equivalent unambiguous grammar. An inherently ambiguous language does not.
+
+**7. Left recursion vs left factoring**
+
+Left recursion concerns a non-terminal deriving itself at the beginning of a derivation. Left factoring concerns alternatives with common prefixes.
+
+**8. FIRST vs FOLLOW**
+
+FIRST describes how a derivation can begin. FOLLOW describes what can appear immediately after a non-terminal.
+
+**9. LL vs LR**
+
+LL parsing is top-down. LR parsing is bottom-up.
+
+**10. SLR vs CLR vs LALR**
+
+For the usual LR grammar classes:
+
+\\[ SLR(1)\subseteq LALR(1)\subseteq LR(1) \\]
+
+Canonical LR(1) generally has stronger recognition power and larger parsing tables than SLR(1).
+
+**11. Pumping lemma**
+
+The regular-language pumping lemma uses three pieces:
+
+\\[ xyz \\]
+
+The context-free pumping lemma uses five:
+
+\\[ uvxyz \\]
+
+**12. Decidable vs recognizable**
+
+A decider always halts. A recognizer may run forever on an input that does not belong to the language.
+
+**13. NP vs NP-hard**
+
+An NP-hard problem does not necessarily belong to NP. An NP-complete problem must belong to NP.
+
+**14. Compiler vs linker**
+
+The compiler translates source code. The linker combines object files and resolves external references.
+
+**15. Interpreter vs JIT compiler**
+
+An interpreter executes or evaluates instructions at runtime. A JIT compiler generates machine code during runtime. A language runtime may use both techniques."
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-01T00:13:41+06:00.
+</ADDITIONAL_METADATA>

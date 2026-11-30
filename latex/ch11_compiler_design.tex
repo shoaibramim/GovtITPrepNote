@@ -1,0 +1,6542 @@
+\chapter{Compiler Design and Theory of Computation}
+\label{ch:compiler_design_toc}
+
+This chapter bridges the architectural, algorithmic, and mathematical foundations of language translation and theoretical computation. It systematically covers the compilation pipeline---from lexical analysis and parsing through semantic validation, intermediate representations, control-flow optimization, and target code generation---alongside the Chomsky formal language hierarchy, finite automata, context-free grammars, pushdown automata, Turing machines, and undecidability.
+
+\begin{enumerate}[label=\bfseries Part \Roman*:, leftmargin=*, align=left, itemsep=4pt, parsep=2pt]
+    \item \textbf{Compiler Design Fundamentals:} Lexical analysis, tokens, lexemes, compiler architecture, multi-pass design, front end vs. back end, and toolchain mechanics.
+    \item \textbf{Formal Languages and Grammars:} Alphabets, strings, Kleene star, grammar classification ($G=(V, T, P, S)$), and the Chomsky hierarchy (Type-0 through Type-3).
+    \item \textbf{Regular Expressions and Finite Automata:} RE identities, deterministic and non-deterministic finite automata (DFA/NFA), $\epsilon$-NFA, subset construction, and DFA minimization (Myhill-Nerode / equivalence partitioning).
+    \item \textbf{Grammar Ambiguity and Transformation:} Derivation trees, leftmost/rightmost derivations, eliminating ambiguity, left recursion elimination, and left factoring.
+    \item \textbf{Syntax Analysis and Parsing Techniques:} Top-down parsing (Recursive Descent, LL(1) parse tables, FIRST and FOLLOW sets) and bottom-up parsing (Shift-Reduce, LR(0), SLR(1), CLR(1), LALR(1), operator precedence).
+    \item \textbf{Pushdown Automata and Context-Free Languages:} Deterministic vs. non-deterministic PDA, transition functions, acceptance by final state vs. empty stack, and CFL properties.
+    \item \textbf{Pumping Lemmas for Regular and Context-Free Languages:} Proving non-regularity and non-context-freeness, adversary method, and closure property analysis.
+    \item \textbf{Turing Machines and Computability:} Instantaneous descriptions, Church-Turing thesis, decidability, semi-decidability, the Halting Problem, and Rice's Theorem.
+    \item \textbf{Advanced Compiler Concepts:} Syntax-Directed Translation (SDT), S-attributed vs. L-attributed definitions, Intermediate Code (TAC, quadruples, triples), runtime storage, activation records, and DAG representation.
+    \item \textbf{Code Optimization and Generation:} Basic blocks, control flow graphs, loop optimizations, data-flow analysis, peephole optimizations, and register allocation.
+    \item \textbf{Solved Examination Problems:} Worked numerical problems, grammar proofs, automata construction, FIRST/FOLLOW computations, and LR item construction.
+    \item \textbf{Additional High-Yield Recruitment Topics:} Lex/Yacc lexer/parser generators, compiler passes, cross-compilation, boot-strapping, and symbol table collision management.
+    \item \textbf{Comprehensive Comparative Revision Tables:} High-yield comparison matrices covering all phases, automata types, and language classes.
+    \item \textbf{Final Exam-Ready Revision Sheet:} Rapid-fire formula sheet and comprehensive viva question-and-answer bank.
+\end{enumerate}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 1: Compiler Design}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{What is a Compiler?}
+\label{sec:comp_what_is_a_compiler}
+
+A \textbf{compiler} is system software that translates a program written in a source programming language into an equivalent program in a target language, usually machine code or assembly language.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+int main() {
+    int a = 10, b = 20;
+    int sum = a + b;
+    return 0;
+}
+\end{lstlisting}
+
+A compiler analyzes the source code, checks whether it follows the language rules, and translates it into a lower-level representation that can eventually execute on the target machine.
+
+\subsection{Main objectives of a compiler}
+\label{subsec:comp_main_objectives_of_a_compiler}
+
+\begin{enumerate}
+    \item Detect errors in the source program.
+    \item Translate source-language instructions into target-language instructions.
+    \item Preserve the meaning of the original program.
+    \item Optimize the generated code where possible.
+    \item Produce efficient executable code for the target platform.
+
+\end{enumerate}
+\subsection{Important terminology}
+\label{subsec:comp_important_terminology}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+Source code & Program written in the source language \\
+Source language & Language from which translation occurs \\
+Target code & Output produced by the compiler \\
+Target language & Language into which the source is translated \\
+Object code & Machine-level or relocatable code produced during compilation \\
+Executable & Program prepared for execution by the operating system \\
+Token & A meaningful lexical unit, such as an identifier or operator \\
+Lexeme & Actual character sequence matching a token pattern \\
+Pattern & Rule describing the character sequences belonging to a token \\
+Symbol table & Data structure storing information about identifiers \\
+Intermediate representation (IR) & Machine-independent representation of the source program \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Token vs Lexeme vs Pattern}
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+total = price + 100;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Lexeme} & \textbf{Token category} & \textbf{Pattern} \\
+\midrule
+\texttt{total} & Identifier & Letter followed by letters/digits/underscores \\
+\texttt{=} & Assignment operator & \texttt{=} \\
+\texttt{price} & Identifier & Identifier pattern \\
+\texttt{+} & Arithmetic operator & \texttt{+} \\
+\texttt{100} & Integer literal & One or more digits \\
+\texttt{;} & Delimiter & \texttt{;} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The lexeme is the actual text, the token is its category, and the pattern defines which lexemes belong to that category.
+
+\section{Compiler vs Interpreter vs Assembler}
+\label{sec:comp_compiler_vs_interpreter_vs_assembler}
+
+These are frequently compared in objective and descriptive examinations.
+
+\subsection{Compiler}
+\label{subsec:comp_compiler}
+
+A compiler generally translates a source program into target code before the program is executed.
+
+Example: A C compiler translates C source code into object code and eventually an executable.
+
+\subsection{Interpreter}
+\label{subsec:comp_interpreter}
+
+An interpreter executes a program by analyzing and carrying out its instructions at runtime. It may process the source directly or execute an intermediate representation such as bytecode.
+
+Example: A traditional Python implementation executes Python bytecode using a virtual machine.
+
+\subsection{Assembler}
+\label{subsec:comp_assembler}
+
+An assembler translates assembly-language instructions into machine code.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+MOV AX, 10
+ADD AX, 20
+\end{lstlisting}
+
+An assembler translates these symbolic instructions into their corresponding machine instructions.
+
+\subsection{Comparative analysis}
+\label{subsec:comp_comparative_analysis}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Feature} & \textbf{Compiler} & \textbf{Interpreter} & \textbf{Assembler} \\
+\midrule
+Input & High-level language & Usually high-level language or intermediate code & Assembly language \\
+Output & Target code or intermediate code & Runtime execution, possibly with intermediate code & Machine/object code \\
+Translation & Usually before execution & During execution or runtime processing & Assembly to machine code \\
+Error reporting & Often reports errors during compilation & Often reports errors when relevant statements are executed & Reports invalid assembly instructions or operands \\
+Execution speed & Compiled native code can be fast & Depends on implementation; often has runtime overhead & Assembled machine code executes directly \\
+Example & GCC, Clang & Python interpreter, Ruby interpreter & NASM, MASM \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important exam distinction:} Compiled versus interpreted is not an absolute classification of a programming language. A language can have multiple implementations with different execution strategies.
+
+For example, Java source code is normally compiled into bytecode, which runs on the Java Virtual Machine (JVM). The JVM may interpret bytecode and use Just-In-Time (JIT) compilation to generate native machine code.
+
+\section{Compiler Architecture and Phases}
+\label{sec:comp_compiler_architecture_and_phases}
+
+A conventional compiler is divided into several logical phases.
+
+\textbf{Typical compiler pipeline}
+
+\textbf{Source Program}
+
+\textbf{Lexical Analysis}
+
+Characters $\to$ Tokens
+
+\textbf{Syntax Analysis}
+
+Tokens $\to$ Parse Tree / Syntax Tree
+
+\textbf{Semantic Analysis}
+
+Meaning and type-rule verification
+
+\textbf{Intermediate Code Generation}
+
+Source program $\to$ IR
+
+\textbf{Code Optimization}
+
+Improve code efficiency
+
+\textbf{Code Generation}
+
+IR $\to$ Target code
+
+\textbf{Target Program}
+
+The symbol table and error-handling mechanism support multiple phases rather than operating as isolated final phases.
+
+\subsection{Lexical Analysis --- Scanner}
+\label{subsec:comp_lexical_analysis_scanner}
+
+Lexical analysis is the first major phase of a compiler.
+
+It reads the source program as a stream of characters and groups them into meaningful units called \textbf{tokens}.
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+int result = a + 15;
+\end{lstlisting}
+
+The lexical analyzer identifies:
+
+\begin{lstlisting}[style=pseudocode]
+KEYWORD(int)
+IDENTIFIER(result)
+ASSIGNMENT_OPERATOR(=)
+IDENTIFIER(a)
+ARITHMETIC_OPERATOR(+)
+INTEGER_LITERAL(15)
+DELIMITER(;)
+\end{lstlisting}
+
+The lexical analyzer typically:
+
+\begin{itemize}
+    \item Removes or ignores whitespace and comments when they are not significant.
+    \item Recognizes keywords, identifiers, operators, constants, and delimiters.
+    \item Associates lexemes with token categories.
+    \item Reports lexical errors, such as illegal characters.
+    \item Supplies tokens to the syntax analyzer.
+
+\end{itemize}
+\textbf{Example of a lexical error:}
+
+\begin{lstlisting}[style=pseudocode]
+int x = 10 @ 20;
+\end{lstlisting}
+
+If \texttt{@} is not a valid token in the language at that location, the scanner may report a lexical error.
+
+\subsubsection{Important concepts}
+
+\textbf{Token:} A category such as \texttt{IDENTIFIER}, \texttt{NUMBER}, or \texttt{PLUS}.
+
+\textbf{Lexeme:} The actual character sequence, such as \texttt{amount}, \texttt{250}, or \texttt{+}.
+
+\textbf{Pattern:} The rule describing valid lexemes for a token.
+
+\textbf{Regular expression:} Commonly used to define patterns for tokens.
+
+\textbf{Finite automaton:} Commonly used to recognize token patterns.
+
+\textbf{Common question: Which compiler phase recognizes identifiers and keywords?}
+
+\textbf{Answer:} Lexical analysis.
+
+\subsection{Syntax Analysis --- Parser}
+\label{subsec:comp_syntax_analysis_parser}
+
+Syntax analysis checks whether the sequence of tokens follows the grammatical structure of the programming language.
+
+The syntax analyzer receives tokens from the lexical analyzer and constructs a parse tree or an abstract syntax tree.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+a = b + c * d;
+\end{lstlisting}
+
+The parser recognizes that multiplication has higher precedence than addition.
+
+The expression is therefore interpreted as:
+
+\begin{lstlisting}[style=pseudocode]
+a = b + (c * d)
+\end{lstlisting}
+
+It does not interpret it as:
+
+\begin{lstlisting}[style=pseudocode]
+a = (b + c) * d
+\end{lstlisting}
+
+A syntax analyzer detects errors such as:
+
+\begin{lstlisting}[style=pseudocode]
+int x = ;
+\end{lstlisting}
+
+The assignment lacks a valid expression.
+
+\textbf{Important:} A program can contain valid tokens but still have invalid syntax.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+int = x 10;
+\end{lstlisting}
+
+The individual symbols may all be recognizable tokens, but their arrangement violates the grammar.
+
+\subsection{Semantic Analysis}
+\label{subsec:comp_semantic_analysis}
+
+Semantic analysis checks whether a syntactically valid program also follows the language's meaning-related rules.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+int x;
+x = "hello";
+\end{lstlisting}
+
+The syntax may be valid, but assigning a string value to an integer variable violates ordinary C type rules.
+
+Other semantic checks include:
+
+\begin{itemize}
+    \item Whether variables have been declared before use, where the language requires it.
+    \item Whether an identifier is used within its valid scope.
+    \item Whether function arguments match the function's parameter requirements.
+    \item Whether operations are compatible with operand types.
+    \item Whether a function call refers to a valid function.
+    \item Whether return statements are compatible with the declared return type.
+
+\end{itemize}
+\textbf{Syntax error vs Semantic error}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Syntax error} & \textbf{Semantic error} \\
+\midrule
+Violates grammatical structure & Violates meaning-related language rules \\
+Detected primarily by parser & Detected primarily by semantic analyzer \\
+Example: missing closing parenthesis & Example: incompatible operand types \\
+Token arrangement is invalid & Token arrangement may be grammatically valid \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Note that some language rules are checked during compilation and others at runtime. The exact boundary depends on the language.
+
+\subsection{Intermediate Code Generation}
+\label{subsec:comp_intermediate_code_generation}
+
+After semantic analysis, the compiler may translate the program into an intermediate representation.
+
+An intermediate representation (IR) is a form of code between the source language and the target machine language.
+
+Example source expression:
+
+\begin{lstlisting}[style=pseudocode]
+x = a + b * c;
+\end{lstlisting}
+
+Possible three-address intermediate code:
+
+\begin{lstlisting}[style=pseudocode]
+t1 = b * c
+t2 = a + t1
+x  = t2
+\end{lstlisting}
+
+Here, \texttt{t1} and \texttt{t2} are temporary variables.
+
+\subsubsection{Three-address code (TAC)}
+
+Three-address code is an intermediate representation in which each instruction generally contains no more than three addresses: two operands and one result.
+
+Examples:
+
+\begin{lstlisting}[style=pseudocode]
+t1 = a + b
+t2 = t1 * c
+x  = t2
+\end{lstlisting}
+
+Common TAC instruction forms:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Form} & \textbf{Meaning} \\
+\midrule
+\texttt{x = y op z} & Binary operation \\
+\texttt{x = op y} & Unary operation \\
+\texttt{x = y} & Copy assignment \\
+\texttt{if x relop y goto L} & Conditional jump \\
+\texttt{goto L} & Unconditional jump \\
+\texttt{param x} & Pass parameter \\
+\texttt{call f, n} & Call function with n arguments \\
+\texttt{return x} & Return a value \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Other common intermediate representations}
+
+\begin{itemize}
+    \item \textbf{Quadruples:} Represent each instruction using operator, argument 1, argument 2, and result.
+    \item \textbf{Triples:} Store operator and operands, referring to results by instruction positions.
+    \item \textbf{Indirect triples:} Use a separate pointer list to refer to triples.
+    \item \textbf{Syntax trees:} Represent the hierarchical structure of expressions.
+    \item \textbf{Static Single Assignment (SSA):} Each variable is assigned exactly once; new versions are created for subsequent assignments.
+
+\end{itemize}
+Example of quadruple representation:
+
+For:
+
+\begin{lstlisting}[style=pseudocode]
+x = a + b * c
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Operator} & \textbf{Argument 1} & \textbf{Argument 2} & \textbf{Result} \\
+\midrule
+\texttt{*} & \texttt{b} & \texttt{c} & \texttt{t1} \\
+\texttt{+} & \texttt{a} & \texttt{t1} & \texttt{t2} \\
+\texttt{=} & \texttt{t2} & --- & \texttt{x} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Code Optimization}
+\label{subsec:comp_code_optimization}
+
+Code optimization improves the generated program while preserving its observable behavior.
+
+The goals include:
+
+\begin{itemize}
+    \item Reducing execution time.
+    \item Reducing memory usage.
+    \item Eliminating unnecessary computations.
+    \item Reducing redundant memory access.
+    \item Improving instruction selection and register usage.
+
+\end{itemize}
+\subsubsection{Common optimization techniques}
+
+\textbf{1. Constant Folding}
+
+Evaluates constant expressions at compile time.
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+int x = 10 * 20 + 5;
+\end{lstlisting}
+
+After:
+
+\begin{lstlisting}[style=pseudocode]
+int x = 205;
+\end{lstlisting}
+
+\textbf{2. Constant Propagation}
+
+Replaces variables whose values are known constants.
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+int a = 10;
+int b = a + 5;
+\end{lstlisting}
+
+After:
+
+\begin{lstlisting}[style=pseudocode]
+int a = 10;
+int b = 15;
+\end{lstlisting}
+
+\textbf{3. Common Subexpression Elimination}
+
+Avoids calculating the same expression repeatedly when its operands have not changed.
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+x = a * b + c
+y = a * b + d
+\end{lstlisting}
+
+After:
+
+\begin{lstlisting}[style=pseudocode]
+t = a * b
+x = t + c
+y = t + d
+\end{lstlisting}
+
+\textbf{4. Dead Code Elimination}
+
+Removes computations whose results do not affect program output or any other observable behavior.
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+int x = 10;
+x = 20;
+printf("%d", x);
+\end{lstlisting}
+
+The first assignment may be eliminated because its result is overwritten before being used.
+
+\textbf{5. Loop-Invariant Code Motion}
+
+Moves calculations that do not change during loop execution outside the loop, when doing so preserves program behavior.
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+for (int i = 0; i < n; i++) {
+    int x = a * b;
+    result[i] = x + i;
+}
+\end{lstlisting}
+
+Possible optimized form:
+
+\begin{lstlisting}[style=pseudocode]
+int x = a * b;
+
+for (int i = 0; i < n; i++) {
+    result[i] = x + i;
+}
+\end{lstlisting}
+
+\textbf{6. Strength Reduction}
+
+Replaces an expensive operation with a cheaper equivalent operation where valid.
+
+Example: replacing repeated multiplication by a constant with an incrementing computation in a suitable loop.
+
+\textbf{7. Loop Unrolling}
+
+Reduces loop-control overhead by executing multiple iterations within a single loop body.
+
+Original:
+
+\begin{lstlisting}[style=pseudocode]
+for (int i = 0; i < 4; i++) {
+    sum += a[i];
+}
+\end{lstlisting}
+
+Unrolled equivalent:
+
+\begin{lstlisting}[style=pseudocode]
+sum += a[0];
+sum += a[1];
+sum += a[2];
+sum += a[3];
+\end{lstlisting}
+
+\textbf{8. Register Allocation}
+
+Assigns frequently used values to CPU registers to reduce slower memory accesses.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Optimization} & \textbf{Main purpose} \\
+\midrule
+Constant folding & Evaluate constants at compile time \\
+Constant propagation & Substitute known constant values \\
+Common subexpression elimination & Avoid repeated calculations \\
+Dead code elimination & Remove unnecessary code \\
+Loop-invariant code motion & Move invariant calculations outside loops \\
+Strength reduction & Replace expensive operations with cheaper ones \\
+Loop unrolling & Reduce loop-control overhead \\
+Register allocation & Use CPU registers efficiently \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Code Generation}
+\label{subsec:comp_code_generation}
+
+Code generation translates the intermediate representation into target instructions.
+
+The target may be:
+
+\begin{itemize}
+    \item Machine code.
+    \item Assembly language.
+    \item Bytecode.
+    \item Another intermediate or lower-level representation.
+
+\end{itemize}
+For a typical native compiler, code generation includes:
+
+\begin{itemize}
+    \item Instruction selection.
+    \item Register allocation.
+    \item Register assignment.
+    \item Address calculation.
+    \item Instruction ordering.
+    \item Machine-specific code emission.
+
+\end{itemize}
+Example:
+
+Intermediate code:
+
+\begin{lstlisting}[style=pseudocode]
+t1 = a + b
+\end{lstlisting}
+
+Possible assembly-like representation:
+
+\begin{lstlisting}[style=pseudocode]
+MOV R1, a
+ADD R1, b
+\end{lstlisting}
+
+Actual assembly instructions depend on the processor architecture and compiler.
+
+\subsection{Symbol Table}
+\label{subsec:comp_symbol_table}
+
+A \textbf{symbol table} is a data structure maintained by a compiler to store information about identifiers.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+int age;
+float salary;
+\end{lstlisting}
+
+A symbol table may contain:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Identifier} & \textbf{Data type} & \textbf{Scope} & \textbf{Other information} \\
+\midrule
+\texttt{age} & \texttt{int} & Current scope & Address, size \\
+\texttt{salary} & \texttt{float} & Current scope & Address, size \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+It may store:
+
+\begin{itemize}
+    \item Identifier name.
+    \item Data type.
+    \item Scope.
+    \item Storage location or offset.
+    \item Size.
+    \item Parameter information.
+    \item Return type for functions.
+    \item Linkage and visibility information.
+
+\end{itemize}
+\textbf{Why is the symbol table important?}
+
+It helps the compiler check whether an identifier is declared, determine its type, enforce scope rules, and generate appropriate code.
+
+\subsection{Error Handling in Compiler Phases}
+\label{subsec:comp_error_handling_in_compiler_phases}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Error type} & \textbf{Meaning} & \textbf{Example} \\
+\midrule
+Lexical & Invalid token or character & Invalid symbol in an expression \\
+Syntax & Grammar violation & Missing \texttt{)} or \texttt{;} \\
+Semantic & Meaning or type-rule violation & Invalid type assignment \\
+Linker & Unresolved external reference & Missing function definition \\
+Runtime & Error during execution & Division by zero in a language/runtime that detects it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important distinction:} A compiler's diagnostic categories do not always match the stage at which every error is detected. For example, an undefined external function may be detected by the linker rather than the compiler's semantic analyzer.
+
+\section{Compiler Front End vs Back End}
+\label{sec:comp_compiler_front_end_vs_back_end}
+
+Compiler architecture is often divided into front-end and back-end components.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Front End} & \textbf{Back End} \\
+\midrule
+Analyzes source code & Produces target-specific code \\
+Includes lexical analysis & Includes machine instruction selection \\
+Includes syntax analysis & Includes register allocation \\
+Includes semantic analysis & Includes target code generation \\
+Often generates intermediate representation & Translates IR into target instructions \\
+More dependent on source language & More dependent on target architecture \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The \textbf{middle end} is sometimes used to describe intermediate-representation analysis and optimization between the front end and back end.
+
+\subsection{Compiler vs Linker vs Loader}
+\label{subsec:comp_compiler_vs_linker_vs_loader}
+
+These terms are commonly confused.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Component} & \textbf{Main responsibility} \\
+\midrule
+Compiler & Translates source code into target/object code \\
+Assembler & Translates assembly language into machine/object code \\
+Linker & Combines object files and libraries; resolves symbols and relocations \\
+Loader & Loads an executable into memory and prepares it for execution \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Example workflow:
+
+\begin{lstlisting}[style=pseudocode]
+Source Code
+      |  
+  v  
+Compiler
+      |  
+  v  
+Assembly Code (if generated)
+      |  
+  v  
+Assembler
+      |  
+  v  
+Object File
+      |  
+  v  
+Linker + Libraries
+      |  
+  v  
+Executable File
+      |  
+  v  
+Loader
+      |  
+  v  
+Program Execution
+\end{lstlisting}
+
+Some toolchains combine or automate several of these stages.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 2: Formal Languages and Grammars}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Basic Concepts of Theory of Computation}
+\label{sec:comp_basic_concepts_of_theory_of_computation}
+
+Theory of Computation studies the mathematical models of computation and the problems that computers can solve.
+
+It provides the theoretical foundation for:
+
+\begin{itemize}
+    \item Compiler construction.
+    \item Pattern matching and regular expressions.
+    \item Text processing.
+    \item Formal verification.
+    \item Programming-language syntax.
+    \item Automata and state machines.
+    \item Computability and decidability.
+
+\end{itemize}
+\subsection{Alphabet}
+\label{subsec:comp_alphabet}
+
+An \textbf{alphabet}, usually represented by \(\Sigma\), is a finite, non-empty set of symbols.
+
+Examples:
+
+\[
+\Sigma = \{0,1\}
+\]
+
+\[
+\Sigma = \{a,b\}
+\]
+
+\[
+\Sigma = \{a,b,c\}
+\]
+
+For a binary alphabet, only \texttt{0} and \texttt{1} are allowed as symbols.
+
+\subsection{String}
+\label{subsec:comp_string}
+
+A string is a finite sequence of symbols taken from an alphabet.
+
+For:
+
+\[
+\Sigma = \{a,b\}
+\]
+
+Possible strings include:
+
+\[
+a,\ b,\ ab,\ ba,\ aab,\ bba,\ abab
+\]
+
+The string containing no symbols is called the \textbf{empty string}, represented by:
+
+\[
+\epsilon
+\]
+
+Its length is zero:
+
+\[
+|\epsilon|=0
+\]
+
+\textbf{Important:} The empty string \(\epsilon\) is different from the empty set \(\varnothing\).
+
+\begin{itemize}
+    \item \(\epsilon\) is a string containing zero symbols.
+    \item \(\varnothing\) is a set containing no elements.
+
+\end{itemize}
+\subsection{Length of a String}
+\label{subsec:comp_length_of_a_string}
+
+The length of a string \(w\), denoted by \(|w|\), is the number of symbols in it.
+
+Example:
+
+\[
+w=10110
+\]
+
+\[
+|w|=5
+\]
+
+For an empty string:
+
+\[
+|\epsilon|=0
+\]
+
+\subsection{Concatenation}
+\label{subsec:comp_concatenation}
+
+Concatenation combines two strings.
+
+If:
+
+\[
+x=ab,\quad y=ba
+\]
+
+Then:
+
+\[
+xy=abba
+\]
+
+Concatenation is associative:
+
+\[
+(xy)z=x(yz)
+\]
+
+But it is generally not commutative:
+
+\[
+xy\ne yx
+\]
+
+For example:
+
+\[
+ab \ne ba
+\]
+
+The empty string is the identity element for concatenation:
+
+\[
+x\epsilon=\epsilon x=x
+\]
+
+\subsection{Powers of a String}
+\label{subsec:comp_powers_of_a_string}
+
+For a string \(w\):
+
+\[
+w^0=\epsilon
+\]
+
+\[
+w^1=w
+\]
+
+\[
+w^2=ww
+\]
+
+\[
+w^3=www
+\]
+
+Example, if \(w=ab\):
+
+\[
+w^0=\epsilon
+\]
+
+\[
+w^2=abab
+\]
+
+\[
+w^3=ababab
+\]
+
+\subsection{Kleene Star}
+\label{subsec:comp_kleene_star}
+
+For an alphabet or language \(L\), the Kleene star is represented by:
+
+\[
+L^*
+\]
+
+It means zero or more concatenations of elements from \(L\).
+
+For:
+
+\[
+\Sigma=\{a,b\}
+\]
+
+We have:
+
+\[
+\Sigma^*=\{\epsilon,a,b,aa,ab,ba,bb,aaa,\ldots\}
+\]
+
+The empty string is always included in \(L^*\).
+
+\subsection{Positive Closure}
+\label{subsec:comp_positive_closure}
+
+Positive closure is represented by:
+
+\[
+L^+
+\]
+
+It means one or more concatenations of elements from \(L\).
+
+For:
+
+\[
+\Sigma=\{a,b\}
+\]
+
+\[
+\Sigma^+=\{a,b,aa,ab,ba,bb,\ldots\}
+\]
+
+Unlike Kleene star, positive closure does not necessarily include the empty string.
+
+The relationship is:
+
+\[
+L^+=LL^*
+\]
+
+\[
+L^*=\{\epsilon\}\cup L^+
+\]
+
+\subsection{Language}
+\label{subsec:comp_language}
+
+A \textbf{formal language} is a set of strings formed from an alphabet.
+
+For example:
+
+\[
+L=\{a,ab,abb,abbb,abbbb,\ldots\}
+\]
+
+This language can be described as:
+
+\[
+L=\{ab^n\mid n\geq 0\}
+\]
+
+Another example:
+
+\[
+L=\{w\in\{0,1\}^*\mid w\text{ ends in }01\}
+\]
+
+Some valid strings are:
+
+\[
+01,\ 001,\ 101,\ 1101,\ 0001
+\]
+
+The language does not include \texttt{10}, \texttt{111}, or \texttt{100}.
+
+\subsection{Language Operations}
+\label{subsec:comp_language_operations}
+
+Let:
+
+\[
+L_1=\{a,ab\}
+\]
+
+\[
+L_2=\{b,ba\}
+\]
+
+\textbf{Union:}
+
+\[
+L_1\cup L_2=\{a,ab,b,ba\}
+\]
+
+\textbf{Intersection:}
+
+\[
+L_1\cap L_2=\varnothing
+\]
+
+\textbf{Difference:}
+
+\[
+L_1-L_2=\{a,ab\}
+\]
+
+\textbf{Concatenation:}
+
+\[
+L_1L_2=\{ab,aba,abb,abba\}
+\]
+
+\textbf{Complement:}
+
+The complement of a language is defined relative to a specified universe, usually \(\Sigma^*\).
+
+\[
+\overline{L}=\Sigma^*-L
+\]
+
+\textbf{Exam trap:} The complement cannot be determined correctly unless the alphabet or universe is specified.
+
+\section{Formal Grammar}
+\label{sec:comp_formal_grammar}
+
+A formal grammar defines the rules used to generate strings in a language.
+
+A grammar is represented by:
+
+\[
+G=(V,T,P,S)
+\]
+
+Where:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\(V\) & Set of variables or non-terminals \\
+\(T\) & Set of terminal symbols \\
+\(P\) & Set of production rules \\
+\(S\) & Start symbol \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Terminal and Non-terminal Symbols}
+\label{subsec:comp_terminal_and_non_terminal_symbols}
+
+\textbf{Terminal symbols} appear in the generated strings and cannot be expanded further through grammar productions.
+
+\textbf{Non-terminal symbols} represent grammatical structures and can be replaced using production rules.
+
+Example:
+
+\[
+S\rightarrow aSb
+\]
+
+\[
+S\rightarrow \epsilon
+\]
+
+Here:
+
+\begin{itemize}
+    \item \(S\) is a non-terminal.
+    \item \(a\) and \(b\) are terminals.
+    \item \(S\) is the start symbol.
+
+\end{itemize}
+\subsection{Derivation}
+\label{subsec:comp_derivation}
+
+A derivation is the process of applying production rules to generate a string.
+
+Consider:
+
+\[
+S\rightarrow aSb\mid\epsilon
+\]
+
+Possible derivations:
+
+\textbf{Generate the empty string:}
+
+\[
+S\Rightarrow\epsilon
+\]
+
+\textbf{Generate }\texttt{ab}\textbf{:}
+
+\[
+S\Rightarrow aSb
+\]
+
+\[
+\Rightarrow a\epsilon b
+\]
+
+\[
+=ab
+\]
+
+\textbf{Generate }\texttt{aabb}\textbf{:}
+
+\[
+S\Rightarrow aSb
+\]
+
+\[
+\Rightarrow aaSbb
+\]
+
+\[
+\Rightarrow aa\epsilon bb
+\]
+
+\[
+=aabb
+\]
+
+\textbf{Generate }\texttt{aaabbb}\textbf{:}
+
+\[
+S\Rightarrow aSb \Rightarrow aaSbb \Rightarrow aaaSbbb \Rightarrow aaa\epsilon bbb
+\]
+
+\[
+=aaabbb
+\]
+
+Therefore, this grammar generates:
+
+\[
+L=\{a^nb^n\mid n\geq0\}
+\]
+
+It generates equal numbers of \texttt{a} symbols followed by the same number of \texttt{b} symbols.
+
+\subsection{Leftmost and Rightmost Derivation}
+\label{subsec:comp_leftmost_and_rightmost_derivation}
+
+A \textbf{leftmost derivation} always replaces the leftmost non-terminal first.
+
+A \textbf{rightmost derivation} always replaces the rightmost non-terminal first.
+
+Consider:
+
+\[
+E\rightarrow E+E\mid E*E\mid id
+\]
+
+To derive:
+
+\[
+id+id*id
+\]
+
+One possible leftmost derivation is:
+
+\[
+E\Rightarrow E+E
+\]
+
+\[
+\Rightarrow id+E
+\]
+
+\[
+\Rightarrow id+E*E
+\]
+
+\[
+\Rightarrow id+id*E
+\]
+
+\[
+\Rightarrow id+id*id
+\]
+
+A rightmost derivation expands the rightmost non-terminal at every step instead.
+
+\subsection{Sentential Form}
+\label{subsec:comp_sentential_form}
+
+A sentential form is any string of terminals and non-terminals that can be derived from the start symbol.
+
+For example:
+
+\[
+S\Rightarrow aSb
+\]
+
+The string \texttt{aSb} is a sentential form.
+
+A string containing only terminals is called a \textbf{sentence} of the grammar.
+
+\subsection{Parse Tree}
+\label{subsec:comp_parse_tree}
+
+A parse tree visually represents how a string is generated using a grammar.
+
+For:
+
+\[
+S\rightarrow aSb\mid\epsilon
+\]
+
+The derivation of \texttt{aabb} is represented structurally as:
+
+\begin{lstlisting}[style=pseudocode]
+             S
+          /  |  \
+         a   S   b
+            / | \
+           a  S  b
+              |
+              eps
+\end{lstlisting}
+
+The leaves, read from left to right while ignoring \(\epsilon\), produce:
+
+\begin{lstlisting}[style=pseudocode]
+aabb
+\end{lstlisting}
+
+A parse tree shows the hierarchical structure of a derivation. Different derivation orders may produce the same parse tree.
+
+\section{Chomsky Hierarchy of Grammars}
+\label{sec:comp_chomsky_hierarchy_of_grammars}
+
+The Chomsky hierarchy classifies formal grammars according to the restrictions imposed on their production rules.
+
+It contains four major types:
+
+\begin{enumerate}
+    \item Type 0 --- Unrestricted Grammar
+    \item Type 1 --- Context-Sensitive Grammar
+    \item Type 2 --- Context-Free Grammar
+    \item Type 3 --- Regular Grammar
+
+\end{enumerate}
+\textbf{Hierarchy of language classes}
+
+\textbf{Type 0 --- Recursively Enumerable Languages}
+
+Contains
+
+\textbf{Type 1 --- Context-Sensitive Languages}
+
+Contains
+
+\textbf{Type 2 --- Context-Free Languages}
+
+Contains
+
+\textbf{Type 3 --- Regular Languages}
+
+The inclusion relationship is:
+
+\[
+\text{Regular}\subset\text{Context-Free} \subset\text{Context-Sensitive} \subset\text{Recursively Enumerable}
+\]
+
+\subsection{Type 3 --- Regular Grammar}
+\label{subsec:comp_type_3_regular_grammar}
+
+A regular grammar is the most restricted grammar in the hierarchy.
+
+Its productions are typically right-linear or left-linear.
+
+Right-linear forms:
+
+\[
+A\rightarrow aB
+\]
+
+\[
+A\rightarrow a
+\]
+
+\[
+A\rightarrow\epsilon
+\]
+
+Here, \(A\) and \(B\) are non-terminals and \(a\) is a terminal.
+
+Example:
+
+\[
+S\rightarrow aS\mid b
+\]
+
+This generates:
+
+\[
+b,\ ab,\ aab,\ aaab,\ldots
+\]
+
+The language is:
+
+\[
+L=\{a^nb\mid n\geq0\}
+\]
+
+\textbf{Recognized by:} Finite Automata (DFA or NFA).
+
+\textbf{Common applications:} Token recognition, simple pattern matching, lexical analysis.
+
+\subsection{Type 2 --- Context-Free Grammar}
+\label{subsec:comp_type_2_context_free_grammar}
+
+A context-free grammar (CFG) has production rules of the form:
+
+\[
+A\rightarrow\gamma
+\]
+
+Where \(A\) is a single non-terminal and \(\gamma\) is any string of terminals and/or non-terminals, including the empty string.
+
+Example:
+
+\[
+S\rightarrow aSb\mid\epsilon
+\]
+
+This generates:
+
+\[
+L=\{a^nb^n\mid n\geq0\}
+\]
+
+It can generate nested and recursive structures.
+
+\textbf{Recognized by:} Pushdown Automata (PDA).
+
+\textbf{Applications:}
+
+\begin{itemize}
+    \item Programming-language syntax.
+    \item Nested parentheses.
+    \item Arithmetic expressions.
+    \item Block structures.
+    \item Balanced delimiters.
+
+\end{itemize}
+\subsection{Type 1 --- Context-Sensitive Grammar}
+\label{subsec:comp_type_1_context_sensitive_grammar}
+
+A context-sensitive grammar generally permits productions where replacing a non-terminal may depend on its surrounding context.
+
+A common restriction is that productions must not decrease string length:
+
+\[
+|\text{RHS}|\geq|\text{LHS}|
+\]
+
+A production such as:
+
+\[
+AB\rightarrow ABC
+\]
+
+does not decrease length.
+
+A typical context-sensitive production can be written:
+
+\[
+\alpha A\beta\rightarrow\alpha\gamma\beta
+\]
+
+Where \(\gamma\ne\epsilon\).
+
+There is a special convention: the empty-string production \(S\rightarrow\epsilon\) may be allowed if the start symbol \(S\) does not appear on the right-hand side of any production.
+
+\textbf{Recognized by:} Linear Bounded Automaton (LBA).
+
+\textbf{Example language:}
+
+\[
+L=\{a^nb^nc^n\mid n\geq1\}
+\]
+
+It requires equal counts of three different symbols in the specified order.
+
+This language is context-sensitive but not context-free.
+
+\subsection{Type 0 --- Unrestricted Grammar}
+\label{subsec:comp_type_0_unrestricted_grammar}
+
+An unrestricted grammar permits the broadest class of production rules, subject to the condition that the left-hand side contains at least one non-terminal.
+
+General form:
+
+\[
+\alpha\rightarrow\beta
+\]
+
+Here, \(\alpha\) must contain at least one non-terminal.
+
+\textbf{Recognized by:} Turing Machine.
+
+\textbf{Language class:} Recursively enumerable languages.
+
+\subsection{Comparative Table: Chomsky Hierarchy}
+\label{subsec:comp_comparative_table_chomsky_hierarchy}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Type} & \textbf{Grammar} & \textbf{Typical production restriction} & \textbf{Recognizing machine} \\
+\midrule
+Type 3 & Regular & Right-linear or left-linear & DFA / NFA \\
+Type 2 & Context-free & Single non-terminal on LHS & Pushdown Automaton \\
+Type 1 & Context-sensitive & Non-contracting productions, with the start-symbol exception & Linear Bounded Automaton \\
+Type 0 & Unrestricted & LHS must contain at least one non-terminal & Turing Machine \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Exam memory aid:}
+
+\begin{itemize}
+    \item Type 3 $\to$ Finite Automaton.
+    \item Type 2 $\to$ Pushdown Automaton.
+    \item Type 1 $\to$ Linear Bounded Automaton.
+    \item Type 0 $\to$ Turing Machine.
+
+\end{itemize}
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 3: Regular Expressions and Regular Languages}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{What is a Regular Expression?}
+\label{sec:comp_what_is_a_regular_expression}
+
+A \textbf{regular expression (RE)} is a formal notation used to describe a regular language.
+
+It defines a pattern that a string must satisfy.
+
+Regular expressions are used in:
+
+\begin{itemize}
+    \item Compiler lexical analysis.
+    \item Input validation.
+    \item Text searching.
+    \item Search-and-replace operations.
+    \item Log processing.
+    \item Pattern recognition.
+    \item Data extraction.
+
+\end{itemize}
+\subsection{Fundamental Regular Expression Operators}
+\label{subsec:comp_fundamental_regular_expression_operators}
+
+Three fundamental operations are:
+
+\begin{enumerate}
+    \item Union or alternation.
+    \item Concatenation.
+    \item Kleene star.
+
+\end{enumerate}
+Consider an alphabet:
+
+\[
+\Sigma=\{a,b\}
+\]
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Expression} & \textbf{Meaning} \\
+\midrule
+\(a\) & Exactly the string \texttt{a} \\
+\(a+b\) or \(a\mid b\) & Either \texttt{a} or \texttt{b} \\
+\(ab\) & \texttt{a} followed by \texttt{b} \\
+\(a^*\) & Zero or more \texttt{a} symbols \\
+\(a^+\) & One or more \texttt{a} symbols \\
+\((ab)^*\) & Zero or more repetitions of \texttt{ab} \\
+\(a^*b\) & Any number of \texttt{a} symbols followed by \texttt{b} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In formal-language notation, \texttt{+} commonly represents union; many practical regex engines use \texttt{|} for alternation.
+
+\subsection{Operator Precedence}
+\label{subsec:comp_operator_precedence}
+
+The usual precedence from highest to lowest is:
+
+\begin{enumerate}
+    \item Kleene star \texttt{*}
+    \item Concatenation
+    \item Union or alternation \texttt{+} or \texttt{|}
+
+\end{enumerate}
+For example:
+
+\[
+a+b^*
+\]
+
+means:
+
+\[
+a\cup b^*
+\]
+
+It does not mean:
+
+\[
+(a+b)^*
+\]
+
+Parentheses should be used to make grouping explicit.
+
+\subsection{Common Regular Expression Patterns}
+\label{subsec:comp_common_regular_expression_patterns}
+
+Assume:
+
+\[
+\Sigma=\{0,1\}
+\]
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Language requirement} & \textbf{Regular expression} & \textbf{Explanation} \\
+\midrule
+All binary strings & \((0+1)^*\) & Any sequence of 0s and 1s \\
+Binary strings ending in 0 & \((0+1)^*0\) & Any binary prefix followed by 0 \\
+Binary strings ending in 1 & \((0+1)^*1\) & Any binary prefix followed by 1 \\
+Binary strings starting with 1 & \(1(0+1)^*\) & First symbol must be 1 \\
+Binary strings starting with 0 and ending with 1 & \(0(0+1)^*1\) & First 0, final 1 \\
+Strings containing at least one 1 & \((0+1)^*1(0+1)^*\) & At least one 1 occurs \\
+Strings containing exactly one 1 & \(0^*10^*\) & One 1 surrounded by any number of 0s \\
+Strings containing no 1 & \(0^*\) & Only zeroes, including empty string \\
+Strings with an even number of 1s & \(0^*(10^*10^*)^*\) & Each repeated block contributes two 1s \\
+Strings with an odd number of 1s & \(0^*10^*(10^*10^*)^*\) & One initial 1 plus pairs \\
+Strings with an even number of symbols & \(((0+1)(0+1))^*\) & Symbols occur in pairs \\
+Strings with an odd number of symbols & \((0+1)((0+1)(0+1))^*\) & One symbol followed by pairs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Solved Regular Expression Problems}
+\label{subsec:comp_solved_regular_expression_problems}
+
+\textbf{Problem 1: Construct a regular expression for all binary strings ending in }\texttt{01}\textbf{.}
+
+Required condition:
+
+\begin{itemize}
+    \item Any number of binary symbols may occur before the ending.
+    \item The final two symbols must be \texttt{01}.
+
+\end{itemize}
+Solution:
+
+\[
+\boxed{(0+1)^*01}
+\]
+
+Accepted strings:
+
+\begin{lstlisting}[style=pseudocode]
+01
+001
+101
+1101
+0001
+\end{lstlisting}
+
+Rejected strings:
+
+\begin{lstlisting}[style=pseudocode]
+10
+011
+100
+111
+\end{lstlisting}
+
+\textbf{Problem 2: Construct a regular expression for strings containing at least one }\texttt{a}\textbf{.}
+
+Alphabet:
+
+\[
+\Sigma=\{a,b\}
+\]
+
+Solution:
+
+\[
+\boxed{(a+b)^*a(a+b)^*}
+\]
+
+There may be any sequence of \texttt{a} and \texttt{b} before and after the required \texttt{a}.
+
+\textbf{Problem 3: Construct a regular expression for strings containing exactly two }\texttt{1}\textbf{s.}
+
+Alphabet:
+
+\[
+\Sigma=\{0,1\}
+\]
+
+Solution:
+
+\[
+\boxed{0^*10^*10^*}
+\]
+
+This expression permits any number of zeroes before, between, and after the two ones, but no additional ones.
+
+Accepted:
+
+\begin{lstlisting}[style=pseudocode]
+11
+101
+1001
+010010
+\end{lstlisting}
+
+Rejected:
+
+\begin{lstlisting}[style=pseudocode]
+1
+111
+10101
+\end{lstlisting}
+
+\textbf{Problem 4: Construct a regular expression for binary strings with no consecutive }\texttt{1}\textbf{s.}
+
+One valid expression is:
+
+\[
+\boxed{(0+10)^*(\epsilon+1)}
+\]
+
+Explanation:
+
+\begin{itemize}
+    \item Each repeated block is either \texttt{0} or \texttt{10}.
+    \item An optional final \texttt{1} is allowed.
+    \item Therefore, no two \texttt{1}s can occur consecutively.
+
+\end{itemize}
+Accepted:
+
+\begin{lstlisting}[style=pseudocode]
+eps
+0
+1
+10
+01
+1010
+01010
+\end{lstlisting}
+
+Rejected:
+
+\begin{lstlisting}[style=pseudocode]
+11
+110
+0110
+1011
+\end{lstlisting}
+
+\subsection{Formal Regex vs Practical Regex}
+\label{subsec:comp_formal_regex_vs_practical_regex}
+
+There is an important distinction between theoretical regular expressions and practical programming-language regex engines.
+
+Traditional formal regular expressions describe regular languages.
+
+However, practical regex implementations may support additional features, including:
+
+\begin{itemize}
+    \item Backreferences.
+    \item Lookahead.
+    \item Lookbehind.
+    \item Recursion or subroutine calls in some engines.
+
+\end{itemize}
+Some of these features can recognize patterns beyond the regular-language class.
+
+For instance, the language:
+
+\[
+L=\{a^nb^n\mid n\geq0\}
+\]
+
+is not regular. A theoretical regular expression cannot recognize it for arbitrary \(n\), even though some practical regex engines can match certain equal-count patterns using additional non-regular features.
+
+\textbf{Exam point:} A regular expression in Theory of Computation is not necessarily equivalent in expressive power to every feature offered by a modern regex library.
+
+\subsection{Regular Expression Quantifiers in Practical Regex}
+\label{subsec:comp_regular_expression_quantifiers_in_practi}
+
+Many programming languages use syntax such as:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Syntax} & \textbf{Meaning} \\
+\midrule
+\texttt{a*} & Zero or more \texttt{a} \\
+\texttt{a+} & One or more \texttt{a} \\
+\texttt{a?} & Zero or one \texttt{a} \\
+\texttt{a\{3\}} & Exactly three \texttt{a} \\
+\texttt{a\{2,5\}} & Between two and five \texttt{a} \\
+\texttt{[0-9]} & Any digit from 0 to 9 \\
+\texttt{[a-z]} & Any lowercase English letter \\
+\texttt{[\^{}0-9]} & Any character other than a digit \\
+\texttt{.} & Usually any character except newline, depending on engine and flags \\
+\texttt{\^{}} & Beginning-of-input or line anchor, depending on mode \\
+\texttt{\$} & End-of-input or line anchor, depending on mode \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Example: A simple pattern for a sequence of one or more decimal digits is:
+
+\begin{lstlisting}[style=pseudocode]
+^[0-9]+$
+\end{lstlisting}
+
+It matches:
+
+\begin{lstlisting}[style=pseudocode]
+123
+7
+90045
+\end{lstlisting}
+
+It does not match:
+
+\begin{lstlisting}[style=pseudocode]
+12a
+-45
+\end{lstlisting}
+
+A pattern such as:
+
+\begin{lstlisting}[style=pseudocode]
+^[A-Za-z][A-Za-z0-9_]*$
+\end{lstlisting}
+
+matches an identifier-like string that begins with a letter and is followed by letters, digits, or underscores. A programming language may impose additional restrictions, such as reserving keywords.
+
+\section{Regular Languages and Finite Automata}
+\label{sec:comp_regular_languages_and_finite_automata}
+
+A regular language can be represented in equivalent ways:
+
+\begin{itemize}
+    \item Regular expression.
+    \item Regular grammar.
+    \item Deterministic Finite Automaton.
+    \item Non-deterministic Finite Automaton.
+
+\end{itemize}
+This equivalence is fundamental to Theory of Computation.
+
+\subsection{What is a Finite Automaton?}
+\label{subsec:comp_what_is_a_finite_automaton}
+
+A finite automaton is a mathematical model of computation that consists of:
+
+\begin{itemize}
+    \item A finite set of states.
+    \item An input alphabet.
+    \item A transition function.
+    \item An initial state.
+    \item A set of accepting states.
+
+\end{itemize}
+Formally, a DFA is represented by:
+
+\[
+M=(Q,\Sigma,\delta,q_0,F)
+\]
+
+Where:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\(Q\) & Finite set of states \\
+\(\Sigma\) & Input alphabet \\
+\(\delta\) & Transition function \\
+\(q_0\) & Initial state \\
+\(F\) & Set of final/accepting states \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deterministic Finite Automaton (DFA)}
+\label{subsec:comp_deterministic_finite_automaton_dfa}
+
+A DFA has exactly one transition for each state and each input symbol.
+
+Its transition function is:
+
+\[
+\delta:Q\times\Sigma\rightarrow Q
+\]
+
+It cannot have:
+
+\begin{itemize}
+    \item Multiple transitions from the same state on the same input symbol.
+    \item An \(\epsilon\)-transition.
+
+\end{itemize}
+A string is accepted if, after processing all input symbols, the automaton ends in an accepting state.
+
+\subsubsection{Example: DFA accepting binary strings ending in }
+
+Let:
+
+\[
+\Sigma=\{0,1\}
+\]
+
+Define two states:
+
+\begin{itemize}
+    \item \(q_0\): The input is empty or the last symbol read is 0.
+    \item \(q_1\): The last symbol read is 1.
+
+\end{itemize}
+Initial state: \(q_0\)
+
+Final state: \(q_1\)
+
+Transition table:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Current state} & \textbf{Input \texttt{0}} & \textbf{Input \texttt{1}} \\
+\midrule
+\(q_0\) & \(q_0\) & \(q_1\) \\
+\(q_1\) & \(q_0\) & \(q_1\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Now trace the string \texttt{1011}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Input processed} & \textbf{State} \\
+\midrule
+Start & \(q_0\) \\
+\texttt{1} & \(q_1\) \\
+\texttt{10} & \(q_0\) \\
+\texttt{101} & \(q_1\) \\
+\texttt{1011} & \(q_1\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The final state is \(q_1\), an accepting state.
+
+Therefore:
+
+\[
+\boxed{1011\text{ is accepted}}
+\]
+
+The string \texttt{1010} ends in \(q_0\), so it is rejected.
+
+\subsection{Non-Deterministic Finite Automaton (NFA)}
+\label{subsec:comp_non_deterministic_finite_automaton_nfa}
+
+An NFA may have:
+
+\begin{itemize}
+    \item Zero transitions for an input symbol.
+    \item One transition for an input symbol.
+    \item Multiple transitions for the same input symbol.
+    \item \(\epsilon\)-transitions, if it is an \(\epsilon\)-NFA.
+
+\end{itemize}
+Its transition function can be represented as:
+
+\[
+\delta:Q\times\Sigma\rightarrow 2^Q
+\]
+
+Here, \(2^Q\) denotes the power set of \(Q\), meaning the result can be a set of states.
+
+An NFA accepts an input string if at least one possible path ends in an accepting state after consuming the entire input.
+
+\subsection{DFA vs NFA}
+\label{subsec:comp_dfa_vs_nfa}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{DFA} & \textbf{NFA} \\
+\midrule
+Transition per state/input pair & Exactly one & Zero, one, or multiple \\
+\(\epsilon\)-transitions & Not allowed & Allowed in \(\epsilon\)-NFA \\
+Computation paths & One & Potentially multiple \\
+Acceptance & Single final state after processing input & At least one accepting path \\
+Implementation & Direct state transition & Often simulated using a set of current states \\
+Expressive power & Regular languages & Regular languages \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Most important point:} DFA and NFA have equal expressive power. Every NFA has an equivalent DFA, although the equivalent DFA may contain exponentially more states in the worst case.
+
+\section{Conversion Between NFA and DFA}
+\label{sec:comp_conversion_between_nfa_and_dfa}
+
+The standard technique for converting an NFA into a DFA is called \textbf{subset construction} or the \textbf{powerset construction}.
+
+Each DFA state represents a set of NFA states.
+
+\subsection{Example}
+\label{subsec:comp_example}
+
+Suppose an NFA has:
+
+\[
+Q=\{q_0,q_1\}
+\]
+
+The DFA states may include:
+
+\[
+\varnothing,\{q_0\},\{q_1\},\{q_0,q_1\}
+\]
+
+For an \(\epsilon\)-NFA, the construction also uses \(\epsilon\)-closures.
+
+The maximum possible number of DFA states for an NFA containing \(n\) states is:
+
+\[
+\boxed{2^n}
+\]
+
+For an NFA with 3 states:
+
+\[
+2^3=8
+\]
+
+For an NFA with 4 states:
+
+\[
+2^4=16
+\]
+
+For an NFA with 5 states:
+
+\[
+2^5=32
+\]
+
+\textbf{Exam trap:} \(2^n\) is the upper bound on the number of subset states, not a guarantee that all those states will be reachable or necessary.
+
+\subsection{Epsilon Closure}
+\label{subsec:comp_epsilon_closure}
+
+The \(\epsilon\)-closure of a state is the set of all states reachable from it using zero or more \(\epsilon\)-transitions.
+
+It always includes the original state.
+
+For example, suppose:
+
+\[
+q_0\xrightarrow{\epsilon}q_1
+\]
+
+and:
+
+\[
+q_1\xrightarrow{\epsilon}q_2
+\]
+
+Then:
+
+\[
+\epsilon\text{-closure}(q_0)=\{q_0,q_1,q_2\}
+\]
+
+Also:
+
+\[
+\epsilon\text{-closure}(q_1)=\{q_1,q_2\}
+\]
+
+\[
+\epsilon\text{-closure}(q_2)=\{q_2\}
+\]
+
+A common NFA-to-DFA conversion method is:
+
+\begin{enumerate}
+    \item Compute the \(\epsilon\)-closure of the initial NFA state.
+    \item Treat that closure as the initial DFA state.
+    \item For every input symbol, find all reachable NFA states.
+    \item Compute the \(\epsilon\)-closure of the resulting set.
+    \item Repeat until no new DFA state sets are produced.
+    \item Mark a DFA state as accepting if its set contains at least one accepting NFA state.
+
+\end{enumerate}
+\subsection{DFA Minimization}
+\label{subsec:comp_dfa_minimization}
+
+DFA minimization reduces the number of states while preserving the language accepted by the automaton.
+
+Two states are equivalent if no possible input string can distinguish them with respect to acceptance.
+
+A standard minimization approach:
+
+\begin{enumerate}
+    \item Remove unreachable states.
+    \item Partition states into accepting and non-accepting groups.
+    \item Refine groups by checking transitions for each input symbol.
+    \item Split states when their transitions lead to distinguishable groups.
+    \item Repeat until no more splitting is possible.
+    \item Merge equivalent states.
+
+\end{enumerate}
+The minimized DFA has the fewest possible states among all DFAs recognizing the same language.
+
+\textbf{Important:} DFA minimization is different from converting an NFA into a DFA. Subset construction may increase the number of states; minimization reduces redundant states.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 4: Grammar Ambiguity and Grammar Transformation}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Ambiguous Grammar}
+\label{sec:comp_ambiguous_grammar}
+
+A grammar is called \textbf{ambiguous} if at least one string generated by that grammar has more than one distinct parse tree.
+
+Equivalently, an ambiguous grammar has at least one generated string with:
+
+\begin{itemize}
+    \item More than one distinct leftmost derivation, or
+    \item More than one distinct rightmost derivation.
+
+\end{itemize}
+\subsection{Example of an Ambiguous Grammar}
+\label{subsec:comp_example_of_an_ambiguous_grammar}
+
+Consider:
+
+\[
+E\rightarrow E+E\mid E*E\mid id
+\]
+
+Consider the input:
+
+\[
+id+id*id
+\]
+
+There are two possible interpretations.
+
+\textbf{Interpretation 1: Multiplication has higher precedence}
+
+\[
+id+(id*id)
+\]
+
+\textbf{Interpretation 2: Addition is performed first}
+
+\[
+(id+id)*id
+\]
+
+The grammar does not specify which operator has higher precedence. Therefore, the same input can have two different parse trees.
+
+\textbf{Parse tree 1: }\texttt{id + (id * id)}
+
+Conceptually, the right-hand expression is grouped as a multiplication before addition.
+
+\textbf{Parse tree 2: }\texttt{(id + id) * id}
+
+Here, addition is grouped first and the resulting expression is multiplied by the final identifier. The same token sequence therefore admits a different structure.
+
+The important exam conclusion is:
+
+\[
+\boxed{\text{More than one parse tree for the same string}\Rightarrow\text{Ambiguous grammar}}
+\]
+
+\subsection{How to Check Whether a Grammar Is Ambiguous}
+\label{subsec:comp_how_to_check_whether_a_grammar_is_ambigu}
+
+For an examination problem, use the following method:
+
+\begin{enumerate}
+    \item Identify a string that can be generated by the grammar.
+    \item Try to construct two different parse trees for it.
+    \item Alternatively, construct two distinct leftmost derivations or two distinct rightmost derivations.
+    \item If two distinct parse trees are found, the grammar is ambiguous.
+
+\end{enumerate}
+\textbf{Important limitation:} Finding two derivations is not enough if they differ only in the order of expanding non-terminals. They must represent genuinely different parse trees.
+
+Also, ambiguity is a property of a grammar, not simply of a string. A language may have both ambiguous and unambiguous grammars.
+
+\subsection{Unambiguous Expression Grammar}
+\label{subsec:comp_unambiguous_expression_grammar}
+
+The ambiguity in the previous grammar can be addressed by defining separate levels for different operator precedences.
+
+Consider:
+
+\[
+E\rightarrow E+T\mid T
+\]
+
+\[
+T\rightarrow T*F\mid F
+\]
+
+\[
+F\rightarrow(E)\mid id
+\]
+
+Here:
+
+\begin{itemize}
+    \item \(E\) represents an expression.
+    \item \(T\) represents a term.
+    \item \(F\) represents a factor.
+
+\end{itemize}
+This grammar gives multiplication higher precedence than addition.
+
+For:
+
+\[
+id+id*id
+\]
+
+the interpretation is uniquely:
+
+\[
+id+(id*id)
+\]
+
+It also makes \texttt{+} and \texttt{*} left-associative.
+
+For example:
+
+\[
+a-b-c
+\]
+
+is interpreted as:
+
+\[
+(a-b)-c
+\]
+
+\subsection{Ambiguity and Operator Associativity}
+\label{subsec:comp_ambiguity_and_operator_associativity}
+
+\textbf{Precedence} determines which operator is evaluated first when different operators appear.
+
+\textbf{Associativity} determines grouping when operators of equal precedence appear.
+
+For example:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Expression} & \textbf{Typical interpretation} \\
+\midrule
+\texttt{a + b * c} & \texttt{a + (b * c)} \\
+\texttt{a - b - c} & \texttt{(a - b) - c} \\
+\texttt{a / b / c} & \texttt{(a / b) / c} \\
+\texttt{a = b = c} in languages with right-associative assignment & \texttt{a = (b = c)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A grammar can encode precedence and associativity through its production structure.
+
+\subsection{Dangling Else Problem}
+\label{subsec:comp_dangling_else_problem}
+
+The dangling \texttt{else} problem is a classic ambiguity in programming-language grammar.
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+if (a)
+    if (b)
+        statement1;
+    else
+        statement2;
+\end{lstlisting}
+
+Which \texttt{if} does the \texttt{else} belong to?
+
+The conventional language rule is that \texttt{else} binds to the \textbf{nearest unmatched }\texttt{if}.
+
+Thus, the structure is:
+
+\begin{lstlisting}[style=pseudocode]
+if (a) {
+    if (b)
+        statement1;
+    else
+        statement2;
+}
+\end{lstlisting}
+
+A simplified ambiguous grammar may be:
+
+\[
+S\rightarrow if(E)S
+\]
+
+\[
+S\rightarrow if(E)S\ else\ S
+\]
+
+\[
+S\rightarrow statement
+\]
+
+A string with nested \texttt{if} statements can have two different attachment structures under such a grammar.
+
+Grammar designers remove this ambiguity by separating statements into categories such as matched and unmatched statements, or by applying a rule that associates \texttt{else} with the nearest unmatched \texttt{if}.
+
+\textbf{Exam answer:} The dangling else problem is resolved in common languages by associating an \texttt{else} with the nearest preceding unmatched \texttt{if}.
+
+\section{Left Recursion}
+\label{sec:comp_left_recursion}
+
+A grammar is left-recursive if a non-terminal can derive a string beginning with itself.
+
+A direct left-recursive production has the form:
+
+\[
+A\rightarrow A\alpha\mid\beta
+\]
+
+Example:
+
+\[
+E\rightarrow E+T\mid T
+\]
+
+This is directly left-recursive because the right-hand side of one production starts with \(E\).
+
+\subsection{Why is Left Recursion a Problem?}
+\label{subsec:comp_why_is_left_recursion_a_problem}
+
+A top-down parser such as a straightforward recursive-descent parser may enter infinite recursion while parsing a left-recursive grammar.
+
+For:
+
+\[
+E\rightarrow E+T\mid T
+\]
+
+The parser may try to expand:
+
+\[
+E\Rightarrow E+T
+\]
+
+To parse the new \(E\), it again expands:
+
+\[
+E\Rightarrow E+T
+\]
+
+This can continue indefinitely without consuming input.
+
+\subsection{Elimination of Immediate Left Recursion}
+\label{subsec:comp_elimination_of_immediate_left_recursion}
+
+General form:
+
+\[
+A\rightarrow A\alpha_1\mid A\alpha_2\mid\beta_1\mid\beta_2
+\]
+
+Transform into:
+
+\[
+A\rightarrow\beta_1A'\mid\beta_2A'
+\]
+
+\[
+A'\rightarrow\alpha_1A'\mid\alpha_2A'\mid\epsilon
+\]
+
+Here, the \(\beta\) alternatives must not begin with \(A\).
+
+\textbf{Solved example}
+
+Given:
+
+\[
+E\rightarrow E+T\mid T
+\]
+
+Identify:
+
+\[
+\alpha=+T
+\]
+
+\[
+\beta=T
+\]
+
+After eliminating immediate left recursion:
+
+\[
+\boxed{E\rightarrow TE'}
+\]
+
+\[
+\boxed{E'\rightarrow+TE'\mid\epsilon}
+\]
+
+This transformed grammar is suitable for a top-down parsing approach.
+
+\textbf{Another example}
+
+Given:
+
+\[
+A\rightarrow Aa\mid Ab\mid c
+\]
+
+Here:
+
+\begin{itemize}
+    \item Left-recursive alternatives: \(Aa\), \(Ab\).
+    \item Non-left-recursive alternative: \(c\).
+
+\end{itemize}
+The transformed grammar is:
+
+\[
+A\rightarrow cA'
+\]
+
+\[
+A'\rightarrow aA'\mid bA'\mid\epsilon
+\]
+
+\subsection{Indirect Left Recursion}
+\label{subsec:comp_indirect_left_recursion}
+
+Indirect left recursion occurs when a non-terminal derives itself through one or more other non-terminals.
+
+Example:
+
+\[
+A\rightarrow Ba\mid c
+\]
+
+\[
+B\rightarrow Ab\mid d
+\]
+
+Starting with \(A\):
+
+\[
+A\Rightarrow Ba \Rightarrow Aba
+\]
+
+The derivation starts with \(A\), so \(A\) is indirectly left-recursive.
+
+Indirect left recursion can be removed by systematically substituting earlier non-terminals' productions and then eliminating any resulting direct left recursion.
+
+\textbf{Exam distinction:}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Direct left recursion} & \textbf{Indirect left recursion} \\
+\midrule
+Non-terminal appears first in its own production & Non-terminal derives itself through other non-terminals \\
+Example: \(A\rightarrow Aa\) & Example: \(A\rightarrow Ba,\ B\rightarrow Ab\) \\
+Usually easier to eliminate & Requires substitution and systematic processing \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Left Factoring}
+\label{sec:comp_left_factoring}
+
+Left factoring is a grammar transformation used when two or more alternatives begin with the same prefix.
+
+It helps a predictive parser decide which production to select by examining the next input symbols.
+
+\subsection{Example}
+\label{subsec:comp_example}
+
+Given:
+
+\[
+A\rightarrow ab\mid ac
+\]
+
+Both alternatives begin with \texttt{a}.
+
+Factor out the common prefix:
+
+\[
+\boxed{A\rightarrow aA'}
+\]
+
+\[
+\boxed{A'\rightarrow b\mid c}
+\]
+
+Another example:
+
+\[
+S\rightarrow if\ E\ then\ S\ else\ S\mid if\ E\ then\ S
+\]
+
+The common prefix is:
+
+\begin{lstlisting}[style=pseudocode]
+if E then S
+\end{lstlisting}
+
+Left factoring separates that common prefix from the alternatives.
+
+\textbf{Left factoring vs Left Recursion Removal}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Left factoring} & \textbf{Left recursion removal} \\
+\midrule
+Removes common prefixes & Removes recursive productions beginning with the same non-terminal \\
+Helps a parser choose alternatives & Prevents infinite recursion in a simple top-down parser \\
+Example: \(A\rightarrow ab\mid ac\) & Example: \(A\rightarrow Aa\mid b\) \\
+Introduces a new non-terminal for the remaining alternatives & Introduces a new non-terminal for the recursive suffix \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{FIRST and FOLLOW Sets}
+\label{sec:comp_first_and_follow_sets}
+
+FIRST and FOLLOW are central concepts in predictive parsing and LL(1) grammar construction.
+
+\subsection{FIRST Set}
+\label{subsec:comp_first_set}
+
+The FIRST set of a grammar symbol or sequence is the set of terminals that can appear first in strings derived from it.
+
+It is denoted by:
+
+\[
+FIRST(X)
+\]
+
+Rules:
+
+\begin{enumerate}
+    \item If \(X\) is a terminal, then:
+
+\[
+FIRST(X)={X}
+\]
+
+    \item If:
+
+\[
+X\rightarrow\epsilon
+\]
+
+    then \(\epsilon\in FIRST(X)\).
+    \item If:
+
+\[
+X\rightarrow Y_1Y_2\ldots Y_n
+\]
+
+    add \(FIRST(Y_1)-\{\epsilon\}\) to \(FIRST(X)\).
+    \item If \(Y_1\) can derive \(\epsilon\), consider \(Y_2\), and continue.
+    \item If every symbol can derive \(\epsilon\), include \(\epsilon\).
+
+\end{enumerate}
+\subsection{FOLLOW Set}
+\label{subsec:comp_follow_set}
+
+The FOLLOW set of a non-terminal is the set of terminals that can appear immediately to its right in some sentential form.
+
+It is denoted by:
+
+\[
+FOLLOW(A)
+\]
+
+Important rules:
+
+\begin{enumerate}
+    \item Put the end marker \texttt{\$} in the FOLLOW set of the start symbol.
+
+\[
+$\in FOLLOW(S)
+\]
+
+    \item If a production has:
+
+\[
+A\rightarrow\alpha B\beta
+\]
+
+    then add:
+
+\[
+FIRST(\beta)-{\epsilon}
+\]
+
+    to \(FOLLOW(B)\).
+    \item If \(\beta\) can derive \(\epsilon\), or if the production ends in \(B\), add \(FOLLOW(A)\) to \(FOLLOW(B)\).
+    \item Repeat until no set changes.
+
+\end{enumerate}
+\textbf{Important:} \(\epsilon\) can appear in FIRST sets, but it never appears in FOLLOW sets.
+
+\subsection{Solved FIRST and FOLLOW Problem}
+\label{subsec:comp_solved_first_and_follow_problem}
+
+Consider:
+
+\[
+S\rightarrow AB
+\]
+
+\[
+A\rightarrow aA\mid\epsilon
+\]
+
+\[
+B\rightarrow bB\mid c
+\]
+
+Find the FIRST and FOLLOW sets.
+
+\textbf{Step 1: FIRST(A)}
+
+From:
+
+\[
+A\rightarrow aA\mid\epsilon
+\]
+
+The alternatives begin with \texttt{a} and \(\epsilon\).
+
+Therefore:
+
+\[
+\boxed{FIRST(A)=\{a,\epsilon\}}
+\]
+
+\textbf{Step 2: FIRST(B)}
+
+From:
+
+\[
+B\rightarrow bB\mid c
+\]
+
+The alternatives begin with \texttt{b} and \texttt{c}.
+
+Therefore:
+
+\[
+\boxed{FIRST(B)=\{b,c\}}
+\]
+
+\textbf{Step 3: FIRST(S)}
+
+\[
+S\rightarrow AB
+\]
+
+Since:
+
+\[
+FIRST(A)=\{a,\epsilon\}
+\]
+
+the strings derived from \(S\) may begin with:
+
+\begin{itemize}
+    \item \texttt{a}, if \(A\) begins with \texttt{a}.
+    \item A symbol from FIRST(B), if \(A\) derives \(\epsilon\).
+
+\end{itemize}
+Thus:
+
+\[
+\boxed{FIRST(S)=\{a,b,c\}}
+\]
+
+\textbf{Step 4: FOLLOW(S)}
+
+\(S\) is the start symbol.
+
+\[
+\boxed{FOLLOW(S)=\{\$\}}
+\]
+
+\textbf{Step 5: FOLLOW(A)}
+
+In:
+
+\[
+S\rightarrow AB
+\]
+
+The symbol \(B\) follows \(A\).
+
+Therefore:
+
+\[
+FOLLOW(A)=FIRST(B)
+\]
+
+\[
+\boxed{FOLLOW(A)=\{b,c\}}
+\]
+
+\textbf{Step 6: FOLLOW(B)}
+
+In the production:
+
+\[
+S\rightarrow AB
+\]
+
+\(B\) appears at the end, so:
+
+\[
+FOLLOW(S)\subseteq FOLLOW(B)
+\]
+
+Therefore:
+
+\[
+\boxed{FOLLOW(B)=\{\$\}}
+\]
+
+\textbf{Final answer}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Non-terminal} & \textbf{FIRST} & \textbf{FOLLOW} \\
+\midrule
+\(S\) & \(\{a,b,c\}\) & \(\{\$\}\) \\
+\(A\) & \(\{a,\epsilon\}\) & \(\{b,c\}\) \\
+\(B\) & \(\{b,c\}\) & \(\{\$\}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Another Important FIRST/FOLLOW Example}
+\label{subsec:comp_another_important_first_follow_example}
+
+Consider the standard expression grammar:
+
+\[
+E\rightarrow TE'
+\]
+
+\[
+E'\rightarrow+TE'\mid\epsilon
+\]
+
+\[
+T\rightarrow FT'
+\]
+
+\[
+T'\rightarrow*FT'\mid\epsilon
+\]
+
+\[
+F\rightarrow(E)\mid id
+\]
+
+Its FIRST sets are:
+
+\[
+FIRST(E)=FIRST(T)=FIRST(F)=\{(,id\}
+\]
+
+\[
+FIRST(E')=\{+,\epsilon\}
+\]
+
+\[
+FIRST(T')=\{*,\epsilon\}
+\]
+
+Its FOLLOW sets are:
+
+\[
+FOLLOW(E)=\{),\$\}
+\]
+
+\[
+FOLLOW(E')=\{),\$\}
+\]
+
+\[
+FOLLOW(T)=\{+,),\$\}
+\]
+
+\[
+FOLLOW(T')=\{+,),\$\}
+\]
+
+\[
+FOLLOW(F)=\{*,+,),\$\}
+\]
+
+The \texttt{\$} symbol marks the end of the input.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 5: Syntax Analysis and Parsing Techniques}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{What is Parsing?}
+\label{sec:comp_what_is_parsing}
+
+Parsing is the process of analyzing a sequence of tokens according to a grammar and determining its syntactic structure.
+
+A parser is a major component of a compiler's syntax-analysis phase.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+a + b * c
+\end{lstlisting}
+
+The parser determines the hierarchical structure of the expression according to operator precedence and associativity.
+
+\subsection{Parse Tree vs Abstract Syntax Tree}
+\label{subsec:comp_parse_tree_vs_abstract_syntax_tree}
+
+A \textbf{parse tree} represents the complete grammatical derivation of an input string.
+
+An \textbf{Abstract Syntax Tree (AST)} represents the essential structure of the program while omitting unnecessary grammatical details.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+a + b * c
+\end{lstlisting}
+
+A simplified AST is:
+
+\begin{lstlisting}[style=pseudocode]
+        +
+       / \
+      a   *
+         / \
+        b   c
+\end{lstlisting}
+
+The multiplication node is a child of the addition node, representing:
+
+\[
+a+(b*c)
+\]
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Parse Tree} & \textbf{Abstract Syntax Tree} \\
+\midrule
+Shows grammar productions explicitly & Shows essential program structure \\
+Contains more grammatical details & Removes unnecessary grammar symbols \\
+Often used to analyze parsing & Commonly used in later compiler phases \\
+Usually larger & Usually more compact \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Top-Down Parsing vs Bottom-Up Parsing}
+\label{sec:comp_top_down_parsing_vs_bottom_up_parsing}
+
+There are two broad categories of parsing methods.
+
+\subsection{Top-Down Parsing}
+\label{subsec:comp_top_down_parsing}
+
+Top-down parsing begins with the start symbol and attempts to derive the input string.
+
+It builds the parse tree from the root toward the leaves.
+
+It generally follows a leftmost derivation.
+
+Common techniques:
+
+\begin{itemize}
+    \item Recursive-descent parsing.
+    \item Predictive parsing.
+    \item LL(1) parsing.
+
+\end{itemize}
+\subsection{Bottom-Up Parsing}
+\label{subsec:comp_bottom_up_parsing}
+
+Bottom-up parsing starts with the input string and attempts to reduce it to the start symbol.
+
+It builds the parse tree from the leaves toward the root.
+
+It generally performs a reverse of a rightmost derivation.
+
+Common techniques:
+
+\begin{itemize}
+    \item Shift-reduce parsing.
+    \item LR parsing.
+    \item SLR parsing.
+    \item Canonical LR parsing.
+    \item LALR parsing.
+
+\end{itemize}
+\subsection{Comparative Table}
+\label{subsec:comp_comparative_table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Top-Down Parsing} & \textbf{Bottom-Up Parsing} \\
+\midrule
+Starting point & Start symbol & Input string \\
+Tree construction & Root to leaves & Leaves to root \\
+Derivation & Leftmost derivation & Reverse of rightmost derivation \\
+Common method & Predictive parsing & Shift-reduce parsing \\
+Left recursion & Must generally be removed for basic predictive parsing & Can often handle left-recursive grammars \\
+Grammar handling & More restricted in common predictive methods & Handles a broader class of grammars \\
+Implementation & Often simpler & Usually more complex \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Recursive-Descent Parsing}
+\label{sec:comp_recursive_descent_parsing}
+
+Recursive-descent parsing is a top-down parsing technique in which each non-terminal is implemented as a recursive procedure or function.
+
+For a grammar:
+
+\[
+S\rightarrow aA
+\]
+
+\[
+A\rightarrow b\mid c
+\]
+
+A simplified parser might have:
+
+\begin{itemize}
+    \item A procedure for \(S\), which expects \texttt{a} and then calls the procedure for \(A\).
+    \item A procedure for \(A\), which accepts either \texttt{b} or \texttt{c}.
+
+\end{itemize}
+Recursive-descent parsing can use backtracking when it tries one production and later discovers that it does not work.
+
+\textbf{Advantages:}
+
+\begin{itemize}
+    \item Simple to understand.
+    \item Relatively easy to implement for suitable grammars.
+    \item Procedures correspond naturally to grammar non-terminals.
+
+\end{itemize}
+\textbf{Disadvantages:}
+
+\begin{itemize}
+    \item Backtracking can be inefficient.
+    \item Left recursion can cause infinite recursive calls.
+    \item Some grammars require transformation before parsing.
+
+\end{itemize}
+\section{Predictive Parsing and LL(1)}
+\label{sec:comp_predictive_parsing_and_ll_1}
+
+Predictive parsing is a top-down parsing method that selects a production using the next input token without backtracking.
+
+The common LL(1) parser is a predictive parser.
+
+\subsection{Meaning of LL(1)}
+\label{subsec:comp_meaning_of_ll_1}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Letter} & \textbf{Meaning} \\
+\midrule
+First L & Scan input from Left to right \\
+Second L & Construct a Leftmost derivation \\
+1 & Use one lookahead symbol \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Thus:
+
+\[
+\boxed{LL(1)=\text{Left-to-right scan, Leftmost derivation, one lookahead}}
+\]
+
+\subsection{Conditions for LL(1) Grammar}
+\label{subsec:comp_conditions_for_ll_1_grammar}
+
+A grammar can be represented by an LL(1) parsing table if the production alternatives can be distinguished using a single lookahead token.
+
+For:
+
+\[
+A\rightarrow\alpha\mid\beta
+\]
+
+the relevant conditions are:
+
+\begin{enumerate}
+    \item The FIRST sets of the alternatives must not overlap:
+
+\[
+FIRST(\alpha)\cap FIRST(\beta)=\varnothing
+\]
+
+    \item If one alternative can derive \(\epsilon\), the FIRST set of the other alternative must not conflict with FOLLOW(A).
+    \item More generally, the SELECT sets of distinct alternatives for the same non-terminal must be disjoint.
+
+\end{enumerate}
+A grammar with left recursion commonly needs transformation before it can be used by an LL(1) parser.
+
+\subsection{Constructing an LL(1) Parsing Table}
+\label{subsec:comp_constructing_an_ll_1_parsing_table}
+
+For each production:
+
+\[
+A\rightarrow\alpha
+\]
+
+\begin{enumerate}
+    \item For every terminal \(a\in FIRST(\alpha)\), except \(\epsilon\), place the production in \(M[A,a]\).
+    \item If \(\epsilon\in FIRST(\alpha)\), place the production in \(M[A,b]\) for every \(b\in FOLLOW(A)\), including \texttt{\$} where appropriate.
+    \item If a table cell receives more than one production, a conflict exists.
+
+\end{enumerate}
+A conflict indicates that the grammar is not LL(1) in its current form.
+
+\subsection{Solved LL(1) Example}
+\label{subsec:comp_solved_ll_1_example}
+
+Consider:
+
+\[
+S\rightarrow aA\mid bB
+\]
+
+\[
+A\rightarrow c
+\]
+
+\[
+B\rightarrow d
+\]
+
+The FIRST sets are:
+
+\[
+FIRST(aA)=\{a\}
+\]
+
+\[
+FIRST(bB)=\{b\}
+\]
+
+They do not overlap.
+
+An input beginning with \texttt{a} selects the first production. An input beginning with \texttt{b} selects the second.
+
+The parsing table is:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X X X X X}
+\toprule
+\textbf{Non-terminal} & \textbf{\texttt{a}} & \textbf{\texttt{b}} & \textbf{\texttt{c}} & \textbf{\texttt{d}} & \textbf{\texttt{\$}} \\
+\midrule
+\(S\) & \(S\rightarrow aA\) & \(S\rightarrow bB\) & --- & --- & --- \\
+\(A\) & --- & --- & \(A\rightarrow c\) & --- & --- \\
+\(B\) & --- & --- & --- & \(B\rightarrow d\) & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Consider the input:
+
+\begin{lstlisting}[style=pseudocode]
+ac$
+\end{lstlisting}
+
+Parsing:
+
+\begin{enumerate}
+    \item Start with \(S\).
+    \item Lookahead is \texttt{a}.
+    \item Apply \(S\rightarrow aA\).
+    \item Match \texttt{a}.
+    \item Lookahead is \texttt{c}.
+    \item Apply \(A\rightarrow c\).
+    \item Match \texttt{c}.
+    \item Input ends successfully.
+
+\end{enumerate}
+Therefore, \texttt{ac} is accepted.
+
+\section{Shift-Reduce Parsing}
+\label{sec:comp_shift_reduce_parsing}
+
+Shift-reduce parsing is a bottom-up parsing technique.
+
+It uses a stack and an input buffer.
+
+The parser performs four major actions:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Action} & \textbf{Meaning} \\
+\midrule
+Shift & Move the next input symbol onto the stack \\
+Reduce & Replace a recognized handle with its corresponding non-terminal \\
+Accept & Successfully parse the input \\
+Error & The input cannot be parsed according to the grammar and parser rules \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Example}
+\label{subsec:comp_example}
+
+Consider:
+
+\[
+E\rightarrow E+E
+\]
+
+\[
+E\rightarrow id
+\]
+
+Input:
+
+\begin{lstlisting}[style=pseudocode]
+id + id
+\end{lstlisting}
+
+A conceptual shift-reduce sequence is:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Stack} & \textbf{Remaining input} & \textbf{Action} \\
+\midrule
+Empty & \texttt{id + id} & Shift \\
+\texttt{id} & \texttt{+ id} & Reduce \texttt{id} to \(E\) \\
+\(E\) & \texttt{+ id} & Shift \texttt{+} \\
+\(E+\) & \texttt{id} & Shift \\
+\(E+id\) & Empty & Reduce \texttt{id} to \(E\) \\
+\(E+E\) & Empty & Reduce \(E+E\) to \(E\) \\
+\(E\) & Empty & Accept \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Shift-Reduce Conflicts}
+\label{subsec:comp_shift_reduce_conflicts}
+
+Two important conflicts can occur.
+
+\textbf{Shift-reduce conflict:} The parser cannot decide whether to shift the next input symbol or reduce the current stack contents.
+
+\textbf{Reduce-reduce conflict:} The parser cannot decide which of two possible productions should be used for reduction.
+
+Ambiguous grammars often create parsing conflicts, but a conflict can also occur because of the limitations of a particular parsing method or parser construction.
+
+\section{LR Parsing}
+\label{sec:comp_lr_parsing}
+
+LR parsers are bottom-up parsers widely used in compiler construction.
+
+The notation:
+
+\[
+LR(k)
+\]
+
+means:
+
+\begin{itemize}
+    \item \texttt{L}: Scan input from left to right.
+    \item \texttt{R}: Construct the reverse of a rightmost derivation.
+    \item \texttt{k}: Use \(k\) lookahead symbols.
+
+\end{itemize}
+The most common forms are:
+
+\begin{itemize}
+    \item SLR(1)
+    \item Canonical LR(1), also called CLR(1) or LR(1)
+    \item LALR(1)
+
+\end{itemize}
+\subsection{SLR(1) --- Simple LR}
+\label{subsec:comp_slr_1_simple_lr}
+
+SLR stands for Simple LR.
+
+It constructs parsing tables using LR(0) items and FOLLOW sets to determine reduction actions.
+
+It is relatively simple but less powerful than canonical LR(1).
+
+\subsection{CLR(1) --- Canonical LR(1)}
+\label{subsec:comp_clr_1_canonical_lr_1}
+
+Canonical LR(1) uses LR(1) items containing a lookahead symbol.
+
+It has greater parsing power than SLR(1), but its parsing tables can become much larger.
+
+\subsection{LALR(1) --- Look-Ahead LR}
+\label{subsec:comp_lalr_1_look_ahead_lr}
+
+LALR combines certain LR(1) states that share the same LR(0) core.
+
+This often produces substantially smaller parsing tables than canonical LR(1), while retaining considerable parsing power.
+
+\subsection{Comparison of SLR, CLR and LALR}
+\label{subsec:comp_comparison_of_slr_clr_and_lalr}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Feature} & \textbf{SLR(1)} & \textbf{CLR(1)} & \textbf{LALR(1)} \\
+\midrule
+Full name & Simple LR & Canonical LR & Look-Ahead LR \\
+Items used & LR(0) items & LR(1) items & Merged LR(1) states \\
+Lookahead handling & Uses FOLLOW sets for reductions & Uses item-specific lookahead & Uses lookahead information after state merging \\
+Parsing power & Lowest of the three & Highest & Usually between SLR and CLR \\
+Table size & Generally small & Often large & Generally close to SLR \\
+Construction complexity & Relatively simple & More complex & More complex than SLR \\
+Typical use & Simple parser construction & Grammars requiring stronger recognition & Practical parser generators \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the common LR(1)-based comparison:
+
+\[
+\boxed{SLR(1)\subseteq LALR(1)\subseteq LR(1)}
+\]
+
+Here, the notation describes relative grammar recognition power.
+
+\subsection{LL vs LR Parsing}
+\label{subsec:comp_ll_vs_lr_parsing}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{LL} & \textbf{LR} \\
+\midrule
+Parsing direction & Top-down & Bottom-up \\
+Derivation & Leftmost & Reverse rightmost \\
+Left recursion & Basic LL methods cannot directly handle it & Can handle left recursion \\
+Common implementation & Predictive or recursive descent & Shift-reduce \\
+Grammar power & More restricted & More powerful \\
+Complexity & Often simpler & Often more complex \\
+Common use & Hand-written parsers for suitable grammars & Compiler parser generators \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{High-value exam question:} Which is more powerful, LL(1) or LR(1)?
+
+\textbf{Answer:} LR(1) can recognize a broader class of grammars than LL(1).
+
+\section{Parsing Error Recovery}
+\label{sec:comp_parsing_error_recovery}
+
+A parser should not necessarily stop after finding the first syntax error. Compiler parsers may use recovery strategies to detect further errors.
+
+Common strategies include:
+
+\textbf{1. Panic-Mode Recovery}
+
+The parser discards input symbols until it finds a synchronizing token, such as \texttt{;} or \texttt{\}}.
+
+\textbf{2. Phrase-Level Recovery}
+
+The parser makes a local correction, such as inserting, deleting, or replacing a token.
+
+\textbf{3. Error Productions}
+
+The grammar includes special productions to handle frequently encountered errors.
+
+\textbf{4. Global Correction}
+
+The parser seeks a minimal change to the input that would make the input syntactically valid. This is generally more expensive.
+
+\subsection{Comparison}
+\label{subsec:comp_comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Method} & \textbf{Main idea} \\
+\midrule
+Panic mode & Skip symbols until a synchronization token is found \\
+Phrase level & Make a local correction \\
+Error productions & Explicitly model common errors \\
+Global correction & Find a minimal correction to the input \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Grammar Ambiguity: Important Theoretical Facts}
+\label{sec:comp_grammar_ambiguity_important_theoretical_}
+
+These facts are valuable for more analytical examinations.
+
+\subsection{Is Every Ambiguous Grammar's Language Inherently Ambiguous?}
+\label{subsec:comp_is_every_ambiguous_grammar_s_language_in}
+
+No.
+
+A language is \textbf{inherently ambiguous} if every context-free grammar that generates it is ambiguous.
+
+A language that has at least one unambiguous CFG is not inherently ambiguous.
+
+Therefore:
+
+\begin{itemize}
+    \item An ambiguous grammar does not necessarily generate an inherently ambiguous language.
+    \item A language may have an ambiguous grammar and another unambiguous grammar.
+
+\end{itemize}
+\subsection{Can Every Ambiguous CFG Be Converted into an Equivalent Unambiguous CFG?}
+\label{subsec:comp_can_every_ambiguous_cfg_be_converted_int}
+
+No.
+
+Some context-free languages are inherently ambiguous, so no equivalent unambiguous CFG exists for them.
+
+\subsection{Is Ambiguity of an Arbitrary CFG Decidable?}
+\label{subsec:comp_is_ambiguity_of_an_arbitrary_cfg_decidab}
+
+No.
+
+The problem of deciding whether an arbitrary context-free grammar is ambiguous is undecidable.
+
+This means there is no general algorithm that always terminates and correctly determines whether every possible CFG is ambiguous.
+
+\textbf{Important distinction:} It is still possible to prove that a specific grammar is ambiguous by finding one string with two distinct parse trees.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 6: Pushdown Automata and Context-Free Languages}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Pushdown Automaton (PDA)}
+\label{sec:comp_pushdown_automaton_pda}
+
+A \textbf{Pushdown Automaton} is a computational model similar to a finite automaton, but with an additional memory structure called a stack.
+
+A finite automaton has only a finite number of states and cannot remember an arbitrary amount of previously read input.
+
+A PDA can use its stack to remember information, making it capable of recognizing certain languages that finite automata cannot recognize.
+
+\subsection{Formal Definition}
+\label{subsec:comp_formal_definition}
+
+A PDA can be represented as:
+
+\[
+M=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F)
+\]
+
+Where:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\(Q\) & Set of states \\
+\(\Sigma\) & Input alphabet \\
+\(\Gamma\) & Stack alphabet \\
+\(\delta\) & Transition function \\
+\(q_0\) & Initial state \\
+\(Z_0\) & Initial stack symbol \\
+\(F\) & Set of accepting states \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The stack follows the \textbf{Last In, First Out (LIFO)} principle.
+
+The PDA can perform operations such as:
+
+\begin{itemize}
+    \item Push a symbol onto the stack.
+    \item Pop a symbol from the stack.
+    \item Read an input symbol.
+    \item Change state.
+    \item Perform a transition without consuming input through an \(\epsilon\)-transition.
+
+\end{itemize}
+\subsection{Why is a Stack Necessary?}
+\label{subsec:comp_why_is_a_stack_necessary}
+
+Consider:
+
+\[
+L=\{a^nb^n\mid n\geq0\}
+\]
+
+Valid strings:
+
+\begin{lstlisting}[style=pseudocode]
+eps
+ab
+aabb
+aaabbb
+aaaabbbb
+\end{lstlisting}
+
+Invalid strings:
+
+\begin{lstlisting}[style=pseudocode]
+aab
+abb
+abab
+aabbb
+\end{lstlisting}
+
+A finite automaton cannot recognize this language for arbitrary \(n\), because it has no unbounded memory with which to remember how many \texttt{a} symbols were read.
+
+A PDA can recognize it by:
+
+\begin{enumerate}
+    \item Reading each \texttt{a} and pushing a marker onto the stack.
+    \item When the first \texttt{b} appears, changing to a state that matches \texttt{b} symbols against the stack markers.
+    \item Popping one marker for each \texttt{b}.
+    \item Accepting when all input has been consumed and the stack markers have been matched.
+
+\end{enumerate}
+Thus, a PDA can match an arbitrary number of \texttt{a} symbols with an equal number of following \texttt{b} symbols.
+
+\subsection{Types of PDA Acceptance}
+\label{subsec:comp_types_of_pda_acceptance}
+
+A PDA can accept a language in two common ways:
+
+\textbf{Acceptance by final state:} The input is completely consumed and the PDA enters a designated final state.
+
+\textbf{Acceptance by empty stack:} The input is completely consumed and the stack becomes empty.
+
+For nondeterministic PDAs, these two acceptance methods are equivalent in expressive power: both characterize context-free languages.
+
+\subsection{DFA vs PDA}
+\label{subsec:comp_dfa_vs_pda}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{DFA} & \textbf{PDA} \\
+\midrule
+Memory & Finite states only & Finite states plus stack \\
+Memory capacity & Fixed finite control & Stack can grow with input \\
+Recognized languages & Regular & Context-free \\
+Nested structures & Cannot recognize arbitrary nesting & Can recognize many nested structures \\
+Example language & Binary strings ending in \texttt{01} & Balanced parentheses \\
+Typical application & Lexical analysis & Syntax analysis \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Balanced Parentheses Problem}
+\label{subsec:comp_balanced_parentheses_problem}
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+((()))
+\end{lstlisting}
+
+The parentheses are balanced because each opening parenthesis has a corresponding closing parenthesis and the nesting order is correct.
+
+A PDA can recognize balanced parentheses using a stack:
+
+\begin{itemize}
+    \item Push an opening-parenthesis marker for each \texttt{(}.
+    \item Pop one marker for each \texttt{)}.
+    \item Reject if a closing parenthesis appears when the stack has no corresponding opening parenthesis.
+    \item Accept if the input is consumed and all opening-parenthesis markers are matched.
+
+\end{itemize}
+Examples:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{String} & \textbf{Result} & \textbf{Reason} \\
+\midrule
+\texttt{()} & Accepted & One matching pair \\
+\texttt{(())} & Accepted & Correct nesting \\
+\texttt{()()} & Accepted & Two correctly matched pairs \\
+\texttt{(()} & Rejected & An opening parenthesis remains unmatched \\
+\texttt{())} & Rejected & Extra closing parenthesis \\
+\texttt{)(} & Rejected & Closing parenthesis appears before an opening one \\
+\texttt{((())())} & Accepted & Properly nested \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Regular Language vs Context-Free Language}
+\label{sec:comp_regular_language_vs_context_free_languag}
+
+This comparison is particularly important in Theory of Computation.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Regular Language} & \textbf{Context-Free Language} \\
+\midrule
+Grammar type & Type 3 & Type 2 \\
+Recognizing machine & Finite Automaton & Pushdown Automaton \\
+Memory & Finite states & Stack \\
+Grammar production & Right-linear or left-linear & Single non-terminal on LHS \\
+Nested structures & Cannot recognize arbitrary nesting & Can recognize arbitrary nesting of certain structures \\
+Example & \((0+1)^*01\) & \(\{a^nb^n\mid n\geq0\}\) \\
+Compiler use & Token recognition & Programming-language syntax \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every regular language is context-free, but not every context-free language is regular.
+
+\[
+\boxed{REG\subset CFL}
+\]
+
+\subsection{Examples of Language Classification}
+\label{subsec:comp_examples_of_language_classification}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Language} & \textbf{Classification} & \textbf{Explanation} \\
+\midrule
+\(\{0^n\mid n\geq0\}\) & Regular & Any number of zeroes \\
+\(\{a^nb\mid n\geq0\}\) & Regular & Arbitrary number of \texttt{a}, followed by \texttt{b} \\
+\(\{a^nb^n\mid n\geq0\}\) & Context-free, not regular & Requires matching two arbitrary counts \\
+Balanced parentheses & Context-free, not regular & Requires arbitrary nesting \\
+\(\{a^nb^nc^n\mid n\geq1\}\) & Context-sensitive, not context-free & Requires matching three arbitrary counts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 7: Pumping Lemmas}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Pumping Lemma for Regular Languages}
+\label{sec:comp_pumping_lemma_for_regular_languages}
+
+The pumping lemma is a theoretical property used mainly to prove that a language is \textbf{not regular}.
+
+It states that if a language \(L\) is regular, there exists a positive integer \(p\), called the pumping length, such that every string \(w\in L\) with:
+
+\[
+|w|\geq p
+\]
+
+can be divided into three parts:
+
+\[
+w=xyz
+\]
+
+satisfying:
+
+\begin{enumerate}
+    \item \(|xy|\leq p\)
+    \item \(|y|>0\)
+    \item For every \(i\geq0\):
+
+\[
+xy^iz\in L
+\]
+
+\end{enumerate}
+The substring \(y\) can be repeated or removed while the resulting string remains in the language.
+
+\subsection{Solved Example: Prove that }
+\label{subsec:comp_solved_example_prove_that}
+
+Assume, for contradiction, that:
+
+\[
+L=\{0^n1^n\mid n\geq0\}
+\]
+
+is regular.
+
+Then a pumping length \(p\) exists.
+
+Choose:
+
+\[
+w=0^p1^p
+\]
+
+According to the pumping lemma:
+
+\[
+w=xyz
+\]
+
+and:
+
+\[
+|xy|\leq p
+\]
+
+\[
+|y|>0
+\]
+
+Since the first \(p\) characters are all zeros, both \(x\) and \(y\) must be within the initial block of zeros.
+
+Therefore:
+
+\[
+y=0^k,\quad k>0
+\]
+
+Now pump down using:
+
+\[
+i=0
+\]
+
+The resulting string is:
+
+\[
+xz=0^{p-k}1^p
+\]
+
+This string contains fewer zeros than ones.
+
+Therefore:
+
+\[
+xz\notin L
+\]
+
+This contradicts the pumping lemma's requirement that every pumped string belongs to \(L\).
+
+Hence:
+
+\[
+\boxed{L\text{ is not regular}}
+\]
+
+\subsection{What the Pumping Lemma Can and Cannot Prove}
+\label{subsec:comp_what_the_pumping_lemma_can_and_cannot_pr}
+
+The pumping lemma is commonly used to demonstrate that a language is not regular.
+
+However:
+
+\begin{itemize}
+    \item Satisfying the pumping lemma does not prove that a language is regular.
+    \item Failing the required pumping property proves that a language is not regular.
+
+\end{itemize}
+For proving regularity, use an explicit DFA, NFA, regular expression, or regular grammar.
+
+\section{Pumping Lemma for Context-Free Languages}
+\label{sec:comp_pumping_lemma_for_context_free_languages}
+
+The pumping lemma for context-free languages is different from the regular-language pumping lemma.
+
+If \(L\) is context-free, there exists a positive integer \(p\) such that every sufficiently long string \(w\in L\) can be represented as:
+
+\[
+w=uvxyz
+\]
+
+where:
+
+\begin{enumerate}
+    \item \(|vxy|\leq p\)
+    \item \(|vy|>0\)
+    \item For every \(i\geq0\):
+
+\[
+uv^ixy^iz\in L
+\]
+
+\end{enumerate}
+Here, two parts, \(v\) and \(y\), are pumped together.
+
+\textbf{Difference between the two pumping lemmas:}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Regular-language pumping lemma} & \textbf{Context-free-language pumping lemma} \\
+\midrule
+Three parts: \(xyz\) & Five parts: \(uvxyz\) \\
+Pump \(y\) & Pump \(v\) and \(y\) together \\
+\(|xy|\leq p\) & \(|vxy|\leq p\) \\
+\(|y|>0\) & \(|vy|>0\) \\
+Used to prove non-regularity & Used to prove non-context-freeness \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Example: What Can Be Proved With the CFL Pumping Lemma?}
+\label{subsec:comp_example_what_can_be_proved_with_the_cfl_}
+
+The language:
+
+\[
+L=\{a^nb^nc^n\mid n\geq0\}
+\]
+
+is not context-free.
+
+Intuitively, a context-free grammar with one stack cannot generally enforce equality among three independently separated, arbitrarily long groups of symbols.
+
+The CFL pumping lemma can be used to establish this result rigorously.
+
+\textbf{Exam warning:} Do not apply the three-part regular-language pumping lemma to prove a language is not context-free. Use the appropriate five-part lemma.
+
+\section{Closure Properties of Language Classes}
+\label{sec:comp_closure_properties_of_language_classes}
+
+A language class is closed under an operation if applying that operation to languages in the class always produces another language in the same class.
+
+\subsection{Closure Properties of Regular Languages}
+\label{subsec:comp_closure_properties_of_regular_languages}
+
+Regular languages are closed under:
+
+\begin{itemize}
+    \item Union.
+    \item Intersection.
+    \item Complement.
+    \item Difference.
+    \item Concatenation.
+    \item Kleene star.
+    \item Reversal.
+
+\end{itemize}
+For example, if \(L_1\) and \(L_2\) are regular, then:
+
+\[
+L_1\cup L_2
+\]
+
+is also regular.
+
+Similarly:
+
+\[
+L_1\cap L_2
+\]
+
+is also regular.
+
+\subsection{Closure Properties of Context-Free Languages}
+\label{subsec:comp_closure_properties_of_context_free_langu}
+
+Context-free languages are closed under:
+
+\begin{itemize}
+    \item Union.
+    \item Concatenation.
+    \item Kleene star.
+    \item Reversal.
+
+\end{itemize}
+They are also closed under intersection with a regular language.
+
+However, context-free languages are \textbf{not closed in general} under:
+
+\begin{itemize}
+    \item Intersection with another context-free language.
+    \item Complement.
+    \item Difference.
+
+\end{itemize}
+\subsection{Comparative Table}
+\label{subsec:comp_comparative_table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Operation} & \textbf{Regular languages} & \textbf{Context-free languages} \\
+\midrule
+Union & Closed & Closed \\
+Concatenation & Closed & Closed \\
+Kleene star & Closed & Closed \\
+Reversal & Closed & Closed \\
+Intersection & Closed & Not closed in general \\
+Complement & Closed & Not closed in general \\
+Difference & Closed & Not closed in general \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important example:}
+
+Let:
+
+\[
+L_1=\{a^nb^nc^m\mid n,m\geq0\}
+\]
+
+\[
+L_2=\{a^mb^nc^n\mid m,n\geq0\}
+\]
+
+Both are context-free.
+
+Their intersection is:
+
+\[
+L_1\cap L_2=\{a^nb^nc^n\mid n\geq0\}
+\]
+
+This language is not context-free.
+
+Therefore, context-free languages are not closed under general intersection.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 8: Turing Machines and Computability}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Turing Machine}
+\label{sec:comp_turing_machine}
+
+A \textbf{Turing Machine (TM)} is a mathematical model of computation that provides a more general computational framework than finite automata and pushdown automata.
+
+It consists of:
+
+\begin{itemize}
+    \item An infinite or unbounded tape, depending on the formal model.
+    \item A read/write head.
+    \item A finite set of states.
+    \item A transition function.
+    \item An initial state.
+    \item Accepting and rejecting states.
+
+\end{itemize}
+Unlike a finite automaton, a Turing machine can read and write symbols on its tape and move its head to different positions.
+
+\subsection{Formal Definition}
+\label{subsec:comp_formal_definition}
+
+A common definition is:
+
+\[
+M=(Q,\Sigma,\Gamma,\delta,q_0,B,F)
+\]
+
+Where:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\(Q\) & Finite set of states \\
+\(\Sigma\) & Input alphabet \\
+\(\Gamma\) & Tape alphabet \\
+\(\delta\) & Transition function \\
+\(q_0\) & Initial state \\
+\(B\) & Blank symbol \\
+\(F\) & Set of accepting states \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A transition generally specifies:
+
+\begin{itemize}
+    \item The next state.
+    \item The symbol to write.
+    \item The direction in which the tape head moves.
+
+\end{itemize}
+\subsection{Example}
+\label{subsec:comp_example}
+
+Suppose a Turing machine reads:
+
+\begin{lstlisting}[style=pseudocode]
+111
+\end{lstlisting}
+
+and is designed to mark each input \texttt{1} as \texttt{X}.
+
+A simplified conceptual process:
+
+\begin{lstlisting}[style=pseudocode]
+111
+  |  
+  v  
+X11
+  |  
+  v  
+XX1
+  |  
+  v  
+XXX
+\end{lstlisting}
+
+The machine repeatedly:
+
+\begin{enumerate}
+    \item Reads the current symbol.
+    \item Writes a replacement symbol.
+    \item Moves the tape head.
+    \item Changes state if necessary.
+    \item Continues until the required condition is satisfied.
+
+\end{enumerate}
+\subsection{Variants of Turing Machines}
+\label{subsec:comp_variants_of_turing_machines}
+
+Important theoretical variants include:
+
+\begin{itemize}
+    \item Multi-tape Turing Machine.
+    \item Multi-track Turing Machine.
+    \item Non-deterministic Turing Machine.
+    \item Universal Turing Machine.
+    \item Enumerator.
+
+\end{itemize}
+These variants do not change the class of languages recognizable by ordinary Turing machines, although they can change the efficiency or convenience of computation.
+
+\subsection{Universal Turing Machine}
+\label{subsec:comp_universal_turing_machine}
+
+A Universal Turing Machine (UTM) can simulate another Turing machine using:
+
+\begin{itemize}
+    \item The encoded description of that machine.
+    \item The input to that machine.
+
+\end{itemize}
+This is a theoretical foundation for the idea of a general-purpose programmable computer.
+
+It is one reason the stored-program model of computing is so important.
+
+\section{Comparison of Computational Models}
+\label{sec:comp_comparison_of_computational_models}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Model} & \textbf{Memory} & \textbf{Language class} & \textbf{Relative computational capability} \\
+\midrule
+Finite Automaton & Finite states & Regular & Lowest \\
+Pushdown Automaton & Stack & Context-free & More powerful than finite automata \\
+Linear Bounded Automaton & Tape bounded by input length & Context-sensitive & More powerful than PDA \\
+Turing Machine & Unbounded tape & Recursively enumerable & Most general model in this hierarchy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The standard inclusion relationship is:
+
+\[
+REG\subset CFL\subset CSL\subset RE
+\]
+
+Where:
+
+\begin{itemize}
+    \item \(REG\): Regular languages.
+    \item \(CFL\): Context-free languages.
+    \item \(CSL\): Context-sensitive languages.
+    \item \(RE\): Recursively enumerable languages.
+
+\end{itemize}
+\section{Decidability and Undecidability}
+\label{sec:comp_decidability_and_undecidability}
+
+This is a foundational topic in computability theory.
+
+\subsection{Decidable Problem}
+\label{subsec:comp_decidable_problem}
+
+A problem is decidable if there exists an algorithm or Turing machine that:
+
+\begin{enumerate}
+    \item Produces the correct answer for every valid input.
+    \item Always halts.
+
+\end{enumerate}
+A decidable language is also called a \textbf{recursive language}.
+
+Examples:
+
+\begin{itemize}
+    \item Checking whether a binary string ends in \texttt{01}.
+    \item Checking whether a number is prime.
+    \item Determining whether a finite DFA accepts a particular string.
+    \item Determining whether two DFAs accept the same language.
+
+\end{itemize}
+\subsection{Undecidable Problem}
+\label{subsec:comp_undecidable_problem}
+
+A problem is undecidable if no algorithm can correctly decide every possible input while always halting.
+
+An undecidable problem is not necessarily impossible to solve for individual instances. Rather, no general algorithm can solve all instances under the specified requirements.
+
+\subsection{Recognizable vs Decidable Languages}
+\label{subsec:comp_recognizable_vs_decidable_languages}
+
+A language is \textbf{Turing-recognizable} if some Turing machine:
+
+\begin{itemize}
+    \item Accepts every string that belongs to the language.
+    \item May reject or loop forever on strings that do not belong to the language.
+
+\end{itemize}
+A language is \textbf{decidable} if a Turing machine:
+
+\begin{itemize}
+    \item Accepts every string that belongs to the language.
+    \item Rejects every string that does not belong to the language.
+    \item Always halts.
+
+\end{itemize}
+Every decidable language is recognizable, but not every recognizable language is decidable.
+
+\subsection{Halting Problem}
+\label{subsec:comp_halting_problem}
+
+The Halting Problem asks:
+
+\begin{quote}
+Given a program and an input, can we determine whether the program eventually halts or continues running forever?
+\end{quote}
+
+Alan Turing proved that no general algorithm can solve this problem for every possible program and input.
+
+Therefore, the Halting Problem is undecidable.
+
+\textbf{Exam answer:} The Halting Problem is a classic example of an undecidable problem.
+
+\subsection{Other Important Problems}
+\label{subsec:comp_other_important_problems}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Problem} & \textbf{Decidability} \\
+\midrule
+DFA membership problem & Decidable \\
+DFA emptiness problem & Decidable \\
+DFA equivalence problem & Decidable \\
+CFG membership problem & Decidable \\
+Whether an arbitrary CFG is ambiguous & Undecidable \\
+Whether a Turing machine halts on a given input & Undecidable \\
+Whether an arbitrary Turing machine accepts at least one string & Undecidable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important distinction:} An undecidable problem does not necessarily require an impossibly long computation. It means that no algorithm can solve every instance correctly while always terminating.
+
+\section{P, NP, NP-Complete and NP-Hard}
+\label{sec:comp_p_np_np_complete_and_np_hard}
+
+These concepts belong to computational complexity theory. They classify problems according to how computational resources, particularly time, grow with input size.
+
+\subsection{P Class}
+\label{subsec:comp_p_class}
+
+P is the class of decision problems solvable by a deterministic algorithm in polynomial time.
+
+Examples of polynomial time complexities:
+
+\[
+O(n),\quad O(n^2),\quad O(n^3),\quad O(n^{10})
+\]
+
+Examples of problems in P include:
+
+\begin{itemize}
+    \item Graph connectivity.
+    \item Shortest path in a suitable graph setting.
+    \item Sorting, as a computational problem related to polynomial-time algorithms.
+    \item Primality testing.
+
+\end{itemize}
+\subsection{NP Class}
+\label{subsec:comp_np_class}
+
+NP is the class of decision problems for which a proposed solution can be verified in polynomial time by a deterministic algorithm.
+
+The term NP means \textbf{Nondeterministic Polynomial Time}.
+
+It does not mean "Non-Polynomial."
+
+Example: Consider the Hamiltonian Cycle decision problem.
+
+Given a candidate cycle, we can verify in polynomial time whether:
+
+\begin{itemize}
+    \item Every required vertex occurs exactly once in the cycle.
+    \item Consecutive vertices have the required edges.
+    \item The cycle returns to its starting vertex.
+
+\end{itemize}
+This verification is polynomial in the input size.
+
+\subsection{NP-Complete}
+\label{subsec:comp_np_complete}
+
+A problem is NP-complete if:
+
+\begin{enumerate}
+    \item It belongs to NP.
+    \item Every problem in NP can be polynomial-time reduced to it.
+
+\end{enumerate}
+These are the hardest problems within NP, in the sense of polynomial-time reductions.
+
+Examples include:
+
+\begin{itemize}
+    \item Boolean Satisfiability (SAT).
+    \item 3-SAT.
+    \item Vertex Cover decision problem.
+    \item Hamiltonian Cycle decision problem.
+    \item Travelling Salesperson decision problem.
+
+\end{itemize}
+\subsection{NP-Hard}
+\label{subsec:comp_np_hard}
+
+An NP-hard problem is at least as hard as every problem in NP under the relevant polynomial-time reduction.
+
+It does not necessarily have to belong to NP.
+
+Therefore:
+
+\begin{itemize}
+    \item Every NP-complete problem is NP-hard.
+    \item Not every NP-hard problem is NP-complete.
+
+\end{itemize}
+\subsection{P vs NP}
+\label{subsec:comp_p_vs_np}
+
+The relationship is:
+
+\[
+P\subseteq NP
+\]
+
+It is unknown whether:
+
+\[
+P=NP
+\]
+
+or:
+
+\[
+P\ne NP
+\]
+
+The P versus NP question remains a major open problem in theoretical computer science.
+
+\subsection{Comparative Table}
+\label{subsec:comp_comparative_table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Class} & \textbf{Meaning} & \textbf{Must be in NP?} & \textbf{Polynomial-time verification?} \\
+\midrule
+P & Solvable in polynomial time & Yes, because \(P\subseteq NP\) & Yes \\
+NP & Solutions verifiable in polynomial time & Yes & Yes \\
+NP-complete & In NP and NP-hard & Yes & Yes \\
+NP-hard & At least as hard as every NP problem under polynomial reduction & Not necessarily & Not necessarily \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Common Exam Traps}
+\label{subsec:comp_common_exam_traps}
+
+\begin{itemize}
+    \item NP does not mean non-polynomial.
+    \item P is a subset of NP.
+    \item Every NP-complete problem is NP-hard.
+    \item An NP-hard problem does not necessarily belong to NP.
+    \item P versus NP has not been resolved.
+
+\end{itemize}
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 9: Advanced Compiler Concepts}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Lexical Analyzer Generators: Lex and Flex}
+\label{sec:comp_lexical_analyzer_generators_lex_and_flex}
+
+A lexical analyzer can be written manually, but compiler developers often use a lexical analyzer generator.
+
+\textbf{Lex} is a tool that generates lexical analyzers from regular-expression-based token specifications.
+
+\textbf{Flex} (Fast Lexical Analyzer Generator) is a widely used, faster alternative to traditional Lex.
+
+A Lex/Flex specification generally has three sections:
+
+\begin{lstlisting}[style=pseudocode]
+Definitions
+%%
+Rules
+%%
+User subroutines
+\end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{Definitions:} Declarations and reusable patterns.
+    \item \textbf{Rules:} Regular expressions paired with actions.
+    \item \textbf{User subroutines:} Supporting code.
+
+\end{itemize}
+Example conceptual rules:
+
+\begin{lstlisting}[style=pseudocode]
+[0-9]+      { return NUMBER; }
+[a-zA-Z]+   { return IDENTIFIER; }
+"+"         { return PLUS; }
+[ \t\n]+    { /* Ignore whitespace */ }
+\end{lstlisting}
+
+A generated scanner recognizes input patterns and returns tokens to the parser.
+
+\textbf{Exam distinction:}
+
+\begin{itemize}
+    \item Lex/Flex generates lexical analyzers.
+    \item Yacc/Bison generates syntax analyzers.
+
+\end{itemize}
+\section{Parser Generators: Yacc and Bison}
+\label{sec:comp_parser_generators_yacc_and_bison}
+
+\textbf{Yacc} stands for Yet Another Compiler Compiler.
+
+It is a parser generator that accepts a grammar specification and produces a parser, traditionally using an LALR(1) parsing technique.
+
+\textbf{Bison} is a GNU parser generator that is compatible with Yacc specifications and supports several parsing techniques.
+
+A Yacc/Bison specification generally contains:
+
+\begin{enumerate}
+    \item Declarations.
+    \item Grammar rules and semantic actions.
+    \item Supporting program code.
+
+\end{enumerate}
+Example grammar:
+
+\begin{lstlisting}[style=pseudocode]
+expression:
+      expression '+' term
+    | term
+    ;
+\end{lstlisting}
+
+Here, the grammar defines how an expression can be constructed.
+
+\subsection{Lex/Flex vs Yacc/Bison}
+\label{subsec:comp_lex_flex_vs_yacc_bison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Lex/Flex} & \textbf{Yacc/Bison} \\
+\midrule
+Purpose & Lexical analysis & Syntax analysis \\
+Input specification & Regular-expression rules & Grammar productions \\
+Output & Scanner/tokenizer & Parser \\
+Recognizes & Tokens & Grammatical structure \\
+Main theoretical foundation & Finite automata & Context-free grammar and parsing \\
+Common output function & \texttt{yylex()} & \texttt{yyparse()} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A common compiler-construction arrangement is:
+
+\begin{lstlisting}[style=pseudocode]
+Source Code
+      |  
+  v  
+Flex Scanner
+      |  
+  v   Tokens
+Bison Parser
+      |  
+  v  
+Parse Tree / Semantic Actions
+\end{lstlisting}
+
+\section{Syntax-Directed Translation}
+\label{sec:comp_syntax_directed_translation}
+
+Syntax-directed translation associates semantic actions or computations with grammar productions.
+
+It is used to perform activities such as:
+
+\begin{itemize}
+    \item Constructing syntax trees.
+    \item Generating intermediate code.
+    \item Calculating expression values.
+    \item Type checking.
+    \item Translating expressions into another representation.
+
+\end{itemize}
+\subsection{Syntax-Directed Definition (SDD)}
+\label{subsec:comp_syntax_directed_definition_sdd}
+
+A Syntax-Directed Definition associates attributes with grammar symbols and uses semantic rules to calculate those attributes.
+
+Attributes are broadly classified into:
+
+\begin{enumerate}
+    \item Synthesized attributes.
+    \item Inherited attributes.
+
+\end{enumerate}
+\subsection{Synthesized Attributes}
+\label{subsec:comp_synthesized_attributes}
+
+A synthesized attribute is calculated using information from the children of a node in the parse tree.
+
+Example:
+
+\[
+E\rightarrow E_1+T
+\]
+
+A possible semantic rule is:
+
+\[
+E.val=E_1.val+T.val
+\]
+
+The parent expression's value is calculated using the values of its children.
+
+\subsection{Inherited Attributes}
+\label{subsec:comp_inherited_attributes}
+
+An inherited attribute receives information from a parent node or a sibling node.
+
+For example, a declaration grammar may pass a declared data type to the identifiers being processed.
+
+Conceptually:
+
+\[
+D\rightarrow T\ L
+\]
+
+The type calculated by \(T\) can be passed as an inherited attribute to \(L\).
+
+\subsection{Comparison}
+\label{subsec:comp_comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Synthesized Attribute} & \textbf{Inherited Attribute} \\
+\midrule
+Information flows upward from children & Information flows from parent or sibling \\
+Calculated using child information & Calculated using surrounding context \\
+Often associated with bottom-up evaluation & Often used in top-down or left-to-right information propagation \\
+Example: expression value & Example: declared type passed to identifiers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{S-Attributed and L-Attributed Definitions}
+\label{subsec:comp_s_attributed_and_l_attributed_definition}
+
+\textbf{S-attributed definition:} Uses only synthesized attributes.
+
+It can be evaluated naturally using a bottom-up traversal.
+
+\textbf{L-attributed definition:} Allows inherited attributes under restrictions that make a left-to-right evaluation possible.
+
+These are important in compiler syntax-directed translation.
+
+\section{Intermediate Code Representations: Further Comparison}
+\label{sec:comp_intermediate_code_representations_furthe}
+
+A compiler may use different intermediate representations depending on its design.
+
+\subsection{Syntax Tree}
+\label{subsec:comp_syntax_tree}
+
+Represents an expression as a hierarchical structure.
+
+For:
+
+\begin{lstlisting}[style=pseudocode]
+a + b * c
+\end{lstlisting}
+
+The tree represents the multiplication as a child operation under addition.
+
+\subsection{DAG --- Directed Acyclic Graph}
+\label{subsec:comp_dag_directed_acyclic_graph}
+
+A Directed Acyclic Graph can represent expressions while sharing common subexpressions.
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+x = a * b
+y = a * b + c
+\end{lstlisting}
+
+Instead of independently representing \texttt{a * b} twice, a DAG can use a single shared node.
+
+This supports common-subexpression elimination.
+
+\subsection{Three-Address Code}
+\label{subsec:comp_three_address_code}
+
+As explained earlier, three-address code divides complex expressions into simpler instructions.
+
+For:
+
+\begin{lstlisting}[style=pseudocode]
+x = a + b * c
+\end{lstlisting}
+
+The TAC is:
+
+\begin{lstlisting}[style=pseudocode]
+t1 = b * c
+t2 = a + t1
+x  = t2
+\end{lstlisting}
+
+\subsection{Quadruples vs Triples}
+\label{subsec:comp_quadruples_vs_triples}
+
+\textbf{Quadruple representation:}
+
+Contains four fields:
+
+\[
+(op,arg_1,arg_2,result)
+\]
+
+\textbf{Triple representation:}
+
+Contains three fields:
+
+\[
+(op,arg_1,arg_2)
+\]
+
+The result is referred to by the position or index of the triple.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Quadruples} & \textbf{Triples} \\
+\midrule
+Number of fields & Four & Three \\
+Result representation & Explicit result field & Implicit instruction position \\
+Instruction movement & Easier because result names are explicit & Can be inconvenient because references use positions \\
+Temporary variables & Commonly represented explicitly & Not necessarily required as named temporaries \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Static Single Assignment (SSA)}
+\label{subsec:comp_static_single_assignment_ssa}
+
+In SSA form, every variable is assigned exactly once.
+
+Example, original code:
+
+\begin{lstlisting}[style=pseudocode]
+x = 10
+x = x + 5
+x = x * 2
+\end{lstlisting}
+
+Possible SSA form:
+
+\begin{lstlisting}[style=pseudocode]
+x1 = 10
+x2 = x1 + 5
+x3 = x2 * 2
+\end{lstlisting}
+
+At a control-flow merge point, SSA can use a special \(\phi\)-function.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+if condition:
+    x = 10
+else:
+    x = 20
+
+y = x + 5
+\end{lstlisting}
+
+SSA-like representation:
+
+\begin{lstlisting}[style=pseudocode]
+if condition:
+    x1 = 10
+else:
+    x2 = 20
+
+x3 = phi(x1, x2)
+y1 = x3 + 5
+\end{lstlisting}
+
+The \(\phi\)-function selects the value coming from the appropriate incoming control-flow path.
+
+\section{Compiler Passes}
+\label{sec:comp_compiler_passes}
+
+A \textbf{compiler pass} is a traversal or processing stage over the source program or an intermediate representation.
+
+A compiler may contain multiple passes.
+
+\subsection{Single-Pass Compiler}
+\label{subsec:comp_single_pass_compiler}
+
+A single-pass compiler processes the source program in one major pass.
+
+Advantages:
+
+\begin{itemize}
+    \item Relatively simple.
+    \item May compile quickly.
+    \item Can require fewer resources.
+
+\end{itemize}
+Limitations:
+
+\begin{itemize}
+    \item More restricted optimization opportunities.
+    \item Forward references may be more difficult to handle, depending on language design.
+
+\end{itemize}
+\subsection{Multi-Pass Compiler}
+\label{subsec:comp_multi_pass_compiler}
+
+A multi-pass compiler processes the program through several stages.
+
+Advantages:
+
+\begin{itemize}
+    \item Better separation of concerns.
+    \item More sophisticated optimization.
+    \item Easier use of intermediate representations.
+    \item Better opportunities for global analysis.
+
+\end{itemize}
+Limitations:
+
+\begin{itemize}
+    \item More processing overhead.
+    \item More intermediate data may need to be stored.
+
+\end{itemize}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Single-Pass Compiler} & \textbf{Multi-Pass Compiler} \\
+\midrule
+One major pass & Multiple passes \\
+Usually simpler & Generally more complex \\
+Limited opportunities for some global analyses & Better support for complex analysis and optimization \\
+Can be suitable for simple languages & Common in modern compiler implementations \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} A multi-phase compiler does not necessarily mean a multi-pass compiler. A compiler can have distinct logical phases and still process data in one or more passes.
+
+\section{Types of Compilers}
+\label{sec:comp_types_of_compilers}
+
+\subsection{Native Compiler}
+\label{subsec:comp_native_compiler}
+
+Generates machine code for the platform on which the compiled program is intended to run.
+
+\subsection{Cross Compiler}
+\label{subsec:comp_cross_compiler}
+
+Runs on one system but generates code for another target system.
+
+Example:
+
+A compiler running on an x86 computer that generates machine code for an ARM-based embedded device.
+
+\subsection{Just-In-Time Compiler (JIT)}
+\label{subsec:comp_just_in_time_compiler_jit}
+
+Compiles code during runtime, often translating frequently executed portions into native machine instructions.
+
+Benefits can include:
+
+\begin{itemize}
+    \item Runtime profiling.
+    \item Optimization based on actual execution behavior.
+    \item Improved performance for frequently executed code.
+
+\end{itemize}
+\subsection{Ahead-of-Time Compiler (AOT)}
+\label{subsec:comp_ahead_of_time_compiler_aot}
+
+Compiles code before program execution.
+
+It generates target code or another executable representation in advance.
+
+\subsection{Source-to-Source Compiler / Transpiler}
+\label{subsec:comp_source_to_source_compiler_transpiler}
+
+Translates one high-level programming language or source representation into another.
+
+Example:
+
+A TypeScript-to-JavaScript compiler translates TypeScript into JavaScript.
+
+\subsection{Bytecode Compiler}
+\label{subsec:comp_bytecode_compiler}
+
+Generates an intermediate instruction format called bytecode, which is executed by a virtual machine or runtime.
+
+Java is a common example:
+
+\begin{lstlisting}[style=pseudocode]
+Java Source
+      |  
+  v  
+Java Compiler
+      |  
+  v  
+Bytecode (.class)
+      |  
+  v  
+JVM
+      |  
+  v  
+Interpretation / JIT Compilation
+      |  
+  v  
+Machine Instructions
+\end{lstlisting}
+
+\subsection{Compiler Type Comparison}
+\label{subsec:comp_compiler_type_comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Compiler type} & \textbf{Main characteristic} \\
+\midrule
+Native & Generates native code for a target platform \\
+Cross & Runs on one platform, generates code for another \\
+JIT & Compiles during runtime \\
+AOT & Compiles before runtime \\
+Transpiler & Translates one source language into another \\
+Bytecode compiler & Generates virtual-machine instructions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Compilation vs Linking}
+\label{sec:comp_compilation_vs_linking}
+
+Compilation and linking are different stages of program construction.
+
+Suppose a project contains:
+
+\begin{lstlisting}[style=pseudocode]
+main.c
+math.c
+\end{lstlisting}
+
+\texttt{main.c} calls a function defined in \texttt{math.c}.
+
+A typical separate compilation process is:
+
+\begin{lstlisting}[style=pseudocode]
+main.c -> main.o
+math.c -> math.o
+\end{lstlisting}
+
+The linker combines the object files and resolves external references.
+
+\begin{lstlisting}[style=pseudocode]
+main.o + math.o + libraries
+                |  
+  v  
+           Linker
+                |  
+  v  
+          Executable
+\end{lstlisting}
+
+\subsection{Static Linking vs Dynamic Linking}
+\label{subsec:comp_static_linking_vs_dynamic_linking}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Static Linking} & \textbf{Dynamic Linking} \\
+\midrule
+Required library code is incorporated into the executable during linking & Required shared libraries are loaded or resolved at runtime \\
+Often results in larger executables & Often reduces executable size \\
+May provide easier deployment without a separate copy of the linked library & Requires compatible shared libraries at runtime \\
+Library updates generally require rebuilding or replacing the application & A compatible library can sometimes be updated independently \\
+Common static library extensions include \texttt{.a} on many Unix-like systems and \texttt{.lib} in some Windows toolchains & Common shared library extensions include \texttt{.so}, \texttt{.dll}, and \texttt{.dylib} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} Static and dynamic linking are not the same as static and dynamic typing.
+
+\section{Runtime Environment and Memory Organization}
+\label{sec:comp_runtime_environment_and_memory_organizat}
+
+A compiler must consider how variables, functions, and data are represented during program execution.
+
+\subsection{Memory Areas}
+\label{subsec:comp_memory_areas}
+
+A typical process memory model includes:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Memory area} & \textbf{Purpose} \\
+\midrule
+Text/code segment & Executable instructions \\
+Initialized data segment & Initialized global and static variables \\
+BSS segment & Zero-initialized or uninitialized static-storage-duration objects \\
+Heap & Dynamically allocated memory \\
+Stack & Function calls, local automatic variables, return information \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Exact organization depends on the operating system, processor, runtime, and executable format.
+
+\subsection{Stack Allocation}
+\label{subsec:comp_stack_allocation}
+
+Function calls commonly use stack frames or activation records.
+
+An activation record may contain:
+
+\begin{itemize}
+    \item Parameters.
+    \item Return address.
+    \item Saved registers.
+    \item Local variables.
+    \item Temporary values.
+    \item Control and access links, where required by a language implementation.
+
+\end{itemize}
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+int add(int a, int b) {
+    int result = a + b;
+    return result;
+}
+\end{lstlisting}
+
+When \texttt{add()} is called, the runtime maintains the necessary execution state for that call.
+
+Recursive function calls create separate activation records for each active call.
+
+\subsection{Heap Allocation}
+\label{subsec:comp_heap_allocation}
+
+Heap memory is used for dynamic allocation.
+
+In C:
+
+\begin{lstlisting}[style=pseudocode]
+int *p = malloc(sizeof(int));
+\end{lstlisting}
+
+In C++:
+
+\begin{lstlisting}[style=pseudocode]
+int *p = new int(10);
+\end{lstlisting}
+
+In Java:
+
+\begin{lstlisting}[style=pseudocode]
+int[] values = new int[10];
+\end{lstlisting}
+
+Java uses automatic memory management for objects, whereas C and conventional C++ code often require explicit memory-management responsibility or ownership abstractions.
+
+\subsection{Static vs Stack vs Heap Allocation}
+\label{subsec:comp_static_vs_stack_vs_heap_allocation}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Feature} & \textbf{Static allocation} & \textbf{Stack allocation} & \textbf{Heap allocation} \\
+\midrule
+Allocation time & Usually before execution or during program initialization & During function execution/calls & At runtime when requested \\
+Lifetime & Usually entire program or defined static-storage period & Usually limited by function/block lifetime & Depends on allocation and reclamation \\
+Typical use & Global and static variables & Local variables and function-call data & Dynamically sized or long-lived objects \\
+Management & Runtime/linker/program initialization & Automatic stack management & Explicit allocation/free or automatic memory management \\
+Flexibility & Less flexible & Well suited to nested calls & Highly flexible \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Garbage Collection}
+\label{subsec:comp_garbage_collection}
+
+Garbage collection automatically reclaims memory occupied by objects that are no longer reachable under the language runtime's memory-management rules.
+
+Java uses garbage collection.
+
+C does not provide automatic garbage collection as part of the standard language.
+
+C++ permits manual memory management and also provides smart-pointer and RAII techniques for safer resource management.
+
+\textbf{Important distinction:} Garbage collection manages memory. It does not automatically guarantee timely release of every external resource such as files, network connections, or database connections. Resource-management mechanisms such as Java's try-with-resources and C++ RAII are designed for those responsibilities.
+
+\section{Compiler Error Categories: Additional Comparison}
+\label{sec:comp_compiler_error_categories_additional_com}
+
+A common examination task is to identify the phase in which an error is detected.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Code/problem} & \textbf{Error category} & \textbf{Relevant phase} \\
+\midrule
+Illegal character in a token & Lexical & Lexical analysis \\
+Missing semicolon & Syntax & Syntax analysis \\
+Undeclared variable & Semantic & Semantic analysis \\
+Incompatible type assignment & Semantic & Semantic analysis \\
+Undefined external symbol & Linking & Linker \\
+Division by zero during execution & Runtime & Runtime system / execution \\
+Array access outside valid bounds & Runtime in languages/runtimes that check it; otherwise possibly undefined behavior & Runtime or language execution semantics \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+int x = 10
+printf("%d", x);
+\end{lstlisting}
+
+A missing semicolon after \texttt{10} is a syntax error.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+int x = "hello";
+\end{lstlisting}
+
+This is a semantic type error in C, although compilers may report it during a later compilation substage.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+int x;
+printf("%d", x);
+\end{lstlisting}
+
+The behavior of reading an uninitialized automatic \texttt{int} in C is undefined. This is not the same as a syntax error.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 10: Additional High-Yield Topics}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Converting Regular Expressions into Automata}
+\label{sec:comp_converting_regular_expressions_into_auto}
+
+A regular expression can be converted into an equivalent finite automaton.
+
+A common construction is \textbf{Thompson's construction}, which converts regular expressions into an \(\epsilon\)-NFA.
+
+The construction uses basic building blocks.
+
+\subsection{Symbol}
+\label{subsec:comp_symbol}
+
+For the regular expression:
+
+\[
+a
+\]
+
+Create an initial state and a final state with a transition labeled \texttt{a}.
+
+Conceptually:
+
+\begin{lstlisting}[style=pseudocode]
+q0 --a--> q1
+\end{lstlisting}
+
+\subsection{Union}
+\label{subsec:comp_union}
+
+For:
+
+\[
+a+b
+\]
+
+Create a new start state and a new final state.
+
+The start state has \(\epsilon\)-transitions to the two alternatives. Each alternative leads to the final state through an \(\epsilon\)-transition.
+
+The automaton accepts either alternative.
+
+\subsection{Concatenation}
+\label{subsec:comp_concatenation}
+
+For:
+
+\[
+ab
+\]
+
+Connect the final state of the automaton for \texttt{a} to the initial state of the automaton for \texttt{b} using an \(\epsilon\)-transition, or merge suitable states.
+
+The resulting automaton accepts \texttt{a} followed by \texttt{b}.
+
+\subsection{Kleene Star}
+\label{subsec:comp_kleene_star}
+
+For:
+
+\[
+a^*
+\]
+
+Create a new start state and final state with \(\epsilon\)-transitions that allow:
+
+\begin{itemize}
+    \item Zero repetitions.
+    \item Entry into the automaton for \texttt{a}.
+    \item Repetition of \texttt{a}.
+    \item Exit from the repetition.
+
+\end{itemize}
+Zero repetitions are important because:
+
+\[
+a^*
+\]
+
+includes:
+
+\[
+\epsilon
+\]
+
+\subsection{Important Conversion Relationships}
+\label{subsec:comp_important_conversion_relationships}
+
+\[
+\boxed{RE\equiv NFA\equiv DFA\equiv Regular\ Grammar}
+\]
+
+Here, the equivalence means all these models describe exactly the regular languages.
+
+A typical conversion chain is:
+
+\begin{lstlisting}[style=pseudocode]
+Regular Expression
+          |  
+  v  
+     eps-NFA
+          |  
+  v  
+       DFA
+          |  
+  v  
+  Minimized DFA
+\end{lstlisting}
+
+\section{Constructing a DFA for a Given Language}
+\label{sec:comp_constructing_a_dfa_for_a_given_language}
+
+A common examination question gives a condition and asks for a DFA.
+
+\subsection{Problem: Construct a DFA over }
+\label{subsec:comp_problem_construct_a_dfa_over}
+
+The automaton must remember enough information about the recent input to determine whether the final two symbols are \texttt{01}.
+
+Define three states:
+
+\begin{itemize}
+    \item \(q_0\): No useful trailing prefix of \texttt{01} has been matched.
+    \item \(q_1\): The most recent symbol is \texttt{0}.
+    \item \(q_2\): The most recent two symbols are \texttt{01}.
+
+\end{itemize}
+Initial state:
+
+\[
+q_0
+\]
+
+Final state:
+
+\[
+F=\{q_2\}
+\]
+
+Transition table:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Current state} & \textbf{Input \texttt{0}} & \textbf{Input \texttt{1}} \\
+\midrule
+\(q_0\) & \(q_1\) & \(q_0\) \\
+\(q_1\) & \(q_1\) & \(q_2\) \\
+\(q_2\) & \(q_1\) & \(q_0\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Now test the string:
+
+\begin{lstlisting}[style=pseudocode]
+1101
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Step} & \textbf{Input read} & \textbf{State} \\
+\midrule
+0 & Empty & \(q_0\) \\
+1 & \texttt{1} & \(q_0\) \\
+2 & \texttt{11} & \(q_0\) \\
+3 & \texttt{110} & \(q_1\) \\
+4 & \texttt{1101} & \(q_2\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Since the automaton ends in its final state:
+
+\[
+\boxed{1101\text{ is accepted}}
+\]
+
+Test:
+
+\begin{lstlisting}[style=pseudocode]
+1100
+\end{lstlisting}
+
+The final state is \(q_1\), so it is rejected.
+
+\subsection{Minimum Number of States}
+\label{subsec:comp_minimum_number_of_states}
+
+For a DFA accepting binary strings ending in \texttt{01}, three states are necessary.
+
+The DFA needs to distinguish:
+
+\begin{enumerate}
+    \item No relevant trailing \texttt{0}.
+    \item A trailing \texttt{0}, which may begin the required suffix.
+    \item A completed suffix \texttt{01}.
+
+\end{enumerate}
+Thus, the minimal DFA has:
+
+\[
+\boxed{3\text{ states}}
+\]
+
+A common trap is creating only two states by remembering whether the latest symbol is \texttt{0} or \texttt{1}. That information is insufficient to distinguish all required situations.
+
+\section{Moore Machine vs Mealy Machine}
+\label{sec:comp_moore_machine_vs_mealy_machine}
+
+Moore and Mealy machines are finite-state transducers. Unlike a conventional language-accepting DFA, they produce outputs.
+
+\subsection{Moore Machine}
+\label{subsec:comp_moore_machine}
+
+A Moore machine's output depends only on the current state.
+
+\[
+\text{Output}=f(\text{Current State})
+\]
+
+\subsection{Mealy Machine}
+\label{subsec:comp_mealy_machine}
+
+A Mealy machine's output depends on both the current state and current input.
+
+\[
+\text{Output}=f(\text{Current State},\text{Current Input})
+\]
+
+\subsection{Comparison}
+\label{subsec:comp_comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Moore Machine} & \textbf{Mealy Machine} \\
+\midrule
+Output depends on & Current state & Current state and input \\
+Output assignment & States & Transitions \\
+Output timing & Generally changes when state changes & Can change immediately with input transition \\
+Number of states & May require more states & Often requires fewer states for an equivalent behavior \\
+Output representation & State/output labels & Transition/input-output labels \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important distinction:} A DFA is primarily an acceptor that decides whether an input string belongs to a language. Moore and Mealy machines are transducers that produce output sequences.
+
+\section{Regular Grammar vs Context-Free Grammar: More Examples}
+\label{sec:comp_regular_grammar_vs_context_free_grammar_}
+
+Consider the following languages.
+
+\subsection{Example 1}
+\label{subsec:comp_example_1}
+
+\[
+L_1=\{a^nb\mid n\geq0\}
+\]
+
+Regular expression:
+
+\[
+a^*b
+\]
+
+This is regular and therefore also context-free.
+
+\subsection{Example 2}
+\label{subsec:comp_example_2}
+
+\[
+L_2=\{a^nb^n\mid n\geq0\}
+\]
+
+A context-free grammar is:
+
+\[
+S\rightarrow aSb\mid\epsilon
+\]
+
+This is context-free but not regular.
+
+\subsection{Example 3}
+\label{subsec:comp_example_3}
+
+\[
+L_3=\{a^nb^nc^n\mid n\geq1\}
+\]
+
+This is context-sensitive but not context-free.
+
+\subsection{Summary}
+\label{subsec:comp_summary}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Language} & \textbf{Regular?} & \textbf{Context-free?} & \textbf{Context-sensitive?} \\
+\midrule
+\(a^*b\) & Yes & Yes & Yes \\
+\(\{a^nb^n\mid n\geq0\}\) & No & Yes & Yes \\
+\(\{a^nb^nc^n\mid n\geq1\}\) & No & No & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+If a language is regular, it automatically belongs to all broader classes in the hierarchy.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 11: Solved Examination Problems}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+The following problems cover common theoretical, analytical, and compiler-design question patterns.
+
+\section{Compiler Phase Identification}
+\label{sec:comp_compiler_phase_identification}
+
+\textbf{Problem:} Identify the compiler phase most directly responsible for each task.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Task} & \textbf{Correct phase} \\
+\midrule
+Identifying \texttt{while} as a keyword & Lexical analysis \\
+Recognizing \texttt{a + b} as an expression & Syntax analysis \\
+Checking whether \texttt{a} is declared & Semantic analysis \\
+Checking whether an expression has compatible data types & Semantic analysis \\
+Generating three-address code & Intermediate code generation \\
+Eliminating repeated calculations & Code optimization \\
+Choosing CPU instructions & Code generation \\
+Resolving an external function reference between object files & Linking \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Exam trap:} Syntax analysis determines grammatical structure; semantic analysis checks meaning-related constraints.
+
+\section{Generate Three-Address Code}
+\label{sec:comp_generate_three_address_code}
+
+\textbf{Problem:} Generate three-address code for:
+
+\[
+x=(a+b)*(c-d)
+\]
+
+\textbf{Step 1:} Calculate \(a+b\).
+
+\[
+t_1=a+b
+\]
+
+\textbf{Step 2:} Calculate \(c-d\).
+
+\[
+t_2=c-d
+\]
+
+\textbf{Step 3:} Multiply the intermediate results.
+
+\[
+t_3=t_1*t_2
+\]
+
+\textbf{Step 4:} Assign the result.
+
+\[
+x=t_3
+\]
+
+Final answer:
+
+\begin{lstlisting}[style=pseudocode]
+t1 = a + b
+t2 = c - d
+t3 = t1 * t2
+x  = t3
+\end{lstlisting}
+
+\section{Identify an Optimization Technique}
+\label{sec:comp_identify_an_optimization_technique}
+
+\textbf{Problem:} Identify the optimization used in each case.
+
+\textbf{A.}
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+x = 5 * 10
+\end{lstlisting}
+
+After:
+
+\begin{lstlisting}[style=pseudocode]
+x = 50
+\end{lstlisting}
+
+Answer: Constant folding.
+
+\textbf{B.}
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+a = 5
+b = a + 10
+\end{lstlisting}
+
+After:
+
+\begin{lstlisting}[style=pseudocode]
+a = 5
+b = 15
+\end{lstlisting}
+
+Answer: Constant propagation, with the expression also evaluated.
+
+\textbf{C.}
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+t1 = a * b
+x = t1 + c
+t2 = a * b
+y = t2 + d
+\end{lstlisting}
+
+After:
+
+\begin{lstlisting}[style=pseudocode]
+t1 = a * b
+x = t1 + c
+y = t1 + d
+\end{lstlisting}
+
+Answer: Common subexpression elimination.
+
+\textbf{D.}
+
+Before:
+
+\begin{lstlisting}[style=pseudocode]
+int x = 10;
+x = 20;
+printf("%d", x);
+\end{lstlisting}
+
+The first assignment is removed.
+
+Answer: Dead code elimination.
+
+\textbf{E.}
+
+A constant calculation that does not change across loop iterations is moved outside the loop.
+
+Answer: Loop-invariant code motion.
+
+\section{Construct a Regular Expression for Different Conditions}
+\label{sec:comp_construct_a_regular_expression_for_diffe}
+
+\textbf{Problem A:} All strings over \(\{a,b\}\) that end in \texttt{b}.
+
+Solution:
+
+\[
+\boxed{(a+b)^*b}
+\]
+
+\textbf{Problem B:} Strings over \(\{0,1\}\) that start with \texttt{1} and end in \texttt{0}.
+
+Solution:
+
+\[
+\boxed{1(0+1)^*0}
+\]
+
+\textbf{Problem C:} Strings over \(\{a,b\}\) containing exactly one \texttt{a}.
+
+Solution:
+
+\[
+\boxed{b^*ab^*}
+\]
+
+\textbf{Problem D:} Binary strings containing at least one \texttt{0}.
+
+Solution:
+
+\[
+\boxed{(0+1)^*0(0+1)^*}
+\]
+
+\textbf{Problem E:} Binary strings with exactly two \texttt{0}s.
+
+Solution:
+
+\[
+\boxed{1^*01^*01^*}
+\]
+
+\textbf{Problem F:} Binary strings containing no consecutive zeroes.
+
+Solution:
+
+\[
+\boxed{(1+01)^*(\epsilon+0)}
+\]
+
+The expression allows a \texttt{0} only when followed by a \texttt{1}, except for an optional final \texttt{0}.
+
+\textbf{Problem G:} Strings over \(\{a,b\}\) with an even number of \texttt{a} symbols.
+
+Solution:
+
+\[
+\boxed{b^*(ab^*ab^*)^*}
+\]
+
+This expression allows any number of \texttt{b} symbols while ensuring that \texttt{a} symbols appear in pairs.
+
+\section{Identify Whether a Language Is Regular or Context-Free}
+\label{sec:comp_identify_whether_a_language_is_regular_o}
+
+\textbf{Problem:} Classify these languages.
+
+\textbf{A.}
+
+\[
+L=\{0^n1^m\mid n,m\geq0\}
+\]
+
+A regular expression is:
+
+\[
+0^*1^*
+\]
+
+Answer: Regular.
+
+\textbf{B.}
+
+\[
+L=\{a^nb^n\mid n\geq0\}
+\]
+
+Answer: Context-free but not regular.
+
+\textbf{C.}
+
+\[
+L=\{a^nb^nc^n\mid n\geq1\}
+\]
+
+Answer: Context-sensitive but not context-free.
+
+\textbf{D.}
+
+\[
+L=\{w\in\{0,1\}^*\mid w\text{ contains an even number of }1s\}
+\]
+
+Answer: Regular. A DFA can track whether the number of ones seen so far is even or odd.
+
+\textbf{E.}
+
+\[
+L=\{ww\mid w\in\{0,1\}^*\}
+\]
+
+Answer: Not context-free for an alphabet containing at least two symbols.
+
+The key distinction is that the language requires the second half of the string to match an arbitrarily long first half exactly.
+
+\section{Ambiguity Checking}
+\label{sec:comp_ambiguity_checking}
+
+\textbf{Problem:} Determine whether the following grammar is ambiguous:
+
+\[
+E\rightarrow E+E\mid id
+\]
+
+Consider the string:
+
+\[
+id+id+id
+\]
+
+Two possible interpretations:
+
+\[
+(id+id)+id
+\]
+
+and:
+
+\[
+id+(id+id)
+\]
+
+These have different parse trees.
+
+Therefore:
+
+\[
+\boxed{\text{The grammar is ambiguous}}
+\]
+
+\textbf{Further question:} Does this prove that the language is inherently ambiguous?
+
+No. It proves only that this particular grammar is ambiguous. Another grammar may generate the same language unambiguously.
+
+\section{Eliminate Left Recursion}
+\label{sec:comp_eliminate_left_recursion}
+
+\textbf{Problem:}
+
+\[
+A\rightarrow Aa\mid Ab\mid c\mid d
+\]
+
+Identify:
+
+\[
+\alpha_1=a,\quad\alpha_2=b
+\]
+
+\[
+\beta_1=c,\quad\beta_2=d
+\]
+
+Apply the transformation:
+
+\[
+A\rightarrow cA'\mid dA'
+\]
+
+\[
+\boxed{A'\rightarrow aA'\mid bA'\mid\epsilon}
+\]
+
+There is no longer immediate left recursion.
+
+\section{Left Factoring}
+\label{sec:comp_left_factoring}
+
+\textbf{Problem:}
+
+\[
+S\rightarrow abc\mid abd\mid ae
+\]
+
+The common prefix is \texttt{a}.
+
+After factoring:
+
+\[
+\boxed{S\rightarrow aS'}
+\]
+
+\[
+\boxed{S'\rightarrow bc\mid bd\mid e}
+\]
+
+The parser first matches \texttt{a}, then uses the remaining input to select the alternative.
+
+\section{NFA to DFA: Maximum Number of States}
+\label{sec:comp_nfa_to_dfa_maximum_number_of_states}
+
+\textbf{Problem:} An NFA has 6 states. What is the maximum number of states in an equivalent DFA obtained by subset construction?
+
+Formula:
+
+\[
+2^n
+\]
+
+Substitute:
+
+\[
+2^6=64
+\]
+
+Answer:
+
+\[
+\boxed{64\text{ states maximum}}
+\]
+
+\textbf{Important:} The equivalent DFA may have fewer than 64 reachable states.
+
+\section{Find FIRST and FOLLOW Sets}
+\label{sec:comp_find_first_and_follow_sets}
+
+Consider:
+
+\[
+S\rightarrow AB
+\]
+
+\[
+A\rightarrow a\mid\epsilon
+\]
+
+\[
+B\rightarrow b
+\]
+
+\textbf{FIRST(A):}
+
+\[
+FIRST(A)=\{a,\epsilon\}
+\]
+
+\textbf{FIRST(B):}
+
+\[
+FIRST(B)=\{b\}
+\]
+
+\textbf{FIRST(S):}
+
+Since \(A\) may derive \(\epsilon\), \(S\) may begin with \texttt{a} or \texttt{b}.
+
+\[
+FIRST(S)=\{a,b\}
+\]
+
+\textbf{FOLLOW(S):}
+
+\[
+FOLLOW(S)=\{\$\}
+\]
+
+\textbf{FOLLOW(A):}
+
+\(B\) appears after \(A\), so:
+
+\[
+FOLLOW(A)=FIRST(B)=\{b\}
+\]
+
+\textbf{FOLLOW(B):}
+
+\(B\) is at the end of the production:
+
+\[
+FOLLOW(B)=FOLLOW(S)=\{\$\}
+\]
+
+Final result:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Non-terminal} & \textbf{FIRST} & \textbf{FOLLOW} \\
+\midrule
+\(S\) & \(\{a,b\}\) & \(\{\$\}\) \\
+\(A\) & \(\{a,\epsilon\}\) & \(\{b\}\) \\
+\(B\) & \(\{b\}\) & \(\{\$\}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{DFA String Acceptance}
+\label{sec:comp_dfa_string_acceptance}
+
+Consider a DFA with transition table:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{State} & \textbf{Input \texttt{0}} & \textbf{Input \texttt{1}} \\
+\midrule
+\(q_0\) & \(q_0\) & \(q_1\) \\
+\(q_1\) & \(q_1\) & \(q_0\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Initial state:
+
+\[
+q_0
+\]
+
+Final states:
+
+\[
+F=\{q_0\}
+\]
+
+\textbf{Question:} Does the DFA accept \texttt{1010}?
+
+Trace:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Input consumed} & \textbf{State} \\
+\midrule
+Empty & \(q_0\) \\
+\texttt{1} & \(q_1\) \\
+\texttt{10} & \(q_1\) \\
+\texttt{101} & \(q_0\) \\
+\texttt{1010} & \(q_0\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The final state is accepting.
+
+Answer:
+
+\[
+\boxed{\text{Accepted}}
+\]
+
+\textbf{What language does this DFA recognize?}
+
+It accepts all binary strings containing an even number of ones, including the empty string.
+
+\section{Identify the Automaton}
+\label{sec:comp_identify_the_automaton}
+
+\textbf{Question:} Select the most suitable computational model.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Requirement} & \textbf{Correct model} \\
+\midrule
+Recognize identifiers and integer literals & Finite Automaton \\
+Recognize strings ending in \texttt{101} & DFA / NFA \\
+Recognize balanced parentheses & PDA \\
+Recognize equal numbers of \texttt{a}s followed by \texttt{b}s & PDA \\
+Recognize equal numbers of \texttt{a}s, \texttt{b}s, and \texttt{c}s in order & Linear Bounded Automaton \\
+General-purpose model of computability & Turing Machine \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Decidability Questions}
+\label{sec:comp_decidability_questions}
+
+\textbf{A. Can a DFA membership problem be decided?}
+
+Yes. Simulate the DFA on the input string and check its final state.
+
+\textbf{B. Is the Halting Problem decidable?}
+
+No. There is no general algorithm that always determines whether every program/input pair halts.
+
+\textbf{C. Is every decidable language recognizable?}
+
+Yes. A decider is also a recognizer because it accepts members and halts on non-members.
+
+\textbf{D. Is every recognizable language decidable?}
+
+No. Some recognizable languages have Turing machines that may run forever on non-members.
+
+\textbf{E. Is the equivalence problem for two DFAs decidable?}
+
+Yes. Construct an automaton representing their symmetric difference and test whether that automaton accepts any string. If its language is empty, the DFAs are equivalent.
+
+\section{P, NP and NP-Complete Questions}
+\label{sec:comp_p_np_and_np_complete_questions}
+
+\textbf{A. Which is the stronger statement: a problem is in NP or a problem is in P?}
+
+Being in P establishes that the problem can be solved in polynomial time. Every P problem is also in NP.
+
+\textbf{B. Does NP mean non-polynomial?}
+
+No. It means nondeterministic polynomial time.
+
+\textbf{C. Must an NP-complete problem belong to NP?}
+
+Yes.
+
+\textbf{D. Must an NP-hard problem belong to NP?}
+
+No.
+
+\textbf{E. Is it known whether }\(P=NP\)\textbf{?}
+
+No. This remains an open problem.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 12: Additional Concepts Frequently Tested}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Lexical Analysis --- Important Practical Rules}
+\label{sec:comp_lexical_analysis_important_practical_rul}
+
+\subsection{Longest-Match Rule (Maximal Munch)}
+\label{subsec:comp_longest_match_rule_maximal_munch}
+
+A lexer generally selects the longest character sequence that can form a valid token, subject to the language's lexical rules.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+ifx = 10;
+\end{lstlisting}
+
+Suppose \texttt{if} is a reserved keyword and \texttt{ifx} is a valid identifier.
+
+The lexer recognizes:
+
+\begin{lstlisting}[style=pseudocode]
+IDENTIFIER(ifx)
+ASSIGNMENT(=)
+INTEGER(10)
+SEMICOLON(;)
+\end{lstlisting}
+
+It does not split \texttt{ifx} into the keyword \texttt{if} and identifier \texttt{x}, because the longest valid lexeme is \texttt{ifx}.
+
+\subsection{Keyword vs Identifier}
+\label{subsec:comp_keyword_vs_identifier}
+
+A keyword is a reserved word with a predefined language meaning.
+
+An identifier is a programmer-defined name.
+
+Examples:
+
+\begin{lstlisting}[style=pseudocode]
+int number;
+\end{lstlisting}
+
+\begin{itemize}
+    \item \texttt{int}: Keyword.
+    \item \texttt{number}: Identifier.
+
+\end{itemize}
+A common implementation strategy is:
+
+\begin{enumerate}
+    \item Recognize a lexeme matching the identifier pattern.
+    \item Look it up in a reserved-word table.
+    \item Return a keyword token if it is reserved.
+    \item Otherwise, return an identifier token.
+
+\end{enumerate}
+\subsection{Lexical Lookahead}
+\label{subsec:comp_lexical_lookahead}
+
+A lexer may examine the next character to distinguish tokens.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+<
+<=
+\end{lstlisting}
+
+The first character is \texttt{\textless{}}, but the next character determines whether the operator is less-than or less-than-or-equal.
+
+Similarly:
+
+\begin{lstlisting}[style=pseudocode]
+=
+==
+\end{lstlisting}
+
+The scanner needs to distinguish assignment from equality comparison.
+
+\subsection{Lexical Errors vs Syntax Errors}
+\label{subsec:comp_lexical_errors_vs_syntax_errors}
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+int value = 10;
+\end{lstlisting}
+
+This can be tokenized normally.
+
+Now consider:
+
+\begin{lstlisting}[style=pseudocode]
+int value = 10 @ 5;
+\end{lstlisting}
+
+If \texttt{@} is not a valid token in the language, the scanner may report a lexical error.
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+int value = ;
+\end{lstlisting}
+
+Every character may be a valid token, but the sequence is grammatically incorrect. This is a syntax error.
+
+\section{Linear Grammar vs Regular Grammar}
+\label{sec:comp_linear_grammar_vs_regular_grammar}
+
+These terms are sometimes confused.
+
+A \textbf{linear grammar} is a grammar whose production right-hand side contains at most one non-terminal.
+
+For example:
+
+\[
+A\rightarrow aBb
+\]
+
+This is linear because there is only one non-terminal, \(B\), on the right-hand side.
+
+A \textbf{regular grammar} is more restricted. Its productions must be consistently right-linear or left-linear.
+
+Right-linear form:
+
+\[
+A\rightarrow aB\mid a\mid\epsilon
+\]
+
+Left-linear form:
+
+\[
+A\rightarrow Ba\mid a\mid\epsilon
+\]
+
+A grammar that mixes left-linear and right-linear productions is not automatically regular.
+
+\textbf{Comparison:}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Linear Grammar} & \textbf{Regular Grammar} \\
+\midrule
+At most one non-terminal on RHS & Has stricter left-linear or right-linear structure \\
+Can describe some non-regular languages & Generates only regular languages \\
+Example: \(S\rightarrow aSb\mid\epsilon\) & Example: \(S\rightarrow aS\mid b\) \\
+More general & More restricted \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The grammar:
+
+\[
+S\rightarrow aSb\mid\epsilon
+\]
+
+is linear but not regular because it generates:
+
+\[
+\{a^nb^n\mid n\geq0\}
+\]
+
+which is not a regular language.
+
+\section{Compiler Bootstrapping and Self-Hosting}
+\label{sec:comp_compiler_bootstrapping_and_self_hosting}
+
+\subsection{Bootstrapping}
+\label{subsec:comp_bootstrapping}
+
+Bootstrapping is the process of developing a compiler using an existing compiler or another available compilation mechanism.
+
+For example:
+
+\begin{itemize}
+    \item A compiler for a new language may initially be written in C.
+    \item It can later be rewritten in the language that it compiles.
+    \item The existing compiler can compile the new compiler.
+
+\end{itemize}
+\subsection{Self-Hosting Compiler}
+\label{subsec:comp_self_hosting_compiler}
+
+A self-hosting compiler is a compiler written in the same programming language that it compiles.
+
+For example, a compiler for language X may itself be written in language X.
+
+\subsection{Cross Compilation vs Bootstrapping}
+\label{subsec:comp_cross_compilation_vs_bootstrapping}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.5cm} X}
+\toprule
+\textbf{Cross Compilation} & \textbf{Bootstrapping} \\
+\midrule
+Focuses on compiling for a different target platform & Focuses on building a compiler using an existing compilation process \\
+Host and target may be different & May involve an initial compiler to build a later compiler \\
+Common in embedded development & Common in compiler development \\
+Example: x86 host generating ARM code & Using an existing compiler to build a new self-hosting compiler \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Compiler Correctness}
+\label{sec:comp_compiler_correctness}
+
+A compiler is considered correct when the generated target program preserves the required meaning of the source program.
+
+This is commonly described as \textbf{semantic preservation}.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+int result = 5 + 10;
+\end{lstlisting}
+
+An optimizer may replace the expression with:
+
+\begin{lstlisting}[style=pseudocode]
+int result = 15;
+\end{lstlisting}
+
+This is valid when the transformation preserves the program's observable behavior under the language's rules.
+
+Optimization must not change required behavior, including behavior involving:
+
+\begin{itemize}
+    \item Input and output.
+    \item Exceptions.
+    \item Memory access.
+    \item Function calls with side effects.
+    \item Observable state changes.
+
+\end{itemize}
+\textbf{Important:} A compiler does not merely need to generate code that looks similar to the source. It must preserve the source program's specified semantics.
+
+\section{Important Compiler and Computation Terminology}
+\label{sec:comp_important_compiler_and_computation_termi}
+
+\begin{longtable}{p{5.5cm} p{11.8cm}}
+\toprule
+\textbf{Term} & \textbf{Exam-ready meaning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Term} & \textbf{Exam-ready meaning} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Scanner & Another name for lexical analyzer \\
+Parser & Component responsible for syntax analysis \\
+Token & Category of a lexical unit \\
+Lexeme & Actual character sequence forming a token \\
+AST & Abstract Syntax Tree \\
+IR & Intermediate Representation \\
+TAC & Three-Address Code \\
+DFA & Deterministic Finite Automaton \\
+NFA & Non-deterministic Finite Automaton \\
+PDA & Pushdown Automaton \\
+CFG & Context-Free Grammar \\
+RE & Regular Expression \\
+LBA & Linear Bounded Automaton \\
+TM & Turing Machine \\
+FIRST & Set of possible first terminals in a derivation \\
+FOLLOW & Set of terminals that may appear immediately after a non-terminal \\
+Ambiguous grammar & A grammar allowing more than one parse tree for at least one generated string \\
+Left recursion & A non-terminal derives a string beginning with itself \\
+Left factoring & Extracting common prefixes from alternatives \\
+LL(1) & Left-to-right scan, leftmost derivation, one lookahead \\
+LR(1) & Left-to-right scan, reverse rightmost derivation, one lookahead \\
+Shift-reduce conflict & Parser cannot decide between shifting and reducing \\
+Reduce-reduce conflict & Parser cannot decide which production to reduce \\
+Pumping lemma & Property used to prove non-regularity or non-context-freeness \\
+Decidable language & Membership can be decided by an algorithm that always halts \\
+Recognizable language & A Turing machine accepts its members but may not halt on non-members \\
+Halting Problem & Determining whether an arbitrary program/input pair eventually halts \\
+NP-complete & A problem in NP to which every NP problem can be polynomially reduced \\
+\end{longtable}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 13: Comprehensive Comparative Revision Tables}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+These are especially useful for MCQs, short questions, and written examinations.
+
+\section{Compiler Components --- Complete Comparison}
+\label{sec:comp_compiler_components_complete_comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Component} & \textbf{Input} & \textbf{Output} & \textbf{Primary responsibility} \\
+\midrule
+Lexical analyzer & Character stream & Tokens & Recognize lexical units \\
+Syntax analyzer & Tokens & Parse tree / AST & Check grammatical structure \\
+Semantic analyzer & Syntax structure and symbol information & Annotated syntax/semantic representation & Check meaning-related rules \\
+Intermediate code generator & Semantically checked representation & IR & Generate intermediate instructions \\
+Code optimizer & IR & Optimized IR & Improve efficiency \\
+Code generator & Optimized IR & Target code & Generate machine-specific instructions \\
+Symbol table & Identifier information from multiple phases & Identifier metadata & Maintain scope, type, and storage information \\
+Error handler & Error information from compiler phases & Diagnostics and recovery actions & Report and help recover from errors \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Compiler vs Other Language Processing Tools}
+\label{sec:comp_compiler_vs_other_language_processing_to}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Tool} & \textbf{Function} \\
+\midrule
+Compiler & Translates high-level source code \\
+Interpreter & Executes or evaluates program instructions at runtime \\
+Assembler & Translates assembly into machine/object code \\
+Linker & Combines object files and resolves external symbols \\
+Loader & Loads program into memory for execution \\
+Debugger & Helps inspect and control program execution \\
+Profiler & Measures runtime performance characteristics \\
+Preprocessor & Processes source directives such as macro expansion and conditional compilation \\
+Lex/Flex & Generates a lexical analyzer \\
+Yacc/Bison & Generates a parser \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Automata --- Complete Comparison}
+\label{sec:comp_automata_complete_comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Model} & \textbf{Memory} & \textbf{Recognized language class} \\
+\midrule
+DFA & Finite control states & Regular \\
+NFA & Finite control states & Regular \\
+\(\epsilon\)-NFA & Finite control states with \(\epsilon\)-transitions & Regular \\
+PDA & Stack & Context-free \\
+LBA & Input-bounded tape & Context-sensitive \\
+Turing Machine & Unbounded tape & Recursively enumerable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Parsing --- Complete Comparison}
+\label{sec:comp_parsing_complete_comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Method} & \textbf{Direction} & \textbf{Grammar/Parser family} \\
+\midrule
+Recursive descent & Top-down & Top-down \\
+Predictive parsing & Top-down & LL-family \\
+LL(1) & Top-down & Leftmost derivation with one lookahead \\
+Shift-reduce & Bottom-up & Bottom-up \\
+SLR(1) & Bottom-up & LR-family \\
+CLR(1) & Bottom-up & Canonical LR \\
+LALR(1) & Bottom-up & Look-Ahead LR \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Common Grammar Transformations}
+\label{sec:comp_common_grammar_transformations}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X X}
+\toprule
+\textbf{Problem} & \textbf{Transformation or technique} & \textbf{Example} \\
+\midrule
+Immediate left recursion & Introduce a new non-terminal & \(A\rightarrow Aa\mid b\) \\
+Indirect left recursion & Substitution followed by direct left-recursion elimination & \(A\rightarrow Ba,\ B\rightarrow Ab\) \\
+Common prefixes & Left factoring & \(A\rightarrow ab\mid ac\) \\
+Operator precedence ambiguity & Separate expression, term, and factor levels & \(E\rightarrow E+T\) \\
+Dangling else ambiguity & Matched/unmatched grammar or nearest unmatched \texttt{if} rule & Nested \texttt{if-else} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 14: Final Exam-Ready Revision Sheet}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Important Formulas and Relationships}
+\label{sec:comp_important_formulas_and_relationships}
+
+\begin{longtable}{p{5.5cm} p{11.8cm}}
+\toprule
+\textbf{Concept} & \textbf{Formula / Relationship} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Concept} & \textbf{Formula / Relationship} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Empty string length & \(|\epsilon|=0\) \\
+Kleene star & \(L^*=\{\epsilon\}\cup L^+\) \\
+Positive closure & \(L^+=LL^*\) \\
+Maximum possible DFA states from an NFA with \(n\) states & \(2^n\) \\
+DFA/NFA equivalence & Both recognize regular languages \\
+Regular language inclusion & \(REG\subset CFL\) \\
+Chomsky hierarchy & \(REG\subset CFL\subset CSL\subset RE\) \\
+Regular-language pumping decomposition & \(w=xyz\) \\
+Context-free pumping decomposition & \(w=uvxyz\) \\
+LL(1) & Left-to-right, leftmost derivation, one lookahead \\
+LR(1) & Left-to-right, reverse rightmost derivation, one lookahead \\
+Three-address code & Usually no more than three addresses per instruction \\
+SSA & Each variable version is assigned exactly once \\
+NP relationship & \(P\subseteq NP\) \\
+NP vs NP-complete & NP-complete = NP membership + NP-hardness \\
+Decidable language & Always halts with an accept/reject answer \\
+Recognizable language & Accepts members; may not halt on non-members \\
+\end{longtable}
+
+\section{Frequently Asked Direct Questions and Answers}
+\label{sec:comp_frequently_asked_direct_questions_and_an}
+
+\begin{longtable}{p{5.5cm} p{11.8cm}}
+\toprule
+\textbf{Question} & \textbf{Answer} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Question} & \textbf{Answer} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Which phase converts characters into tokens? & Lexical analysis \\
+Which phase checks grammatical structure? & Syntax analysis \\
+Which phase checks type compatibility? & Semantic analysis \\
+What is the output of lexical analysis? & Tokens \\
+What is the output of syntax analysis? & Parse tree or AST \\
+Which phase produces intermediate code? & Intermediate code generation \\
+Which phase removes redundant computations? & Code optimization \\
+What is a compiler's symbol table? & A data structure holding identifier information \\
+What does TAC stand for? & Three-Address Code \\
+Which tool generates lexical analyzers? & Lex/Flex \\
+Which tool generates parsers? & Yacc/Bison \\
+What is the most powerful grammar type in Chomsky's hierarchy? & Type 0 \\
+Which machine recognizes regular languages? & DFA or NFA \\
+Which machine recognizes context-free languages? & PDA \\
+Which machine recognizes context-sensitive languages? & LBA \\
+Which machine recognizes recursively enumerable languages? & Turing Machine \\
+Can a DFA use \(\epsilon\)-transitions? & No \\
+Can an NFA use \(\epsilon\)-transitions? & Yes, in an \(\epsilon\)-NFA \\
+Are DFA and NFA equally powerful? & Yes \\
+What is the maximum number of DFA states from an NFA with \(n\) states? & \(2^n\) \\
+What is an ambiguous grammar? & A grammar with at least one string having multiple parse trees \\
+What is left recursion? & A non-terminal deriving a string beginning with itself \\
+Why eliminate left recursion in basic predictive parsing? & To prevent infinite recursion \\
+What is left factoring used for? & Removing common prefixes \\
+What is FIRST? & Possible first terminals of a derivation \\
+What is FOLLOW? & Terminals that can appear immediately after a non-terminal \\
+Can \(\epsilon\) appear in FOLLOW? & No \\
+What does \texttt{\$} represent in parsing? & End-of-input marker \\
+What is a shift-reduce conflict? & Inability to choose between shifting and reducing \\
+Which is generally more powerful, LL(1) or LR(1)? & LR(1) \\
+What does a PDA use as additional memory? & Stack \\
+Can a finite automaton recognize arbitrary balanced parentheses? & No \\
+Which lemma is commonly used to prove a language is not regular? & Pumping lemma for regular languages \\
+Is every context-free language regular? & No \\
+Is every regular language context-free? & Yes \\
+What is the Halting Problem? & Determining whether an arbitrary program/input pair halts \\
+Is the Halting Problem decidable? & No \\
+Is every decidable language recognizable? & Yes \\
+Is every recognizable language decidable? & No \\
+What is a self-hosting compiler? & A compiler written in the language it compiles \\
+What is cross compilation? & Compiling on one platform for another target platform \\
+What is JIT compilation? & Compilation during runtime \\
+What is AOT compilation? & Compilation before runtime \\
+\end{longtable}
+
+\section{Common Examination Traps}
+\label{sec:comp_common_examination_traps}
+
+These distinctions deserve particular attention because they are easy to confuse.
+
+\textbf{1. Empty string vs empty language}
+
+\[
+\epsilon\ne\varnothing
+\]
+
+The empty string has length zero. The empty language contains no strings.
+
+\textbf{2. Kleene star vs positive closure}
+
+\[
+L^*
+\]
+
+means zero or more repetitions, whereas:
+
+\[
+L^+
+\]
+
+means one or more repetitions. The empty string is always in \(L^*\), but not necessarily in \(L^+\).
+
+\textbf{3. Regular expression vs regular grammar}
+
+Both describe regular languages, but they are different representations. A regular grammar is constrained to be left-linear or right-linear.
+
+\textbf{4. DFA vs NFA}
+
+An NFA may have multiple possible transitions for the same state and symbol. A DFA has exactly one. They nevertheless recognize the same class of languages.
+
+\textbf{5. Regular vs context-free}
+
+A finite automaton cannot recognize arbitrary equal-count dependencies such as:
+
+\[
+\{a^nb^n\mid n\geq0\}
+\]
+
+A PDA can recognize this language.
+
+\textbf{6. Ambiguous grammar vs inherently ambiguous language}
+
+An ambiguous grammar may have an equivalent unambiguous grammar. An inherently ambiguous language does not.
+
+\textbf{7. Left recursion vs left factoring}
+
+Left recursion concerns a non-terminal deriving itself at the beginning of a derivation. Left factoring concerns alternatives with common prefixes.
+
+\textbf{8. FIRST vs FOLLOW}
+
+FIRST describes how a derivation can begin. FOLLOW describes what can appear immediately after a non-terminal.
+
+\textbf{9. LL vs LR}
+
+LL parsing is top-down. LR parsing is bottom-up.
+
+\textbf{10. SLR vs CLR vs LALR}
+
+For the usual LR grammar classes:
+
+\[
+SLR(1)\subseteq LALR(1)\subseteq LR(1)
+\]
+
+Canonical LR(1) generally has stronger recognition power and larger parsing tables than SLR(1).
+
+\textbf{11. Pumping lemma}
+
+The regular-language pumping lemma uses three pieces:
+
+\[
+xyz
+\]
+
+The context-free pumping lemma uses five:
+
+\[
+uvxyz
+\]
+
+\textbf{12. Decidable vs recognizable}
+
+A decider always halts. A recognizer may run forever on an input that does not belong to the language.
+
+\textbf{13. NP vs NP-hard}
+
+An NP-hard problem does not necessarily belong to NP. An NP-complete problem must belong to NP.
+
+\textbf{14. Compiler vs linker}
+
+The compiler translates source code. The linker combines object files and resolves external references.
+
+\textbf{15. Interpreter vs JIT compiler}
+
+An interpreter executes or evaluates instructions at runtime. A JIT compiler generates machine code during runtime. A language runtime may use both techniques."
+</USER\_REQUEST>
+<ADDITIONAL\_METADATA>
+The current local time is: 2026-12-01T00:13:41+06:00.
+</ADDITIONAL\_METADATA>

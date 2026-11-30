@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.1) (preloaded format=pdflatex 2026.2.16)  22 NOV 2026 02:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.1) (preloaded format=pdflatex 2026.2.16)  1 DEC 2026 01:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -900,7 +900,41 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 LaTeX Warning: Label `tab:hypervisor_comparison' multiply defined.
 
 ) (ch09_computer_architecture.aux) (ch10_electronics_hardware.aux)
-(ch11_programming.aux) (chapter1_location.aux) (chapter2_technical.aux)
+(ch11_compiler_design.aux
+
+LaTeX Warning: Label `subsec:comp_example' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_example' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_comparative_table' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_formal_definition' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_example' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_comparative_table' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_comparison' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_concatenation' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_kleene_star' multiply defined.
+
+
+LaTeX Warning: Label `subsec:comp_comparison' multiply defined.
+
+
+LaTeX Warning: Label `sec:comp_left_factoring' multiply defined.
+
+) (ch12_programming.aux) (chapter1_location.aux) (chapter2_technical.aux)
 (chapter3_banking.aux))
 \openout1 = `main.aux'.
 
@@ -1072,303 +1106,319 @@ enc}] [4] [5]
 Underfull \vbox (badness 3118) has occurred while \output is active []
 
  [6]
-[7] [8] [9]
-Underfull \vbox (badness 3849) has occurred while \output is active []
+[7] [8] [9] [10] [11]
+Overfull \hbox (5.28767pt too wide) detected at line 2229
+ []\T1/lmr/m/n/12 1001
+ []
 
- [10]
-[11] [12]
-Overfull \hbox (5.28767pt too wide) detected at line 2233
- []\T1/lmr/m/n/12 1000
+[12]
+Overfull \hbox (5.28767pt too wide) detected at line 2232
+ []\T1/lmr/m/n/12 1001
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2234
- []\T1/lmr/m/n/12 1000
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2239
- []\T1/lmr/m/n/12 1003
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2243
+Overfull \hbox (5.28767pt too wide) detected at line 2237
  []\T1/lmr/m/n/12 1004
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2246
- []\T1/lmr/m/n/12 1005
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2250
+Overfull \hbox (5.28767pt too wide) detected at line 2242
  []\T1/lmr/m/n/12 1006
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2255
+Overfull \hbox (5.28767pt too wide) detected at line 2246
  []\T1/lmr/m/n/12 1007
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2259
+Overfull \hbox (5.28767pt too wide) detected at line 2249
  []\T1/lmr/m/n/12 1008
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2260
+Overfull \hbox (5.28767pt too wide) detected at line 2250
  []\T1/lmr/m/n/12 1009
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2261
+Overfull \hbox (5.28767pt too wide) detected at line 2251
  []\T1/lmr/m/n/12 1009
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2264
+Overfull \hbox (5.28767pt too wide) detected at line 2254
  []\T1/lmr/m/n/12 1010
  []
 
 
+Overfull \hbox (5.28767pt too wide) detected at line 2255
+ []\T1/lmr/m/n/12 1010
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2260
+ []\T1/lmr/m/n/12 1013
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2264
+ []\T1/lmr/m/n/12 1014
+ []
+
+
 Overfull \hbox (5.28767pt too wide) detected at line 2267
- []\T1/lmr/m/n/12 1011
+ []\T1/lmr/m/n/12 1015
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2278
- []\T1/lmr/m/n/12 1018
+Overfull \hbox (5.28767pt too wide) detected at line 2271
+ []\T1/lmr/m/n/12 1016
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2279
- []\T1/lmr/m/n/12 1020
+Overfull \hbox (5.28767pt too wide) detected at line 2276
+ []\T1/lmr/m/n/12 1017
  []
 
 
 Overfull \hbox (5.28767pt too wide) detected at line 2280
+ []\T1/lmr/m/n/12 1018
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2281
+ []\T1/lmr/m/n/12 1019
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2282
+ []\T1/lmr/m/n/12 1019
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2285
  []\T1/lmr/m/n/12 1020
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2284
- []\T1/lmr/m/n/12 1026
+Overfull \hbox (5.28767pt too wide) detected at line 2288
+ []\T1/lmr/m/n/12 1021
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2287
- []\T1/lmr/m/n/12 1026
+Overfull \hbox (5.28767pt too wide) detected at line 2299
+ []\T1/lmr/m/n/12 1028
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2296
+Overfull \hbox (5.28767pt too wide) detected at line 2300
  []\T1/lmr/m/n/12 1030
  []
 
 
 Overfull \hbox (5.28767pt too wide) detected at line 2301
- []\T1/lmr/m/n/12 1032
+ []\T1/lmr/m/n/12 1030
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2304
- []\T1/lmr/m/n/12 1033
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2307
- []\T1/lmr/m/n/12 1034
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2310
- []\T1/lmr/m/n/12 1035
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2312
+Overfull \hbox (5.28767pt too wide) detected at line 2305
  []\T1/lmr/m/n/12 1036
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2316
- []\T1/lmr/m/n/12 1037
+Overfull \hbox (5.28767pt too wide) detected at line 2308
+ []\T1/lmr/m/n/12 1036
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2320
- []\T1/lmr/m/n/12 1038
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2321
- []\T1/lmr/m/n/12 1038
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2326
+Overfull \hbox (5.28767pt too wide) detected at line 2317
  []\T1/lmr/m/n/12 1040
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2329
- []\T1/lmr/m/n/12 1041
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2332
+Overfull \hbox (5.28767pt too wide) detected at line 2322
  []\T1/lmr/m/n/12 1042
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2336
+Overfull \hbox (5.28767pt too wide) detected at line 2325
  []\T1/lmr/m/n/12 1043
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2337
+Overfull \hbox (5.28767pt too wide) detected at line 2328
  []\T1/lmr/m/n/12 1044
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2340
- []\T1/lmr/m/n/12 1044
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2345
+Overfull \hbox (5.28767pt too wide) detected at line 2331
  []\T1/lmr/m/n/12 1045
  []
 
-[13]
-Overfull \hbox (5.28767pt too wide) detected at line 2347
+
+Overfull \hbox (5.28767pt too wide) detected at line 2333
  []\T1/lmr/m/n/12 1046
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2348
- []\T1/lmr/m/n/12 1046
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2353
+Overfull \hbox (5.28767pt too wide) detected at line 2337
  []\T1/lmr/m/n/12 1047
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2354
+Overfull \hbox (5.28767pt too wide) detected at line 2341
  []\T1/lmr/m/n/12 1048
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2357
- []\T1/lmr/m/n/12 1049
+Overfull \hbox (5.28767pt too wide) detected at line 2342
+ []\T1/lmr/m/n/12 1048
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2361
+Overfull \hbox (5.28767pt too wide) detected at line 2347
  []\T1/lmr/m/n/12 1050
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2363
- []\T1/lmr/m/n/12 1050
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2364
+Overfull \hbox (5.28767pt too wide) detected at line 2350
  []\T1/lmr/m/n/12 1051
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2367
+Overfull \hbox (5.28767pt too wide) detected at line 2353
  []\T1/lmr/m/n/12 1052
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2371
- []\T1/lmr/m/n/12 1052
+Overfull \hbox (5.28767pt too wide) detected at line 2357
+ []\T1/lmr/m/n/12 1053
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2375
+Overfull \hbox (5.28767pt too wide) detected at line 2358
  []\T1/lmr/m/n/12 1054
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2378
+Overfull \hbox (5.28767pt too wide) detected at line 2361
  []\T1/lmr/m/n/12 1054
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2382
+Overfull \hbox (5.28767pt too wide) detected at line 2366
  []\T1/lmr/m/n/12 1055
  []
 
+[13]
+Overfull \hbox (5.28767pt too wide) detected at line 2368
+ []\T1/lmr/m/n/12 1056
+ []
 
-Overfull \hbox (5.28767pt too wide) detected at line 2387
+
+Overfull \hbox (5.28767pt too wide) detected at line 2369
+ []\T1/lmr/m/n/12 1056
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2374
  []\T1/lmr/m/n/12 1057
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2391
+Overfull \hbox (5.28767pt too wide) detected at line 2375
  []\T1/lmr/m/n/12 1058
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2394
- []\T1/lmr/m/n/12 1058
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2398
+Overfull \hbox (5.28767pt too wide) detected at line 2378
  []\T1/lmr/m/n/12 1059
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2400
+Overfull \hbox (5.28767pt too wide) detected at line 2382
  []\T1/lmr/m/n/12 1060
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2404
+Overfull \hbox (5.28767pt too wide) detected at line 2384
  []\T1/lmr/m/n/12 1060
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2408
+Overfull \hbox (5.28767pt too wide) detected at line 2385
  []\T1/lmr/m/n/12 1061
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2413
+Overfull \hbox (5.28767pt too wide) detected at line 2388
  []\T1/lmr/m/n/12 1062
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2416
- []\T1/lmr/m/n/12 1063
+Overfull \hbox (5.28767pt too wide) detected at line 2392
+ []\T1/lmr/m/n/12 1062
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2418
+Overfull \hbox (5.28767pt too wide) detected at line 2396
  []\T1/lmr/m/n/12 1064
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2420
+Overfull \hbox (5.28767pt too wide) detected at line 2399
+ []\T1/lmr/m/n/12 1064
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2403
  []\T1/lmr/m/n/12 1065
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2431
+Overfull \hbox (5.28767pt too wide) detected at line 2408
+ []\T1/lmr/m/n/12 1067
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2412
+ []\T1/lmr/m/n/12 1068
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2415
+ []\T1/lmr/m/n/12 1068
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2419
+ []\T1/lmr/m/n/12 1069
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2421
  []\T1/lmr/m/n/12 1070
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2435
+Overfull \hbox (5.28767pt too wide) detected at line 2425
+ []\T1/lmr/m/n/12 1070
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2429
+ []\T1/lmr/m/n/12 1071
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2434
  []\T1/lmr/m/n/12 1072
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2437
+ []\T1/lmr/m/n/12 1073
  []
 
 
@@ -1377,884 +1427,1258 @@ Overfull \hbox (5.28767pt too wide) detected at line 2439
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2442
+Overfull \hbox (5.28767pt too wide) detected at line 2441
  []\T1/lmr/m/n/12 1075
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2445
- []\T1/lmr/m/n/12 1075
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2448
- []\T1/lmr/m/n/12 1076
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2449
- []\T1/lmr/m/n/12 1077
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2457
+Overfull \hbox (5.28767pt too wide) detected at line 2452
  []\T1/lmr/m/n/12 1080
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2462
+Overfull \hbox (5.28767pt too wide) detected at line 2456
  []\T1/lmr/m/n/12 1082
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2465
- []\T1/lmr/m/n/12 1083
+Overfull \hbox (5.28767pt too wide) detected at line 2460
+ []\T1/lmr/m/n/12 1084
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2469
+Overfull \hbox (5.28767pt too wide) detected at line 2463
  []\T1/lmr/m/n/12 1085
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2471
+Overfull \hbox (5.28767pt too wide) detected at line 2466
+ []\T1/lmr/m/n/12 1085
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2469
  []\T1/lmr/m/n/12 1086
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2474
+Overfull \hbox (5.28767pt too wide) detected at line 2470
  []\T1/lmr/m/n/12 1087
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2476
- []\T1/lmr/m/n/12 1088
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2480
- []\T1/lmr/m/n/12 1089
+Overfull \hbox (5.28767pt too wide) detected at line 2478
+ []\T1/lmr/m/n/12 1090
  []
 
 
 Overfull \hbox (5.28767pt too wide) detected at line 2483
- []\T1/lmr/m/n/12 1091
+ []\T1/lmr/m/n/12 1092
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2484
- []\T1/lmr/m/n/12 1102
+Overfull \hbox (5.28767pt too wide) detected at line 2486
+ []\T1/lmr/m/n/12 1093
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2485
- []\T1/lmr/m/n/12 1111
- []
-
-[14]
-Overfull \hbox (5.28767pt too wide) detected at line 2488
- []\T1/lmr/m/n/12 1113
+Overfull \hbox (5.28767pt too wide) detected at line 2490
+ []\T1/lmr/m/n/12 1095
  []
 
 
 Overfull \hbox (5.28767pt too wide) detected at line 2492
- []\T1/lmr/m/n/12 1119
+ []\T1/lmr/m/n/12 1096
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2495
+ []\T1/lmr/m/n/12 1097
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2497
+ []\T1/lmr/m/n/12 1098
  []
 
 
 Overfull \hbox (5.28767pt too wide) detected at line 2501
- []\T1/lmr/m/n/12 1123
+ []\T1/lmr/m/n/12 1099
  []
 
 
 Overfull \hbox (5.28767pt too wide) detected at line 2504
- []\T1/lmr/m/n/12 1124
+ []\T1/lmr/m/n/12 1101
  []
 
 
+Overfull \hbox (5.28767pt too wide) detected at line 2505
+ []\T1/lmr/m/n/12 1112
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2506
+ []\T1/lmr/m/n/12 1121
+ []
+
+[14]
 Overfull \hbox (5.28767pt too wide) detected at line 2509
- []\T1/lmr/m/n/12 1126
+ []\T1/lmr/m/n/12 1123
  []
 
 
 Overfull \hbox (5.28767pt too wide) detected at line 2513
- []\T1/lmr/m/n/12 1128
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2519
  []\T1/lmr/m/n/12 1129
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2522
+Overfull \hbox (5.28767pt too wide) detected at line 2516
+ []\T1/lmr/m/n/12 1130
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2521
  []\T1/lmr/m/n/12 1131
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2527
- []\T1/lmr/m/n/12 1133
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2530
- []\T1/lmr/m/n/12 1133
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2533
- []\T1/lmr/m/n/12 1135
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2536
- []\T1/lmr/m/n/12 1136
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2539
- []\T1/lmr/m/n/12 1138
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2543
+Overfull \hbox (5.28767pt too wide) detected at line 2534
  []\T1/lmr/m/n/12 1139
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2547
- []\T1/lmr/m/n/12 1140
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2552
+Overfull \hbox (5.28767pt too wide) detected at line 2536
  []\T1/lmr/m/n/12 1142
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2557
- []\T1/lmr/m/n/12 1143
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2563
- []\T1/lmr/m/n/12 1145
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2569
+Overfull \hbox (5.28767pt too wide) detected at line 2546
  []\T1/lmr/m/n/12 1147
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2574
- []\T1/lmr/m/n/12 1148
+Overfull \hbox (5.28767pt too wide) detected at line 2552
+ []\T1/lmr/m/n/12 1150
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2578
- []\T1/lmr/m/n/12 1153
+Overfull \hbox (5.28767pt too wide) detected at line 2558
+ []\T1/lmr/m/n/12 1155
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2579
- []\T1/lmr/m/n/12 1156
+Overfull \hbox (5.28767pt too wide) detected at line 2565
+ []\T1/lmr/m/n/12 1160
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2580
- []\T1/lmr/m/n/12 1157
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2581
- []\T1/lmr/m/n/12 1157
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2584
- []\T1/lmr/m/n/12 1158
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2588
+Overfull \hbox (5.28767pt too wide) detected at line 2571
  []\T1/lmr/m/n/12 1163
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2590
- []\T1/lmr/m/n/12 1164
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2591
- []\T1/lmr/m/n/12 1165
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2592
+Overfull \hbox (5.28767pt too wide) detected at line 2575
  []\T1/lmr/m/n/12 1166
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2594
- []\T1/lmr/m/n/12 1166
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2595
- []\T1/lmr/m/n/12 1167
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2597
- []\T1/lmr/m/n/12 1167
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2599
- []\T1/lmr/m/n/12 1168
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2600
- []\T1/lmr/m/n/12 1168
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2601
+Overfull \hbox (5.28767pt too wide) detected at line 2581
  []\T1/lmr/m/n/12 1169
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2602
- []\T1/lmr/m/n/12 1170
- []
-
-[15]
-Overfull \hbox (5.28767pt too wide) detected at line 2604
- []\T1/lmr/m/n/12 1170
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2606
- []\T1/lmr/m/n/12 1171
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2607
- []\T1/lmr/m/n/12 1171
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2609
+Overfull \hbox (5.28767pt too wide) detected at line 2585
  []\T1/lmr/m/n/12 1172
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2611
- []\T1/lmr/m/n/12 1172
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2612
- []\T1/lmr/m/n/12 1172
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2613
+Overfull \hbox (5.28767pt too wide) detected at line 2587
  []\T1/lmr/m/n/12 1173
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2614
- []\T1/lmr/m/n/12 1173
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2615
- []\T1/lmr/m/n/12 1173
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2617
- []\T1/lmr/m/n/12 1174
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2618
- []\T1/lmr/m/n/12 1174
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2619
- []\T1/lmr/m/n/12 1175
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2620
- []\T1/lmr/m/n/12 1175
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2622
- []\T1/lmr/m/n/12 1175
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2623
- []\T1/lmr/m/n/12 1176
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2624
- []\T1/lmr/m/n/12 1176
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2627
- []\T1/lmr/m/n/12 1177
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2628
+Overfull \hbox (5.28767pt too wide) detected at line 2592
  []\T1/lmr/m/n/12 1178
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2629
- []\T1/lmr/m/n/12 1178
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2630
+Overfull \hbox (5.28767pt too wide) detected at line 2594
  []\T1/lmr/m/n/12 1179
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2631
- []\T1/lmr/m/n/12 1179
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2632
- []\T1/lmr/m/n/12 1179
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2633
+Overfull \hbox (5.28767pt too wide) detected at line 2598
  []\T1/lmr/m/n/12 1180
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2636
- []\T1/lmr/m/n/12 1180
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2637
+Overfull \hbox (5.28767pt too wide) detected at line 2599
  []\T1/lmr/m/n/12 1181
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2638
- []\T1/lmr/m/n/12 1182
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2639
+Overfull \hbox (5.28767pt too wide) detected at line 2604
  []\T1/lmr/m/n/12 1183
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2640
- []\T1/lmr/m/n/12 1183
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2641
- []\T1/lmr/m/n/12 1183
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2644
+Overfull \hbox (5.28767pt too wide) detected at line 2607
  []\T1/lmr/m/n/12 1184
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2646
- []\T1/lmr/m/n/12 1184
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2647
- []\T1/lmr/m/n/12 1185
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2648
- []\T1/lmr/m/n/12 1185
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2649
+Overfull \hbox (5.28767pt too wide) detected at line 2613
  []\T1/lmr/m/n/12 1186
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2650
- []\T1/lmr/m/n/12 1186
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2651
- []\T1/lmr/m/n/12 1186
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2652
+Overfull \hbox (5.28767pt too wide) detected at line 2615
  []\T1/lmr/m/n/12 1187
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2653
- []\T1/lmr/m/n/12 1187
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2659
+Overfull \hbox (5.28767pt too wide) detected at line 2619
  []\T1/lmr/m/n/12 1188
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2661
- []\T1/lmr/m/n/12 1189
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2662
- []\T1/lmr/m/n/12 1189
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2663
- []\T1/lmr/m/n/12 1190
- []
-
-[16]
-Overfull \hbox (5.28767pt too wide) detected at line 2664
+Overfull \hbox (5.28767pt too wide) detected at line 2625
  []\T1/lmr/m/n/12 1190
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2665
- []\T1/lmr/m/n/12 1190
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2666
- []\T1/lmr/m/n/12 1191
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2667
+Overfull \hbox (5.28767pt too wide) detected at line 2627
  []\T1/lmr/m/n/12 1192
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2668
- []\T1/lmr/m/n/12 1192
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2669
- []\T1/lmr/m/n/12 1193
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2670
- []\T1/lmr/m/n/12 1193
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2671
+Overfull \hbox (5.28767pt too wide) detected at line 2630
  []\T1/lmr/m/n/12 1194
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2677
- []\T1/lmr/m/n/12 1194
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2678
+Overfull \hbox (5.28767pt too wide) detected at line 2632
  []\T1/lmr/m/n/12 1195
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2679
- []\T1/lmr/m/n/12 1195
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2680
- []\T1/lmr/m/n/12 1195
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2681
- []\T1/lmr/m/n/12 1196
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2682
- []\T1/lmr/m/n/12 1196
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2683
+Overfull \hbox (5.28767pt too wide) detected at line 2636
  []\T1/lmr/m/n/12 1197
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2684
- []\T1/lmr/m/n/12 1198
+Overfull \hbox (5.28767pt too wide) detected at line 2641
+ []\T1/lmr/m/n/12 1199
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2687
+Overfull \hbox (5.28767pt too wide) detected at line 2642
+ []\T1/lmr/m/n/12 1199
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2648
  []\T1/lmr/m/n/12 1201
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2689
- []\T1/lmr/m/n/12 1201
+Overfull \hbox (5.28767pt too wide) detected at line 2656
+ []\T1/lmr/m/n/12 1204
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2722
- []\T1/lmr/m/n/12 1208
+Overfull \hbox (5.28767pt too wide) detected at line 2657
+ []\T1/lmr/m/n/12 1204
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2732
+Overfull \hbox (5.28767pt too wide) detected at line 2659
+ []\T1/lmr/m/n/12 1205
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2665
+ []\T1/lmr/m/n/12 1207
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2671
+ []\T1/lmr/m/n/12 1209
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2674
  []\T1/lmr/m/n/12 1210
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2737
- []\T1/lmr/m/n/12 1210
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2743
- []\T1/lmr/m/n/12 1211
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2749
+Overfull \hbox (5.28767pt too wide) detected at line 2682
  []\T1/lmr/m/n/12 1212
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2753
+Overfull \hbox (5.28767pt too wide) detected at line 2684
  []\T1/lmr/m/n/12 1213
  []
 
-
-Overfull \hbox (5.28767pt too wide) detected at line 2758
- []\T1/lmr/m/n/12 1214
+[15]
+Overfull \hbox (5.28767pt too wide) detected at line 2690
+ []\T1/lmr/m/n/12 1215
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2764
- []\T1/lmr/m/n/12 1214
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2775
- []\T1/lmr/m/n/12 1216
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2779
+Overfull \hbox (5.28767pt too wide) detected at line 2691
  []\T1/lmr/m/n/12 1217
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2789
- []\T1/lmr/m/n/12 1219
+Overfull \hbox (5.28767pt too wide) detected at line 2697
+ []\T1/lmr/m/n/12 1218
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2793
- []\T1/lmr/m/n/12 1219
+Overfull \hbox (5.28767pt too wide) detected at line 2700
+ []\T1/lmr/m/n/12 1220
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2816
+Overfull \hbox (5.28767pt too wide) detected at line 2704
+ []\T1/lmr/m/n/12 1221
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2709
  []\T1/lmr/m/n/12 1223
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2843
+Overfull \hbox (5.28767pt too wide) detected at line 2710
+ []\T1/lmr/m/n/12 1223
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2711
+ []\T1/lmr/m/n/12 1224
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2712
+ []\T1/lmr/m/n/12 1225
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2713
+ []\T1/lmr/m/n/12 1226
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2714
  []\T1/lmr/m/n/12 1227
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2857
+Overfull \hbox (5.28767pt too wide) detected at line 2715
+ []\T1/lmr/m/n/12 1228
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2716
+ []\T1/lmr/m/n/12 1228
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2717
  []\T1/lmr/m/n/12 1229
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2868
+Overfull \hbox (5.28767pt too wide) detected at line 2718
+ []\T1/lmr/m/n/12 1229
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2719
+ []\T1/lmr/m/n/12 1230
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2720
  []\T1/lmr/m/n/12 1231
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2873
+Overfull \hbox (5.28767pt too wide) detected at line 2721
  []\T1/lmr/m/n/12 1232
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2879
+Overfull \hbox (5.28767pt too wide) detected at line 2722
  []\T1/lmr/m/n/12 1232
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2885
- []\T1/lmr/m/n/12 1233
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2893
+Overfull \hbox (5.28767pt too wide) detected at line 2723
  []\T1/lmr/m/n/12 1234
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2900
+Overfull \hbox (5.28767pt too wide) detected at line 2728
  []\T1/lmr/m/n/12 1235
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2906
+Overfull \hbox (5.28767pt too wide) detected at line 2729
  []\T1/lmr/m/n/12 1236
  []
 
-[17]
-Overfull \hbox (5.28767pt too wide) detected at line 2914
+
+Overfull \hbox (5.28767pt too wide) detected at line 2733
  []\T1/lmr/m/n/12 1237
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2939
+Overfull \hbox (5.28767pt too wide) detected at line 2734
+ []\T1/lmr/m/n/12 1237
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2735
+ []\T1/lmr/m/n/12 1239
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2736
+ []\T1/lmr/m/n/12 1239
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2737
  []\T1/lmr/m/n/12 1240
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2949
+Overfull \hbox (5.28767pt too wide) detected at line 2738
+ []\T1/lmr/m/n/12 1240
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2739
+ []\T1/lmr/m/n/12 1240
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2740
  []\T1/lmr/m/n/12 1241
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2954
+Overfull \hbox (5.28767pt too wide) detected at line 2741
  []\T1/lmr/m/n/12 1241
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2962
+Overfull \hbox (5.28767pt too wide) detected at line 2742
  []\T1/lmr/m/n/12 1243
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2967
- []\T1/lmr/m/n/12 1244
+Overfull \hbox (5.28767pt too wide) detected at line 2744
+ []\T1/lmr/m/n/12 1249
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2974
- []\T1/lmr/m/n/12 1245
+Overfull \hbox (5.28767pt too wide) detected at line 2753
+ []\T1/lmr/m/n/12 1253
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 2979
- []\T1/lmr/m/n/12 1246
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2984
- []\T1/lmr/m/n/12 1247
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2988
- []\T1/lmr/m/n/12 1247
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 2995
- []\T1/lmr/m/n/12 1248
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 3009
- []\T1/lmr/m/n/12 1251
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 3018
- []\T1/lmr/m/n/12 1252
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 3027
+Overfull \hbox (5.28767pt too wide) detected at line 2756
  []\T1/lmr/m/n/12 1254
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3033
- []\T1/lmr/m/n/12 1255
+Overfull \hbox (5.28767pt too wide) detected at line 2761
+ []\T1/lmr/m/n/12 1256
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3051
+Overfull \hbox (5.28767pt too wide) detected at line 2765
  []\T1/lmr/m/n/12 1258
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3060
+Overfull \hbox (5.28767pt too wide) detected at line 2771
  []\T1/lmr/m/n/12 1259
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3069
+Overfull \hbox (5.28767pt too wide) detected at line 2774
  []\T1/lmr/m/n/12 1261
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3097
+Overfull \hbox (5.28767pt too wide) detected at line 2779
+ []\T1/lmr/m/n/12 1263
+ []
+
+[16]
+Overfull \hbox (5.28767pt too wide) detected at line 2782
+ []\T1/lmr/m/n/12 1263
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2785
  []\T1/lmr/m/n/12 1265
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3107
- []\T1/lmr/m/n/12 1267
+Overfull \hbox (5.28767pt too wide) detected at line 2788
+ []\T1/lmr/m/n/12 1266
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3116
- []\T1/lmr/m/n/12 1267
+Overfull \hbox (5.28767pt too wide) detected at line 2791
+ []\T1/lmr/m/n/12 1268
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3125
+Overfull \hbox (5.28767pt too wide) detected at line 2795
  []\T1/lmr/m/n/12 1269
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3146
+Overfull \hbox (5.28767pt too wide) detected at line 2799
+ []\T1/lmr/m/n/12 1270
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2804
  []\T1/lmr/m/n/12 1272
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3158
+Overfull \hbox (5.28767pt too wide) detected at line 2809
+ []\T1/lmr/m/n/12 1273
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2815
  []\T1/lmr/m/n/12 1275
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3166
- []\T1/lmr/m/n/12 1276
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 3176
+Overfull \hbox (5.28767pt too wide) detected at line 2821
  []\T1/lmr/m/n/12 1277
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3187
- []\T1/lmr/m/n/12 1280
+Overfull \hbox (5.28767pt too wide) detected at line 2826
+ []\T1/lmr/m/n/12 1278
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3238
- []\T1/lmr/m/n/12 1284
+Overfull \hbox (5.28767pt too wide) detected at line 2830
+ []\T1/lmr/m/n/12 1283
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3239
- []\T1/lmr/m/n/12 1285
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 3241
+Overfull \hbox (5.28767pt too wide) detected at line 2831
  []\T1/lmr/m/n/12 1286
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3242
+Overfull \hbox (5.28767pt too wide) detected at line 2832
  []\T1/lmr/m/n/12 1287
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3243
+Overfull \hbox (5.28767pt too wide) detected at line 2833
  []\T1/lmr/m/n/12 1287
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3244
+Overfull \hbox (5.28767pt too wide) detected at line 2836
  []\T1/lmr/m/n/12 1288
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3245
- []\T1/lmr/m/n/12 1288
+Overfull \hbox (5.28767pt too wide) detected at line 2840
+ []\T1/lmr/m/n/12 1293
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3246
- []\T1/lmr/m/n/12 1289
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 3248
- []\T1/lmr/m/n/12 1291
- []
-
-
-Overfull \hbox (5.28767pt too wide) detected at line 3254
+Overfull \hbox (5.28767pt too wide) detected at line 2842
  []\T1/lmr/m/n/12 1294
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3258
+Overfull \hbox (5.28767pt too wide) detected at line 2843
+ []\T1/lmr/m/n/12 1295
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2844
  []\T1/lmr/m/n/12 1296
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3266
+Overfull \hbox (5.28767pt too wide) detected at line 2846
+ []\T1/lmr/m/n/12 1296
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2847
+ []\T1/lmr/m/n/12 1297
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2849
+ []\T1/lmr/m/n/12 1297
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2851
+ []\T1/lmr/m/n/12 1298
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2852
+ []\T1/lmr/m/n/12 1298
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2853
+ []\T1/lmr/m/n/12 1299
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2854
  []\T1/lmr/m/n/12 1300
  []
 
 
-Overfull \hbox (5.28767pt too wide) detected at line 3271
+Overfull \hbox (5.28767pt too wide) detected at line 2856
+ []\T1/lmr/m/n/12 1300
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2858
+ []\T1/lmr/m/n/12 1301
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2859
+ []\T1/lmr/m/n/12 1301
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2861
  []\T1/lmr/m/n/12 1302
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2863
+ []\T1/lmr/m/n/12 1302
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2864
+ []\T1/lmr/m/n/12 1302
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2865
+ []\T1/lmr/m/n/12 1303
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2866
+ []\T1/lmr/m/n/12 1303
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2867
+ []\T1/lmr/m/n/12 1303
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2869
+ []\T1/lmr/m/n/12 1304
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2870
+ []\T1/lmr/m/n/12 1304
+ []
+
+[17]
+Overfull \hbox (5.28767pt too wide) detected at line 2871
+ []\T1/lmr/m/n/12 1305
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2872
+ []\T1/lmr/m/n/12 1305
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2874
+ []\T1/lmr/m/n/12 1305
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2875
+ []\T1/lmr/m/n/12 1306
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2876
+ []\T1/lmr/m/n/12 1306
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2879
+ []\T1/lmr/m/n/12 1307
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2880
+ []\T1/lmr/m/n/12 1308
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2881
+ []\T1/lmr/m/n/12 1308
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2882
+ []\T1/lmr/m/n/12 1309
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2883
+ []\T1/lmr/m/n/12 1309
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2884
+ []\T1/lmr/m/n/12 1309
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2885
+ []\T1/lmr/m/n/12 1310
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2888
+ []\T1/lmr/m/n/12 1310
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2889
+ []\T1/lmr/m/n/12 1311
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2890
+ []\T1/lmr/m/n/12 1312
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2891
+ []\T1/lmr/m/n/12 1313
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2892
+ []\T1/lmr/m/n/12 1313
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2893
+ []\T1/lmr/m/n/12 1313
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2896
+ []\T1/lmr/m/n/12 1314
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2898
+ []\T1/lmr/m/n/12 1314
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2899
+ []\T1/lmr/m/n/12 1315
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2900
+ []\T1/lmr/m/n/12 1315
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2901
+ []\T1/lmr/m/n/12 1316
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2902
+ []\T1/lmr/m/n/12 1316
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2903
+ []\T1/lmr/m/n/12 1316
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2904
+ []\T1/lmr/m/n/12 1317
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2905
+ []\T1/lmr/m/n/12 1317
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2911
+ []\T1/lmr/m/n/12 1318
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2913
+ []\T1/lmr/m/n/12 1319
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2914
+ []\T1/lmr/m/n/12 1319
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2915
+ []\T1/lmr/m/n/12 1320
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2916
+ []\T1/lmr/m/n/12 1320
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2917
+ []\T1/lmr/m/n/12 1320
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2918
+ []\T1/lmr/m/n/12 1321
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2919
+ []\T1/lmr/m/n/12 1322
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2920
+ []\T1/lmr/m/n/12 1322
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2921
+ []\T1/lmr/m/n/12 1323
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2922
+ []\T1/lmr/m/n/12 1323
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2923
+ []\T1/lmr/m/n/12 1324
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2929
+ []\T1/lmr/m/n/12 1324
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2930
+ []\T1/lmr/m/n/12 1325
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2931
+ []\T1/lmr/m/n/12 1325
+ []
+
+[18]
+Overfull \hbox (5.28767pt too wide) detected at line 2932
+ []\T1/lmr/m/n/12 1325
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2933
+ []\T1/lmr/m/n/12 1326
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2934
+ []\T1/lmr/m/n/12 1326
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2935
+ []\T1/lmr/m/n/12 1327
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2936
+ []\T1/lmr/m/n/12 1328
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2939
+ []\T1/lmr/m/n/12 1331
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2941
+ []\T1/lmr/m/n/12 1331
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2974
+ []\T1/lmr/m/n/12 1338
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2984
+ []\T1/lmr/m/n/12 1340
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2989
+ []\T1/lmr/m/n/12 1340
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 2995
+ []\T1/lmr/m/n/12 1341
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3001
+ []\T1/lmr/m/n/12 1342
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3005
+ []\T1/lmr/m/n/12 1343
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3010
+ []\T1/lmr/m/n/12 1344
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3016
+ []\T1/lmr/m/n/12 1344
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3027
+ []\T1/lmr/m/n/12 1346
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3031
+ []\T1/lmr/m/n/12 1347
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3041
+ []\T1/lmr/m/n/12 1349
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3045
+ []\T1/lmr/m/n/12 1349
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3068
+ []\T1/lmr/m/n/12 1353
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3095
+ []\T1/lmr/m/n/12 1357
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3109
+ []\T1/lmr/m/n/12 1359
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3120
+ []\T1/lmr/m/n/12 1361
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3125
+ []\T1/lmr/m/n/12 1362
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3131
+ []\T1/lmr/m/n/12 1362
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3137
+ []\T1/lmr/m/n/12 1363
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3145
+ []\T1/lmr/m/n/12 1364
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3152
+ []\T1/lmr/m/n/12 1365
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3158
+ []\T1/lmr/m/n/12 1366
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3166
+ []\T1/lmr/m/n/12 1367
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3191
+ []\T1/lmr/m/n/12 1370
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3201
+ []\T1/lmr/m/n/12 1371
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3206
+ []\T1/lmr/m/n/12 1371
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3214
+ []\T1/lmr/m/n/12 1373
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3219
+ []\T1/lmr/m/n/12 1374
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3226
+ []\T1/lmr/m/n/12 1375
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3231
+ []\T1/lmr/m/n/12 1376
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3236
+ []\T1/lmr/m/n/12 1377
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3240
+ []\T1/lmr/m/n/12 1377
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3247
+ []\T1/lmr/m/n/12 1378
+ []
+
+[19]
+Overfull \hbox (5.28767pt too wide) detected at line 3261
+ []\T1/lmr/m/n/12 1381
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3270
+ []\T1/lmr/m/n/12 1382
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3279
+ []\T1/lmr/m/n/12 1384
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3285
+ []\T1/lmr/m/n/12 1385
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3303
+ []\T1/lmr/m/n/12 1388
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3312
+ []\T1/lmr/m/n/12 1389
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3321
+ []\T1/lmr/m/n/12 1391
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3349
+ []\T1/lmr/m/n/12 1395
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3359
+ []\T1/lmr/m/n/12 1397
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3368
+ []\T1/lmr/m/n/12 1397
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3377
+ []\T1/lmr/m/n/12 1399
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3398
+ []\T1/lmr/m/n/12 1402
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3410
+ []\T1/lmr/m/n/12 1405
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3418
+ []\T1/lmr/m/n/12 1406
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3428
+ []\T1/lmr/m/n/12 1407
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3439
+ []\T1/lmr/m/n/12 1410
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3490
+ []\T1/lmr/m/n/12 1414
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3491
+ []\T1/lmr/m/n/12 1415
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3493
+ []\T1/lmr/m/n/12 1416
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3494
+ []\T1/lmr/m/n/12 1417
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3495
+ []\T1/lmr/m/n/12 1417
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3496
+ []\T1/lmr/m/n/12 1418
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3497
+ []\T1/lmr/m/n/12 1418
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3498
+ []\T1/lmr/m/n/12 1419
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3500
+ []\T1/lmr/m/n/12 1421
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3506
+ []\T1/lmr/m/n/12 1424
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3510
+ []\T1/lmr/m/n/12 1426
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3518
+ []\T1/lmr/m/n/12 1430
+ []
+
+
+Overfull \hbox (5.28767pt too wide) detected at line 3523
+ []\T1/lmr/m/n/12 1432
  []
 
 )
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [18] [19] [20
-
-
-]
+ [20]
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.217 ...cal Foundations \& Core Computer Science}
                                                    [1
+
+
 
 ]
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
@@ -6858,324 +7282,348 @@ Underfull \hbox (badness 10000) in paragraph at lines 1465--1465
 []|\T1/lmr/m/n/10.95 (+20) Set union of two union-
  []
 
-[650]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+[650] [651]
+Overfull \hbox (3.10513pt too wide) in paragraph at lines 1565--1567
+\T1/lmr/m/n/12 (-20) Result: \T1/lmtt/m/n/12 (102, Tareq, 32, right)\T1/lmr/m/n
+/12 (-20) , \T1/lmtt/m/n/12 (104, Zunaeed, 41, right)\T1/lmr/m/n/12 (-20) , \T1
+/lmtt/m/n/12 (106, Hridoy, 35, right)\T1/lmr/m/n/12 (-20) . 
+ []
 
- [651]
-Overfull \hbox (0.9565pt too wide) in paragraph at lines 1524--1525
+[652] [653] [654] [655]
+Underfull \hbox (badness 10000) in paragraph at lines 1733--1733
+[]|$\OMS/lmsy/m/n/10.95 fh\OML/lmm/m/it/10.95 i; n; a; d\OMS/lmsy/m/n/10.95 i j
+
+ []
+
+[656]
+Overfull \hbox (0.9565pt too wide) in paragraph at lines 1790--1791
 \T1/lmr/m/n/12 (-20) If a client at-tempts to ex-e-cute \T1/lmtt/m/n/12 UPDATE 
 IT_Employees SET Department = 'HR' WHERE Employee_ID
  []
 
-[652]
-Underfull \hbox (badness 1394) in paragraph at lines 1557--1557
+
+Underfull \vbox (badness 1748) has occurred while \output is active []
+
+ [657]
+Underfull \hbox (badness 1394) in paragraph at lines 1823--1823
 []|\T1/lmr/bx/n/10.95 (+20) Feature Di-men-
  []
 
 
-Underfull \hbox (badness 4303) in paragraph at lines 1557--1557
+Underfull \hbox (badness 4303) in paragraph at lines 1823--1823
 []|\T1/lmr/bx/n/10.95 (+20) Query Pro-cess-
  []
 
 
-Underfull \hbox (badness 1803) in paragraph at lines 1557--1557
+Underfull \hbox (badness 1803) in paragraph at lines 1823--1823
 []|\T1/lmr/m/n/10.95 (+20) Access con-trol, row/column se-cu-rity,
  []
 
-
-Underfull \vbox (badness 2393) has occurred while \output is active []
-
- [653]
-Overfull \hbox (73.06563pt too wide) in paragraph at lines 1621--1621
+[658] [659]
+Overfull \hbox (73.06563pt too wide) in paragraph at lines 1887--1887
 |[]\T1/lmr/bx/n/14.4 (-20) Ranking Func-tions: ROW_NUMBER ver-sus RANK ver-sus 
 DENSE_RANK| 
  []
 
 
-Underfull \hbox (badness 1484) in paragraph at lines 1637--1637
+Underfull \hbox (badness 1484) in paragraph at lines 1903--1903
 []|\T1/lmr/bx/n/10.95 (+20) Tie-Breaking Be-hav-
  []
 
 
-Underfull \hbox (badness 1237) in paragraph at lines 1637--1637
+Underfull \hbox (badness 1237) in paragraph at lines 1903--1903
 \T1/lmr/bx/n/10.95 (+20) se-quent in-te-gers \T1/lmr/m/n/10.95 (+20) (no
  []
 
-[654]
-Underfull \hbox (badness 10000) in paragraph at lines 1688--1688
+[660]
+Underfull \hbox (badness 10000) in paragraph at lines 1954--1954
 []|\T1/lmr/bx/n/10.95 (+20) Architectural
  []
 
 
-Underfull \hbox (badness 1668) in paragraph at lines 1688--1688
+Underfull \hbox (badness 1668) in paragraph at lines 1954--1954
 []|\T1/lmr/bx/n/10.95 (+20) Primary Ob-jec-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1688--1688
+Underfull \hbox (badness 10000) in paragraph at lines 1954--1954
 []|\T1/lmr/bx/n/10.95 (+20) Invocation
  []
 
-[655] [656] [657]
-Underfull \hbox (badness 3690) in paragraph at lines 1833--1833
+[661] [662]
+Underfull \hbox (badness 3690) in paragraph at lines 2099--2099
 []|\T1/lmr/bx/n/10.95 (+20) Database Op-er-a-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1833--1833
+Underfull \hbox (badness 10000) in paragraph at lines 2099--2099
 []|\T1/lmr/bx/n/10.95 (+20) Unique En-force-
  []
 
-[658]
-Underfull \hbox (badness 1902) in paragraph at lines 1861--1861
+[663]
+Underfull \hbox (badness 1902) in paragraph at lines 2127--2127
 []|\T1/lmr/m/n/10.95 (+20) Drastically de-grades write through-put: ev-ery
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1904--1904
+Underfull \hbox (badness 10000) in paragraph at lines 2170--2170
 []|\T1/lmr/m/n/10.95 (+20) JDBC-ODBC
  []
 
 
-Underfull \hbox (badness 1430) in paragraph at lines 1904--1904
+Underfull \hbox (badness 1430) in paragraph at lines 2170--2170
 []|\T1/lmr/m/n/10.95 (+20) Java App $\OMS/lmsy/m/n/10.95 !$ \T1/lmr/m/n/10.95 (
 +20) JDBC
  []
 
 
-Underfull \hbox (badness 2990) in paragraph at lines 1904--1904
+Underfull \hbox (badness 2990) in paragraph at lines 2170--2170
 \T1/lmr/m/n/10.95 (+20) on ev-ery client ma-chine; platform-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1904--1904
+Underfull \hbox (badness 10000) in paragraph at lines 2170--2170
 []|\T1/lmr/m/n/10.95 (+20) Network-Protocol
  []
 
 
-Underfull \hbox (badness 1430) in paragraph at lines 1904--1904
+Underfull \hbox (badness 1430) in paragraph at lines 2170--2170
 []|\T1/lmr/m/n/10.95 (+20) Java App $\OMS/lmsy/m/n/10.95 !$ \T1/lmr/m/n/10.95 (
 +20) JDBC
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1904--1904
+Underfull \hbox (badness 10000) in paragraph at lines 2170--2170
 []|\T1/lmr/m/n/10.95 (+20) Thin / Di-rect
  []
 
 
-Underfull \hbox (badness 3514) in paragraph at lines 1904--1904
+Underfull \hbox (badness 3514) in paragraph at lines 2170--2170
 []|\T1/lmr/m/n/10.95 (+20) Java App $\OMS/lmsy/m/n/10.95 !$ \T1/lmr/m/n/10.95 (
 +20) 100%
  []
 
-[659] [660]
+[664]
 (C:\Users\shoai\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-Overfull \hbox (9.51366pt too wide) in paragraph at lines 1934--1935
+[665]
+Overfull \hbox (9.51366pt too wide) in paragraph at lines 2200--2201
 \T1/lmr/m/n/12 (-20) han-dling, roll-back guar-an-tees, and de-ter-min-is-tic r
 e-source deal-lo-ca-tion us-ing Java's \T1/lmtt/m/n/12 try-with-resources\T1/lm
 r/m/n/12 (-20) : 
  []
 
-[661]
-Underfull \hbox (badness 6708) in paragraph at lines 2004--2004
+[666]
+Underfull \hbox (badness 6708) in paragraph at lines 2270--2270
 []|\T1/lmr/m/n/10.95 (+20) Unique iden-ti-fier manda-tory
  []
 
 
-Underfull \hbox (badness 3895) in paragraph at lines 2004--2004
+Underfull \hbox (badness 3895) in paragraph at lines 2270--2270
 \T1/lmr/m/n/10.95 (+20) in ev-ery doc-u-ment (12-byte
  []
 
-[662] [663]
-Underfull \hbox (badness 10000) in paragraph at lines 2095--2095
+[667]
+Underfull \vbox (badness 3942) has occurred while \output is active []
+
+ [668]
+Underfull \hbox (badness 10000) in paragraph at lines 2361--2361
 []|\T1/lmr/bx/n/10.95 (+20) Design Cri-te-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2095--2095
+Underfull \hbox (badness 10000) in paragraph at lines 2361--2361
 []|\T1/lmr/bx/n/10.95 (+20) Read Per-for-
  []
 
 
-Underfull \hbox (badness 2644) in paragraph at lines 2095--2095
+Underfull \hbox (badness 2644) in paragraph at lines 2361--2361
 []|\T1/lmr/bx/n/10.95 (+20) Write Atom-ic-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2095--2095
+Underfull \hbox (badness 10000) in paragraph at lines 2361--2361
 []|\T1/lmr/bx/n/10.95 (+20) Data Re-dun-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2095--2095
+Underfull \hbox (badness 10000) in paragraph at lines 2361--2361
 []|\T1/lmr/bx/n/10.95 (+20) Recommended
  []
 
-[664] [665]
-Underfull \hbox (badness 5519) in paragraph at lines 2185--2185
+[669] [670]
+Underfull \hbox (badness 5519) in paragraph at lines 2451--2451
 []|\T1/lmr/bx/n/10.95 (+20) SARGable Refac-tored (Per-mits B-Tree
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2185--2185
+Underfull \hbox (badness 10000) in paragraph at lines 2451--2451
 []|\T1/lmtt/m/n/10.95 WHERE Join_Date >= '2025-01-01' AND
  []
 
-[666]
-Underfull \hbox (badness 10000) in paragraph at lines 2222--2222
+[671]
+Underfull \hbox (badness 10000) in paragraph at lines 2488--2488
 []|\T1/lmr/bx/n/10.95 (+20) Page Frame
  []
 
 
-Underfull \hbox (badness 2608) in paragraph at lines 2222--2222
+Underfull \hbox (badness 2608) in paragraph at lines 2488--2488
 []|\T1/lmr/bx/n/10.95 (+20) Eviction Pol-icy
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2222--2222
+Underfull \hbox (badness 10000) in paragraph at lines 2488--2488
 []|\T1/lmr/bx/n/10.95 (+20) Checkpointer
  []
 
-[667] [668] [669]
-Underfull \hbox (badness 10000) in paragraph at lines 2320--2320
-[]|\T1/lmr/bx/n/10.95 (+20) Replication
+[672] [673] [674]
+Overfull \hbox (48.69212pt too wide) in paragraph at lines 2612--2613
+\T1/lmr/m/n/12 (-20) par-ti-tioned into $\OML/lmm/m/it/12 D[] \OT1/lmr/m/n/12 (
+-20) = \OML/lmm/m/it/12 ^^[[]\OT1/lmr/m/n/12 (-20) (\OML/lmm/m/it/12 Department
+\OT1/lmr/m/n/12 (-20) )$ \T1/lmr/m/n/12 (-20) and $\OML/lmm/m/it/12 D[] \OT1/lm
+r/m/n/12 (-20) = \OML/lmm/m/it/12 ^^[[]\OT1/lmr/m/n/12 (-20) (\OML/lmm/m/it/12 
+Department\OT1/lmr/m/n/12 (-20) )$\T1/lmr/m/n/12 (-20) ,
+ []
+
+[675]
+Overfull \hbox (5.49011pt too wide) detected at line 2663
+[] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2362--2362
+Overfull \hbox (24.83765pt too wide) in paragraph at lines 2668--2669
+[]\T1/lmr/bx/n/12 (-20) Range Par-ti-tion-ing: $\OML/lmm/m/it/12 E[] \OT1/lmr/m
+/n/12 (-20) = \OML/lmm/m/it/12 ^^[[]\OT1/lmr/m/n/12 (-20) (\OML/lmm/m/it/12 Emp
+loyee\OT1/lmr/m/n/12 (-20) )$\T1/lmr/m/n/12 (-20) , $\OML/lmm/m/it/12 E[] \OT1/
+lmr/m/n/12 (-20) = \OML/lmm/m/it/12 ^^[[]\OT1/lmr/m/n/12 (-20) (\OML/lmm/m/it/1
+2 Employee\OT1/lmr/m/n/12 (-20) )$\T1/lmr/m/n/12 (-20) , $\OML/lmm/m/it/12 E[] 
+\OT1/lmr/m/n/12 (-20) = \OML/lmm/m/it/12 ^^[[]\OT1/lmr/m/n/12 (-20) (\OML/lmm/m
+/it/12 Employee\OT1/lmr/m/n/12 (-20) )$\T1/lmr/m/n/12 (-20) . 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2686--2686
+[]|\T1/lmr/bx/n/10.95 (+20) Replication
+ []
+
+[676]
+Underfull \hbox (badness 10000) in paragraph at lines 2728--2728
 []|\T1/lmr/bx/n/10.95 (+20) Primary Pur-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2362--2362
+Underfull \hbox (badness 10000) in paragraph at lines 2728--2728
 []|\T1/lmr/bx/n/10.95 (+20) Database
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2362--2362
+Underfull \hbox (badness 10000) in paragraph at lines 2728--2728
 []|\T1/lmr/bx/n/10.95 (+20) User Com-mu-
  []
 
 
-Underfull \hbox (badness 4859) in paragraph at lines 2362--2362
+Underfull \hbox (badness 4859) in paragraph at lines 2728--2728
 []|\T1/lmr/m/n/10.95 (+20) End-user cus-tomers, front-line bank
  []
 
-[670]
-Underfull \hbox (badness 10000) in paragraph at lines 2391--2391
+[677]
+Underfull \hbox (badness 10000) in paragraph at lines 2757--2757
 []|\T1/lmr/bx/n/10.95 (+20) Primary Con-
  []
 
 
-Underfull \hbox (badness 3260) in paragraph at lines 2391--2391
+Underfull \hbox (badness 3260) in paragraph at lines 2757--2757
 \T1/lmr/m/n/10.95 (+20) and for-eign keys
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2391--2391
+Underfull \hbox (badness 10000) in paragraph at lines 2757--2757
 []|\T1/lmr/m/n/10.95 (+20) Rich con-tex-tual
  []
 
 
-Underfull \hbox (badness 2165) in paragraph at lines 2391--2391
+Underfull \hbox (badness 2165) in paragraph at lines 2757--2757
 \T1/lmr/m/n/10.95 (+20) tex-tual at-tributes
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2391--2391
+Underfull \hbox (badness 10000) in paragraph at lines 2757--2757
 \T1/lmr/m/n/10.95 (+20) pro-vid-ing an-a-lyt-
  []
 
 
-Underfull \hbox (badness 2818) in paragraph at lines 2391--2391
+Underfull \hbox (badness 2818) in paragraph at lines 2757--2757
 \T1/lmr/m/n/10.95 (+20) i-cal fil-ter-ing and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2391--2391
+Underfull \hbox (badness 10000) in paragraph at lines 2757--2757
 []|\T1/lmtt/m/n/10.95 Dim_Branch\T1/lmr/m/n/10.95 (+20) (Branch_Key, City, Di-v
 i-sion, Re-
  []
 
-
-Underfull \vbox (badness 2245) has occurred while \output is active []
-
- [671]
-[672]
-Underfull \vbox (badness 2781) has occurred while \output is active []
-
- [673]
+[678] [679] [680]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [674]
-[675]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+ [681]
+[682]
+Underfull \vbox (badness 3701) has occurred while \output is active []
 
- [676]
-[677]
-Underfull \hbox (badness 2158) in paragraph at lines 2691--2691
+ [683]
+Underfull \hbox (badness 2158) in paragraph at lines 3057--3057
 \T1/lmr/m/n/10.95 (+20) trans-fers can-not in-ter-leave to pro-duce
  []
 
 
-Underfull \hbox (badness 2990) in paragraph at lines 2716--2716
+Underfull \hbox (badness 2990) in paragraph at lines 3082--3082
 []|\T1/lmr/bx/n/10.95 (+20) Core Char-ac-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2716--2716
+Underfull \hbox (badness 10000) in paragraph at lines 3082--3082
 []|\T1/lmr/m/n/10.95 (+20) Heterogeneous
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2716--2716
+Underfull \hbox (badness 10000) in paragraph at lines 3082--3082
 []|\T1/lmr/m/n/10.95 (+20) Data trust-wor-
  []
 
-[678] [679]
-Overfull \hbox (17.80045pt too wide) in paragraph at lines 2773--2773
+[684] [685] [686]
+Overfull \hbox (17.80045pt too wide) in paragraph at lines 3139--3139
 |[]\T1/lmr/bx/n/17.28 (-20) Distributed Pro-cess-ing En-gines and the Ex-tended
  Hadoop
  []
 
-[680]
-Underfull \hbox (badness 10000) in paragraph at lines 2816--2816
+
+Underfull \hbox (badness 10000) in paragraph at lines 3182--3182
 []|\T1/lmr/bx/n/10.95 (+20) Processing
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2816--2816
+Underfull \hbox (badness 10000) in paragraph at lines 3182--3182
 []|\T1/lmr/bx/n/10.95 (+20) Intermediate
  []
 
 
-Underfull \hbox (badness 2096) in paragraph at lines 2816--2816
+Underfull \hbox (badness 2096) in paragraph at lines 3182--3182
 []|\T1/lmr/bx/n/10.95 (+20) Iterative Work-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2836--2836
+Underfull \hbox (badness 10000) in paragraph at lines 3202--3202
 []|\T1/lmr/m/n/10.95 (+20) Event Stream-ing
  []
 
-[681] [682]
-Overfull \hbox (26.94542pt too wide) in paragraph at lines 2885--2888
+[687] [688] [689]
+Overfull \hbox (26.94542pt too wide) in paragraph at lines 3251--3254
 []\T1/lmr/bx/n/12 (-20) Identify Pri-mary Key and For-eign Key: \T1/lmr/m/n/12 
 (-20) Con-sider two re-la-tions: \T1/lmtt/m/n/12 Department(Department_ID,
  []
 
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 25.89253pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.89253pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-11.89253pt}.
-
-[683]
-Overfull \hbox (15.48268pt too wide) in paragraph at lines 2933--2936
+[690]
+Overfull \hbox (15.48268pt too wide) in paragraph at lines 3299--3302
 []\T1/lmr/bx/n/12 (-20) Identify Ref-er-en-tial In-tegrity Vi-o-la-tion: \T1/lm
 r/m/n/12 (-20) A stu-dent record is in-serted with $[] \OT1/lmr/m/n/12 (-20) =
  []
@@ -7183,7 +7631,7 @@ r/m/n/12 (-20) A stu-dent record is in-serted with $[] \OT1/lmr/m/n/12 (-20) =
 
 Underfull \vbox (badness 6173) has occurred while \output is active []
 
- [684]
+
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 25.89253pt, for example:
@@ -7191,8 +7639,8 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-11.89253pt}.
 
-[685]
-Overfull \hbox (63.32965pt too wide) in paragraph at lines 3053--3056
+[691] [692]
+Overfull \hbox (63.32965pt too wide) in paragraph at lines 3419--3422
 []\T1/lmr/bx/n/12 (-20) Identify 1NF Vi-o-la-tion and Re-me-di-ate: \T1/lmr/m/n
 /12 (-20) A ta-ble has row: $\OMS/lmsy/m/n/12 h\OT1/lmr/m/n/12 (-20) 101\OML/lm
 m/m/it/12 ; []; []\OMS/lmsy/m/n/12 i$\T1/lmr/m/n/12 (-20) .
@@ -7201,43 +7649,51 @@ m/m/it/12 ; []; []\OMS/lmsy/m/n/12 i$\T1/lmr/m/n/12 (-20) .
 
 Underfull \vbox (badness 1226) has occurred while \output is active []
 
- [686]
-Overfull \hbox (52.45683pt too wide) detected at line 3063
+
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 25.89253pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.89253pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-11.89253pt}.
+
+[693]
+Overfull \hbox (52.45683pt too wide) detected at line 3429
 [] \OMS/lmsy/m/n/12 ! []\OML/lmm/m/it/12 ;  [] \OMS/lmsy/m/n/12 ! []\OML/lmm/m/
 it/12 ;  \OMS/lmsy/m/n/12 f[]g ! []
  []
 
 
-Overfull \hbox (41.49092pt too wide) detected at line 3068
+Overfull \hbox (41.49092pt too wide) detected at line 3434
 []
  []
 
 
-Overfull \hbox (31.1227pt too wide) in paragraph at lines 3072--3074
+Overfull \hbox (31.1227pt too wide) in paragraph at lines 3438--3440
 []\T1/lmr/bx/n/12 (-20) Identify Tran-si-tive De-pen-dency: \T1/lmr/m/n/12 (-20
 ) In \T1/lmtt/m/n/12 Students(Student_ID, Student_Name, Department_ID,
  []
 
 
-Overfull \hbox (26.8949pt too wide) in paragraph at lines 3083--3085
+Overfull \hbox (26.8949pt too wide) in paragraph at lines 3449--3451
 []\T1/lmr/bx/n/12 (-20) Decompose Re-la-tion into 2NF: \T1/lmr/m/n/12 (-20) Giv
 en \T1/lmtt/m/n/12 Order_Details(Order_ID, Product_ID, Order_Date,
  []
 
 
-Overfull \hbox (52.45683pt too wide) detected at line 3085
+Overfull \hbox (52.45683pt too wide) detected at line 3451
 \OMS/lmsy/m/n/12 f[]g ! []\OML/lmm/m/it/12 ;  [] \OMS/lmsy/m/n/12 ! []\OML/lmm/
 m/it/12 ;  [] \OMS/lmsy/m/n/12 ! []
  []
 
 
-Overfull \hbox (57.76991pt too wide) in paragraph at lines 3097--3100
+Overfull \hbox (57.76991pt too wide) in paragraph at lines 3463--3466
 []\T1/lmr/bx/n/12 (-20) Decompose Re-la-tion into 3NF: \T1/lmr/m/n/12 (-20) Giv
 en \T1/lmtt/m/n/12 Employees(Employee_ID, Employee_Name, Department_ID,
  []
 
 
-Overfull \hbox (20.66574pt too wide) in paragraph at lines 3097--3100
+Overfull \hbox (20.66574pt too wide) in paragraph at lines 3463--3466
 \T1/lmtt/m/n/12 Department_Name) \T1/lmr/m/n/12 (-20) where \T1/lmtt/m/n/12 Emp
 loyee_ID \T1/lmr/m/n/12 (-20) is pri-mary key and $[] \OMS/lmsy/m/n/12 ! []$\T1
 /lmr/m/n/12 (-20) .
@@ -7246,15 +7702,7 @@ loyee_ID \T1/lmr/m/n/12 (-20) is pri-mary key and $[] \OMS/lmsy/m/n/12 ! []$\T1
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 25.89253pt, for example:
-(fancyhdr)                \setlength{\headheight}{25.89253pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-11.89253pt}.
-
-[687] [688]
+ [694]
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 25.89253pt, for example:
@@ -7262,13 +7710,21 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-11.89253pt}.
 
-[689]
-Overfull \hbox (20.05876pt too wide) in paragraph at lines 3233--3233
+[695] [696]
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 25.89253pt, for example:
+(fancyhdr)                \setlength{\headheight}{25.89253pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-11.89253pt}.
+
+[697]
+Overfull \hbox (20.05876pt too wide) in paragraph at lines 3634--3634
 []|\T1/lmr/bx/n/10.95 (-20) Dept_Name| 
  []
 
-[690] [691]
-Overfull \hbox (14.81296pt too wide) in paragraph at lines 3332--3336
+[698] [699]
+Overfull \hbox (14.81296pt too wide) in paragraph at lines 3733--3737
 []\T1/lmr/bx/n/12 (-20) UNION ver-sus UNION ALL Eval-u-a-tion: \T1/lmr/m/it/12 
 (-20) Ques-tion: \T1/lmr/m/n/12 (-20) Re-la-tion $\OML/lmm/m/it/12 A$ \T1/lmr/m
 /n/12 (-20) con-tains $\OMS/lmsy/m/n/12 f[]\OML/lmm/m/it/12 ; []; []\OMS/lmsy/m
@@ -7276,14 +7732,14 @@ Overfull \hbox (14.81296pt too wide) in paragraph at lines 3332--3336
  []
 
 
-Overfull \hbox (42.98152pt too wide) in paragraph at lines 3336--3337
+Overfull \hbox (42.98152pt too wide) in paragraph at lines 3737--3738
 []\T1/lmtt/m/n/12 SELECT Dept FROM A UNION SELECT Dept FROM B; \T1/lmr/m/n/12 (
 -20) pro-duces \T1/lmr/bx/n/12 (-20) 4 rows \T1/lmr/m/n/12 (-20) ($\OMS/lmsy/m/
 n/12 f[]\OML/lmm/m/it/12 ; []; []; []\OMS/lmsy/m/n/12 g$\T1/lmr/m/n/12 (-20) )
  []
 
 
-Overfull \hbox (125.20117pt too wide) in paragraph at lines 3337--3338
+Overfull \hbox (125.20117pt too wide) in paragraph at lines 3738--3739
 []\T1/lmtt/m/n/12 SELECT Dept FROM A UNION ALL SELECT Dept FROM B; \T1/lmr/m/n/
 12 (-20) pro-duces \T1/lmr/bx/n/12 (-20) 6 rows \T1/lmr/m/n/12 (-20) ($\OMS/lms
 y/m/n/12 f[]\OML/lmm/m/it/12 ; []; []; []; []; []\OMS/lmsy/m/n/12 g$\T1/lmr/m/n
@@ -7291,12 +7747,12 @@ y/m/n/12 f[]\OML/lmm/m/it/12 ; []; []; []; []; []\OMS/lmsy/m/n/12 g$\T1/lmr/m/n
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3370--3370
+Underfull \hbox (badness 10000) in paragraph at lines 3771--3771
 []|\T1/lmtt/m/n/10.95 DriverManager.getConnection() \T1/lmr/m/n/10.95 (+20) or
  []
 
-[692] [693]
-Overfull \hbox (3.22934pt too wide) detected at line 3486
+[700] [701]
+Overfull \hbox (3.22934pt too wide) detected at line 3887
 [] \OT1/lmr/m/n/12 = [] \OMS/lmsy/m/n/12 ^^B [] \OT1/lmr/m/n/12 = 600[] \OMS/lm
 sy/m/n/12 ^^B \OT1/lmr/m/n/12 3 = [] \OMS/lmsy/m/n/12 ^^Y []
  []
@@ -7304,61 +7760,61 @@ sy/m/n/12 ^^B \OT1/lmr/m/n/12 3 = [] \OMS/lmsy/m/n/12 ^^Y []
 
 Underfull \vbox (badness 1817) has occurred while \output is active []
 
- [694]
-Underfull \hbox (badness 4846) in paragraph at lines 3560--3560
+ [702]
+Underfull \hbox (badness 4846) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) Candidate Key vs.
  []
 
 
-Underfull \hbox (badness 2197) in paragraph at lines 3560--3560
+Underfull \hbox (badness 2197) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) CHAR vs. VAR-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3560--3560
+Underfull \hbox (badness 10000) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) DECIMAL vs.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3560--3560
+Underfull \hbox (badness 10000) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) INNER JOIN vs.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3560--3560
+Underfull \hbox (badness 10000) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) COUNT(*) vs.
  []
 
 
-Underfull \hbox (badness 1824) in paragraph at lines 3560--3560
+Underfull \hbox (badness 1824) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) JDBC vs. JDBC
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3560--3560
+Underfull \hbox (badness 10000) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) Replication vs.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 3560--3560
+Underfull \hbox (badness 10000) in paragraph at lines 3961--3961
 []|\T1/lmr/bx/n/8 (+20) MapReduce vs.
  []
 
-[695] [696] [697]
-Overfull \hbox (17.8961pt too wide) in paragraph at lines 3643--3644
+[703] [704] [705]
+Overfull \hbox (17.8961pt too wide) in paragraph at lines 4044--4045
 []\T1/lmr/m/n/12 (-20) Detail the ref-er-en-tial ac-tions: \T1/lmtt/m/n/12 ON D
 ELETE CASCADE\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 ON DELETE SET NULL\T1/lmr/m
 /n/12 (-20) , and \T1/lmtt/m/n/12 ON DELETE RESTRICT\T1/lmr/m/n/12 (-20) .
  []
 
-[698] [699] [700]
+[706] [707] [708]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [701]
+ [709]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [702]
-Overfull \hbox (17.04675pt too wide) in paragraph at lines 3897--3897
+ [710]
+Overfull \hbox (17.04675pt too wide) in paragraph at lines 4298--4298
 |[]\T1/lmr/bx/n/17.28 (-20) Numerical, Siz-ing, and Ar-chi-tec-tural Cal-cu-la-
 tions: Solved
  []
@@ -7366,30 +7822,49 @@ tions: Solved
 
 Underfull \vbox (badness 1442) has occurred while \output is active []
 
- [703]
+ [711]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [704]
-Overfull \hbox (18.7165pt too wide) in paragraph at lines 3983--3985
+ [712]
+Overfull \hbox (18.7165pt too wide) in paragraph at lines 4384--4386
 \T1/lmr/bx/n/12 (-20) Answer: \T1/lmr/m/n/12 (-20) Re-la-tional al-ge-bra is a 
 for-mal pro-ce-du-ral query lan-guage where op-er-a-tors ($\OML/lmm/m/it/12 ^^[
 ; ^^Y; \OMS/lmsy/m/n/12 [\OML/lmm/m/it/12 ; \OMS/lmsy/m/n/12 ^^@\OML/lmm/m/it/1
 2 ; \OMS/lmsy/m/n/12 ^^B\OML/lmm/m/it/12 ; .[]/$\T1/lmr/m/n/12 (-20) )
  []
 
-[705] [706]
-Underfull \hbox (badness 1005) in paragraph at lines 4168--4168
+[713] [714] [715]
+Overfull \hbox (0.23999pt too wide) in paragraph at lines 4524--4524
+|[]\T1/lmr/bx/n/14.4 (-20) Last-Minute Re-la-tional Al-ge-bra and Frag-men-ta-t
+ion Mem-ory Sheet| 
+ []
+
+
+Overfull \hbox (31.14116pt too wide) detected at line 4551
+\OML/lmm/m/it/12 E[] \OT1/lmr/m/n/12 = \OML/lmm/m/it/12 ^^[[]\OT1/lmr/m/n/12 (\
+OML/lmm/m/it/12 Employee\OT1/lmr/m/n/12 )\OML/lmm/m/it/12 ;  E[] \OT1/lmr/m/n/1
+2 = \OML/lmm/m/it/12 ^^[[]\OT1/lmr/m/n/12 (\OML/lmm/m/it/12 Employee\OT1/lmr/m/
+n/12 )\OML/lmm/m/it/12 ;  Employee \OT1/lmr/m/n/12 = \OML/lmm/m/it/12 E[] \OMS/
+lmsy/m/n/12 [ \OML/lmm/m/it/12 E[];  E[] \OMS/lmsy/m/n/12 \ \OML/lmm/m/it/12 E[
+] \OT1/lmr/m/n/12 = \U/msb/m/n/12 ?
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [716]
+Underfull \hbox (badness 1005) in paragraph at lines 4660--4660
 \U/msa/m/n/10.95 ^^C$ \T1/lmr/m/n/10.95 (+20) Con-cur-rency Anoma-lies: Lost Up
 -date, Dirty Read, Non-
  []
 
 
-LaTeX Warning: Float too large for page by 330.88075pt on input line 4169.
+LaTeX Warning: Float too large for page by 330.88075pt on input line 4661.
 
-) [707] [708] [709]
+) [717] [718] [719]
 \openout2 = `ch06_operating_system.aux'.
 
- (ch06_operating_system.tex [710
+ (ch06_operating_system.tex [720
 
 
 
@@ -7406,7 +7881,7 @@ Underfull \hbox (badness 1163) in paragraph at lines 83--83
 \T1/lmr/m/n/10.95 (+20) er-Shell, Win-dows Com-mand Prompt
  []
 
-[711] [712]
+[721] [722]
 Underfull \hbox (badness 1028) in paragraph at lines 112--112
 \T1/lmr/m/n/10.95 (+20) intra-kernel func-tion calls;
  []
@@ -7446,7 +7921,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 112--112
 \T1/lmr/m/n/10.95 (+20) mod-u-lar-ity, run-ning
  []
 
-[713]
+[723]
 Underfull \hbox (badness 10000) in paragraph at lines 161--161
 []|\T1/lmr/bx/n/10.95 (+20) Triggering
  []
@@ -7461,7 +7936,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 161--161
 []|\T1/lmr/bx/n/10.95 (+20) Periodic Asyn-
  []
 
-[714] [715] [716]
+[724] [725] [726]
 Underfull \hbox (badness 10000) in paragraph at lines 263--263
 []|\T1/lmr/bx/n/10.95 (+20) Execution Fre-
  []
@@ -7481,7 +7956,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 263--263
 []|\T1/lmr/bx/n/10.95 (+20) Medium-Term
  []
 
-[717]
+[727]
 Underfull \hbox (badness 10000) in paragraph at lines 316--316
 []|\T1/lmr/bx/n/10.95 (+20) Architectural
  []
@@ -7524,14 +7999,14 @@ Underfull \hbox (badness 1158) in paragraph at lines 337--337
 
 Underfull \vbox (badness 1859) has occurred while \output is active []
 
- [718]
-[719]
+ [728]
+[729]
 Overfull \hbox (8.68988pt too wide) in paragraph at lines 354--354
 |[]\T1/lmr/bx/n/17.28 (-20) CPU Schedul-ing Al-go-rithms: For-mu-la-tions, Gant
 t Charts,
  []
 
-[720] [721] [722]
+[730] [731] [732]
 Underfull \hbox (badness 1394) in paragraph at lines 483--483
 []|\T1/lmr/bx/n/10.95 (+20) Feature Di-men-
  []
@@ -7551,16 +8026,16 @@ Underfull \hbox (badness 1107) in paragraph at lines 483--483
 []|\T1/lmr/m/n/10.95 (+20) Resource al-lo-ca-tion pool-ing or inter-
  []
 
-[723] [724] [725] [726]
+[733] [734] [735] [736]
 Underfull \vbox (badness 1259) has occurred while \output is active []
 
- [727]
-[728] [729] [730]
+ [737]
+[738] [739] [740]
 Underfull \hbox (badness 10000) in paragraph at lines 774--774
 []|\T1/lmr/bx/n/10.95 (+20) Standard Sys-
  []
 
-[731]
+[741]
 Underfull \hbox (badness 10000) in paragraph at lines 839--839
 []|\T1/lmr/m/n/10.95 (+20) Dynamically fol-low
  []
@@ -7570,7 +8045,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 839--839
 []|\T1/lmr/m/n/10.95 (+20) Comprehensive in-ode
  []
 
-[732]
+[742]
 Underfull \hbox (badness 1558) in paragraph at lines 874--874
 []|\T1/lmr/m/n/10.95 (+20) Overwrite stan-dard
  []
@@ -7580,20 +8055,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 874--874
 []|\T1/lmr/m/n/10.95 (+20) Append stan-dard
  []
 
-[733]
+[743]
 (C:\Users\shoai\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 (C:\Users\shoai\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
-[734]
+[744]
 Underfull \hbox (badness 2326) in paragraph at lines 961--962
 []\T1/lmr/bx/n/12 (+20) Target Reach-ing and User Lo-gin: \T1/lmr/m/n/12 (+20) 
 Sys-temd parallel-activates tar-get units
  []
 
-[735] [736] [737]
+[745] [746] [747]
 Underfull \hbox (badness 10000) in paragraph at lines 1074--1074
 []|\T1/lmr/m/n/10.95 (+20) Complete in-de-pen-
  []
@@ -7608,7 +8083,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1074--1074
 []|\T1/lmr/m/n/10.95 (+20) Time-sliced log-i-cal
  []
 
-[738] [739] [740] [741] [742]
+[748] [749] [750] [751] [752]
 Underfull \hbox (badness 10000) in paragraph at lines 1274--1274
 []|\T1/lmr/bx/n/10.95 (+20) Execution
  []
@@ -7628,7 +8103,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1274--1274
 []|\T1/lmr/m/n/10.95 (+20) Initiating ser-vic-ing
  []
 
-[743]
+[753]
 Underfull \hbox (badness 10000) in paragraph at lines 1348--1348
 []|\T1/lmr/bx/n/10.95 (+20) Primary
  []
@@ -7703,7 +8178,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1348--1348
 \T1/lmr/m/n/10.95 (+20) tional
  []
 
-[744] [745] [746] [747] [748]
+[754] [755] [756] [757] [758]
 Overfull \hbox (22.34186pt too wide) in paragraph at lines 1519--1519
 |[]\T1/lmr/bx/n/14.4 (-20) Synchronization Prim-i-tive Com-par-i-son: Mu-tex, S
 pin-lock, Semaphore,
@@ -7789,10 +8264,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 1535--1535
 \T1/lmr/m/n/10.95 (+20) with con-di-tion
  []
 
-[749]
+[759]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1569.
- [750]
+ [760]
 Underfull \hbox (badness 10000) in paragraph at lines 1623--1623
 []|\T1/lmr/bx/n/10.95 (+20) CPU In-volve-
  []
@@ -7852,7 +8327,7 @@ Underfull \hbox (badness 7168) in paragraph at lines 1623--1623
 \T1/lmr/m/n/10.95 (+20) (DMAC) and bus
  []
 
-[751] [752]
+[761] [762]
 Underfull \hbox (badness 10000) in paragraph at lines 1678--1678
 \T1/lmr/m/n/10.95 (+20) ($\OT1/lmr/m/n/10.95 (+20) 7200[]15000[]$\T1/lmr/m/n/10
 .95 (+20) ) with
@@ -7863,7 +8338,7 @@ Underfull \hbox (badness 6859) in paragraph at lines 1678--1678
 []|$\OT1/lmr/m/n/10.95 (+20) 3[]10[]$ \T1/lmr/m/n/10.95 (+20) (phys-i-cal head
  []
 
-[753]
+[763]
 Overfull \hbox (61.21237pt too wide) detected at line 1699
 []
  []
@@ -7884,7 +8359,7 @@ Underfull \hbox (badness 1122) in paragraph at lines 1733--1733
 \T1/lmr/m/n/10.95 (+20) to start; pro-vides uni-form
  []
 
-[754]
+[764]
 Underfull \hbox (badness 10000) in paragraph at lines 1793--1793
 []|\T1/lmr/bx/n/10.95 (+20) Hard Link (\T1/lmtt/b/n/10.95 ln target
  []
@@ -7894,12 +8369,12 @@ Underfull \hbox (badness 5189) in paragraph at lines 1793--1793
 \T1/lmr/m/n/10.95 (+20) (pre-vents in-fi-nite di-rec-tory
  []
 
-[755] [756]
+[765] [766]
 Underfull \hbox (badness 10000) in paragraph at lines 1841--1841
 []|\T1/lmr/bx/n/10.95 (+20) Behavior on Ex-e-
  []
 
-[757]
+[767]
 Underfull \hbox (badness 10000) in paragraph at lines 1899--1899
 []|\T1/lmr/bx/n/10.95 (+20) SELinux (Security-
  []
@@ -7919,7 +8394,7 @@ Underfull \hbox (badness 2809) in paragraph at lines 1899--1899
 []|\T1/lmr/m/n/10.95 (+20) Comprehensive, math-e-mat-i-
  []
 
-[758]
+[768]
 Underfull \hbox (badness 10000) in paragraph at lines 1933--1933
 []|\T1/lmr/bx/n/10.95 (+20) Managed Re-
  []
@@ -7939,13 +8414,13 @@ Underfull \hbox (badness 3138) in paragraph at lines 1933--1933
 []|\T1/lmr/m/n/10.95 (+20) Maximum task in-
  []
 
-[759]
+[769]
 Overfull \hbox (12.70528pt too wide) in paragraph at lines 1969--1969
 |[]\T1/lmr/bx/n/14.4 (-20) Multilevel Queue (MLQ) ver-sus Mul-ti-level Feed-bac
 k Queue (MLFQ)| 
  []
 
-[760] [761]
+[770] [771]
 Underfull \hbox (badness 7851) in paragraph at lines 2060--2060
 []|\T1/lmr/m/n/10.95 (+20) Sequential round-robin
  []
@@ -7955,7 +8430,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2060--2060
 []|\T1/lmr/m/n/10.95 (+20) Mixed hard-ware clus-ters with dis-parate
  []
 
-[762]
+[772]
 Underfull \hbox (badness 6542) in paragraph at lines 2097--2097
 \T1/lmr/m/n/10.95 (+20) i-fied \T1/lmr/bx/n/10.95 (+20) since last
  []
@@ -7975,10 +8450,10 @@ Underfull \hbox (badness 4120) in paragraph at lines 2097--2097
 []|\T1/lmr/m/n/10.95 (+20) All blocks mod-i-
  []
 
-[763] [764]
+[773] [774]
 Underfull \vbox (badness 5316) has occurred while \output is active []
 
- [765]
+ [775]
 Underfull \hbox (badness 10000) in paragraph at lines 2221--2221
 []|\T1/lmr/bx/n/10.95 (+20) CPU Con-sump-
  []
@@ -8013,7 +8488,7 @@ Underfull \hbox (badness 4886) in paragraph at lines 2221--2221
 []|\T1/lmr/m/n/10.95 (+20) Ready (el-i-gi-ble
  []
 
-[766] [767]
+[776] [777]
 Overfull \hbox (1.28943pt too wide) in paragraph at lines 2269--2269
 |[]\T1/lmr/bx/n/17.28 (-20) Practical Scenario-Based En-gi-neer-ing and Trou-bl
 eshoot-
@@ -8025,7 +8500,7 @@ Overfull \hbox (3.78036pt too wide) in paragraph at lines 2285--2286
 n/12 find /var/lib/php/sessions -type f -mtime
  []
 
-[768]
+[778]
 Overfull \hbox (42.74861pt too wide) in paragraph at lines 2301--2302
 []\T1/lmr/m/n/12 (-20) Update sys-temd unit con-fig-u-ra-tion in \T1/lmtt/m/n/1
 2 /etc/systemd/system/nginx.service.d/override.conf\T1/lmr/m/n/12 (-20) : 
@@ -8046,32 +8521,6 @@ able to mount root fs on unknown-block(0,0)\T1/lmr/m/n/12 (-20) .
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [769]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [770]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [771]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [772]
-[773]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [774]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [775]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [776]
-[777]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [778]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [779]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -8082,6 +8531,32 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [782]
+[783]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [784]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [785]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [786]
+[787]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [788]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [789]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [790]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [791]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [792]
 Underfull \hbox (badness 10000) in paragraph at lines 2863--2863
 []|\T1/lmr/bx/n/8 (+20) Physical Core vs.
  []
@@ -8111,14 +8586,14 @@ Overfull \hbox (64.82959pt too wide) in paragraph at lines 2911--2911
 []|$[][] \OT1/lmr/m/n/10.95 (-20) = [] ([])$| 
  []
 
-[783] [784] [785]
+[793] [794] [795]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [786])
-[787]
+ [796])
+[797]
 \openout2 = `ch07_software_engineering.aux'.
 
- (ch07_software_engineering.tex [788
+ (ch07_software_engineering.tex [798
 
 
 
@@ -8128,7 +8603,7 @@ Chapter 7.
 
 Underfull \vbox (badness 1292) has occurred while \output is active []
 
- [789]
+ [799]
 Underfull \hbox (badness 4467) in paragraph at lines 46--46
 []|\T1/lmr/m/n/10.95 (+20) Frequently dis-carded or
  []
@@ -8138,7 +8613,7 @@ Underfull \hbox (badness 1838) in paragraph at lines 46--46
 \T1/lmr/m/n/10.95 (+20) mod-i-fied with-out for-mal
  []
 
-[790]
+[800]
 Underfull \hbox (badness 10000) in paragraph at lines 75--75
 []|\T1/lmr/bx/n/10.95 (+20) Massive Sched-ule
  []
@@ -8164,7 +8639,7 @@ Overfull \hbox (18.33861pt too wide) in paragraph at lines 95--95
 nctional
  []
 
-[791]
+[801]
 Underfull \hbox (badness 1668) in paragraph at lines 145--145
 []|\T1/lmr/m/n/10.95 (+20) Quality sce-nar-ios, Ser-vice Level Agree-ments
  []
@@ -8172,11 +8647,11 @@ Underfull \hbox (badness 1668) in paragraph at lines 145--145
 
 Underfull \vbox (badness 1194) has occurred while \output is active []
 
- [792]
-[793]
+ [802]
+[803]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [794]
+ [804]
 Underfull \hbox (badness 10000) in paragraph at lines 208--208
 []|\T1/lmr/bx/n/10.95 (+20) Design / Ar-chi-tec-ture
  []
@@ -8191,7 +8666,7 @@ Overfull \hbox (18.28549pt too wide) in paragraph at lines 208--208
 []|\T1/lmtt/m/n/10.95 TransactionEngine.transfer()| 
  []
 
-[795]
+[805]
 Underfull \hbox (badness 1237) in paragraph at lines 246--246
 []|\T1/lmr/m/n/10.95 (+20) Boots au-to-mat-i-cally dur-ing
  []
@@ -8211,7 +8686,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 246--246
 \T1/lmr/m/n/10.95 (+20) com-pil-ers, as-sem-blers,
  []
 
-[796]
+[806]
 Underfull \hbox (badness 2205) in paragraph at lines 281--281
 []|\T1/lmr/bx/n/10.95 (+20) Legal / Com-
  []
@@ -8376,7 +8851,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 300--300
 \T1/lmr/m/n/10.95 (+20) thor name for
  []
 
-[797] [798] [799]
+[807] [808] [809]
 Underfull \hbox (badness 2384) in paragraph at lines 404--404
 []|\T1/lmr/bx/n/10.95 (+20) System Spec-i-fi-ca-tion /
  []
@@ -8391,15 +8866,15 @@ Underfull \hbox (badness 10000) in paragraph at lines 404--404
 []|\T1/lmr/bx/n/10.95 (+20) Detailed (Low-Level)
  []
 
-[800]
+[810]
 Underfull \hbox (badness 1275) in paragraph at lines 436--436
 \T1/lmr/m/n/10.95 (+20) ously de-liv-ered com-po-nents
  []
 
-[801] [802] [803]
+[811] [812] [813]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [804]
+ [814]
 Underfull \hbox (badness 10000) in paragraph at lines 605--605
 \T1/lmr/bx/n/10.95 (+20) box (1-Month
  []
@@ -8455,7 +8930,7 @@ Underfull \hbox (badness 1946) in paragraph at lines 651--651
 gress (WIP)
  []
 
-[805] [806] [807]
+[815] [816] [817]
 Underfull \hbox (badness 10000) in paragraph at lines 729--729
 []|\T1/lmr/bx/n/10.95 (+20) Core In-ves-tiga-tive
  []
@@ -8468,7 +8943,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 768--768
 
 Underfull \vbox (badness 1735) has occurred while \output is active []
 
- [808]
+ [818]
 Underfull \hbox (badness 10000) in paragraph at lines 796--796
 []|\T1/lmr/bx/n/8 (+20) Customer In-
  []
@@ -8673,7 +9148,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 796--796
 []|\T1/lmr/m/n/8 (+20) Dynamic com-mer-cial
  []
 
-[809]
+[819]
 Underfull \hbox (badness 10000) in paragraph at lines 832--832
 []|\T1/lmr/m/n/10.95 (+20) Global sys-tem ar-chi-tec-
  []
@@ -8744,15 +9219,15 @@ Underfull \hbox (badness 2384) in paragraph at lines 860--860
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [810]
+ [820]
 Underfull \hbox (badness 2644) in paragraph at lines 881--881
 \T1/lmr/m/n/10.95 (+20) write to the same shared
  []
 
-[811] [812]
+[821] [822]
 Underfull \vbox (badness 1466) has occurred while \output is active []
 
- [813]
+ [823]
 Underfull \hbox (badness 1082) in paragraph at lines 919--920
 []\T1/lmr/bx/it/10.95 (+20) Implementation (De-pen-dency In-jec-tion): \T1/lmr/
 m/it/10.95 (+20) A high-level \T1/lmtt/m/it/10.95 OrderService \T1/lmr/m/it/10.
@@ -8799,7 +9274,7 @@ Underfull \hbox (badness 4569) in paragraph at lines 949--949
 []|\T1/lmr/m/n/10.95 (+20) Algorithms, com-
  []
 
-[814] [815]
+[824] [825]
 Underfull \hbox (badness 2772) in paragraph at lines 1007--1007
 []|\T1/lmr/m/n/10.95 (+20) Zero in-ter-nal knowl-
  []
@@ -8854,10 +9329,10 @@ Underfull \hbox (badness 4899) in paragraph at lines 1007--1007
 []|\T1/lmr/m/n/10.95 (+20) API end-point val-i-da-tion,
  []
 
-[816]
+[826]
 Underfull \vbox (badness 4518) has occurred while \output is active []
 
- [817]
+ [827]
 Underfull \hbox (badness 5548) in paragraph at lines 1076--1076
 []|\T1/lmr/m/n/10.95 (+20) Normal to peak ex-
  []
@@ -8872,7 +9347,7 @@ Underfull \hbox (badness 1314) in paragraph at lines 1115--1115
 []|\T1/lmr/m/n/10.95 (+20) All user credit card trans-
  []
 
-[818] [819]
+[828] [829]
 Underfull \hbox (badness 1107) in paragraph at lines 1139--1139
 []|\T1/lmr/bx/n/10.95 (+20) Software Qual-ity As-sur-
  []
@@ -8892,13 +9367,13 @@ Underfull \hbox (badness 4846) in paragraph at lines 1139--1139
 \T1/lmr/m/n/10.95 (+20) tional en-gi-neer-ing life-cy-cle
  []
 
-[820] [821] [822]
+[830] [831] [832]
 Overfull \hbox (11.39444pt too wide) in paragraph at lines 1304--1304
 |[]\T1/lmr/bx/n/17.28 (-20) Configuration Man-age-ment, Ver-sion Con-trol, and 
 CI/CD| 
  []
 
-[823]
+[833]
 Underfull \hbox (badness 7238) in paragraph at lines 1332--1332
 []|\T1/lmr/bx/n/10.95 (+20) Centralized VCS (e.g.,
  []
@@ -8918,7 +9393,7 @@ Underfull \hbox (badness 1939) in paragraph at lines 1332--1332
 []|\T1/lmr/m/n/10.95 (+20) Heavyweight; branches are
  []
 
-[824]
+[834]
 Underfull \hbox (badness 10000) in paragraph at lines 1372--1372
 []|\T1/lmr/bx/n/10.95 (+20) Core Au-toma-tion
  []
@@ -9008,7 +9483,7 @@ Overfull \hbox (130.90837pt too wide) in paragraph at lines 1389--1390
  []$ 
  []
 
-[825] [826]
+[835] [836]
 Underfull \hbox (badness 10000) in paragraph at lines 1446--1446
 []|\T1/lmr/bx/n/10.95 (+20) Two-Tier Ar-chi-tec-ture
  []
@@ -9018,12 +9493,12 @@ Underfull \hbox (badness 3557) in paragraph at lines 1446--1446
 \T1/lmr/m/n/10.95 (+20) di-rect database con-nec-tion
  []
 
-[827]
+[837]
 Underfull \hbox (badness 10000) in paragraph at lines 1498--1498
 []|\T1/lmr/m/n/10.95 (+20) Strict ACID com-pli-ance
  []
 
-[828]
+[838]
 Underfull \hbox (badness 10000) in paragraph at lines 1552--1552
 []|\T1/lmr/bx/n/10.95 (+20) Monolithic Ar-chi-
  []
@@ -9063,7 +9538,7 @@ Underfull \hbox (badness 1881) in paragraph at lines 1552--1552
 []|\T1/lmr/m/n/10.95 (+20) Massive en-ter-prise sys-
  []
 
-[829]
+[839]
 Overfull \hbox (26.50198pt too wide) in paragraph at lines 1569--1569
 |[]\T1/lmr/bx/n/14.4 (-20) Model-View-Presenter (MVP) and Model-View-ViewModel 
 (MVVM)| 
@@ -9109,14 +9584,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 1583--1583
 []|\T1/lmr/bx/n/10.95 (+20) Declarative Two-
  []
 
-[830]
+[840]
 Overfull \hbox (33.2569pt too wide) in paragraph at lines 1597--1598
 []\T1/lmr/bx/n/12 (-20) Cacheability: \T1/lmr/m/n/12 (-20) Re-sponses must ex-p
 lic-itly de-clare them-selves cacheable or non-cacheable (\T1/lmtt/m/n/12 Cache
 -Control
  []
 
-[831]
+[841]
 Underfull \hbox (badness 10000) in paragraph at lines 1661--1661
 []|\T1/lmr/m/n/10.95 (+20) Multiple dis-tinct re-source
  []
@@ -9162,7 +9637,7 @@ Underfull \hbox (badness 1215) in paragraph at lines 1716--1716
 []|\T1/lmr/m/n/10.95 (+20) Unlimited, durable un-
  []
 
-[832] [833]
+[842] [843]
 Underfull \hbox (badness 2680) in paragraph at lines 1745--1745
 []|\T1/lmr/bx/n/10.95 (+20) Forward Proxy (Client-
  []
@@ -9172,7 +9647,7 @@ Underfull \hbox (badness 1755) in paragraph at lines 1745--1745
 []|\T1/lmr/m/n/10.95 (+20) Bypasses geo-blocks, fil-ters
  []
 
-[834]
+[844]
 Underfull \hbox (badness 4072) in paragraph at lines 1790--1790
 []|\T1/lmr/bx/n/10.95 (+20) Vertical Scal-ing (Scale-
  []
@@ -9187,7 +9662,7 @@ Underfull \hbox (badness 2088) in paragraph at lines 1790--1790
 \T1/lmr/m/n/10.95 (+20) ap-pli-ca-tions run seam-lessly
  []
 
-[835]
+[845]
 Underfull \hbox (badness 1789) in paragraph at lines 1819--1819
 []|\T1/lmr/bx/n/10.95 (+20) Server-Side Ses-sion Au-
  []
@@ -9228,7 +9703,7 @@ Overfull \hbox (2.84279pt too wide) in paragraph at lines 1828--1829
 -Site Re-quest Forgery (CSRF) by pre-vent-ing browsers
  []
 
-[836]
+[846]
 Underfull \hbox (badness 10000) in paragraph at lines 1855--1855
 []|\T1/lmr/bx/n/10.95 (+20) Ideal En-gi-neer-ing
  []
@@ -9298,24 +9773,24 @@ Underfull \hbox (badness 2245) in paragraph at lines 1855--1855
 []|\T1/lmr/m/n/10.95 (+20) Massive multi-million-
  []
 
-[837]
+[847]
 Underfull \hbox (badness 10000) in paragraph at lines 1892--1893
 []\T1/lmr/bx/n/12 (+20) Asynchronous Worker Tier: \T1/lmr/m/n/12 (+20) Rab-bitM
 Q mes-sage bro-ker re-ceiv-ing
  []
 
-[838] [839]
+[848] [849]
 Underfull \vbox (badness 5105) has occurred while \output is active []
 
- [840]
-[841] [842] [843]
+ [850]
+[851] [852] [853]
 Underfull \vbox (badness 6220) has occurred while \output is active []
 
- [844]
-[845] [846]
+ [854]
+[855] [856]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [847]
+ [857]
 Underfull \hbox (badness 10000) in paragraph at lines 2351--2351
 []|\T1/lmr/bx/n/10.95 (+20) Input Vari-
  []
@@ -9335,10 +9810,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 2351--2351
 []|\T1/lmr/m/n/10.95 (+20) Invalid (Gen-eral
  []
 
-[848] [849] [850] [851] [852] [853] [854] [855] [856] [857] [858]
+[858] [859] [860] [861] [862] [863] [864] [865] [866] [867] [868]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [859]
+ [869]
 Underfull \hbox (badness 1112) in paragraph at lines 2710--2710
 []|\T1/lmr/m/n/10.95 (+20) Allowed in closed-source pro-pri-etary
  []
@@ -9351,12 +9826,12 @@ Underfull \hbox (badness 1371) in paragraph at lines 2710--2710
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [860]
+ [870]
 Underfull \hbox (badness 1655) in paragraph at lines 2757--2757
 []|\T1/lmr/m/n/10.95 (+20) Fixed-length time-boxes (1--4 week
  []
 
-[861]
+[871]
 Underfull \hbox (badness 10000) in paragraph at lines 2835--2835
 []|\T1/lmr/m/n/10.95 (+20) Isolated func-
  []
@@ -9374,31 +9849,31 @@ Underfull \hbox (badness 10000) in paragraph at lines 2835--2835
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [862]
+ [872]
 Underfull \hbox (badness 5359) in paragraph at lines 2897--2897
 []|\T1/lmr/m/n/10.95 (+20) Routine con-struc-tion and repet-i-tive
  []
 
-[863]
+[873]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [864]
+ [874]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [865]
+ [875]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [866]
+ [876]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [867]
+ [877]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [868]
+ [878]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [869])
-[870]
+ [879])
+[880]
 \openout2 = `ch08_cloud_ml.aux'.
 
  (ch08_cloud_ml.tex
@@ -9426,13 +9901,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 36--36
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [871
+ [881
 
 
 
 
 ]
-[872] [873] [874] [875]
+[882] [883] [884] [885]
 Underfull \hbox (badness 10000) in paragraph at lines 194--194
 []|\T1/lmr/bx/n/10.95 (+20) Community
  []
@@ -9492,7 +9967,7 @@ Underfull \hbox (badness 3058) in paragraph at lines 194--194
 []|\T1/lmr/m/n/10.95 (+20) Enterprise banks,
  []
 
-[876] [877]
+[886] [887]
 Underfull \hbox (badness 1490) in paragraph at lines 250--250
 []|\T1/lmr/m/n/10.95 (+20) HTTP/S REST APIs
  []
@@ -9517,7 +9992,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 250--250
 []|\T1/lmr/m/n/10.95 (+20) Tens of mil-lisec-onds
  []
 
-[878] [879]
+[888] [889]
 Overfull \hbox (9.56209pt too wide) in paragraph at lines 322--322
 |[]\T1/lmr/bx/n/17.28 (-20) Hypervisors: Type 1 (Bare-Metal) ver-sus Type 2 (Ho
 sted)| 
@@ -9533,7 +10008,7 @@ Overfull \hbox (75.66246pt too wide) in paragraph at lines 353--365
  [][] 
  []
 
-[880]
+[890]
 Underfull \hbox (badness 1275) in paragraph at lines 406--406
 []|\T1/lmr/m/n/10.95 (+20) Mandatory (e.g., Win-dows, ma-cOS,
  []
@@ -9546,8 +10021,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 406--406
 
 Underfull \vbox (badness 3701) has occurred while \output is active []
 
- [881]
-[882]
+ [891]
+[892]
 Underfull \hbox (badness 10000) in paragraph at lines 463--463
 []|\T1/lmr/bx/n/10.95 (+20) Virtualization
  []
@@ -9562,30 +10037,30 @@ Underfull \hbox (badness 2134) in paragraph at lines 463--463
 []|\T1/lmr/m/n/10.95 (+20) Megabytes (ap-pli-ca-tion and run-time
  []
 
-[883]
+[893]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [884]
+ [894]
 Underfull \vbox (badness 2326) has occurred while \output is active []
 
- [885]
+ [895]
 Underfull \vbox (badness 3229) has occurred while \output is active []
 
- [886]
-[887] [888] [889] [890] [891]
+ [896]
+[897] [898] [899] [900] [901]
 Underfull \vbox (badness 2285) has occurred while \output is active []
 
- [892]
-[893]
+ [902]
+[903]
 Underfull \vbox (badness 1237) has occurred while \output is active []
 
- [894]
+ [904]
 Overfull \hbox (13.47838pt too wide) in paragraph at lines 913--913
 |[]\T1/lmr/bx/n/17.28 (-20) Training, Val-i-da-tion, and Test Datasets, Cross-V
 alidation,
  []
 
-[895] [896]
+[905] [906]
 Underfull \hbox (badness 6016) in paragraph at lines 979--979
 \T1/lmr/m/n/10.95 (+20) re-duce reg-u-lar-iza-tion, add train-ing
  []
@@ -9595,13 +10070,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 979--979
 []|\T1/lmr/m/n/10.95 (+20) Add L1/L2 reg-u-lar-iza-tion, ap-ply
  []
 
-[897] [898]
+[907] [908]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [899]
+ [909]
 Underfull \vbox (badness 3547) has occurred while \output is active []
 
- [900]
+ [910]
 Underfull \hbox (badness 10000) in paragraph at lines 1137--1137
 []|\T1/lmr/bx/n/10.95 (+20) Federated Learn-ing
  []
@@ -9649,15 +10124,15 @@ Underfull \hbox (badness 10000) in paragraph at lines 1137--1137
 
 Underfull \vbox (badness 1642) has occurred while \output is active []
 
- [901]
-[902] [903] [904]
+ [911]
+[912] [913] [914]
 Overfull \hbox (86.50702pt too wide) in paragraph at lines 1263--1264
 []\T1/lmr/bx/n/12 (-20) Dense Em-bed-ding Gen-er-a-tion: \T1/lmr/m/n/12 (-20) C
 hunks pass through a text-embedding model (e.g., \T1/lmtt/m/n/12 text-embedding
 -3-small\T1/lmr/m/n/12 (-20) ),
  []
 
-[905] [906] [907]
+[915] [916] [917]
 Underfull \hbox (badness 10000) in paragraph at lines 1410--1410
 []|\T1/lmr/bx/n/10.95 (+20) Storage Mech-a-
  []
@@ -9670,31 +10145,31 @@ Underfull \hbox (badness 10000) in paragraph at lines 1410--1410
 
 Underfull \vbox (badness 2173) has occurred while \output is active []
 
- [908]
-[909]
+ [918]
+[919]
 Underfull \vbox (badness 1173) has occurred while \output is active []
 
- [910]
-[911] [912] [913]
+ [920]
+[921] [922] [923]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [914]
-[915] [916]
+ [924]
+[925] [926]
 Underfull \vbox (badness 1210) has occurred while \output is active []
 
- [917]
-[918] [919] [920] [921] [922] [923] [924] [925]
+ [927]
+[928] [929] [930] [931] [932] [933] [934] [935]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [926]
-[927] [928]
+ [936]
+[937] [938]
 Underfull \vbox (badness 6252) has occurred while \output is active []
 
- [929]
-[930] [931] [932]
+ [939]
+[940] [941] [942]
 Underfull \vbox (badness 4328) has occurred while \output is active []
 
- [933]
+ [943]
 Underfull \hbox (badness 1975) in paragraph at lines 2364--2364
 []|\T1/lmr/m/n/10.95 (+20) OS, mid-dle-ware, hard-
  []
@@ -9707,7 +10182,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2364--2364
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [934]
+ [944]
 Underfull \hbox (badness 10000) in paragraph at lines 2395--2395
 []|\T1/lmr/m/n/10.95 (+20) Adapt to real-time work-load
  []
@@ -9735,8 +10210,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 2426--2426
 
 Underfull \vbox (badness 2790) has occurred while \output is active []
 
- [935]
-[936]
+ [945]
+[946]
 Underfull \hbox (badness 10000) in paragraph at lines 2502--2502
 []|\T1/lmr/m/n/10.95 (+20) Hardware VM-Exit
  []
@@ -9756,7 +10231,7 @@ Underfull \hbox (badness 2698) in paragraph at lines 2517--2517
 []|\T1/lmr/m/n/10.95 (+20) Automated hi-er-ar-chi-cal
  []
 
-[937]
+[947]
 Underfull \hbox (badness 3323) in paragraph at lines 2592--2592
 []|\T1/lmr/m/n/10.95 (+20) Retains all fea-tures with re-duced
  []
@@ -9774,7 +10249,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2607--2607
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [938]
+ [948]
 Underfull \hbox (badness 10000) in paragraph at lines 2638--2638
 []|\T1/lmr/m/n/10.95 (+20) Drastically min-i-mized via source
  []
@@ -9782,7 +10257,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2638--2638
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [939]
+ [949]
 Underfull \hbox (badness 10000) in paragraph at lines 2668--2668
 []|\T1/lmr/m/n/10.95 (+20) In-memory Re-silient Dis-tributed
  []
@@ -9800,7 +10275,7 @@ Underfull \hbox (badness 2689) in paragraph at lines 2684--2684
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [940]
+ [950]
 Underfull \hbox (badness 1546) in paragraph at lines 2714--2714
 []|\T1/lmr/m/n/10.95 (+20) Reads may tem-porar-ily re-turn
  []
@@ -9813,21 +10288,21 @@ Underfull \hbox (badness 10000) in paragraph at lines 2714--2714
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [941]
+ [951]
 Overfull \vbox (206.31999pt too high) has occurred while \output is active []
 
 
-[942]
+[952]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [943]
+ [953]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [944])
-[945]
+ [954])
+[955]
 \openout2 = `ch09_computer_architecture.aux'.
 
- (ch09_computer_architecture.tex [946
+ (ch09_computer_architecture.tex [956
 
 
 
@@ -9837,13 +10312,13 @@ Chapter 9.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [947]
+ [957]
 Overfull \hbox (21.70416pt too wide) in paragraph at lines 33--34
 []\T1/lmr/bx/n/12 (-20) Memory Man-age-ment and Pro-tec-tion: \T1/lmr/m/n/12 (-
 20) Ad-dress space lay-out, vir-tual mem-ory pag-ing/segmentation
  []
 
-[948]
+[958]
 Underfull \hbox (badness 1931) in paragraph at lines 67--67
 \T1/lmr/m/n/10.95 (+20) gram-mer er-gonomics, and ex-pres-sive
  []
@@ -9851,8 +10326,8 @@ Underfull \hbox (badness 1931) in paragraph at lines 67--67
 
 Underfull \vbox (badness 3679) has occurred while \output is active []
 
- [949]
-[950] [951] [952]
+ [959]
+[960] [961] [962]
 Underfull \hbox (badness 6758) in paragraph at lines 221--221
 []|\T1/lmr/m/n/10.95 (+20) Cannot fetch an in-struc-tion and
  []
@@ -9862,7 +10337,7 @@ Underfull \hbox (badness 1127) in paragraph at lines 221--221
 \T1/lmr/m/n/10.95 (+20) a-rate Level-1 In-struc-tion and Data
  []
 
-[953] [954]
+[963] [964]
 Overfull \hbox (38.9933pt too wide) in paragraph at lines 320--320
 []|\T1/lmr/bx/n/10.95 (-20) Decimal
  []
@@ -9907,32 +10382,32 @@ Overfull \hbox (19.86375pt too wide) in paragraph at lines 320--320
 []|$\OMS/lmsy/m/n/10.95 ^^@\OT1/lmr/m/n/10.95 (-20) 128$| 
  []
 
-[955] [956] [957]
+[965] [966] [967]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [958]
-[959] [960]
+ [968]
+[969] [970]
 Underfull \vbox (badness 3623) has occurred while \output is active []
 
- [961]
+ [971]
 Underfull \vbox (badness 4846) has occurred while \output is active []
 
- [962]
+ [972]
 Underfull \hbox (badness 10000) in paragraph at lines 662--662
 []|\T1/lmr/m/n/10.95 (+20) Counters, shift reg-is-ters, CPU
  []
 
-[963] [964] [965]
+[973] [974] [975]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [966]
-[967] [968]
+ [976]
+[977] [978]
 Overfull \hbox (19.13231pt too wide) in paragraph at lines 951--951
 |[]\T1/lmr/bx/n/17.28 (-20) Karnaugh Maps (K-Maps), Canon-i-cal Forms, and Bool
 ean
  []
 
-[969]
+[979]
 Underfull \hbox (badness 2261) in paragraph at lines 998--998
 []|\T1/lmr/m/n/10.95 (+20) Minterms ($\OML/lmm/m/it/10.95 m[]$\T1/lmr/m/n/10.95
  (+20) ): AND prod-uct
@@ -9948,7 +10423,7 @@ Underfull \hbox (badness 1874) in paragraph at lines 998--998
 []|\T1/lmr/m/n/10.95 (+20) Natively syn-the-sized via 2-level
  []
 
-[970]
+[980]
 Overfull \hbox (2.97038pt too wide) in paragraph at lines 1057--1058
 \T1/lmr/m/it/12 (-20) Note row or-der: \T1/lmr/m/n/12 (-20) The third row is $\
 OT1/lmr/m/n/12 (-20) 11$ \T1/lmr/m/n/12 (-20) ($\OML/lmm/m/it/12 m[]; m[]; m[];
@@ -9957,7 +10432,7 @@ OT1/lmr/m/n/12 (-20) 11$ \T1/lmr/m/n/12 (-20) ($\OML/lmm/m/it/12 m[]; m[]; m[];
 . 
  []
 
-[971] [972] [973]
+[981] [982] [983]
 Underfull \hbox (badness 10000) in paragraph at lines 1218--1218
 []|\T1/lmr/m/n/10.95 (+20) Requires two cas-caded latches
  []
@@ -9972,7 +10447,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1218--1218
 []|\T1/lmr/m/n/10.95 (+20) High-speed asyn-chronous FIFO
  []
 
-[974]
+[984]
 Overfull \hbox (6.38612pt too wide) in paragraph at lines 1282--1282
 |[]\T1/lmr/bx/n/17.28 (-20) Timing Pa-ram-e-ters, Metasta-bil-ity, and the Race
 -Around
@@ -9981,13 +10456,13 @@ Overfull \hbox (6.38612pt too wide) in paragraph at lines 1282--1282
 
 Underfull \vbox (badness 1721) has occurred while \output is active []
 
- [975]
-[976]
+ [985]
+[986]
 Underfull \hbox (badness 4441) in paragraph at lines 1371--1371
 []|\T1/lmr/m/n/10.95 (+20) Minimal; no com-bi-na-tional
  []
 
-[977] [978] [979]
+[987] [988] [989]
 Underfull \hbox (badness 10000) in paragraph at lines 1519--1519
 []|\T1/lmr/bx/n/10.95 (+20) Representative As-sem-bly
  []
@@ -9997,10 +10472,10 @@ Underfull \hbox (badness 1490) in paragraph at lines 1519--1519
 []|\T1/lmr/m/n/10.95 (+20) Integer and floating-point com-pu-ta-
  []
 
-[980]
+[990]
 Underfull \vbox (badness 7273) has occurred while \output is active []
 
- [981]
+ [991]
 Underfull \hbox (badness 10000) in paragraph at lines 1577--1577
 []|\T1/lmr/bx/n/10.95 (+20) Effective Ad-dress
  []
@@ -10015,7 +10490,7 @@ Underfull \hbox (badness 5274) in paragraph at lines 1577--1577
 []|\T1/lmr/m/n/10.95 (+20) None (Reg-is-ter holds
  []
 
-[982]
+[992]
 Underfull \hbox (badness 1102) in paragraph at lines 1627--1627
 []|\T1/lmr/m/n/10.95 (+20) Asynchronous ex-ter-nal hard-ware pin
  []
@@ -10026,17 +10501,17 @@ Overfull \hbox (14.99782pt too wide) in paragraph at lines 1631--1631
 radigms| 
  []
 
-[983]
+[993]
 Underfull \hbox (badness 1019) in paragraph at lines 1680--1680
 []|\T1/lmr/m/n/10.95 (+20) Standard mem-ory in-struc-tions (\T1/lmtt/m/n/10.95 
 MOV\T1/lmr/m/n/10.95 (+20) ,
  []
 
-[984]
+[994]
 Underfull \vbox (badness 2452) has occurred while \output is active []
 
- [985]
-[986]
+ [995]
+[996]
 Underfull \hbox (badness 1168) in paragraph at lines 1815--1815
 []|\T1/lmr/m/n/10.95 (+20) Direct memory-to-register and
  []
@@ -10056,7 +10531,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1815--1815
 []|\T1/lmr/m/n/10.95 (+20) Intel x86, AMD64, IBM
  []
 
-[987] [988]
+[997] [998]
 Overfull \hbox (56.4454pt too wide) detected at line 1879
 [][] \OML/lmm/m/it/12 > [] > [] > [] > [][]
  []
@@ -10064,17 +10539,17 @@ Overfull \hbox (56.4454pt too wide) detected at line 1879
 
 Underfull \vbox (badness 1158) has occurred while \output is active []
 
- [989]
-[990]
+ [999]
+[1000]
 Underfull \hbox (badness 10000) in paragraph at lines 1981--1981
 []|\T1/lmr/m/n/10.95 (+20) 64-bit math re-quires multi-
  []
 
-[991] [992]
+[1001] [1002]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [993]
-[994]
+ [1003]
+[1004]
 Underfull \hbox (badness 10000) in paragraph at lines 2155--2155
 []|\T1/lmr/m/n/10.95 (+20) Exactly 1 pre-de-ter-
  []
@@ -10095,7 +10570,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2155--2155
 []|\T1/lmr/m/n/10.95 (+20) Mandatory (LRU,
  []
 
-[995] [996]
+[1005] [1006]
 Underfull \hbox (badness 2221) in paragraph at lines 2226--2226
 []|\T1/lmr/bx/n/10.95 (+20) Present in Peer
  []
@@ -10110,17 +10585,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 2226--2226
 []|\T1/lmr/m/n/10.95 (+20) No (Ex-clu-sively
  []
 
-[997]
+[1007]
 Underfull \hbox (badness 10000) in paragraph at lines 2274--2274
 []|\T1/lmr/m/n/10.95 (+20) Main com-puter sys-tem mem-ory
  []
 
-[998]
+[1008]
 Underfull \hbox (badness 10000) in paragraph at lines 2328--2328
 []|\T1/lmr/bx/n/10.95 (+20) Random Ac-cess Mem-ory
  []
 
-[999]
+[1009]
 Underfull \hbox (badness 10000) in paragraph at lines 2385--2385
 []|\T1/lmr/bx/n/10.95 (+20) Primary
  []
@@ -10205,7 +10680,7 @@ Overfull \hbox (0.68709pt too wide) detected at line 2401
 [][][][]
  []
 
-[1000] [1001] [1002]
+[1010] [1011] [1012]
 Overfull \hbox (6.79297pt too wide) in paragraph at lines 2472--2472
 |[]\T1/lmr/bx/n/14.4 (-20) Hardware Mul-ti-thread-ing and Si-mul-ta-ne-ous Mul-
 ti-thread-ing (SMT)| 
@@ -10226,7 +10701,7 @@ Underfull \hbox (badness 1077) in paragraph at lines 2497--2497
 \T1/lmr/m/n/10.95 (+20) dis-tributed HPC server
  []
 
-[1003] [1004]
+[1013] [1014]
 Underfull \hbox (badness 10000) in paragraph at lines 2577--2577
 []|\T1/lmr/m/n/10.95 (+20) Bipolar Junc-tion Tran-sis-tors
  []
@@ -10236,38 +10711,38 @@ Underfull \hbox (badness 2884) in paragraph at lines 2577--2577
 []|\T1/lmr/m/n/10.95 (+20) Negligible (nanowatts in steady
  []
 
-[1005] [1006] [1007]
+[1015] [1016] [1017]
 Overfull \hbox (24.3148pt too wide) in paragraph at lines 2692--2692
 |[]\T1/lmr/bx/n/17.28 (-20) Control Unit De-sign: Hard-wired ver-sus Mi-cro-pro
 -grammed| 
  []
 
-[1008]
+[1018]
 Underfull \hbox (badness 1048) in paragraph at lines 2729--2729
 []|\T1/lmr/m/n/10.95 (+20) Discrete com-bi-na-tional gates, de-
  []
 
-[1009] [1010] [1011]
+[1019] [1020] [1021]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1012]
+ [1022]
 Underfull \vbox (badness 1881) has occurred while \output is active []
 
- [1013]
-[1014]
+ [1023]
+[1024]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1015]
+ [1025]
 Underfull \vbox (badness 3128) has occurred while \output is active []
 
- [1016]
-[1017]
+ [1026]
+[1027]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1018]
+ [1028]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1019]
+ [1029]
 Underfull \hbox (badness 1371) in paragraph at lines 3219--3219
 []|\T1/lmr/bx/n/10.95 (+20) RISC: \T1/lmr/m/n/10.95 (+20) Fixed 32-bit in-struc
 -tions,
@@ -10282,12 +10757,12 @@ na-
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1020]
-[1021] [1022]
+ [1030]
+[1031] [1032]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1023])
-[1024]
+ [1033])
+[1034]
 \openout2 = `ch10_electronics_hardware.aux'.
 
  (ch10_electronics_hardware.tex
@@ -10295,7 +10770,7 @@ Chapter 10.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1025
+ [1035
 
 
 
@@ -10325,16 +10800,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 59--59
 []|\T1/lmr/m/n/10.95 (+20) Semiconductors (elec-trons and
  []
 
-[1026]
+[1036]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1027]
-[1028] [1029]
+ [1037]
+[1038] [1039]
 Underfull \hbox (badness 2134) in paragraph at lines 250--250
 []|\T1/lmr/m/n/10.95 (+20) Microelectronics, in-ter-nal com-
  []
 
-[1030] [1031] [1032] [1033]
+[1040] [1041] [1042] [1043]
 Underfull \hbox (badness 10000) in paragraph at lines 431--431
 []|\T1/lmr/bx/n/10.95 (+20) Kirchhoff's Cur-rent Law
  []
@@ -10349,7 +10824,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 431--431
 []|\T1/lmr/bx/n/10.95 (+20) Conservation of Elec-tric
  []
 
-[1034]
+[1044]
 Underfull \hbox (badness 10000) in paragraph at lines 473--473
 []|\T1/lmr/m/n/10.95 (+20) Abnormally low, di-rect zero-
  []
@@ -10359,7 +10834,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 473--473
 []|\T1/lmr/m/n/10.95 (+20) Instantaneous elec-tro-mag-netic
  []
 
-[1035] [1036]
+[1045] [1046]
 Underfull \hbox (badness 10000) in paragraph at lines 554--554
 []|\T1/lmr/m/n/10.95 (+20) Moderate in-rush cur-
  []
@@ -10372,7 +10847,7 @@ Underfull \hbox (badness 1783) in paragraph at lines 554--554
 
 Underfull \vbox (badness 2735) has occurred while \output is active []
 
- [1037]
+ [1047]
 Underfull \hbox (badness 5345) in paragraph at lines 591--591
 []|\T1/lmr/bx/n/10.95 (+20) Miniature Cir-cuit Breaker
  []
@@ -10388,7 +10863,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 591--591
 []|\T1/lmr/m/n/10.95 (+20) Extremely high (up to
  []
 
-[1038] [1039]
+[1048] [1049]
 Underfull \hbox (badness 1354) in paragraph at lines 654--654
 []|\T1/lmr/bx/n/10.95 (+20) Primary Ap-pli-
  []
@@ -10438,16 +10913,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 654--654
 \T1/lmr/m/n/10.95 (+20) over-load pro-tec-
  []
 
-[1040]
+[1050]
 Underfull \hbox (badness 5189) in paragraph at lines 704--704
 []|\T1/lmr/bx/n/10.95 (+20) Operational Char-ac-ter-is-tics and
  []
 
-[1041] [1042]
+[1051] [1052]
 Underfull \vbox (badness 2671) has occurred while \output is active []
 
- [1043]
-[1044] [1045]
+ [1053]
+[1054] [1055]
 Underfull \hbox (badness 10000) in paragraph at lines 904--904
 []|\T1/lmr/m/n/10.95 (+20) Electromagnetic field
  []
@@ -10457,7 +10932,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 904--904
 []|\T1/lmr/m/n/10.95 (+20) Pull-up/pull-down bus
  []
 
-[1046] [1047] [1048] [1049]
+[1056] [1057] [1058] [1059]
 Underfull \hbox (badness 10000) in paragraph at lines 1075--1075
 []|\T1/lmr/bx/n/10.95 (+20) Bipolar Junc-tion Tran-sis-tor
  []
@@ -10467,12 +10942,12 @@ Underfull \hbox (badness 4940) in paragraph at lines 1075--1075
 []|\T1/lmr/m/n/10.95 (+20) Slower (mi-nor-ity car-rier stor-age
  []
 
-[1050] [1051] [1052] [1053] [1054] [1055] [1056] [1057]
+[1060] [1061] [1062] [1063] [1064] [1065] [1066] [1067]
 Underfull \hbox (badness 1092) in paragraph at lines 1380--1380
 []|\T1/lmr/m/n/10.95 (+20) Manual pe-ri-odic impedance test-ing
  []
 
-[1058]
+[1068]
 Underfull \hbox (badness 10000) in paragraph at lines 1439--1439
 []|\T1/lmr/m/n/10.95 (+20) Tangible phys-i-cal elec-
  []
@@ -10517,7 +10992,7 @@ Underfull \hbox (badness 1024) in paragraph at lines 1439--1439
 \T1/lmr/m/n/10.95 (+20) troller Firmware, RAID
  []
 
-[1059]
+[1069]
 Underfull \hbox (badness 10000) in paragraph at lines 1481--1481
 []|\T1/lmr/m/n/10.95 (+20) Mid/Full-tower en-ter-prise
  []
@@ -10547,7 +11022,7 @@ Underfull \hbox (badness 1721) in paragraph at lines 1481--1481
 \T1/lmr/m/n/10.95 (+20) (USFF) ap-pli-ances, fire-wall
  []
 
-[1060] [1061]
+[1070] [1071]
 Underfull \hbox (badness 1259) in paragraph at lines 1536--1536
 []|\T1/lmr/bx/n/10.95 (+20) NVMe PCIe Solid-State Drive
  []
@@ -10568,7 +11043,7 @@ Underfull \hbox (badness 1226) in paragraph at lines 1576--1576
 []|\T1/lmr/m/n/10.95 (+20) None; highly vul-ner-a-ble to bootkit
  []
 
-[1062]
+[1072]
 Overfull \hbox (30.79655pt too wide) in paragraph at lines 1593--1594
 []\T1/lmr/bx/n/12 (-20) Power Good Sig-nal: \T1/lmr/m/n/12 (-20) The PSU switch
 es on, sta-bi-lizes in-ter-nal DC out-put volt-ages ($\OT1/lmr/m/n/12 (-20) +12
@@ -10576,7 +11051,7 @@ es on, sta-bi-lizes in-ter-nal DC out-put volt-ages ($\OT1/lmr/m/n/12 (-20) +12
 12 (-20) +3\OML/lmm/m/it/12 :\OT1/lmr/m/n/12 (-20) 3[]$\T1/lmr/m/n/12 (-20) ),
  []
 
-[1063] [1064]
+[1073] [1074]
 Overfull \hbox (9.25266pt too wide) in paragraph at lines 1634--1635
 []\T1/lmr/m/it/12 (-20) Error Mes-sages: \T1/lmtt/m/n/12 "No Bootable Device Fo
 und"\T1/lmr/m/n/12 (-20) , \T1/lmtt/m/n/12 "Operating System Not Found"\T1/lmr/
@@ -10649,10 +11124,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 1659--1659
 \T1/lmr/m/n/10.95 (+20) mon-i-tor dis-plays \T1/lmtt/m/n/10.95 "No
  []
 
-[1065] [1066]
+[1075] [1076]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1067]
+ [1077]
 Underfull \hbox (badness 1406) in paragraph at lines 1737--1737
 []|\T1/lmr/m/n/10.95 (+20) IEEE 802.1D STP, 802.1w RSTP,
  []
@@ -10662,7 +11137,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1737--1737
 []|\T1/lmr/m/n/10.95 (+20) Port mir-ror-ing (SPAN/RSPAN),
  []
 
-[1068]
+[1078]
 Overfull \hbox (15.05357pt too wide) in paragraph at lines 1783--1783
 []|\T1/lmr/bx/n/10.95 (-20) Broadcast
  []
@@ -10717,7 +11192,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1783--1783
 \T1/lmr/m/n/10.95 (+20) in-ter-
  []
 
-[1069]
+[1079]
 Underfull \hbox (badness 10000) in paragraph at lines 1815--1815
 []|\T1/lmr/m/n/10.95 (+20) 4 pairs, im-
  []
@@ -10810,13 +11285,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 1815--1815
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1070]
+ [1080]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1071]
+ [1081]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1072]
+ [1082]
 Overfull \hbox (71.01651pt too wide) in paragraph at lines 1895--1895
 []|$\OT1/lmr/m/n/10.95 (-20) 50 \OML/lmm/m/it/10.95 ^^V[][]\OT1/lmr/m/n/10.95 (
 -20) 62\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 5 \OML/lmm/m/it/10.95 ^^V[
@@ -10841,14 +11316,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 1895--1895
 x/n/10.95 (+20) Aqua
  []
 
-[1073] [1074] [1075]
+[1083] [1084] [1085]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1076]
+ [1086]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1077]
-[1078] [1079]
+ [1087]
+[1088] [1089]
 Underfull \hbox (badness 10000) in paragraph at lines 2146--2146
 []|\T1/lmr/bx/n/10.95 (+20) Causes
  []
@@ -11046,15 +11521,15 @@ Underfull \hbox (badness 10000) in paragraph at lines 2146--2146
 
 Underfull \vbox (badness 4981) has occurred while \output is active []
 
- [1080]
+ [1090]
 Overfull \vbox (279.47342pt too high) has occurred while \output is active []
 
 
-[1081]
+[1091]
 Underfull \vbox (badness 1360) has occurred while \output is active []
 
- [1082]
-[1083]
+ [1092]
+[1093]
 Underfull \hbox (badness 10000) in paragraph at lines 2246--2246
 []|\T1/lmr/m/n/10.95 (+20) Unplanned, high-
  []
@@ -11077,34 +11552,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 2246--2246
 
 Underfull \vbox (badness 4805) has occurred while \output is active []
 
- [1084]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1085]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1086]
-Overfull \hbox (9.04443pt too wide) in paragraph at lines 2301--2301
-|[]\T1/lmr/bx/n/17.28 (-20) Diagnostic In-stru-men-ta-tion and Fault Iso-la-tio
-n Method-
- []
-
-[1087] [1088] [1089]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1090]
-Overfull \vbox (15.38695pt too high) has occurred while \output is active []
-
-
-[1091]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1092]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1093]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [1094]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -11112,39 +11559,25 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1096]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Overfull \hbox (9.04443pt too wide) in paragraph at lines 2301--2301
+|[]\T1/lmr/bx/n/17.28 (-20) Diagnostic In-stru-men-ta-tion and Fault Iso-la-tio
+n Method-
+ []
 
- [1097]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1098]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1099]
+[1097] [1098] [1099]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1100]
-Overfull \hbox (11.57681pt too wide) detected at line 2797
-[] \OT1/lmr/m/n/12 = [] = [] = [] (\OMS/lmsy/m/n/12 ^^Y \OT1/lmr/m/n/12 8\OML/l
-mm/m/it/12 :\OT1/lmr/m/n/12 33[])
- []
+Overfull \vbox (15.38695pt too high) has occurred while \output is active []
 
 
+[1101]
 Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1101]
-Underfull \vbox (badness 1014) has occurred while \output is active []
 
  [1102]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1103]
-Overfull \hbox (7.20462pt too wide) in paragraph at lines 2855--2856
-\T1/lmr/m/n/12 (-20) vice. Ex-hibits vir-tu-ally in-fi-nite DC in-put gate impe
-dance; cur-rent flows only to charge/discharge
- []
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1104]
@@ -11160,6 +11593,48 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1108]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1109]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1110]
+Overfull \hbox (11.57681pt too wide) detected at line 2797
+[] \OT1/lmr/m/n/12 = [] = [] = [] (\OMS/lmsy/m/n/12 ^^Y \OT1/lmr/m/n/12 8\OML/l
+mm/m/it/12 :\OT1/lmr/m/n/12 33[])
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1111]
+Underfull \vbox (badness 1014) has occurred while \output is active []
+
+ [1112]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1113]
+Overfull \hbox (7.20462pt too wide) in paragraph at lines 2855--2856
+\T1/lmr/m/n/12 (-20) vice. Ex-hibits vir-tu-ally in-fi-nite DC in-put gate impe
+dance; cur-rent flows only to charge/discharge
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1114]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1115]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1116]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1117]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1118]
 Overfull \hbox (12.20096pt too wide) detected at line 2976
 [] \OT1/lmr/m/n/12 = 525\OML/lmm/m/it/12 ; \OT1/lmr/m/n/12 600[] \OMS/lmsy/m/n/
 12 ^^B \OT1/lmr/m/n/12 0\OML/lmm/m/it/12 :\OT1/lmr/m/n/12 00001 = []
@@ -11168,10 +11643,10 @@ Overfull \hbox (12.20096pt too wide) detected at line 2976
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1109]
+ [1119]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1110]
+ [1120]
 Overfull \hbox (14.82666pt too wide) in paragraph at lines 3044--3044
 []|\T1/lmr/bx/n/10.95 (-20) Reset
  []
@@ -11389,11 +11864,11 @@ Overfull \hbox (6.99019pt too wide) in paragraph at lines 3044--3044
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1111]
+ [1121]
 Overfull \vbox (92.47342pt too high) has occurred while \output is active []
 
 
-[1112]
+[1122]
 Underfull \hbox (badness 10000) in paragraph at lines 3064--3064
 []|$\OMS/lmsy/m/n/10.95 ^^Y
  []
@@ -11404,20 +11879,520 @@ Overfull \hbox (20.80782pt too wide) in paragraph at lines 3064--3064
 00[]\OML/lmm/m/it/10.95 =\OT1/lmr/m/n/10.95 (-20) 64[]$| 
  []
 
-[1113]
+[1123]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1114])
-[1115]
-\openout2 = `ch11_programming.aux'.
+ [1124])
+[1125]
+\openout2 = `ch11_compiler_design.aux'.
 
- (ch11_programming.tex [1116
+ (ch11_compiler_design.tex [1126
 
 
 
 
 ]
 Chapter 11.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1127]
+[1128]
+Underfull \hbox (badness 10000) in paragraph at lines 79--79
+[]|\T1/lmr/m/n/10.95 (+20) Intermediate rep-re-sen-ta-
+ []
+
+[1129
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 104--104
+[]|\T1/lmr/m/n/10.95 (+20) Letter fol-lowed by let-
+ []
+
+
+Underfull \hbox (badness 1067) in paragraph at lines 159--159
+\T1/lmr/m/n/10.95 (+20) tion; of-ten has run-time
+ []
+
+[1130] [1131] [1132] [1133]
+Underfull \hbox (badness 10000) in paragraph at lines 346--346
+[]|\T1/lmr/m/n/10.95 (+20) Detected pri-mar-ily by
+ []
+
+[1134] [1135] [1136]
+Underfull \hbox (badness 10000) in paragraph at lines 593--593
+[]|\T1/lmr/m/n/10.95 (+20) Common subex-pres-sion
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1137]
+[1138] [1139] [1140] [1141] [1142
+
+] [1143] [1144]
+Underfull \vbox (badness 1342) has occurred while \output is active []
+
+ [1145]
+Underfull \vbox (badness 2452) has occurred while \output is active []
+
+ [1146]
+[1147]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1148]
+Underfull \vbox (badness 1072) has occurred while \output is active []
+
+ [1149]
+[1150]
+Underfull \vbox (badness 3019) has occurred while \output is active []
+
+ [1151]
+Underfull \vbox (badness 3601) has occurred while \output is active []
+
+ [1152]
+Underfull \hbox (badness 7362) in paragraph at lines 1494--1494
+[]|\T1/lmr/m/n/10.95 (+20) Single non-terminal on
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1494--1494
+[]|\T1/lmr/m/n/10.95 (+20) Non-contracting pro-duc-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1494--1494
+\T1/lmr/m/n/10.95 (+20) tions, with the start-
+ []
+
+[1153] [1154] [1155
+
+]
+Underfull \hbox (badness 7099) in paragraph at lines 1628--1628
+[]|\T1/lmr/bx/n/10.95 (+20) Language re-quire-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1156]
+[1157]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1158]
+[1159] [1160] [1161] [1162]
+Underfull \hbox (badness 10000) in paragraph at lines 2010--2010
+[]|\T1/lmr/m/n/10.95 (+20) Transition per
+ []
+
+[1163]
+Underfull \vbox (badness 7504) has occurred while \output is active []
+
+ [1164]
+[1165] [1166
+
+] [1167]
+Underfull \hbox (badness 3977) in paragraph at lines 2288--2288
+[]|\T1/lmtt/m/n/10.95 a = b = c \T1/lmr/m/n/10.95 (+20) in lan-guages
+ []
+
+
+Underfull \hbox (badness 1286) in paragraph at lines 2288--2288
+\T1/lmr/m/n/10.95 (+20) with right-associative as-
+ []
+
+[1168] [1169] [1170] [1171]
+Underfull \hbox (badness 5711) in paragraph at lines 2560--2560
+[]|\T1/lmr/m/n/10.95 (+20) Introduces a new non-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1172]
+[1173]
+! Display math should end with $$.
+<to be read again> 
+                   \in 
+l.2623 $\in
+            FOLLOW(S)
+The `$' that I just saw supposedly matches a previous `$$'.
+So I shall assume that you typed `$$' both times.
+
+! Missing $ inserted.
+<inserted text> 
+                $
+l.2623 $\in
+            FOLLOW(S)
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+! Missing $ inserted.
+<inserted text> 
+                $
+l.2624 \]
+         
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Underfull \vbox (badness 1127) has occurred while \output is active []
+
+ [1174]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1175]
+[1176] [1177]
+Underfull \hbox (badness 2529) in paragraph at lines 2910--2910
+[]|\T1/lmr/m/n/10.95 (+20) Shows gram-mar pro-duc-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1178
+
+]
+Underfull \vbox (badness 4713) has occurred while \output is active []
+
+ [1179]
+[1180] [1181] [1182]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1183]
+[1184]
+Underfull \hbox (badness 10000) in paragraph at lines 3298--3298
+[]|\T1/lmr/m/n/10.95 (+20) Lookahead han-
+ []
+
+
+Underfull \hbox (badness 1178) in paragraph at lines 3298--3298
+[]|\T1/lmr/m/n/10.95 (+20) Uses item-specific looka-
+ []
+
+
+Underfull \hbox (badness 1189) in paragraph at lines 3298--3298
+[]|\T1/lmr/m/n/10.95 (+20) Uses looka-head in-for-ma-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3298--3298
+[]|\T1/lmr/m/n/10.95 (+20) Grammars re-quir-ing
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1185]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1186]
+[1187] [1188
+
+]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1189]
+[1190]
+Underfull \hbox (badness 3343) in paragraph at lines 3627--3627
+[]|\T1/lmr/m/n/10.95 (+20) Requires match-ing three ar-bi-trary
+ []
+
+[1191] [1192
+
+]
+Underfull \vbox (badness 2698) has occurred while \output is active []
+
+ [1193]
+Underfull \hbox (badness 10000) in paragraph at lines 3792--3792
+[]|\T1/lmr/bx/n/10.95 (+20) Regular-language
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3792--3792
+[]|\T1/lmr/m/n/10.95 (+20) Used to prove non-
+ []
+
+[1194] [1195] [1196] [1197
+
+] [1198]
+Underfull \hbox (badness 10000) in paragraph at lines 4056--4056
+[]|\T1/lmr/m/n/10.95 (+20) Pushdown Au-
+ []
+
+
+Underfull \hbox (badness 6173) in paragraph at lines 4056--4056
+[]|\T1/lmr/m/n/10.95 (+20) Linear Bounded
+ []
+
+[1199]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1200]
+[1201] [1202]
+Underfull \hbox (badness 7869) in paragraph at lines 4285--4285
+[]|\T1/lmr/m/n/10.95 (+20) Solvable in poly-no-mial
+ []
+
+[1203] [1204
+
+] [1205]
+Underfull \hbox (badness 10000) in paragraph at lines 4487--4487
+[]|\T1/lmr/m/n/10.95 (+20) Often as-so-ci-ated with
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1206]
+[1207] [1208]
+Underfull \vbox (badness 1194) has occurred while \output is active []
+
+ [1209]
+[1210]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1211]
+Underfull \hbox (badness 4752) in paragraph at lines 4844--4844
+\T1/lmr/m/n/10.95 (+20) ten-sions in-clude \T1/lmtt/m/n/10.95 .a \T1/lmr/m/n/10
+.95 (+20) on
+ []
+
+
+Underfull \hbox (badness 3780) in paragraph at lines 4844--4844
+\T1/lmr/m/n/10.95 (+20) many Unix-like sys-tems
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1212]
+[1213]
+Underfull \hbox (badness 10000) in paragraph at lines 4947--4947
+[]|\T1/lmr/m/n/10.95 (+20) During func-tion ex-e-cu-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4947--4947
+[]|\T1/lmr/m/n/10.95 (+20) Local vari-ables and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4947--4947
+[]|\T1/lmr/m/n/10.95 (+20) Runtime/linker/program
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1214]
+Underfull \hbox (badness 10000) in paragraph at lines 4983--4983
+[]|\T1/lmr/m/n/10.95 (+20) Undefined ex-ter-nal
+ []
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 4983--4983
+[]|\T1/lmr/m/n/10.95 (+20) Array ac-cess out-side
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1215]
+[1216] [1217
+
+] [1218] [1219]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1220]
+[1221] [1222]
+Underfull \hbox (badness 3492) in paragraph at lines 5365--5365
+\T1/lmr/m/n/10.95 (+20) pres-sion has com-pat-i-ble
+ []
+
+
+Underfull \hbox (badness 2846) in paragraph at lines 5365--5365
+[]|\T1/lmr/m/n/10.95 (+20) Generating three-address
+ []
+
+[1223
+
+] [1224]
+Underfull \vbox (badness 1112) has occurred while \output is active []
+
+ [1225]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1226]
+Underfull \vbox (badness 2384) has occurred while \output is active []
+
+ [1227]
+Underfull \vbox (badness 1845) has occurred while \output is active []
+
+ [1228]
+[1229] [1230]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1231]
+[1232] [1233] [1234
+
+] [1235]
+Underfull \hbox (badness 1527) in paragraph at lines 6086--6086
+[]|\T1/lmr/m/n/10.95 (+20) Can de-scribe some non-
+ []
+
+[1236]
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6180--6184
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6184--6188
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6188--6190
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6190--6192
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6192--6221
+ [] [] 
+ []
+
+[1237] [1238]
+Underfull \hbox (badness 10000) in paragraph at lines 6250--6250
+[]|\T1/lmr/m/n/10.95 (+20) Annotated syn-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6250--6250
+\T1/lmr/m/n/10.95 (+20) tax/semantic rep-re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6250--6250
+[]|\T1/lmr/m/n/10.95 (+20) Check meaning-related
+ []
+
+
+Underfull \hbox (badness 4686) in paragraph at lines 6250--6250
+[]|\T1/lmr/m/n/10.95 (+20) Error in-for-ma-tion from
+ []
+
+[1239
+
+]
+Underfull \hbox (badness 6316) in paragraph at lines 6334--6334
+[]|\T1/lmr/m/n/10.95 (+20) Operator prece-dence
+ []
+
+[1240]
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6346--6350
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6350--6354
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6354--6356
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6356--6358
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6358--6376
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6381--6385
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6385--6389
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6389--6391
+ [] [] 
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6391--6393
+ [] [] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6407--6407
+[]|\T1/lmr/m/n/12 (+20) Which ma-chine rec-og-nizes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6408--6408
+[]|\T1/lmr/m/n/12 (+20) Which ma-chine rec-og-nizes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6409--6409
+[]|\T1/lmr/m/n/12 (+20) Which ma-chine rec-og-nizes
+ []
+
+
+Underfull \hbox (badness 6032) in paragraph at lines 6409--6409
+\T1/lmr/m/n/12 (+20) re-cur-sively enu-mer-able lan-
+ []
+
+
+Underfull \hbox (badness 1635) in paragraph at lines 6426--6426
+[]|\T1/lmr/m/n/12 (+20) Which lemma is com-monly
+ []
+
+
+Underfull \hbox (badness 8151) in paragraph at lines 6428--6428
+[]|\T1/lmr/m/n/12 (+20) Is ev-ery reg-u-lar lan-guage
+ []
+
+
+Overfull \hbox (4.08311pt too wide) in alignment at lines 6393--6437
+ [] [] 
+ []
+
+ignored: Infinite glue shrinkage found in box being split [1241
+
+]
+ignored: Infinite glue shrinkage found in box being split [1242] [1243]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1244])
+[1245]
+\openout2 = `ch12_programming.aux'.
+
+ (ch12_programming.tex [1246
+
+
+
+
+]
+Chapter 12.
 
 Overfull \hbox (6.97206pt too wide) in paragraph at lines 1--1
 |\T1/lmr/bx/n/24.88 (-20) Programming: Prob-lem Solv-ing, Code Trac-
@@ -11426,40 +12401,40 @@ Overfull \hbox (6.97206pt too wide) in paragraph at lines 1--1
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1117]
+ [1247]
 Overfull \hbox (8.02098pt too wide) in paragraph at lines 19--20
 \T1/lmr/m/n/12 (-20) pointer sim-u-la-tion in C, Java ref-er-ence se-man-tics, 
 pointer arith-metic, ar-ray de-cay, null/wild/dangling
  []
 
-[1118] [1119]
+[1248] [1249]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1120]
-[1121]
+ [1250]
+[1251]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1122]
-[1123] [1124] [1125] [1126] [1127]
+ [1252]
+[1253] [1254] [1255] [1256] [1257]
 Underfull \vbox (badness 8094) has occurred while \output is active []
 
- [1128]
-[1129]
+ [1258]
+[1259]
 Underfull \vbox (badness 3668) has occurred while \output is active []
 
- [1130]
-[1131]
+ [1260]
+[1261]
 Underfull \hbox (badness 10000) in paragraph at lines 653--653
 []|\T1/lmr/bx/n/10.95 (+20) Protected In-her-i-
  []
 
-[1132]
+[1262]
 Underfull \hbox (badness 3492) in paragraph at lines 698--698
 []|\T1/lmr/m/n/10.95 (+20) Indirection over-head via \T1/lmtt/m/n/10.95 vptr \T
 1/lmr/m/n/10.95 (+20) and
  []
 
-[1133] [1134] [1135]
+[1263] [1264] [1265]
 Underfull \hbox (badness 3396) in paragraph at lines 797--797
 []|\T1/lmr/m/n/10.95 (+20) Static / Compile-time poly-mor-
  []
@@ -11472,11 +12447,11 @@ Underfull \hbox (badness 1210) in paragraph at lines 797--797
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1136]
+ [1266]
 Underfull \vbox (badness 1194) has occurred while \output is active []
 
- [1137]
-[1138] [1139]
+ [1267]
+[1268] [1269]
 Underfull \hbox (badness 2486) in paragraph at lines 965--965
 []|\T1/lmr/m/n/10.95 (+20) Cannot be deref-er-enced or in-cre-
  []
@@ -11486,7 +12461,7 @@ Underfull \hbox (badness 1448) in paragraph at lines 965--965
 []|\T1/lmr/m/n/10.95 (+20) Accessing causes un-de-fined be-hav-
  []
 
-[1140] [1141]
+[1270] [1271]
 Underfull \hbox (badness 6592) in paragraph at lines 1081--1081
 []|\T1/lmr/m/n/10.95 (+20) Safe for shared, pub-lished pub-lic
  []
@@ -11496,17 +12471,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 1081--1081
 []|\T1/lmr/bx/n/10.95 (+20) Never re-base pub-lic shared
  []
 
-[1142]
+[1272]
 Underfull \vbox (badness 3158) has occurred while \output is active []
 
- [1143]
-[1144] [1145]
+ [1273]
+[1274] [1275]
 Underfull \hbox (badness 10000) in paragraph at lines 1238--1238
 []|$\OML/lmm/m/it/10.95 O\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 n\OT1/lm
 r/m/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (+20) (Op-ti-
  []
 
-[1146]
+[1276]
 Underfull \hbox (badness 10000) in paragraph at lines 1321--1321
 []|\T1/lmr/m/n/10.95 (+20) Manual / RAII
  []
@@ -11541,38 +12516,38 @@ Underfull \hbox (badness 7273) in paragraph at lines 1321--1321
 []|\T1/lmr/m/n/10.95 (+20) Structured try-catch-
  []
 
-[1147]
+[1277]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1148]
+ [1278]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1149]
+ [1279]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1150]
+ [1280]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1151]
+ [1281]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1152]
-[1153]
+ [1282]
+[1283]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1154]
+ [1284]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1155]
-[1156] [1157]) [1158] [1159] [1160
+ [1285]
+[1286] [1287]) [1288] [1289] [1290
 
 
 
-] [1161] [1162]
+] [1291] [1292]
 \openout2 = `chapter1_location.aux'.
 
  (chapter1_location.tex
-Chapter 12.
+Chapter 13.
 
 Underfull \hbox (badness 10000) in paragraph at lines 10--11
 
@@ -11583,7 +12558,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 16--19
 
  []
 
-[1163
+[1293
 
 
 ]
@@ -11596,12 +12571,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 80--81
 
  []
 
-[1164]
+[1294]
 Underfull \hbox (badness 10000) in paragraph at lines 118--119
 
  []
 
-[1165]
+[1295]
 Underfull \hbox (badness 10000) in paragraph at lines 168--169
 
  []
@@ -11626,7 +12601,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 200--201
 
  []
 
-[1166]
+[1296]
 Underfull \hbox (badness 10000) in paragraph at lines 222--223
 
  []
@@ -11636,12 +12611,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 244--245
 
  []
 
-[1167]
+[1297]
 Underfull \hbox (badness 10000) in paragraph at lines 288--289
 
  []
 
-[1168]
+[1298]
 Underfull \hbox (badness 10000) in paragraph at lines 315--316
 
  []
@@ -11659,7 +12634,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 327--328
 
 Underfull \vbox (badness 2088) has occurred while \output is active []
 
- [1169]
+ [1299]
 Underfull \hbox (badness 10000) in paragraph at lines 376--377
 
  []
@@ -11679,7 +12654,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 406--407
 
  []
 
-[1170]
+[1300]
 Underfull \hbox (badness 10000) in paragraph at lines 429--430
 
  []
@@ -11699,12 +12674,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 473--474
 
  []
 
-[1171]
+[1301]
 Underfull \hbox (badness 10000) in paragraph at lines 526--527
 
  []
 
-[1172]
+[1302]
 Underfull \hbox (badness 10000) in paragraph at lines 534--535
 
  []
@@ -11734,7 +12709,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 586--587
 
  []
 
-[1173]
+[1303]
 Underfull \hbox (badness 10000) in paragraph at lines 611--612
 
  []
@@ -11749,12 +12724,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 643--644
 
  []
 
-[1174]
+[1304]
 Underfull \hbox (badness 10000) in paragraph at lines 704--705
 
  []
 
-[1175]
+[1305]
 Underfull \hbox (badness 10000) in paragraph at lines 714--715
 
  []
@@ -11769,7 +12744,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 756--757
 
  []
 
-[1176]
+[1306]
 Underfull \hbox (badness 10000) in paragraph at lines 793--794
 
  []
@@ -11779,7 +12754,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 799--800
 
  []
 
-[1177]
+[1307]
 Underfull \hbox (badness 10000) in paragraph at lines 855--856
 
  []
@@ -11789,7 +12764,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 861--862
 
  []
 
-[1178]
+[1308]
 Underfull \hbox (badness 10000) in paragraph at lines 902--903
 
  []
@@ -11804,7 +12779,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 920--921
 
  []
 
-[1179]
+[1309]
 Underfull \hbox (badness 10000) in paragraph at lines 949--950
 
  []
@@ -11829,7 +12804,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 977--978
 
  []
 
-[1180]
+[1310]
 Underfull \hbox (badness 10000) in paragraph at lines 1004--1005
 
  []
@@ -11859,7 +12834,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1050--1051
 
  []
 
-[1181]
+[1311]
 Underfull \hbox (badness 10000) in paragraph at lines 1070--1071
 
  []
@@ -11887,12 +12862,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 1116--1117
 
 Underfull \vbox (badness 2726) has occurred while \output is active []
 
- [1182]
+ [1312]
 Underfull \hbox (badness 10000) in paragraph at lines 1168--1169
 
  []
 
-[1183]
+[1313]
 Underfull \hbox (badness 10000) in paragraph at lines 1199--1200
 
  []
@@ -11907,7 +12882,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1230--1231
 
  []
 
-[1184]
+[1314]
 Underfull \hbox (badness 10000) in paragraph at lines 1263--1264
 
  []
@@ -11915,22 +12890,22 @@ Underfull \hbox (badness 10000) in paragraph at lines 1263--1264
 
 Underfull \vbox (badness 7451) has occurred while \output is active []
 
- [1185]
+ [1315]
 Underfull \hbox (badness 10000) in paragraph at lines 1304--1305
 
  []
 
-[1186]
+[1316]
 Underfull \hbox (badness 10000) in paragraph at lines 1383--1384
 
  []
 
-[1187]
+[1317]
 Underfull \hbox (badness 10000) in paragraph at lines 1452--1453
 
  []
 
-[1188]
+[1318]
 Underfull \hbox (badness 10000) in paragraph at lines 1458--1459
 
  []
@@ -11945,7 +12920,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1497--1498
 
  []
 
-[1189]
+[1319]
 Underfull \hbox (badness 10000) in paragraph at lines 1519--1520
 
  []
@@ -11975,7 +12950,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1571--1572
 
  []
 
-[1190]
+[1320]
 Underfull \hbox (badness 10000) in paragraph at lines 1577--1578
 
  []
@@ -12030,7 +13005,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1641--1642
 
  []
 
-[1191]
+[1321]
 Underfull \hbox (badness 10000) in paragraph at lines 1647--1648
 
  []
@@ -12080,7 +13055,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1709--1710
 
  []
 
-[1192]
+[1322]
 Underfull \hbox (badness 10000) in paragraph at lines 1715--1716
 
  []
@@ -12100,7 +13075,7 @@ Overfull \hbox (36.0983pt too wide) in paragraph at lines 1737--1748
  [] 
  []
 
-[1193]
+[1323]
 Underfull \hbox (badness 10000) in paragraph at lines 1808--1809
 
  []
@@ -12115,7 +13090,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1826--1827
 
  []
 
-[1194]
+[1324]
 Underfull \hbox (badness 10000) in paragraph at lines 1832--1833
 
  []
@@ -12140,7 +13115,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 1868--1869
 
  []
 
-[1195]
+[1325]
 Underfull \hbox (badness 10000) in paragraph at lines 1880--1881
 
  []
@@ -12165,10 +13140,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 1924--1925
 
  []
 
-[1196]
+[1326]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1197]
+ [1327]
 Underfull \hbox (badness 10000) in paragraph at lines 2013--2014
 
  []
@@ -12186,7 +13161,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2025--2026
 
 Underfull \vbox (badness 2418) has occurred while \output is active []
 
- [1198]
+ [1328]
 Underfull \hbox (badness 10000) in paragraph at lines 2031--2032
 
  []
@@ -12206,41 +13181,41 @@ Underfull \hbox (badness 10000) in paragraph at lines 2049--2050
 
  []
 
-) [1199]
+) [1329]
 \openout2 = `chapter2_technical.aux'.
 
- (chapter2_technical.tex [1200
+ (chapter2_technical.tex [1330
 
 
 
 
 ]
-Chapter 13.
-[1201] [1202] [1203] [1204] [1205]
+Chapter 14.
+[1331] [1332] [1333] [1334] [1335]
 Underfull \hbox (badness 10000) in paragraph at lines 340--341
 
  []
 
-[1206] [1207] [1208] [1209] [1210] [1211]
+[1336] [1337] [1338] [1339] [1340] [1341]
 Underfull \hbox (badness 10000) in paragraph at lines 744--745
 
  []
 
-[1212]
+[1342]
 Underfull \hbox (badness 10000) in paragraph at lines 781--782
 
  []
 
-[1213] [1214] [1215]
+[1343] [1344] [1345]
 Underfull \hbox (badness 10000) in paragraph at lines 956--957
 
  []
 
-[1216] [1217] [1218] [1219] [1220]
+[1346] [1347] [1348] [1349] [1350]
 Underfull \vbox (badness 1184) has occurred while \output is active []
 
- [1221]
-[1222]
+ [1351]
+[1352]
 Underfull \hbox (badness 10000) in paragraph at lines 1413--1414
 
  []
@@ -12250,27 +13225,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 1419--1420
 
  []
 
-[1223] [1224] [1225] [1226] [1227] [1228] [1229] [1230] [1231] [1232] [1233]
-[1234] [1235]
+[1353] [1354] [1355] [1356] [1357] [1358] [1359] [1360] [1361] [1362] [1363]
+[1364] [1365]
 Underfull \hbox (badness 10000) in paragraph at lines 2228--2229
 
  []
 
-[1236] [1237] [1238] [1239] [1240]
+[1366] [1367] [1368] [1369] [1370]
 Underfull \hbox (badness 10000) in paragraph at lines 2559--2560
 
  []
 
-[1241]
+[1371]
 Underfull \hbox (badness 10000) in paragraph at lines 2615--2616
 
  []
 
-[1242]
+[1372]
 Underfull \vbox (badness 4726) has occurred while \output is active []
 
- [1243]
-[1244] [1245]
+ [1373]
+[1374] [1375]
 Underfull \hbox (badness 10000) in paragraph at lines 2855--2856
 
  []
@@ -12280,7 +13255,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 2861--2862
 
  []
 
-[1246] [1247] [1248] [1249]
+[1376] [1377] [1378] [1379]
 Underfull \hbox (badness 10000) in paragraph at lines 3053--3054
 
  []
@@ -12295,7 +13270,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 3083--3084
 
  []
 
-[1250] [1251] [1252] [1253]
+[1380] [1381] [1382] [1383]
 Underfull \hbox (badness 10000) in paragraph at lines 3314--3315
 
  []
@@ -12305,7 +13280,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 3320--3321
 
  []
 
-[1254]
+[1384]
 Underfull \hbox (badness 10000) in paragraph at lines 3405--3406
 
  []
@@ -12315,7 +13290,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 3411--3412
 
  []
 
-[1255]
+[1385]
 Underfull \hbox (badness 10000) in paragraph at lines 3429--3430
 
  []
@@ -12330,12 +13305,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 3458--3459
 
  []
 
-[1256]
+[1386]
 Underfull \hbox (badness 10000) in paragraph at lines 3486--3487
 
  []
 
-[1257] [1258] [1259] [1260] [1261] [1262]
+[1387] [1388] [1389] [1390] [1391] [1392]
 Underfull \hbox (badness 10000) in paragraph at lines 3898--3899
 
  []
@@ -12345,7 +13320,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 3904--3905
 
  []
 
-[1263]
+[1393]
 Underfull \hbox (badness 10000) in paragraph at lines 3968--3969
 
  []
@@ -12355,27 +13330,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 3982--3983
 
  []
 
-[1264] [1265]
+[1394] [1395]
 Underfull \hbox (badness 10000) in paragraph at lines 4086--4087
 
  []
 
-[1266] [1267] [1268] [1269]
+[1396] [1397] [1398] [1399]
 Underfull \hbox (badness 10000) in paragraph at lines 4343--4344
 
  []
 
-[1270]
+[1400]
 Underfull \hbox (badness 10000) in paragraph at lines 4353--4354
 
  []
 
-[1271] [1272]
+[1401] [1402]
 Underfull \hbox (badness 10000) in paragraph at lines 4512--4513
 
  []
 
-[1273] [1274]
+[1403] [1404]
 Underfull \hbox (badness 10000) in paragraph at lines 4659--4660
 
  []
@@ -12385,17 +13360,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 4665--4666
 
  []
 
-[1275] [1276] [1277] [1278] [1279]
+[1405] [1406] [1407] [1408] [1409]
 Underfull \hbox (badness 10000) in paragraph at lines 4968--4969
 
  []
 
-[1280] [1281] [1282] [1283]
+[1410] [1411] [1412] [1413]
 Underfull \hbox (badness 10000) in paragraph at lines 5188--5189
 
  []
 
-[1284]
+[1414]
 Underfull \hbox (badness 10000) in paragraph at lines 5196--5197
 
  []
@@ -12435,7 +13410,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 5252--5253
 
  []
 
-[1285]
+[1415]
 Underfull \hbox (badness 10000) in paragraph at lines 5258--5259
 
  []
@@ -12483,7 +13458,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 5314--5315
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1286]
+ [1416]
 Underfull \hbox (badness 10000) in paragraph at lines 5320--5321
 
  []
@@ -12528,7 +13503,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 5382--5383
 
  []
 
-[1287]
+[1417]
 Underfull \hbox (badness 10000) in paragraph at lines 5388--5389
 
  []
@@ -12578,7 +13553,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 5446--5447
 
  []
 
-[1288]
+[1418]
 Underfull \hbox (badness 10000) in paragraph at lines 5456--5457
 
  []
@@ -12603,21 +13578,21 @@ Underfull \hbox (badness 10000) in paragraph at lines 5480--5481
 
  []
 
-) [1289]
+) [1419]
 \openout2 = `chapter3_banking.aux'.
 
- (chapter3_banking.tex [1290
+ (chapter3_banking.tex [1420
 
 
 
 
 ]
-Chapter 14.
-[1291] [1292] [1293] [1294] [1295] [1296] [1297] [1298] [1299] [1300] [1301]
+Chapter 15.
+[1421] [1422] [1423] [1424] [1425] [1426] [1427] [1428] [1429] [1430] [1431]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [1302]
-[1303]
+ [1432]
+[1433]
 Underfull \hbox (badness 10000) in paragraph at lines 492--492
 \T1/lmr/m/n/10.95 (+20) time (Trans-ac-tion by
  []
@@ -12658,12 +13633,12 @@ Underfull \hbox (badness 1442) in paragraph at lines 492--492
 []|\T1/lmr/m/n/10.95 (+20) Large in-ter-bank, cor-po-
  []
 
-) [1304] (main.aux (ch01_data_structures.aux) (ch02_algorithms.aux)
+) [1434] (main.aux (ch01_data_structures.aux) (ch02_algorithms.aux)
 (ch03_networking_subnetting.aux) (ch04_cybersecurity.aux) (ch05_dbms_sql.aux)
 (ch06_operating_system.aux) (ch07_software_engineering.aux) (ch08_cloud_ml.aux)
 (ch09_computer_architecture.aux) (ch10_electronics_hardware.aux)
-(ch11_programming.aux) (chapter1_location.aux) (chapter2_technical.aux)
-(chapter3_banking.aux))
+(ch11_compiler_design.aux) (ch12_programming.aux) (chapter1_location.aux)
+(chapter2_technical.aux) (chapter3_banking.aux))
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -12673,15 +13648,15 @@ L3 programming layer <2026-01-19>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 2F3F1D007CDD1E64A9BF506FF338B932;210808.
+(rerunfilecheck)             Checksum: 2C02A034AAAFD2855FC551DE4BCBC747;227232.
 
  ) 
 Here is how much of TeX's memory you used:
- 48387 strings out of 467866
- 820025 string characters out of 5418325
- 1838602 words of memory out of 5000000
- 62734 multiletter control sequences out of 15000+600000
- 832832 words of font info for 663 fonts, out of 8000000 for 9000
+ 49841 strings out of 467866
+ 846011 string characters out of 5418325
+ 1855547 words of memory out of 5000000
+ 63231 multiletter control sequences out of 15000+600000
+ 833120 words of font info for 666 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  116i,23n,121p,1195b,2351s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/shoai/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
@@ -12716,10 +13691,11 @@ hoai/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/sh
 oai/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb><C:/Users/s
 hoai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.p
 fb><C:/Users/shoai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/sy
-mbols/msbm10.pfb>
-Output written on main.pdf (1326 pages, 13765118 bytes).
+mbols/msam7.pfb><C:/Users/shoai/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (1456 pages, 14564264 bytes).
 PDF statistics:
- 22778 PDF objects out of 26593 (max. 8388607)
- 12894 named destinations out of 15390 (max. 500000)
- 106021 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 24626 PDF objects out of 26593 (max. 8388607)
+ 13838 named destinations out of 15390 (max. 500000)
+ 106605 words of extra memory for PDF output out of 106986 (max. 10000000)
 
