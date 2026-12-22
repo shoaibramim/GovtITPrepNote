@@ -1,0 +1,5003 @@
+<USER_REQUEST>
+Another chapter- Emerging Technologies (add this chapter after ch12_programming): "# **Emerging Technologies and Modern Software Engineering — Comprehensive Study Notes**
+
+This chapter examines the technologies, platforms, frameworks, databases, architectures, and engineering practices used to build modern production systems.
+
+It is designed for technical recruitment examinations and professional software-development knowledge, with particular attention to:
+
+- What a technology does.
+- Which limitation of an older approach it addresses.
+- Why professional development teams adopt it.
+- How it works internally.
+- Its advantages, disadvantages, and suitable use cases.
+- How it integrates with other technologies in a production system.
+
+## **1. Understanding the Evolution of Software Technologies**
+
+Software engineering has evolved from applications running on individual servers to distributed, automated, cloud-native systems.
+
+A simplified evolution looks like this:
+
+**1. Traditional server-based applications**
+
+Applications installed and configured manually on physical servers.
+
+**2. Virtualized infrastructure**
+
+Multiple virtual machines share physical hardware through a hypervisor.
+
+**3. Containerization**
+
+Applications and their dependencies are packaged into portable containers.
+
+**4. Container orchestration and cloud-native architecture**
+
+Distributed containers are deployed, scaled, monitored, and recovered automatically.
+
+**5. AI-enabled, automated, distributed platforms**
+
+AI-assisted development, intelligent data retrieval, event streaming, automated infrastructure, and advanced observability.
+
+This evolution does not mean every older technology has become obsolete. Rather, newer technologies have improved particular capabilities such as scalability, automation, portability, reliability, and developer productivity.
+
+For example:
+
+- Containers do not make virtual machines unnecessary.
+- Kubernetes does not replace every deployment script.
+- Cassandra does not replace relational databases.
+- Vector databases do not replace conventional databases.
+- Microservices are not inherently better than monolithic applications.
+
+A modern engineer must understand both the advantages and the limitations of each technology.
+
+### **1.1 What Does Cloud-Native Mean?**
+
+Cloud-native is an approach to building and operating applications that takes advantage of automation, distributed infrastructure, scalability, resilience, and modern deployment practices.
+
+Common cloud-native technologies include:
+
+- Containers: Docker and OCI-compatible images.
+- Orchestration: Kubernetes.
+- Service networking: Istio and Envoy.
+- Infrastructure automation: Terraform.
+- Continuous delivery: Argo CD.
+- Monitoring and observability: Prometheus and OpenTelemetry.
+- Distributed messaging: Kafka.
+
+Cloud-native does not necessarily mean that an application must run on a public cloud. These technologies can also operate in private data centers and hybrid environments.
+
+**Industry adoption context:** The CNCF Annual Cloud Native Survey published on January 20, 2026, reported that 82% of organizations using containers were running Kubernetes in production in 2025, compared with 66% in 2023. This indicates that Kubernetes has moved beyond an experimental technology into an established production platform.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.cncf.io\&sz=32)
+
+CNCF+1
+
+
+
+# **Part 1: Modern Application Development and Deployment**
+
+## **2. Docker — Application Containerization**
+
+[Docker Tutorial: From Beginner to Advanced | by The Abstract Engineer | Medium](https://images.openai.com/static-rsc-4/DUlSxl8rJ1VDUQ0R6ci9EypcSXb4ZXXIdhbErS6A51NB9Jeqa60HpoOXSjHLeDN1PtANHWfhl8dy3_lTaI7CQVlnd76udjSJtsJprVH5y3os8xmgYKPhHqhXzESpYLtTGk_gSO4GYGYNyMwjxJljr4sM7vV5cpQG_M79x_Z_zdc?purpose=inline)
+
+**Docker**
+
+Container engine, image building, packaging, and application development tools.
+
+Official documentation: [Docker Engine](https://docs.docker.com/engine/?utm_source=chatgpt.com).
+
+### **2.1 What is Docker?**
+
+Docker is a platform for creating, packaging, distributing, and running applications using containers.
+
+A container packages an application together with its required runtime, libraries, dependencies, and configuration.
+
+Suppose a developer builds a Python application that requires:
+
+- Python 3.x.
+- Flask.
+- Specific library versions.
+- A particular application directory structure.
+- Certain environment variables.
+
+Without containerization, the developer may need to install and configure these dependencies separately on every server.
+
+Docker allows the developer to package the application into an image and run containers from that image.
+
+The same image can then be deployed across compatible environments.
+
+### **2.2 What Problem Does Docker Solve?**
+
+Consider a common development problem:
+
+A developer says:
+
+> "The application works perfectly on my computer, but it crashes on the production server."
+
+Possible reasons include:
+
+- Different Python or Java versions.
+- Missing libraries.
+- Different operating-system packages.
+- Different environment configurations.
+- Conflicting dependencies.
+- Incorrect runtime versions.
+
+Docker reduces these environmental inconsistencies by packaging the application and its dependencies together.
+
+The core principle is:
+
+\\[ \text{Application}+\text{Dependencies}+\text{Runtime Configuration} \rightarrow\text{Container Image} \\]
+
+### **2.3 Important Docker Terminologies**
+
+| Terminology     | Meaning                                                                  |
+| --------------- | ------------------------------------------------------------------------ |
+| Image           | Read-only packaged template used to create containers                    |
+| Container       | Running or stopped instance created from an image                        |
+| Dockerfile      | Text file containing instructions for building an image                  |
+| Docker Engine   | Software that builds and manages container objects                       |
+| Docker Daemon   | Background service that manages Docker objects                           |
+| Docker CLI      | Command-line interface for interacting with Docker                       |
+| Docker Registry | Repository for storing and distributing images                           |
+| Docker Hub      | Public container image registry                                          |
+| Volume          | Persistent storage managed independently of a container's writable layer |
+| Network         | Communication mechanism connecting containers                            |
+| Compose         | Tool for defining and running multi-container applications               |
+
+### **2.4 How Docker Works**
+
+The workflow is:
+
+```
+Application Source Code
+          |
+          v
+      Dockerfile
+          |
+          v
+     Docker Build
+          |
+          v
+     Docker Image
+          |
+          v
+     Docker Run
+          |
+          v
+    Running Container
+          |
+          v
+     Application
+```
+
+Docker uses a client-server architecture. The Docker CLI communicates with the Docker Engine API, and the daemon creates and manages images, containers, networks, and volumes.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.docker.com\&sz=32)
+
+Docker Docs+1
+
+
+
+### **2.5 Example: Dockerfile**
+
+Consider a simple Python Flask application.
+
+```
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]
+```
+
+Explanation:
+
+| Instruction | Purpose                                 |
+| ----------- | --------------------------------------- |
+| `FROM`      | Defines the base image                  |
+| `WORKDIR`   | Sets the working directory              |
+| `COPY`      | Copies files into the image             |
+| `RUN`       | Executes commands during image building |
+| `EXPOSE`    | Documents the intended application port |
+| `CMD`       | Defines the default command to run      |
+
+The `EXPOSE` instruction does not itself publish the port to the host. Port mapping is configured when the container is run.
+
+### **2.6 Important Docker Commands**
+
+| Command                             | Purpose                                       |
+| ----------------------------------- | --------------------------------------------- |
+| `docker --version`                  | Displays Docker version                       |
+| `docker pull nginx`                 | Downloads an image                            |
+| `docker images`                     | Lists local images                            |
+| `docker build -t myapp .`           | Builds an image                               |
+| `docker run -d -p 8080:80 nginx`    | Runs a detached container and maps ports      |
+| `docker ps`                         | Lists running containers                      |
+| `docker ps -a`                      | Lists all containers                          |
+| `docker stop container_name`        | Stops a running container                     |
+| `docker start container_name`       | Starts a stopped container                    |
+| `docker rm container_name`          | Removes a container                           |
+| `docker rmi image_name`             | Removes an image                              |
+| `docker logs container_name`        | Displays container logs                       |
+| `docker exec -it container_name sh` | Opens an interactive shell inside a container |
+| `docker volume ls`                  | Lists volumes                                 |
+| `docker network ls`                 | Lists networks                                |
+
+### **2.7 Docker vs Virtual Machines**
+
+Very high exam priority
+
+[Lecture 6 - CS50's Computer Science for Lawyers](https://images.openai.com/static-rsc-4/qn7TtQLdhGq2W-9Yx9aeJ0X87HnYqizaLWX1ozWJ7jwBWBC0_5kCtjmFNf1WpXASRxOy8Wu5JR-5fOaOF1AABkCrE9HmMoZ6hy4n64ETTpVBb5jONe5K9-5zyTxt4dB_70ukHpoaJMzFefS__7DUE70DktztEji7srsfpZPOpws?purpose=inline)
+
+**Virtual Machine**
+
+[Virtualization vs. Containerization | Cherry Servers](https://images.openai.com/static-rsc-4/M3w_tYtEnhO5umP0AlGCG5EHJ-tFB_IQZUH4f7WIOOq66J2CK5jJvta23gwYgp8TulWrjRtrWZ4Jl5lqdWHWjwXcYkYU43EzpT53UtJoulmcHWZmmOG4-f8XA8bnLM9r6EknADeQIdqAU2BwVBo-4m944HnepENs6OneJMUHLJw?purpose=inline)
+
+**Container**
+
+| Feature              | Virtual Machine                      | Container                                             |
+| -------------------- | ------------------------------------ | ----------------------------------------------------- |
+| Virtualization level | Hardware                             | Operating-system level                                |
+| OS                   | Usually includes a guest OS          | Shares the host kernel                                |
+| Resource consumption | Generally higher                     | Generally lower                                       |
+| Startup              | Usually slower                       | Usually faster                                        |
+| Isolation            | Generally stronger OS-level boundary | Process and namespace isolation, with a shared kernel |
+| Portability          | Portable VM images                   | Portable container images                             |
+| Typical use          | Separate operating environments      | Packaging and deploying applications                  |
+
+**Important:** Containers are not simply lightweight virtual machines. A conventional Linux container shares the host's Linux kernel, whereas a full virtual machine runs its own guest operating system.
+
+### **2.8 Docker Advantages Over Traditional Application Deployment**
+
+Traditional deployment often requires manually configuring servers and installing software dependencies.
+
+Docker improves this through:
+
+1. Environment consistency.
+2. Reusable images.
+3. Faster deployment.
+4. Better resource utilization.
+5. Isolation between application processes.
+6. Simplified dependency management.
+7. Easier CI/CD integration.
+8. More predictable application delivery.
+
+### **2.9 Limitations of Docker**
+
+Docker does not automatically provide:
+
+- Complete host-level security.
+- High availability across multiple machines.
+- Automatic orchestration of a large container fleet.
+- A complete monitoring system.
+- Application-level fault tolerance.
+- Persistent storage without an appropriate storage arrangement.
+
+For large-scale containerized environments, orchestration technologies such as Kubernetes become useful.
+
+## **3. Kubernetes — Container Orchestration**
+
+[How to host a CTF | Self-hosting a CTF Platform (CTFd) | csictf | csictf](https://images.openai.com/static-rsc-4/dflVsR410t-0_y17iegB39hTt9gWeZFKw2pqfYoGtZKeumdN5BWEfYPzq7cN-f2gbt0efyEE5MsR6VCoN5tCo2CNwnPcuqd42cvQiH2mkhk3QNIh_K4S9M33s-weWdHzOaP5c6KaTND5dLfiVESoD_648NW_Jy1_jrc6W9Z4QG8?purpose=inline)
+
+**Kubernetes**
+
+Automated deployment, scaling, service discovery, recovery, and management of containerized workloads.
+
+Official documentation: [Kubernetes overview](https://kubernetes.io/docs/concepts/overview/?utm_source=chatgpt.com).
+
+### **3.1 What is Kubernetes?**
+
+Kubernetes is an open-source container orchestration platform.
+
+Docker helps build and run containers. Kubernetes manages containerized applications across a cluster of machines.
+
+Imagine an e-commerce application with:
+
+- 10 application containers.
+- 3 database-related services.
+- 5 background workers.
+- Multiple API instances.
+- A load balancer.
+- Monitoring services.
+
+Manually starting, stopping, scaling, and recovering every component would become difficult.
+
+Kubernetes automates much of this management.
+
+### **3.2 What Problems Does Kubernetes Solve?**
+
+Consider the following production scenarios.
+
+**Scenario 1: Container failure**
+
+If an application container crashes, Kubernetes can restart or replace it according to the workload's configuration.
+
+**Scenario 2: Traffic increase**
+
+An application usually runs three instances.
+
+During a promotional campaign, traffic increases significantly.
+
+Kubernetes can increase the number of application replicas through configured scaling mechanisms.
+
+**Scenario 3: Application deployment**
+
+The new application version must be deployed without interrupting every user simultaneously.
+
+Kubernetes supports rolling deployment strategies and controlled replacement of existing replicas.
+
+**Scenario 4: Resource optimization**
+
+Multiple application containers must share available CPU and memory efficiently.
+
+Kubernetes schedules workloads across available cluster nodes according to resource requirements and scheduling constraints.
+
+Its documented capabilities include automated rollouts and rollbacks, service discovery, load balancing, self-healing, storage orchestration, and horizontal scaling.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://kubernetes.io\&sz=32)
+
+Kubernetes+1
+
+
+
+### **3.3 Kubernetes Architecture**
+
+Kubernetes has two main architectural areas:
+
+1. Control Plane.
+2. Worker Nodes.
+
+**Kubernetes Cluster**
+
+Control Plane
+
+**API Server**
+
+Central interface through which users and cluster components communicate.
+
+**Scheduler**
+
+Selects a suitable worker node for new Pods.
+
+**Controller Manager**
+
+Reconciles actual state with desired state.
+
+**etcd**
+
+Distributed key-value store containing cluster state.
+
+Worker Node 1
+
+**Kubelet**
+
+Communicates with the control plane.
+
+**Container Runtime**
+
+Runs containers.
+
+**Pods**
+
+Run application containers.
+
+Worker Node 2
+
+**Kubelet**
+
+Communicates with the control plane.
+
+**Container Runtime**
+
+Runs containers.
+
+**Pods**
+
+Run application containers.
+
+### **3.4 Important Kubernetes Components**
+
+| Component          | Responsibility                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| API Server         | Exposes the Kubernetes API                                                               |
+| etcd               | Stores cluster configuration and state                                                   |
+| Scheduler          | Assigns unscheduled Pods to nodes                                                        |
+| Controller Manager | Runs controllers that maintain desired state                                             |
+| Kubelet            | Ensures Pods and containers run on a node                                                |
+| Kube-proxy         | Implements service networking behavior on nodes, depending on the network implementation |
+| Container Runtime  | Executes containers                                                                      |
+| Pod                | Smallest deployable Kubernetes unit                                                      |
+| Node               | Machine that runs Pods                                                                   |
+| Cluster            | Collection of control-plane and worker resources                                         |
+
+### **3.5 Pod vs Container**
+
+A Pod is the smallest deployable unit in Kubernetes.
+
+A Pod can contain one or more containers that share certain resources, including network identity and configured storage volumes.
+
+Example:
+
+```
+Kubernetes Cluster
+       |
+       v
+      Pod
+   /       \
+App       Sidecar
+Container Container
+```
+
+A single-container Pod is common, but multi-container Pods can be used when tightly coupled containers must operate together.
+
+### **3.6 Deployment and ReplicaSet**
+
+A **Deployment** manages stateless application replicas and their updates.
+
+A **ReplicaSet** ensures that a specified number of Pod replicas are running.
+
+Example:
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+```
+
+This declares a desired state of three replicas.
+
+The Kubernetes controllers attempt to make the actual state match that desired state.
+
+### **3.7 Important Kubernetes Concepts**
+
+| Concept                     | Meaning                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| Service                     | Stable network endpoint for accessing Pods                                     |
+| Ingress                     | HTTP/HTTPS routing into cluster services                                       |
+| ConfigMap                   | Stores non-confidential configuration                                          |
+| Secret                      | Stores sensitive configuration data                                            |
+| Namespace                   | Logical separation of cluster resources                                        |
+| PersistentVolume (PV)       | Storage resource in a cluster                                                  |
+| PersistentVolumeClaim (PVC) | Request for storage                                                            |
+| StatefulSet                 | Manages stateful applications with stable identities and storage relationships |
+| DaemonSet                   | Ensures a Pod runs on selected nodes                                           |
+| Job                         | Runs tasks that complete                                                       |
+| CronJob                     | Schedules Jobs                                                                 |
+| Horizontal Pod Autoscaler   | Scales replicas based on configured metrics                                    |
+| Helm                        | Package manager for Kubernetes applications                                    |
+
+**Security note:** Kubernetes Secrets are not automatically a complete secure secret-management solution. Their protection also depends on encryption at rest, access control, cluster configuration, and how applications retrieve them.
+
+### **3.8 Kubernetes vs Docker**
+
+| Docker                                                            | Kubernetes                                       |
+| ----------------------------------------------------------------- | ------------------------------------------------ |
+| Container building and management tools                           | Container orchestration platform                 |
+| Builds images                                                     | Schedules workloads using images                 |
+| Runs individual containers                                        | Manages Pods across cluster nodes                |
+| Useful for local development                                      | Commonly used for production orchestration       |
+| Provides Docker Compose for multi-container development workflows | Provides declarative cluster workload management |
+
+**Crucial technical update:** Kubernetes removed its built-in Docker Engine integration called `dockershim` in version 1.24. This does not mean Docker-built images stopped working. Kubernetes can run compatible OCI images using supported runtimes such as containerd or CRI-O. Docker remains useful for building images and developing applications.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://kubernetes.io\&sz=32)
+
+Kubernetes+2
+
+
+
+### **3.9 Kubernetes Advantages**
+
+- Automatic workload scheduling.
+- Self-healing.
+- Horizontal scaling.
+- Rolling updates.
+- Service discovery.
+- Load balancing.
+- Declarative deployment.
+- Integration with monitoring and logging systems.
+- Support for on-premises, public cloud, and hybrid environments.
+
+### **3.10 Kubernetes Limitations**
+
+- Operational complexity.
+- Requires cluster administration expertise.
+- Can be excessive for small applications.
+- Incorrect configuration can create security risks.
+- Distributed debugging can be difficult.
+- Persistent storage and stateful workloads require careful design.
+
+**Exam point:** Docker primarily containerizes applications; Kubernetes orchestrates containerized workloads.
+
+## **4. Containerd and CRI-O — Container Runtimes**
+
+These technologies are important because Kubernetes does not require Docker Engine to execute containers.
+
+### **Containerd**
+
+[Logo | containerd](https://images.openai.com/static-rsc-4/az7W6BiRrNbWrf1Vfvurk58jPMkIQoZfqPQA_1cAkv3QgCJKn3cx9AXQ1k7bJgZeWs_XFNGOz1DIlkl3wk3c-V80nDd7DqMi6yaIcrBaGTvB7M6CjXmpzhdTsgxjnhh_-COow10HDzhVrXIEnEgMr_qymBWZNhgrDeR6iD9MjeA?purpose=inline)
+
+**containerd**
+
+A container runtime responsible for managing container lifecycle and images.
+
+Containerd manages:
+
+- Image transfer and storage.
+- Container execution.
+- Container lifecycle.
+- Snapshot management.
+- Runtime integration.
+
+### **CRI-O**
+
+[Graduated Projects          – CNCF Store](https://images.openai.com/static-rsc-4/S_QLtVTbCmtMAaiDbmmXKX3Y7btgauQnRbhQMpr4fSZgPLA5vFG83CfNSgkhm8jYYoZ-DbeOe32JBDHrRVez8CV_flqdvug6pmomOTkqBxkyDeLkjoiMhMM-NEblgAqIkklpgUAVobujpZvwuDI0gxLjGrgACer3qzb7frNze-M?purpose=inline)
+
+**CRI-O**
+
+A lightweight container runtime designed specifically to integrate with Kubernetes.
+
+### **Why Are They Used?**
+
+Kubernetes communicates with container runtimes using the Container Runtime Interface (CRI).
+
+Containerd and CRI-O are common CRI-compatible choices.
+
+### **Comparison**
+
+| Technology    | Purpose                                                    |
+| ------------- | ---------------------------------------------------------- |
+| Docker Engine | Build and manage containers                                |
+| containerd    | Manage container lifecycle and execution                   |
+| CRI-O         | Provide Kubernetes-focused container runtime functionality |
+| Kubernetes    | Orchestrate containers across a cluster                    |
+| OCI           | Defines open container image and runtime specifications    |
+
+**Remember:** Docker, containerd, and Kubernetes are related, but they are not interchangeable technologies.
+
+## **5. Podman — Daemonless Container Management**
+
+[Introduction to Podman: An alternative to Docker?](https://images.openai.com/static-rsc-4/kmfAl1idT-1vJBnnn6X891gfs6El5FgIcJt5nJfv9jeR2H1pnoboeOGS28oedlFlVQsn8H8uvNmpD5l86vrR_VO0wrFgwl3JtC4PZ1_HlWE1O47oHSEOBZDmEFejCPbtl7lAZL419oxzWVJJLosuj_M_pb0En5huR22jlhVhGO8?purpose=inline)
+
+**Podman**
+
+Container engine commonly used as an alternative to Docker Engine.
+
+Podman provides commands for building, running, and managing containers.
+
+Its key design characteristics include:
+
+- Daemonless architecture.
+- Rootless container execution support.
+- Docker-compatible command-line workflows for many common operations.
+- Pod-oriented container organization.
+- Support for container images.
+
+### **Docker vs Podman**
+
+| Docker                              | Podman                                             |
+| ----------------------------------- | -------------------------------------------------- |
+| Traditionally uses a central daemon | Daemonless architecture                            |
+| Commonly uses a client-server model | Direct process interaction                         |
+| Rootless support is available       | Rootless operation is a core design capability     |
+| Mature ecosystem                    | Strong integration with several Linux environments |
+| Docker CLI ecosystem                | Docker-like CLI in many workflows                  |
+
+**Why use Podman?**
+
+Organizations may prefer it for daemonless operation, rootless containers, and Linux-focused integration.
+
+It is not a universal replacement for Docker; the appropriate choice depends on the development workflow and deployment environment.
+
+## **6. Docker Compose — Multi-Container Development**
+
+Docker Compose simplifies the management of multiple related containers.
+
+Consider a web application requiring:
+
+- Frontend.
+- Backend API.
+- PostgreSQL database.
+- Redis cache.
+
+Without Compose, developers must execute several commands manually and manage their networks and configurations.
+
+With Compose, these services can be described in a YAML file.
+
+Example:
+
+```
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: example
+
+  redis:
+    image: redis:7
+```
+
+This is a simplified development example. Production systems should use securely managed credentials, pinned image versions, persistent storage, and appropriate health checks.
+
+Start the services:
+
+```
+docker compose up -d
+```
+
+Stop the services:
+
+```
+docker compose down
+```
+
+### **Compose vs Kubernetes**
+
+| Docker Compose                                     | Kubernetes                                                               |
+| -------------------------------------------------- | ------------------------------------------------------------------------ |
+| Simple multi-container application management      | Full container orchestration                                             |
+| Common for local development and small deployments | Common for large or complex production environments                      |
+| Easier to learn                                    | More complex                                                             |
+| No full cluster scheduler                          | Distributed workload scheduler                                           |
+| Limited orchestration capabilities                 | Supports extensive scaling, scheduling, recovery, and rollout mechanisms |
+
+## **7. Helm — Kubernetes Package Management**
+
+[Styleguide | Helm](https://images.openai.com/static-rsc-4/TiS5laVIQvXOAr0K_9Y0qJhrF0ca-SmLHDHWhHgMf9tMxs7ASPshNahLE-LIPqyOBgffGIhWZFXuNrJOhfrBwd3j_Zkaoj_E-xqWCN5QWFuOYfJqjZvAfxSXeCC4iNGR1acOJyts-vIskAbIapKq0U99MlcJsTNjL8E2fh0qe_g?purpose=inline)
+
+**Helm**
+
+Packages, configures, and installs Kubernetes applications.
+
+Kubernetes applications often require multiple YAML manifest files:
+
+- Deployment.
+- Service.
+- ConfigMap.
+- Secret references.
+- Ingress.
+- Persistent volume configuration.
+
+Helm groups related Kubernetes resources into packages called **Charts**.
+
+A Helm Chart contains templates, default values, and metadata for deploying an application.
+
+| Terminology   | Meaning                                            |
+| ------------- | -------------------------------------------------- |
+| Chart         | Package containing Kubernetes resource definitions |
+| Release       | Installed instance of a chart                      |
+| Repository    | Location where charts are stored                   |
+| `values.yaml` | Default configuration values                       |
+| Template      | Parameterized Kubernetes manifest                  |
+
+### **Advantages**
+
+- Reusable application deployment packages.
+- Configurable deployment parameters.
+- Version management.
+- Easier upgrades and rollbacks.
+- Simplified installation of complex applications.
+
+Helm is particularly useful when the same application needs to be deployed across development, staging, and production environments with different configurations.
+
+# **Part 2: Modern Application Architecture and Communication**
+
+## **8. Monolithic Architecture vs Microservices**
+
+Before discussing distributed-system technologies, it is important to understand the architectural problem they address.
+
+### **8.1 Monolithic Architecture**
+
+A monolithic application is built and deployed as one integrated application unit.
+
+For example, an e-commerce system may contain:
+
+- User management.
+- Product catalogue.
+- Shopping cart.
+- Payment processing.
+- Order management.
+- Reporting.
+
+In a traditional monolithic design, these modules are packaged and deployed together.
+
+**Monolithic application**
+
+**E-commerce System**
+
+Users
+
+Products
+
+Orders
+
+Payments
+
+Reporting
+
+One application unit, commonly deployed together.
+
+**Advantages:**
+
+- Easier to develop initially.
+- Simpler deployment architecture.
+- Easier local debugging.
+- Fewer network calls between components.
+- Often easier transactional consistency within a single database.
+
+**Limitations:**
+
+- Changes to one module may require deploying the entire application.
+- Scaling one heavily used module may require scaling the whole application.
+- Large codebases may become difficult to maintain.
+- A failure in a tightly coupled component can affect the whole application.
+- Technology choices may become difficult to change independently.
+
+### **8.2 Microservices Architecture**
+
+Microservices architecture divides an application into independently deployable services.
+
+For example:
+
+**E-commerce system using microservices**
+
+**API Gateway**
+
+Routes client requests
+
+**User Service**
+
+Identity and profiles
+
+Independent
+
+**Product Service**
+
+Product catalogue
+
+Independent
+
+**Order Service**
+
+Order lifecycle
+
+Independent
+
+**Payment Service**
+
+Payment processing
+
+Independent
+
+**Message Broker / Event Bus**
+
+Asynchronous communication between services
+
+Each service owns a specific business capability and can often be developed, deployed, and scaled independently.
+
+### **8.3 Why Are Microservices Preferred in Large Systems?**
+
+Consider an online shopping platform where the product catalogue receives 100,000 requests per minute, while the reporting module receives only 100 requests per minute.
+
+With a tightly coupled monolith, scaling the entire application may be wasteful.
+
+With independently deployable services, the product service can be scaled separately.
+
+Advantages include:
+
+1. Independent deployment.
+2. Independent horizontal scaling.
+3. Better alignment with business capabilities.
+4. Technology flexibility.
+5. Team autonomy.
+6. Fault isolation, when designed appropriately.
+7. Easier evolution of individual services.
+
+### **8.4 Microservices vs Monolithic Architecture**
+
+| Feature               | Monolith                                               | Microservices                                                              |
+| --------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Deployment            | Often one application unit                             | Multiple independent services                                              |
+| Scaling               | Commonly scales the whole application                  | Services can scale independently                                           |
+| Initial complexity    | Lower                                                  | Higher                                                                     |
+| Network communication | Mostly in-process                                      | Frequently HTTP, gRPC, or messaging                                        |
+| Data management       | Often a shared database                                | Commonly service-owned data                                                |
+| Failure handling      | Internal failures can affect the whole process         | Failures can be isolated, but distributed dependencies introduce new risks |
+| Development teams     | Often work on one codebase                             | Teams can own separate services                                            |
+| Suitability           | Small and medium applications, many enterprise systems | Large systems with independently evolving capabilities                     |
+
+**Critical exam and professional point:** Microservices are not automatically better. For a small system, a well-structured monolith is frequently easier to develop, test, deploy, and operate.
+
+### **8.5 Modular Monolith — A Practical Middle Ground**
+
+A modular monolith is one deployable application divided into well-defined internal modules.
+
+For example:
+
+```
+Application
+├── User Module
+├── Product Module
+├── Order Module
+├── Payment Module
+└── Reporting Module
+```
+
+Modules communicate through defined interfaces rather than directly depending on each other's internal implementation.
+
+It provides:
+
+- Simpler deployment than microservices.
+- Better maintainability than a tightly coupled monolith.
+- Less network complexity.
+- A potential migration path toward microservices when independently scaling or deploying modules becomes necessary.
+
+This is often a strong starting architecture for new business systems.
+
+## **9. REST API, GraphQL, and gRPC**
+
+Modern applications commonly communicate through APIs.
+
+Three technologies and approaches worth understanding are REST, GraphQL, and gRPC.
+
+### **9.1 REST — Representational State Transfer**
+
+REST is an architectural style for designing network APIs.
+
+A RESTful API commonly uses HTTP methods to operate on resources.
+
+Example:
+
+```
+GET /users/101
+POST /users
+PUT /users/101
+PATCH /users/101
+DELETE /users/101
+```
+
+| HTTP method | Typical purpose                          |
+| ----------- | ---------------------------------------- |
+| GET         | Retrieve resource                        |
+| POST        | Create a resource or submit an operation |
+| PUT         | Replace a resource                       |
+| PATCH       | Partially update a resource              |
+| DELETE      | Delete a resource                        |
+
+Example request:
+
+```
+GET /api/employees/101
+```
+
+Possible JSON response:
+
+```
+{
+  "emp_id": 101,
+  "name": "Ayan",
+  "department": "IT"
+}
+```
+
+**Advantages:**
+
+- Simple and widely supported.
+- Uses familiar HTTP concepts.
+- Easy integration with web and mobile applications.
+- Works well with standard HTTP infrastructure.
+- Large ecosystem of frameworks and tools.
+
+**Limitations:**
+
+- Clients may retrieve more data than required.
+- Complex screens may require multiple API requests.
+- API versioning and compatibility require planning.
+
+### **9.2 GraphQL**
+
+GraphQL allows a client to request the specific fields it needs from an API.
+
+Example query:
+
+```
+query {
+  employee(id: 101) {
+    name
+    department {
+      name
+    }
+  }
+}
+```
+
+Possible response:
+
+```
+{
+  "data": {
+    "employee": {
+      "name": "Ayan",
+      "department": {
+        "name": "IT"
+      }
+    }
+  }
+}
+```
+
+The key advantage is flexible data selection.
+
+Traditional REST may expose separate endpoints, whereas GraphQL commonly uses a schema-based API endpoint where the client specifies the shape of the result.
+
+**Advantages:**
+
+- Flexible data retrieval.
+- Useful for complex client applications.
+- Strongly typed API schema.
+- Supports schema introspection.
+- Can reduce unnecessary data transfer.
+
+**Limitations:**
+
+- Query complexity can become difficult to control.
+- Caching can require additional design.
+- Poorly designed resolvers can create the N+1 query problem.
+- Requires careful authorization at field and object levels.
+
+### **9.3 gRPC**
+
+gRPC is a high-performance remote procedure call framework.
+
+It commonly uses:
+
+- HTTP/2 transport.
+- Protocol Buffers for message serialization.
+- Generated client and server code.
+- Strongly defined service contracts.
+
+Example service definition:
+
+```
+syntax = "proto3";
+
+service EmployeeService {
+  rpc GetEmployee(EmployeeRequest)
+      returns (EmployeeResponse);
+}
+
+message EmployeeRequest {
+  int32 emp_id = 1;
+}
+
+message EmployeeResponse {
+  int32 emp_id = 1;
+  string name = 2;
+}
+```
+
+The application can generate client and server code from the service definition.
+
+**Advantages:**
+
+- Efficient binary serialization.
+- Strong service contracts.
+- Support for streaming.
+- Suitable for internal service-to-service communication.
+- Code generation across supported languages.
+
+**Limitations:**
+
+- Less convenient for direct browser access without additional infrastructure.
+- Binary payloads are less human-readable than JSON.
+- Requires more specialized debugging tools than simple REST endpoints.
+
+### **9.4 REST vs GraphQL vs gRPC**
+
+| Feature              | REST                                        | GraphQL                                          | gRPC                                            |
+| -------------------- | ------------------------------------------- | ------------------------------------------------ | ----------------------------------------------- |
+| Main concept         | Resource-based HTTP API                     | Client-defined query structure                   | Remote procedure calls                          |
+| Common data format   | JSON                                        | Commonly JSON over HTTP                          | Protocol Buffers                                |
+| Transport            | Usually HTTP                                | Commonly HTTP                                    | Commonly HTTP/2                                 |
+| Data selection       | Endpoint-defined                            | Client selects fields                            | Defined by service methods                      |
+| Streaming            | Possible through other protocols/mechanisms | Subscription support through suitable transports | Built-in streaming RPC patterns                 |
+| Browser friendliness | Excellent                                   | Excellent with suitable HTTP integration         | Requires browser-compatible transport support   |
+| Best suited for      | Public and general-purpose APIs             | Complex data requirements                        | Internal high-performance service communication |
+
+**Practical approach:** A production platform can use REST for public APIs, GraphQL for a frontend with complex data requirements, and gRPC for communication between internal services.
+
+## **10. Apache Kafka — Distributed Event Streaming**
+
+[Running Kafka on Production. Apache Kafka is an open-source… | by Pradyumna Khawas | WorkIndia.in | Medium](https://images.openai.com/static-rsc-4/IdgpctULbez35q_RTbMO09b-y6gGSwj0M361O82eRjmf4iacIuOlU2NJe7tJ5nG3ML_-Ramx8HPhw_f2BkJ4-7fTax9B_pG2F5mYYn7fI3Wkxu6lEMjmv6TQdRCI7p2vkYr-RROSNxhp8BCekHH4j-k8olCh620FHns5GrtDyDM?purpose=inline)
+
+**Apache Kafka**
+
+Distributed event storage, publishing, consuming, and processing.
+
+[Kafka introduction](https://kafka.apache.org/0100/getting-started/introduction/?utm_source=chatgpt.com) · [Kafka Streams architecture](https://kafka.apache.org/documentation/streams/architecture/?utm_source=chatgpt.com)
+
+### **10.1 What is Kafka?**
+
+Apache Kafka is a distributed event-streaming platform designed to handle large volumes of events across distributed systems.
+
+It allows applications to publish events and other applications to consume them independently.
+
+Consider an e-commerce application:
+
+When a customer places an order, several operations may need to happen:
+
+- Save the order.
+- Process payment.
+- Update inventory.
+- Send an email notification.
+- Update analytics.
+- Inform the delivery service.
+
+Without an event-driven architecture, the order service may need to call each system directly.
+
+This creates tight coupling.
+
+Kafka allows the order service to publish an event:
+
+```
+{
+  "event": "OrderCreated",
+  "order_id": 5001,
+  "customer_id": 101
+}
+```
+
+Other services subscribe to the relevant event stream.
+
+### **10.2 How Kafka Works**
+
+Important concepts:
+
+| Term           | Meaning                                        |
+| -------------- | ---------------------------------------------- |
+| Producer       | Application that publishes events              |
+| Consumer       | Application that reads events                  |
+| Broker         | Kafka server that stores and serves event data |
+| Topic          | Named category of events                       |
+| Partition      | Ordered subdivision of a topic                 |
+| Offset         | Position of a record within a partition        |
+| Consumer Group | Group of consumers sharing partitioned work    |
+| Replication    | Copies of partitions maintained across brokers |
+
+A Kafka topic is divided into partitions. Each partition is an ordered log of records, and records are identified by offsets.
+
+Kafka retains events according to its configured retention policy rather than automatically deleting an event merely because one consumer has read it.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://kafka.apache.org\&sz=32)
+
+Apache Kafka+1
+
+
+
+### **10.3 Why Kafka Is Preferred for Large Event-Driven Systems**
+
+- High-throughput event handling.
+- Distributed partitioning.
+- Persistent event storage.
+- Multiple independent consumers.
+- Scalable processing.
+- Event replay.
+- Useful integration with real-time analytics.
+
+### **10.4 Kafka vs Traditional Point-to-Point Communication**
+
+Traditional synchronous design:
+
+```
+Order Service
+     |
+     +----> Payment Service
+     |
+     +----> Inventory Service
+     |
+     +----> Notification Service
+```
+
+Event-driven design:
+
+```
+                Order Service
+                      |
+                      v
+               Kafka Topic
+                /    |    \
+               v     v     v
+           Payment Inventory Notification
+           Service  Service  Service
+```
+
+The order service no longer needs to know the internal implementation of every subscriber.
+
+### **10.5 Kafka vs RabbitMQ**
+
+RabbitMQ is a message broker that supports message queues, routing, and acknowledgments.
+
+| Feature           | Kafka                                                | RabbitMQ                                         |
+| ----------------- | ---------------------------------------------------- | ------------------------------------------------ |
+| Primary model     | Distributed event log                                | Message broker and queue                         |
+| Data structure    | Topics and partitions                                | Exchanges and queues                             |
+| Retention         | Configurable event retention                         | Commonly queue-based delivery and acknowledgment |
+| Replay            | Natural support through offsets and retained records | Not the main design objective                    |
+| Common use        | Streaming, event pipelines, analytics                | Task queues, routing, asynchronous jobs          |
+| Ordering          | Within each partition                                | Depends on queue and consumer configuration      |
+| Work distribution | Consumer groups                                      | Competing consumers and queues                   |
+
+Neither is universally superior.
+
+- Choose Kafka when durable, replayable event streams and large-scale data pipelines are central.
+- Choose RabbitMQ when sophisticated message routing and traditional task-queue workflows are more important.
+
+## **11. Redis — In-Memory Data Structures and Caching**
+
+[What are the pricing options for Redis?](https://images.openai.com/static-rsc-4/cxD0mNwOFZou3c4Llf54BhJRBatnwNaB1PRyLFmIPi8T_DppI8Tx5eXaldNM50YFgyAVtop1YVxSro1--SPQPyUwd84VpfhigqOETDMxnOrMCs17WGKsFDxEhnu6gcrlkKs6d9R4wQpKeQAR5180qRPJtYD1UoA32ydSYxE5k1U?purpose=inline)
+
+**Redis**
+
+Caching, fast data access, data structures, streams, and application coordination.
+
+[Redis data types documentation](https://redis.io/docs/latest/develop/data-types/?utm_source=chatgpt.com)
+
+### **11.1 What is Redis?**
+
+Redis is an in-memory data structure server that provides data structures such as:
+
+- Strings.
+- Lists.
+- Sets.
+- Sorted sets.
+- Hashes.
+- Streams.
+- Time series.
+- Specialized vector data structures.
+
+It is frequently used as a cache or low-latency data store.
+
+### **11.2 Why Is Redis Used?**
+
+Suppose an application repeatedly retrieves a user's profile from PostgreSQL.
+
+Without caching:
+
+```
+Client
+  |
+  v
+Application
+  |
+  v
+PostgreSQL
+  |
+  v
+Response
+```
+
+If the same data is requested thousands of times, the database repeatedly performs similar work.
+
+With Redis:
+
+```
+Client
+  |
+  v
+Application
+  |
+  v
+Redis Cache
+  |
+  +---- Cache Hit ----> Return Data
+  |
+  +---- Cache Miss ---> PostgreSQL
+```
+
+The application first checks Redis.
+
+- If the data exists, it returns the cached value.
+- If the data does not exist, it queries the database, stores the result in Redis, and returns it.
+
+### **11.3 Common Redis Use Cases**
+
+| Use case              | Explanation                                            |
+| --------------------- | ------------------------------------------------------ |
+| Caching               | Store frequently accessed data                         |
+| Session storage       | Maintain application session state                     |
+| Rate limiting         | Track and restrict request frequency                   |
+| Leaderboards          | Use sorted sets for rankings                           |
+| Queue-like processing | Use lists or streams                                   |
+| Pub/Sub               | Distribute messages to subscribers                     |
+| Temporary tokens      | Store short-lived authentication or verification state |
+| Counters              | Perform atomic increments and related operations       |
+
+### **11.4 Redis vs Traditional Relational Database**
+
+| Redis                                             | PostgreSQL / MySQL                               |
+| ------------------------------------------------- | ------------------------------------------------ |
+| Primarily in-memory data access                   | General-purpose relational storage               |
+| Very low-latency access for appropriate workloads | Supports complex joins and SQL transactions      |
+| Uses specialized data structures                  | Uses relational tables                           |
+| Commonly used as a cache                          | Commonly used as the primary system of record    |
+| Persistence features are available                | Durable transactional storage is a core use case |
+
+**Important:** Redis does support persistence mechanisms. It is not accurate to describe it as purely volatile or as unsuitable for every primary-data workload. However, the application must deliberately select the appropriate persistence, replication, consistency, and recovery configuration.
+
+Redis Streams also support event logs and consumer groups, making Redis useful beyond simple caching.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://redis.io\&sz=32)
+
+Docs+1
+
+
+
+### **11.5 Cache Invalidation**
+
+A common problem in caching is stale data.
+
+Suppose a customer changes their phone number in PostgreSQL, but Redis continues to contain the old number.
+
+The application may return outdated information.
+
+Common strategies include:
+
+- Time-to-live (TTL).
+- Cache invalidation after updates.
+- Write-through caching.
+- Cache-aside.
+- Refresh-ahead.
+
+This leads to the well-known engineering principle:
+
+> Cache invalidation is one of the difficult parts of designing reliable caching systems.
+
+## **12. Event-Driven Architecture and Message Queues**
+
+Event-driven architecture allows independent components to communicate through events.
+
+An event represents something that has happened.
+
+Examples:
+
+- `UserRegistered`
+- `OrderCreated`
+- `PaymentCompleted`
+- `InvoiceGenerated`
+- `ShipmentDispatched`
+
+### **12.1 Synchronous vs Asynchronous Communication**
+
+**Synchronous communication**
+
+A service sends a request and waits for a response.
+
+Example:
+
+```
+Order Service
+     |
+     v
+Payment Service
+     |
+     v
+Response
+```
+
+The caller waits for the other service.
+
+**Asynchronous communication**
+
+A service publishes a message and continues without waiting for every consumer to complete its work.
+
+Example:
+
+```
+Order Service
+     |
+     v
+Message Broker
+   /    |    \
+  v     v     v
+Stock  Email  Analytics
+```
+
+### **Advantages of Asynchronous Architecture**
+
+- Loose coupling.
+- Better handling of temporary downstream failures.
+- Independent processing.
+- Improved scalability.
+- Support for event-driven workflows.
+
+### **12.2 Important Technologies**
+
+| Technology    | Main purpose                                      |
+| ------------- | ------------------------------------------------- |
+| Apache Kafka  | Distributed event streaming                       |
+| RabbitMQ      | Message broker and routing                        |
+| Redis Streams | In-memory append-only streams and consumer groups |
+| Amazon SQS    | Managed message queue                             |
+| NATS          | Messaging and distributed communication           |
+| Apache Pulsar | Distributed messaging and streaming               |
+
+Amazon SQS, for example, is designed to decouple and scale distributed application components.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.aws.amazon.com\&sz=32)
+
+docs.aws.amazon.com+1
+
+
+
+### **12.3 Message Delivery Semantics**
+
+| Delivery model | Meaning                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| At-most-once   | A message is delivered zero or one time; loss is possible                                |
+| At-least-once  | A message may be delivered more than once                                                |
+| Exactly-once   | Processing effects are designed to occur exactly once within a specified system boundary |
+
+**Important:** Exactly-once delivery is not a universal property that can be guaranteed across arbitrary external systems simply by using a message broker. Applications frequently need idempotency, transactions, deduplication, and careful failure handling.
+
+An **idempotent operation** produces the same intended result when executed repeatedly with the same logical input.
+
+For example, processing a payment request twice must not charge the customer twice.
+
+### **12.4 Outbox Pattern**
+
+The Transactional Outbox Pattern solves a common problem in distributed systems.
+
+Suppose an application:
+
+1. Saves an order to PostgreSQL.
+2. Publishes an `OrderCreated` event to Kafka.
+
+What happens if the database transaction commits but Kafka is unavailable?
+
+The order exists, but other services may never receive the event.
+
+The outbox pattern stores the business record and an event record in the same database transaction. A separate process publishes the outbox event to the message broker.
+
+This improves reliability between database transactions and asynchronous messaging.
+
+## **13. Service Mesh — Istio and Linkerd**
+
+[Graduated Projects          – CNCF Store](https://images.openai.com/static-rsc-4/UbvXMU-E8HAito85qVhZ7Ybqnl5BLpzE3_AWYt2RjrAVNCUD3-XP0jlEiHz3i4USs7uT_OBWVl1d3vsqEYuPpeXPUBOmdjtMDZBOgaypgLC112VFs-_708Ngf1_jNbC0pHm5FqRKgl3MB9HS0mEsQGEKD9TDsbqId3ESOBNKVbo?purpose=inline)
+
+**Istio**
+
+Service-to-service networking, security, observability, and traffic control.
+
+[Istio overview](https://istio.io/latest/docs/overview/what-is-istio/?utm_source=chatgpt.com)
+
+A service mesh is an infrastructure layer that manages communication between services in a distributed application.
+
+In a microservices architecture, services must handle:
+
+- Service discovery.
+- Encryption.
+- Authentication.
+- Authorization.
+- Retries.
+- Timeouts.
+- Load balancing.
+- Traffic routing.
+- Monitoring and tracing.
+
+Implementing all these features separately in every service can cause duplicated code and inconsistent policies.
+
+A service mesh centralizes many of these communication responsibilities.
+
+### **13.1 Sidecar Architecture**
+
+Traditional service meshes may use a sidecar proxy alongside each application service.
+
+```
+Pod A                       Pod B
+
++------------------+        +------------------+
+| Application A    |        | Application B    |
+|        |         |        |        |         |
+| Sidecar Proxy    | <----> | Sidecar Proxy    |
++------------------+        +------------------+
+```
+
+The proxies handle much of the network traffic between services.
+
+Modern service-mesh implementations can also use different data-plane architectures, so the sidecar pattern is not universal.
+
+### **13.2 Important Features**
+
+- Mutual TLS (mTLS).
+- Identity-based authorization.
+- Traffic management.
+- Load balancing.
+- Retries and failovers.
+- Observability.
+- Rate limiting and policy integration.
+
+Istio specifically supports encrypted service-to-service communication, traffic management, access controls, and telemetry collection.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://istio.io\&sz=32)
+
+istio.io
+
+
+
+### **13.3 What is mTLS?**
+
+Traditional TLS usually authenticates the server to the client.
+
+Mutual TLS authenticates both communication parties.
+
+It provides:
+
+- Encryption.
+- Server authentication.
+- Client authentication.
+
+mTLS is particularly useful for securing communication between internal services.
+
+### **13.4 Istio vs API Gateway**
+
+| API Gateway                                          | Service Mesh                                                 |
+| ---------------------------------------------------- | ------------------------------------------------------------ |
+| Primarily handles external client-to-service traffic | Primarily manages service-to-service communication           |
+| Central entry point                                  | Distributed communication infrastructure                     |
+| Authentication, routing, quotas, rate limits         | mTLS, service identity, retries, traffic policies, telemetry |
+| Protects and exposes APIs                            | Secures and manages internal service communication           |
+
+## **14. Dapr — Distributed Application Runtime**
+
+[Distributed Application Runtime (Dapr): Quick start on .NET 7 | by Anvar Nurmatov | Medium](https://images.openai.com/static-rsc-4/PDbCJemLixEygPGKhPB58uRKQIN8DcIC9JE-8bcp_hVRTA1T2E4J8l5j-_XMPb53rlYX3RJ1gv1pMgTQ8kr03dJcfvjioyszNSH40I2Lzesqa-F6xngi6cMTXcxNCucF1Sku8IXtEnk2BIRxLlHWez3Xbw7LWwfcEBk9vO3uos0?purpose=inline)
+
+**Dapr**
+
+Provides reusable building blocks for distributed application development.
+
+[Dapr overview](https://docs.dapr.io/overview?utm_source=chatgpt.com)
+
+Dapr stands for Distributed Application Runtime.
+
+It provides standard APIs for common distributed-system problems.
+
+Examples:
+
+- Service invocation.
+- Pub/Sub messaging.
+- State management.
+- Secret management.
+- Configuration.
+- Workflow orchestration.
+- Observability integration.
+
+### **Why Is Dapr Useful?**
+
+Suppose a microservice needs to publish messages to a broker.
+
+Without abstraction, the application may contain technology-specific code for Kafka, RabbitMQ, or another broker.
+
+With Dapr's pub/sub building block, application code can use a common API while the underlying broker is selected through configuration and components.
+
+Dapr exposes building blocks through standard HTTP or gRPC APIs and supports multiple underlying implementations.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.dapr.io\&sz=32)
+
+Dapr Docs+2
+
+
+
+### **Dapr vs Service Mesh**
+
+| Dapr                                                          | Service Mesh                                                     |
+| ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Provides application-level distributed-system building blocks | Manages network communication between services                   |
+| Offers state, pub/sub, workflow, and service invocation APIs  | Offers traffic management, mTLS, service identity, and telemetry |
+| Commonly interacts with application code through APIs         | Can operate transparently through the networking layer           |
+| Helps application developers                                  | Helps platform/network engineering teams                         |
+
+They can complement each other rather than being direct substitutes.
+
+# **Part 3: Modern Databases and Data Management Technologies**
+
+## **15. Why Are New Database Technologies Needed?**
+
+Traditional relational databases such as PostgreSQL, MySQL, and Oracle remain extremely important. However, modern applications often handle data with different requirements:
+
+- Billions of records.
+- Globally distributed users.
+- Extremely high request rates.
+- Semi-structured documents.
+- Real-time analytics.
+- Time-series measurements.
+- Graph relationships.
+- AI embeddings and semantic search.
+
+A single database architecture is not necessarily ideal for every workload.
+
+This led to the development and widespread use of specialized database technologies.
+
+## **16. Database Categories and Their Modern Applications**
+
+| Database type                | Data organization                               | Typical applications                 | Examples                     |
+| ---------------------------- | ----------------------------------------------- | ------------------------------------ | ---------------------------- |
+| Relational (RDBMS)           | Tables and relationships                        | Transactions, business records       | PostgreSQL, MySQL            |
+| Document database            | JSON-like documents                             | Flexible application records         | MongoDB                      |
+| Wide-column database         | Partitioned rows and column families            | Distributed, high-throughput data    | Cassandra                    |
+| Key-value database           | Key-value pairs                                 | Caching, sessions                    | Redis                        |
+| Graph database               | Nodes and relationships                         | Network and relationship analysis    | Neo4j                        |
+| Time-series database         | Timestamped measurements                        | Monitoring, IoT                      | InfluxDB, TimescaleDB        |
+| Columnar analytical database | Column-oriented storage                         | Large-scale analytics                | ClickHouse                   |
+| Vector database              | High-dimensional vectors                        | Semantic search and AI retrieval     | Pinecone, Qdrant             |
+| Search engine                | Inverted indexes and search-oriented structures | Full-text search and log analysis    | Elasticsearch, OpenSearch    |
+| Object storage               | Objects with metadata                           | Documents, images, backups, datasets | Amazon S3-compatible storage |
+
+The key development is not that newer databases have eliminated traditional databases. Instead, modern systems frequently use multiple specialized data stores.
+
+This approach is called **polyglot persistence**.
+
+A system might use:
+
+- PostgreSQL for financial transactions.
+- Redis for caching.
+- Cassandra for high-volume distributed records.
+- Kafka for event streaming.
+- ClickHouse for analytics.
+- Pinecone for vector similarity search.
+
+Each technology handles a specific workload.
+
+## **17. PostgreSQL — Advanced Open-Source Relational Database**
+
+**PostgreSQL** is a powerful relational database management system.
+
+Its capabilities include:
+
+- ACID transactions.
+- SQL.
+- Foreign keys and constraints.
+- Complex joins.
+- Indexing.
+- JSON and JSONB storage.
+- Full-text search.
+- Extensibility through extensions.
+- Advanced indexing and partitioning.
+
+### **Why Is PostgreSQL Important in Modern Development?**
+
+It combines the reliability and consistency of a traditional relational database with several features commonly associated with specialized databases.
+
+For example, PostgreSQL can store semi-structured JSONB data while still providing relational tables, joins, and transactions.
+
+It also supports table partitioning, which can improve query performance for suitable workloads.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.postgresql.org\&sz=32)
+
+postgresql.org
+
+
+
+### **PostgreSQL vs Traditional File-Based Data Storage**
+
+| File-based storage                          | PostgreSQL                            |
+| ------------------------------------------- | ------------------------------------- |
+| Data is stored in files                     | Structured relational storage         |
+| Developers manage consistency manually      | Transaction and constraint mechanisms |
+| Complex querying requires custom code       | SQL queries                           |
+| Concurrent access is harder to manage       | Concurrency control and transactions  |
+| Relationships require custom implementation | Foreign keys and joins                |
+
+### **When Should PostgreSQL Be Preferred?**
+
+Use PostgreSQL when the application requires:
+
+- Strong relational integrity.
+- Complex queries.
+- Financial or administrative transactions.
+- Structured records.
+- ACID transactions.
+- Relationships between entities.
+- A reliable primary database.
+
+**Important:** PostgreSQL is not an outdated database. It remains a strong choice for both conventional and modern applications.
+
+## **18. Apache Cassandra — Distributed Wide-Column Database**
+
+[Cassandra](https://images.openai.com/static-rsc-4/uRtcPfY7peRFna_IA4UWwh1BN0WTePSHdXEY-C2uH2yxhRq91YGOSXUnFuq1M6Fi8moSo6qLYPo7SBIM2pmBVsSE_OUN-xF80ByfwHOU3LgZL4ygEipxV5u_TBF6GSHpoexo92G2XBdHXu2GRzJOJZjZUN0jS6MLwaPiNof70T4?purpose=inline)
+
+**Apache Cassandra**
+
+High availability, distributed storage, horizontal scalability, and large-scale data workloads.
+
+[Cassandra architecture](https://cassandra.apache.org/doc/stable/cassandra/architecture/overview.html?utm_source=chatgpt.com) · [Cassandra guarantees](https://cassandra.apache.org/doc/stable/cassandra/architecture/guarantees.html?utm_source=chatgpt.com)
+
+### **18.1 What is Cassandra?**
+
+Apache Cassandra is an open-source, distributed NoSQL database.
+
+It uses a **partitioned wide-column data model** and is designed for systems that need to distribute data and request processing across multiple nodes.
+
+It is particularly useful for applications requiring:
+
+- High write throughput.
+- Large datasets.
+- High availability.
+- Horizontal scalability.
+- Multi-data-center replication.
+- Distributed operation without a single central database server.
+
+Cassandra's architecture combines concepts from Dynamo-style distributed storage and Bigtable-style data modeling.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://cassandra.apache.org\&sz=32)
+
+Apache Cassandra Documentation+1
+
+
+
+### **18.2 Why Was Cassandra Developed?**
+
+Traditional centralized database architectures can become difficult to scale when applications need:
+
+- Very high write rates.
+- Globally distributed operation.
+- Continuous availability despite individual node failures.
+- Large data volumes.
+- Horizontal expansion using additional machines.
+
+Cassandra was designed around distributed nodes and replication rather than depending on one primary database server.
+
+### **18.3 Cassandra Architecture**
+
+Cassandra generally uses a peer-to-peer architecture.
+
+There is no traditional single master node through which all writes must pass.
+
+Each node can participate in read and write operations.
+
+```
+                 Cassandra Cluster
+               (Peer-to-Peer Nodes)
+
+        +-------------+   +-------------+
+        |   Node A    |---|   Node B    |
+        +-------------+   +-------------+
+               \              /
+                \            /
+                 \          /
+                +-------------+
+                |   Node C    |
+                +-------------+
+```
+
+Data is distributed across nodes according to a partitioning strategy.
+
+Replication maintains multiple copies of data across the cluster.
+
+### **18.4 Important Cassandra Terminologies**
+
+| Term               | Meaning                                                        |
+| ------------------ | -------------------------------------------------------------- |
+| Node               | Individual Cassandra server                                    |
+| Cluster            | Collection of Cassandra nodes                                  |
+| Data Center        | Logical grouping of nodes                                      |
+| Keyspace           | Container defining replication strategy and containing tables  |
+| Table              | Collection of rows and columns                                 |
+| Partition Key      | Determines the partition where data is stored                  |
+| Clustering Key     | Determines the ordering of rows within a partition             |
+| Replication Factor | Number of replicas of data                                     |
+| Gossip Protocol    | Mechanism for exchanging node and cluster-state information    |
+| Consistency Level  | Number/condition of replicas that must respond to an operation |
+
+### **18.5 How Does Cassandra Distribute Data?**
+
+Consider:
+
+```
+Employee(emp_id, name, department, salary)
+```
+
+The application may partition records using `emp_id`.
+
+A partition key determines which partition stores the record.
+
+Conceptually:
+
+```
+emp_id = 101  → Node A
+emp_id = 102  → Node B
+emp_id = 103  → Node C
+```
+
+Real placement depends on the partitioner, token ranges, replication strategy, and cluster configuration.
+
+### **18.6 Replication Factor**
+
+A replication factor indicates how many copies of data are maintained.
+
+Suppose:
+
+\\[ RF=3 \\]
+
+This means that three replicas of each partition's data are maintained across the configured replication scope.
+
+Replication helps improve availability and fault tolerance.
+
+### **18.7 Cassandra Consistency Levels**
+
+Cassandra supports configurable consistency levels.
+
+A simplified example:
+
+- `ONE`: One replica response is required.
+- `QUORUM`: A quorum of replicas is required.
+- `ALL`: All relevant replicas must respond.
+
+For a replication factor of 3:
+
+\\[ QUORUM=\left\lfloor\frac{3}{2}\right\rfloor+1=2 \\]
+
+Thus, two replica responses are needed for a quorum operation in that replica group.
+
+### **18.8 Cassandra and the CAP Theorem**
+
+The CAP theorem states that a distributed data store facing a network partition cannot simultaneously guarantee both strong consistency and availability for every request.
+
+The three properties are:
+
+- Consistency.
+- Availability.
+- Partition tolerance.
+
+Cassandra is commonly characterized as an AP-oriented distributed system in this framework, prioritizing availability and partition tolerance while providing tunable consistency and additional mechanisms such as lightweight transactions.
+
+However, it is inaccurate to say that Cassandra has no consistency guarantees. It supports different consistency levels, and lightweight transactions offer stronger linearizable behavior for supported operations.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://cassandra.apache.org\&sz=32)
+
+Apache Cassandra Documentation
+
+
+
+### **18.9 Cassandra vs PostgreSQL**
+
+Very high exam priority
+
+| Feature        | Cassandra                                                                         | PostgreSQL                                                                                                           |
+| -------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Database model | Wide-column NoSQL                                                                 | Relational                                                                                                           |
+| Architecture   | Distributed peer-to-peer                                                          | Traditionally primary/replica architecture, with additional distributed extensions and deployment patterns available |
+| Scalability    | Horizontal scale-out is a core design objective                                   | Vertical scaling and multiple horizontal strategies                                                                  |
+| Transactions   | Tunable consistency; limited transaction model compared with relational databases | Strong ACID transaction support                                                                                      |
+| Joins          | Not designed for general-purpose relational joins                                 | Full relational joins                                                                                                |
+| Schema         | Query-oriented flexible modeling                                                  | Structured relational schema with flexible JSON support                                                              |
+| Availability   | Designed for distributed availability                                             | Depends on deployment, replication, and failover architecture                                                        |
+| Query language | CQL                                                                               | SQL                                                                                                                  |
+| Best fit       | High-volume distributed workloads                                                 | Transaction-heavy relational applications                                                                            |
+
+### **18.10 When Should Cassandra Be Used?**
+
+Good examples:
+
+- Large-scale activity logging.
+- IoT telemetry ingestion.
+- High-volume event data.
+- Distributed user activity records.
+- Time-oriented records with known access patterns.
+- Applications requiring global multi-data-center availability.
+
+### **18.11 When Should Cassandra Not Be Used?**
+
+Avoid choosing Cassandra simply because an application is large.
+
+It may be inappropriate when the application needs:
+
+- Many complex relational joins.
+- Highly normalized data.
+- Complex multi-row ACID transactions.
+- Flexible ad hoc querying.
+- Frequent queries without known partition-key access patterns.
+
+**Exam takeaway:** Cassandra is selected for distributed, highly available, high-throughput workloads—not as a universal replacement for SQL databases.
+
+## **19. MongoDB — Document-Oriented NoSQL Database**
+
+[Snapdocs Benefits | Comparably](https://images.openai.com/static-rsc-4/r1BcaME0xm3SjE4NTBdxujcVAgMuvQwLR6znw1AKo4Iw6D7xp11umvGsBdyMllCeny1ha8SJwLmtnKQDicEiNLoQzcfzyxG6g4y3KgRXf_Cye69_I8JAbRKUuX5JvIg_MkWna0NpV2wZWp7eiRUMtH7SMk3dazKKSt_EtGb7gsM?purpose=inline)
+
+**MongoDB**
+
+Flexible document storage using BSON.
+
+MongoDB stores records as documents rather than conventional relational rows.
+
+Example document:
+
+```
+{
+  "_id": 101,
+  "name": "Ayan",
+  "age": 24,
+  "department": {
+    "name": "IT",
+    "building": "Block A"
+  },
+  "skills": ["Python", "SQL", "Docker"]
+}
+```
+
+### **Why Use MongoDB?**
+
+Traditional relational designs often require multiple related tables and joins.
+
+For data that naturally fits into nested documents, MongoDB can store related information together.
+
+Advantages:
+
+- Flexible document schema.
+- Natural fit for JSON-like data.
+- Nested documents and arrays.
+- Horizontal scaling through sharding.
+- Rich query and aggregation capabilities.
+- Replication and high-availability mechanisms.
+
+### **MongoDB vs Cassandra**
+
+| Feature            | MongoDB                                       | Cassandra                                                |
+| ------------------ | --------------------------------------------- | -------------------------------------------------------- |
+| Data model         | Document                                      | Wide-column                                              |
+| Main unit          | BSON document                                 | Partitioned rows                                         |
+| Query approach     | Document-oriented queries                     | Query-oriented partition design                          |
+| Relationships      | Embedding and references                      | Denormalization is commonly used                         |
+| Best suited for    | Flexible application documents                | High-throughput distributed workloads                    |
+| Schema flexibility | High                                          | Flexible table-column model, with a defined table schema |
+| Typical use        | Content management, catalogues, user profiles | Logs, telemetry, event records                           |
+
+### **When to Choose MongoDB**
+
+- Product catalogues.
+- User profiles with varying attributes.
+- Content management platforms.
+- Applications storing nested JSON-like records.
+- Systems that benefit from flexible document structures.
+
+**Important:** MongoDB supports transactions. It is incorrect to claim that NoSQL databases cannot provide transactions.
+
+## **20. ClickHouse — Column-Oriented Analytical Database**
+
+[Deploy ClickHouse on Northflank — Stack Templates — Northflank](https://images.openai.com/static-rsc-4/QfsWEWh_6_MNhTary-f9GRoQhxVFPx4bpwdD2q_EkXoFFoIg5X0wTiJp8rvkG8pNEOguuZNtLQKssaJpr9-kDGs95czZvzCisx0829cj7RiUQYaU91WlUbnWdsm72wmNW0pzvh-QFPsNkPsJ_xV3BUMfEfC4RT2p7x0j7_73_w8?purpose=inline)
+
+**ClickHouse**
+
+High-performance analytical queries over massive datasets.
+
+[ClickHouse introduction](https://clickhouse.com/docs/get-started/about/intro?utm_source=chatgpt.com)
+
+### **20.1 Row-Oriented vs Column-Oriented Storage**
+
+Traditional relational databases commonly use row-oriented storage for transactional workloads.
+
+Consider:
+
+| emp_id | name   | age | salary |
+| ------ | ------ | --- | ------ |
+| 101    | Ayan   | 24  | 40000  |
+| 102    | Bilal  | 32  | 50000  |
+| 103    | Chitra | 29  | 45000  |
+
+A row-oriented layout stores the fields of each record together.
+
+A column-oriented layout stores the values of each column together.
+
+Simplified conceptual storage:
+
+```
+Row-oriented:
+[101, Ayan, 24, 40000]
+[102, Bilal, 32, 50000]
+[103, Chitra, 29, 45000]
+
+Column-oriented:
+[101, 102, 103]
+[Ayan, Bilal, Chitra]
+[24, 32, 29]
+[40000, 50000, 45000]
+```
+
+### **Why Is Columnar Storage Useful?**
+
+Suppose a company wants to calculate the average salary of 100 million employees.
+
+It needs only the salary column.
+
+A columnar database can efficiently read the required column without needing to retrieve every field of every row.
+
+Advantages include:
+
+- Efficient analytical aggregation.
+- Better compression opportunities.
+- Reduced data scanned for selected columns.
+- High performance for suitable large-scale analytical queries.
+
+ClickHouse is designed as a column-oriented database for OLAP workloads, including analytical queries that process large amounts of data.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://clickhouse.com\&sz=32)
+
+ClickHouse Documentation
+
+
+
+### **20.2 OLTP vs OLAP**
+
+| OLTP                                       | OLAP                                         |
+| ------------------------------------------ | -------------------------------------------- |
+| Online Transaction Processing              | Online Analytical Processing                 |
+| Handles operational transactions           | Handles analytical queries                   |
+| Frequently reads/writes individual records | Commonly scans and aggregates large datasets |
+| Example: Transfer money                    | Example: Analyze five years of transactions  |
+| Common database: PostgreSQL                | Common database: ClickHouse                  |
+
+### **When to Use ClickHouse**
+
+- Real-time analytics.
+- Application event analysis.
+- Large-scale reporting.
+- System metrics analysis.
+- Product and user behavior analytics.
+- Business intelligence workloads.
+
+## **21. Pinecone — Vector Database for AI Applications**
+
+[Pinecone - Vector Database for AI Plugin | Bubble](https://images.openai.com/static-rsc-4/-D3x3NgQAWhzRcc09IM8PJWLlVSzrB7JaOVCzowF6gIkE9c2xyO7ni4sn_e0mpeIeGdp4of3Zuwzr0XdxoItlKhNb1RF51wX4h2f8XLl099qc2s6HaqpB88CXrfo8AkbEu_fkVQWO6dh66aN2fQRHP46wE5IQjzvsV4mr3jhgdA?purpose=inline)
+
+**Pinecone**
+
+Vector storage, semantic retrieval, similarity search, and AI application data retrieval.
+
+[Pinecone Database overview](https://docs.pinecone.io/guides/get-started/overview?utm_source=chatgpt.com) · [Search overview](https://docs.pinecone.io/guides/search/search-overview?utm_source=chatgpt.com)
+
+### **21.1 What Is a Vector Database?**
+
+A vector database is designed to store and search high-dimensional numerical vectors.
+
+Vectors are commonly generated by machine-learning models using a process called **embedding**.
+
+For example, an embedding model may convert text into a numerical vector.
+
+```
+"How can I reset my password?"
+                  |
+                  v
+             Embedding Model
+                  |
+                  v
+[0.12, -0.43, 0.87, 0.31, ...]
+```
+
+The vector numerically represents semantic properties of the text.
+
+Texts with similar meaning can produce vectors that are close to one another according to a selected similarity or distance measure.
+
+### **21.2 Why Is a Vector Database Needed?**
+
+Suppose a user asks:
+
+> How do I change my account password?
+
+A conventional keyword search might look for documents containing the exact words `change`, `account`, and `password`.
+
+But a relevant document may say:
+
+> Steps to reset your login credentials.
+
+The wording differs, but the meaning is related.
+
+Semantic search attempts to retrieve relevant content based on meaning rather than exact keyword overlap.
+
+### **21.3 How Pinecone Works**
+
+A simplified retrieval architecture:
+
+```
+Documents
+    |
+    v
+Document Chunking
+    |
+    v
+Embedding Model
+    |
+    v
+Numerical Vectors
+    |
+    v
+Pinecone Index
+    |
+    v
+Similarity Search
+    |
+    v
+Relevant Documents
+    |
+    v
+Application / LLM
+```
+
+A vector record commonly includes:
+
+- Unique identifier.
+- Vector embedding.
+- Metadata.
+- Optional source or reference information.
+
+Pinecone provides vector-based retrieval and also supports full-text, sparse-vector, and hybrid search in its newer document-index model. Metadata filtering and namespaces help organize and narrow searches.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.pinecone.io\&sz=32)
+
+Pinecone Docs+2
+
+
+
+### **21.4 Important Vector Search Concepts**
+
+**Embedding:** Converting text, images, audio, or other inputs into numerical vectors using a machine-learning model.
+
+**Similarity Search:** Finding vectors that are similar to a query vector.
+
+**Cosine Similarity:** Measures the angle between two vectors.
+
+\\[ \cos(\theta)=\frac{A\cdot B}{\\|A\\|\\|B\\|} \\]
+
+**Euclidean Distance:** Measures the straight-line distance between vectors.
+
+\\[ d(A,B)=\sqrt{\sum_i(A_i-B_i)^2} \\]
+
+**Approximate Nearest Neighbor (ANN):** Finds highly similar vectors efficiently without necessarily examining every vector exactly.
+
+**HNSW:** Hierarchical Navigable Small World, a graph-based indexing technique frequently used for approximate nearest-neighbor search.
+
+**Metadata Filtering:** Restricts results using structured attributes.
+
+Example:
+
+```
+{
+  "department": "IT",
+  "document_type": "policy",
+  "year": 2026
+}
+```
+
+A search can retrieve semantically related content while restricting results to the IT department's policy documents.
+
+### **21.5 Pinecone vs PostgreSQL with pgvector**
+
+PostgreSQL can support vector similarity search through the `pgvector` extension.
+
+`pgvector` provides exact and approximate nearest-neighbor search, distance operators, and HNSW and IVFFlat indexing options. It also allows vectors to be stored with conventional relational data.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+| Feature                 | Pinecone                                                    | PostgreSQL + pgvector                                    |
+| ----------------------- | ----------------------------------------------------------- | -------------------------------------------------------- |
+| Primary design          | Managed AI retrieval and vector database                    | Relational database with vector extension                |
+| Vector search           | Native                                                      | Extension                                                |
+| Operational management  | Managed service                                             | Depends on PostgreSQL hosting and operations             |
+| Relational transactions | Not a substitute for a relational DBMS                      | Native PostgreSQL transactions                           |
+| SQL joins               | Not a conventional SQL relational engine                    | Yes                                                      |
+| Scaling                 | Managed infrastructure and product-specific scaling options | PostgreSQL deployment and scaling architecture           |
+| Best use                | Dedicated production vector retrieval                       | Applications combining relational data and vector search |
+
+### **21.6 Other Vector Database Technologies**
+
+| Technology | Key characteristic                                                                  |
+| ---------- | ----------------------------------------------------------------------------------- |
+| Pinecone   | Managed vector retrieval platform                                                   |
+| Qdrant     | Vector search engine with filtering and indexing                                    |
+| Weaviate   | Vector database with schema and semantic search capabilities                        |
+| Milvus     | Distributed vector database for large-scale similarity search                       |
+| Chroma     | Developer-friendly vector database, commonly used in prototypes and AI applications |
+| pgvector   | Adds vector search capabilities to PostgreSQL                                       |
+
+### **21.7 When Should a Vector Database Be Used?**
+
+- RAG applications.
+- Semantic document search.
+- AI-powered recommendations.
+- Similar-image retrieval.
+- Long-term retrieval for AI agents.
+- Knowledge-base search.
+- Natural-language search systems.
+
+**Important exam distinction:** A conventional relational database answers structured queries through values and conditions; a vector database is designed for similarity search over numerical representations. They serve different but complementary purposes.
+
+## **22. Elasticsearch and OpenSearch — Search and Analytics**
+
+**Elasticsearch** and **OpenSearch** are technologies used for indexing, searching, and analyzing large volumes of information.
+
+### **22.1 What Problem Do They Solve?**
+
+A conventional database can support text search, but specialized search engines are designed for advanced search workloads.
+
+Examples:
+
+- Search a large product catalogue.
+- Find error messages across millions of logs.
+- Search document contents.
+- Support autocomplete.
+- Filter and rank search results.
+- Perform faceted search.
+
+### **22.2 Inverted Index**
+
+An inverted index maps terms to the documents containing those terms.
+
+Example:
+
+Documents:
+
+```
+D1: Docker is a container platform.
+D2: Kubernetes manages containers.
+D3: Docker and Kubernetes are cloud technologies.
+```
+
+Simplified inverted index:
+
+| Term       | Documents |
+| ---------- | --------- |
+| Docker     | D1, D3    |
+| Kubernetes | D2, D3    |
+| containers | D2        |
+| platform   | D1        |
+
+When a user searches for `Docker`, the index quickly identifies the relevant documents.
+
+### **22.3 Elasticsearch vs Traditional SQL Search**
+
+| Traditional SQL database         | Search engine                                      |
+| -------------------------------- | -------------------------------------------------- |
+| Strong relational transactions   | Search-oriented indexing                           |
+| Structured joins and constraints | Text ranking and search                            |
+| Suitable for operational data    | Suitable for search-intensive workloads            |
+| Can support full-text search     | Advanced search features are central to its design |
+
+### **22.4 When to Use Search Engines**
+
+- Large-scale text search.
+- Application log analysis.
+- Website search.
+- Product catalogue search.
+- Search dashboards.
+- Operational analytics.
+
+A search engine often complements, rather than replaces, the primary transactional database.
+
+# **Part 4: Infrastructure Automation, Deployment and DevOps**
+
+## **23. Infrastructure as Code (IaC)**
+
+Traditionally, administrators configured servers, networks, storage, firewalls, and other infrastructure manually.
+
+This can result in:
+
+- Configuration inconsistencies.
+- Human errors.
+- Difficulty reproducing environments.
+- Poor infrastructure documentation.
+- Slow deployment.
+- Configuration drift.
+
+**Infrastructure as Code (IaC)** solves this by defining infrastructure through machine-readable configuration files.
+
+Instead of manually creating a virtual machine, the administrator defines the required resources in code.
+
+The infrastructure can then be provisioned and managed automatically.
+
+### **23.1 Important IaC Technologies**
+
+| Technology         | Main purpose                                                            |
+| ------------------ | ----------------------------------------------------------------------- |
+| Terraform          | Infrastructure provisioning through declarative configuration           |
+| OpenTofu           | Open-source infrastructure-as-code tool                                 |
+| Ansible            | Configuration management and automation                                 |
+| Pulumi             | Infrastructure provisioning using general-purpose programming languages |
+| AWS CloudFormation | AWS infrastructure provisioning                                         |
+| Azure Bicep        | Declarative Azure infrastructure definitions                            |
+
+## **24. Terraform — Infrastructure Provisioning**
+
+[Synalabs - Hébergeur Inventif](https://images.openai.com/static-rsc-4/eESFEyYlz3KYSnfp_kKAf9QD3O7pn6XNT0sJ0vxbiVfn_5hdnEnjyqZaz8KOs8iGk9TDVgWby7MMhCKAsSvxivSJ1LeDp46aD31PTiAgGdVUFciaNoFyCRGikUoI1SGNtcY_7nC9qljz2Fwv_BcZhvYvQ666WpzCwxGArR4_42c?purpose=inline)
+
+**Terraform**
+
+Defines, provisions, and manages cloud and on-premises infrastructure.
+
+[Terraform introduction](https://developer.hashicorp.com/terraform/intro?utm_source=chatgpt.com)
+
+Terraform is an Infrastructure as Code tool that uses declarative configuration to create and manage infrastructure resources.
+
+### **24.1 Example**
+
+Suppose an organization needs:
+
+- Two virtual machines.
+- A virtual network.
+- A firewall or security group.
+- A load balancer.
+
+Instead of creating these resources manually, an engineer describes the desired infrastructure in Terraform configuration files.
+
+Simplified example:
+
+```
+resource "aws_instance" "web" {
+  ami           = "ami-example"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "WebServer"
+  }
+}
+```
+
+This is an illustrative configuration; a real deployment requires a valid provider setup, region, image identifier, security configuration, and credentials.
+
+### **24.2 Terraform Workflow**
+
+Terraform follows three main stages:
+
+**1. Write**
+
+Describe infrastructure using configuration files.
+
+**2. Plan**
+
+Generate a proposed infrastructure change plan.
+
+**3. Apply**
+
+Apply the approved changes to the target infrastructure.
+
+Terraform uses providers to interact with infrastructure platforms through their APIs and maintains state information to track managed resources.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.hashicorp.com\&sz=32)
+
+HashiCorp Developer+1
+
+
+
+### **24.3 Advantages of Terraform**
+
+- Repeatable infrastructure deployment.
+- Version-controlled infrastructure.
+- Multi-cloud and hybrid infrastructure support.
+- Reusable modules.
+- Dependency-aware resource provisioning.
+- Reviewable infrastructure changes.
+- Reduced manual configuration errors.
+
+### **24.4 Terraform vs Ansible**
+
+| Terraform                                    | Ansible                                                    |
+| -------------------------------------------- | ---------------------------------------------------------- |
+| Primarily infrastructure provisioning        | Primarily configuration management and task automation     |
+| Declarative resource definitions             | Playbooks describing tasks and desired configuration       |
+| Maintains infrastructure state               | Generally does not maintain Terraform-style resource state |
+| Creates and manages infrastructure resources | Installs packages, configures services, manages systems    |
+| Commonly uses HCL                            | Commonly uses YAML playbooks                               |
+
+**Example:**
+
+- Use Terraform to create a virtual machine.
+- Use Ansible to install Nginx, configure firewall rules, and deploy the application on that virtual machine.
+
+The tools can be used together.
+
+## **25. GitOps — Managing Infrastructure and Deployments Through Git**
+
+GitOps is an operational model in which Git repositories serve as the source of truth for the desired state of applications and infrastructure.
+
+Instead of manually changing production systems, engineers modify version-controlled configuration files.
+
+An automated controller observes the repository and reconciles the live environment with the declared state.
+
+### **25.1 Traditional Deployment vs GitOps**
+
+**Traditional deployment:**
+
+```
+Developer
+    |
+    v
+Build Application
+    |
+    v
+Run Deployment Commands
+    |
+    v
+Production Server
+```
+
+**GitOps:**
+
+```
+Developer
+    |
+    v
+Update Git Repository
+    |
+    v
+GitOps Controller
+    |
+    v
+Compare Desired and Actual State
+    |
+    v
+Reconcile Production
+```
+
+### **25.2 Advantages**
+
+- Version-controlled deployment configuration.
+- Auditable change history.
+- Reproducible deployments.
+- Automated reconciliation.
+- Easier rollback to known configurations.
+- Reduced manual production changes.
+
+### **25.3 Argo CD**
+
+[Argocd Original Wordmark PNG Logo — Download Free Transparent Logo](https://images.openai.com/static-rsc-4/Q-fXe2G_dFty_FMkvGwURV60z3v_mZD0KYAzNa6Xmzh1MhkL5fp4Ou65S1x0aR3RNebo49s5TRALWQzmjlqP-0vV1oPRwiJbPJxOt0nDE8NXxCdb4RC5Da3q7ajpZrqi4wKHqMz95C0QaNFPr9bfILdQfIbfeho9fl3e1H-GpPw?purpose=inline)
+
+**Argo CD**
+
+Declarative continuous delivery for Kubernetes.
+
+[Argo CD overview](https://argoproj.github.io/argo-cd/?utm_source=chatgpt.com)
+
+Argo CD monitors the desired deployment state stored in Git and manages its application within the target Kubernetes environment.
+
+It supports configuration sources such as:
+
+- Kubernetes YAML manifests.
+- Helm Charts.
+- Kustomize.
+- Jsonnet.
+- Custom configuration-management tools.
+
+Argo CD is especially useful for organizations deploying many services across multiple Kubernetes clusters or environments.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://argoproj.github.io\&sz=32)
+
+Declarative GitOps CD for Kubernetes
+
+
+
+### **25.4 GitOps vs CI/CD**
+
+| CI/CD                                             | GitOps                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------ |
+| Builds, tests, packages, and deploys applications | Uses version-controlled desired state and automated reconciliation |
+| May use imperative deployment commands            | Commonly uses declarative configuration                            |
+| Pipeline often initiates changes                  | Controller continuously observes and reconciles state              |
+| Broader software delivery practice                | Specific operational model that can form part of CD                |
+
+GitOps does not replace CI. A mature workflow often combines both.
+
+## **26. CI/CD — Continuous Integration and Continuous Delivery/Deployment**
+
+CI/CD automates the process of integrating, testing, building, and delivering software.
+
+### **Continuous Integration (CI)**
+
+Developers frequently merge code changes into a shared repository.
+
+Automated workflows execute:
+
+- Code compilation.
+- Unit tests.
+- Integration tests.
+- Static analysis.
+- Security scanning.
+- Build validation.
+
+### **Continuous Delivery**
+
+The software is kept in a deployable condition, but production deployment may require a manual approval.
+
+### **Continuous Deployment**
+
+Every qualifying change that passes the deployment pipeline is automatically deployed to production.
+
+### **26.1 Common CI/CD Platforms**
+
+| Platform               | Main purpose                                  |
+| ---------------------- | --------------------------------------------- |
+| GitHub Actions         | Repository-based workflow automation          |
+| GitLab CI/CD           | Integrated repository and pipeline automation |
+| Jenkins                | Extensible automation server                  |
+| Azure DevOps Pipelines | Build and deployment pipelines                |
+| CircleCI               | Cloud-based CI/CD automation                  |
+| Argo CD                | GitOps-oriented Kubernetes delivery           |
+
+GitHub Actions, for example, supports workflows triggered by repository events, with jobs running on hosted or self-hosted runners.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.github.com\&sz=32)
+
+GitHub Docs+1
+
+
+
+### **26.2 Example CI/CD Pipeline**
+
+```
+Developer Pushes Code
+        |
+        v
+Source Repository
+        |
+        v
+CI Pipeline Triggered
+        |
+        v
+Install Dependencies
+        |
+        v
+Compile / Build
+        |
+        v
+Run Tests
+        |
+        v
+Security Checks
+        |
+        v
+Build Container Image
+        |
+        v
+Push Image to Registry
+        |
+        v
+Deploy to Staging
+        |
+        v
+Approval / Automated Gate
+        |
+        v
+Deploy to Production
+```
+
+### **26.3 Deployment Strategies**
+
+**Rolling Deployment:** Replaces old application instances gradually with new ones.
+
+**Blue-Green Deployment:** Maintains two environments. One serves production traffic while the other receives the new release; traffic switches after validation.
+
+**Canary Deployment:** Releases a new version to a small percentage of users before expanding deployment.
+
+| Strategy   | Main advantage                           | Main limitation                          |
+| ---------- | ---------------------------------------- | ---------------------------------------- |
+| Rolling    | Gradual replacement                      | Multiple versions may run simultaneously |
+| Blue-Green | Rapid traffic switch and rollback option | Requires capacity for two environments   |
+| Canary     | Limited initial exposure                 | Requires traffic control and monitoring  |
+
+## **27. API Gateway and Reverse Proxy**
+
+An API Gateway acts as an entry point for clients accessing backend services.
+
+It commonly handles:
+
+- Request routing.
+- Authentication integration.
+- Rate limiting.
+- TLS termination.
+- API version routing.
+- Request/response transformation.
+- Logging.
+- Traffic policies.
+
+Examples include:
+
+- Kong.
+- NGINX.
+- Envoy.
+- Traefik.
+- Managed cloud API gateways.
+
+### **Reverse Proxy vs API Gateway vs Load Balancer**
+
+| Technology    | Primary purpose                                               |
+| ------------- | ------------------------------------------------------------- |
+| Reverse Proxy | Receives client requests and forwards them to backend servers |
+| API Gateway   | Manages API access, routing, security, and policies           |
+| Load Balancer | Distributes traffic across backend instances                  |
+
+These roles can overlap within a single product, but their conceptual responsibilities are different.
+
+## **28. Serverless Computing**
+
+Serverless computing allows developers to run application code without directly managing the underlying servers.
+
+The cloud provider manages much of the infrastructure, including provisioning and scaling.
+
+The developer focuses primarily on application logic.
+
+### **28.1 Function as a Service (FaaS)**
+
+FaaS allows developers to deploy individual functions that execute in response to events.
+
+Examples:
+
+- AWS Lambda.
+- Azure Functions.
+- Google Cloud Functions / Cloud Run functions.
+
+Example workflow:
+
+```
+User Uploads File
+       |
+       v
+Object Storage Event
+       |
+       v
+Serverless Function
+       |
+       v
+Process Image
+       |
+       v
+Save Result
+```
+
+### **28.2 Serverless Advantages**
+
+- Reduced server management.
+- Automatic scaling in supported platforms.
+- Pay-per-use billing models.
+- Event-driven execution.
+- Faster deployment of small services.
+
+### **28.3 Serverless Limitations**
+
+- Cold-start delays in some environments.
+- Execution duration and resource constraints.
+- Vendor-specific integration.
+- Distributed debugging complexity.
+- Potentially difficult cost prediction under unpredictable usage.
+- Not always suitable for continuously running workloads.
+
+### **28.4 Serverless vs Containers**
+
+| Serverless                                           | Containers                                               |
+| ---------------------------------------------------- | -------------------------------------------------------- |
+| Infrastructure largely abstracted                    | Runtime environment is packaged explicitly               |
+| Often event-driven                                   | Suitable for long-running services and batch jobs        |
+| Scaling managed by platform                          | Scaling may be managed manually or through orchestration |
+| Billing may be based on execution and resource usage | Billing commonly depends on provisioned infrastructure   |
+| Less infrastructure control                          | More deployment and runtime control                      |
+
+Serverless and containers can also be combined.
+
+## **29. WebAssembly (Wasm)**
+
+[Introduction — WebAssembly 3.0 (2026-09-11)](https://images.openai.com/static-rsc-4/pwpSFNlG-T71vPYXieMZhAzHFtEv7_N7Hns0U2Tiwe9gX75SewYUMd0Dr4jlFcrdWz8_DQw5xBXFet0KcQ15VrZp61r-Nf-kpPewW_WpEyNUMHizhx7vadzvvDiEp-EGRbCJIFjeIBS8QgeAVjTGv4oahbqn-1pw7urncmX75Ks?purpose=inline)
+
+**WebAssembly**
+
+Portable, compact, sandboxed execution of compiled code.
+
+[WebAssembly overview](https://webassembly.org/?lang=en\&utm_source=chatgpt.com) · [WebAssembly 3.0 specification](https://webassembly.github.io/spec/core/intro/introduction.html?utm_source=chatgpt.com)
+
+WebAssembly is a portable binary instruction format designed for efficient execution.
+
+It was initially created to enable high-performance applications on the web, but it is also used in non-browser environments.
+
+### **Advantages**
+
+- Portable execution format.
+- Compact binaries.
+- Sandboxed execution model.
+- Support for multiple source languages.
+- Useful for browser and server-side workloads.
+- Can bring computationally intensive functionality to web applications.
+
+### **JavaScript vs WebAssembly**
+
+| JavaScript                                          | WebAssembly                                              |
+| --------------------------------------------------- | -------------------------------------------------------- |
+| High-level scripting language                       | Low-level binary instruction format                      |
+| Direct access to browser APIs                       | Typically accesses host functionality through interfaces |
+| Dynamically typed language                          | Commonly generated from statically typed languages       |
+| Excellent for application logic and web interaction | Useful for portable performance-oriented modules         |
+
+WebAssembly is not intended to replace JavaScript in general. The technologies can work together.
+
+Its official 3.0 specification, published on December 2, 2026, continues to define a safe, portable format intended for efficient execution across different environments.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://webassembly.github.io\&sz=32)
+
+WebAssembly 3.0 (2026-12-02)+1
+
+
+
+## **30. Infrastructure Management: Traditional vs Modern Approaches**
+
+| Traditional approach          | Modern approach                          | Main improvement                  |
+| ----------------------------- | ---------------------------------------- | --------------------------------- |
+| Manual server provisioning    | Terraform / IaC                          | Reproducibility and automation    |
+| Manual server configuration   | Ansible                                  | Automated configuration           |
+| Manual application deployment | CI/CD                                    | Repeatable software delivery      |
+| Manual Kubernetes deployment  | Helm / Kustomize                         | Reusable deployment definitions   |
+| Manual production changes     | GitOps / Argo CD                         | Version-controlled desired state  |
+| Manual service monitoring     | Prometheus / OpenTelemetry               | Automated telemetry collection    |
+| Manual scaling                | Kubernetes autoscaling / managed scaling | Demand-driven resource allocation |
+
+# **Part 5: Modern Application Security and Software Supply-Chain Protection**
+
+## **31. Why Modern Security Engineering Is Necessary**
+
+Traditional security approaches often focused primarily on perimeter protection:
+
+- Firewall.
+- Antivirus.
+- Network access controls.
+- Manual security audits.
+
+Modern systems are more distributed.
+
+Applications operate across:
+
+- Cloud platforms.
+- Containers.
+- Microservices.
+- Third-party APIs.
+- External identity providers.
+- Open-source packages.
+- CI/CD pipelines.
+- Remote development environments.
+
+A security weakness in a single dependency, service, API, or deployment configuration may affect the entire application.
+
+This is why professional software engineering increasingly integrates security throughout the development lifecycle.
+
+The NIST Secure Software Development Framework (SSDF) recommends incorporating security practices into existing software-development processes, protecting software components, reducing vulnerabilities, and handling residual risks.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://csrc.nist.gov\&sz=32)
+
+csrc.nist.gov+1
+
+
+
+## **32. Zero Trust Architecture**
+
+Zero Trust is a security model based on the principle:
+
+**Never automatically trust a user or device merely because it is inside the network.**
+
+Every access request should be evaluated according to identity, authorization, device condition, context, and policy.
+
+### **Traditional Perimeter Security**
+
+```
+Internet
+   |
+   v
+Firewall
+   |
+   v
+Internal Network
+   |
+   v
+Applications
+```
+
+The internal network may historically have been treated as more trusted.
+
+### **Zero Trust**
+
+```
+User / Device / Service
+          |
+          v
+     Identity Check
+          |
+          v
+   Policy Evaluation
+          |
+          v
+      Authorization
+          |
+          v
+      Application
+```
+
+### **Important Principles**
+
+- Explicit verification.
+- Least-privilege access.
+- Continuous evaluation.
+- Identity-based security.
+- Device and workload trust assessment.
+- Segmentation.
+- Monitoring and auditing.
+
+### **Traditional Security vs Zero Trust**
+
+| Traditional perimeter model               | Zero Trust                                        |
+| ----------------------------------------- | ------------------------------------------------- |
+| Strong emphasis on network boundaries     | Strong emphasis on identity and context           |
+| Internal access may receive greater trust | Every request requires appropriate verification   |
+| Trust often tied to network location      | Trust based on policy and evidence                |
+| More dependent on perimeter security      | Supports distributed and cloud-based environments |
+
+## **33. OAuth 2.0 and OpenID Connect**
+
+Authentication and authorization are frequently confused.
+
+**Authentication** answers:
+
+> Who are you?
+
+**Authorization** answers:
+
+> What are you allowed to access?
+
+### **OAuth 2.0**
+
+OAuth 2.0 is an authorization framework that allows an application to obtain limited access to protected resources on behalf of a user or another entity.
+
+Example:
+
+A user allows a calendar application to access calendar events without providing the user's password directly to the application.
+
+### **OpenID Connect (OIDC)**
+
+OpenID Connect builds on OAuth 2.0 and adds an identity layer for authentication.
+
+It allows clients to verify a user's identity using an ID token.
+
+| OAuth 2.0                                  | OpenID Connect                                       |
+| ------------------------------------------ | ---------------------------------------------------- |
+| Authorization framework                    | Authentication and identity layer built on OAuth 2.0 |
+| Grants access to protected resources       | Verifies user identity                               |
+| Uses access tokens                         | Uses ID tokens and commonly access tokens            |
+| Does not itself define user authentication | Standardizes identity information                    |
+
+### **Important Terms**
+
+| Term                 | Meaning                                                   |
+| -------------------- | --------------------------------------------------------- |
+| Access Token         | Used to access protected resources                        |
+| Refresh Token        | Used to obtain new access tokens under defined conditions |
+| ID Token             | Carries user identity information in OIDC                 |
+| Authorization Server | Issues tokens                                             |
+| Resource Server      | Hosts protected resources                                 |
+| Client               | Application requesting access                             |
+| Scope                | Defines requested permissions                             |
+
+**Exam point:** OAuth 2.0 is not itself a user authentication protocol; OpenID Connect adds standardized authentication and identity functionality.
+
+## **34. Passwordless Authentication and Passkeys**
+
+Traditional passwords have several weaknesses:
+
+- Password reuse.
+- Phishing.
+- Weak password selection.
+- Credential stuffing.
+- Password database exposure.
+- Password reset attacks.
+
+Passwordless authentication reduces dependence on manually entered passwords.
+
+### **Passkeys**
+
+Passkeys are based on public-key cryptography and are commonly implemented using WebAuthn and related standards.
+
+A simplified model:
+
+1. The user's device creates a key pair.
+2. The private key remains protected by the authenticator.
+3. The public key is registered with the service.
+4. During authentication, the service issues a challenge.
+5. The authenticator signs the challenge.
+6. The service verifies the signature using the public key.
+
+### **Password vs Passkey**
+
+| Password                                   | Passkey                                             |
+| ------------------------------------------ | --------------------------------------------------- |
+| Shared secret                              | Public/private key pair                             |
+| Can be entered into a phishing website     | Designed to resist phishing through origin binding  |
+| Can be reused across sites                 | Credentials are bound to the relevant relying party |
+| Often stored as password hashes on servers | Server stores the public key, not the private key   |
+| Users must remember or manage credentials  | Authenticator manages key material                  |
+
+Passkeys can improve authentication security and usability, but account recovery and device-loss processes still need careful design.
+
+## **35. Secrets Management — HashiCorp Vault and Cloud Secret Managers**
+
+Applications often need sensitive information:
+
+- Database passwords.
+- API keys.
+- Private keys.
+- OAuth client secrets.
+- Database connection credentials.
+- Encryption keys.
+
+Embedding such secrets directly into source code is dangerous.
+
+Example of a bad practice:
+
+```
+DATABASE_PASSWORD = "hardcoded-password"
+```
+
+If this code enters a public repository, the password may be exposed.
+
+Modern systems use dedicated secret-management services.
+
+### **Common technologies**
+
+| Technology            | Purpose                                            |
+| --------------------- | -------------------------------------------------- |
+| HashiCorp Vault       | Centralized secret management                      |
+| AWS Secrets Manager   | Managed secrets in AWS                             |
+| Azure Key Vault       | Secrets, certificates, and keys in Azure           |
+| Google Secret Manager | Managed secrets in Google Cloud                    |
+| Kubernetes Secrets    | Kubernetes object for sensitive configuration data |
+
+### **Advantages**
+
+- Centralized secret management.
+- Access control.
+- Rotation.
+- Audit trails.
+- Reduced hardcoding.
+- Integration with applications and deployment platforms.
+
+## **36. DevSecOps — Integrating Security into DevOps**
+
+DevSecOps means integrating security throughout software development, testing, deployment, and operation.
+
+Instead of performing security checks only before a product release, teams automate checks throughout the CI/CD pipeline.
+
+### **Important Security Testing Technologies**
+
+| Category                      | Tool examples                        | Purpose                                            |
+| ----------------------------- | ------------------------------------ | -------------------------------------------------- |
+| SAST                          | Semgrep, SonarQube, CodeQL           | Analyze source code for potential security defects |
+| DAST                          | OWASP ZAP                            | Test running applications from the outside         |
+| SCA                           | Dependabot, Snyk, OSV-based scanners | Identify vulnerable dependencies                   |
+| Container scanning            | Trivy, Grype                         | Scan container images                              |
+| IaC scanning                  | Checkov, tfsec                       | Identify risky infrastructure configuration        |
+| Secret scanning               | GitHub Secret Scanning, Gitleaks     | Detect exposed credentials                         |
+| Software composition analysis | Dependency scanners                  | Analyze third-party libraries and licences         |
+
+### **SAST vs DAST vs IAST**
+
+| SAST                                         | DAST                                          | IAST                                                           |
+| -------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------- |
+| Static Application Security Testing          | Dynamic Application Security Testing          | Interactive Application Security Testing                       |
+| Examines source code or compiled artifacts   | Tests a running application                   | Combines runtime observations with application instrumentation |
+| Does not require normal production execution | Requires an executable test target            | Usually runs with instrumentation during testing               |
+| Finds coding weaknesses                      | Finds exploitable behavior and runtime issues | Identifies weaknesses with runtime context                     |
+
+### **Why DevSecOps Is Preferred Over Late Security Testing**
+
+- Earlier vulnerability detection.
+- Lower remediation cost in many cases.
+- Faster feedback to developers.
+- Repeatable security checks.
+- Better dependency visibility.
+- Consistent deployment standards.
+
+The OWASP Top 10:2025 is the current OWASP Top 10 release as of this chapter's date and provides an awareness framework for critical web application security risks. OWASP also emphasizes secure coding, code review, automated security testing, and software supply-chain protection.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://owasp.org\&sz=32)
+
+OWASP Foundation+1
+
+
+
+## **37. Software Supply-Chain Security**
+
+Modern applications depend on external components:
+
+- Open-source libraries.
+- Container base images.
+- Package registries.
+- Build tools.
+- CI/CD workflows.
+- Third-party services.
+
+A vulnerability in a dependency may affect every application that uses it.
+
+Modern software supply-chain security uses several complementary mechanisms.
+
+### **37.1 Software Bill of Materials (SBOM)**
+
+An SBOM is a structured inventory of software components and dependencies used to build a software product.
+
+It can include:
+
+- Component name.
+- Version.
+- Supplier.
+- Dependency relationships.
+- Package identifiers.
+- Licence information.
+
+Formats include:
+
+- SPDX.
+- CycloneDX.
+
+**Why is an SBOM important?**
+
+If a widely used library is found to contain a vulnerability, an organization can inspect its software inventory to identify affected applications and versions.
+
+### **37.2 Software Signing**
+
+Code and container-image signing help establish the integrity and origin of software artifacts.
+
+Signing supports verification that an artifact has not been modified unexpectedly and was produced by an authorized identity or process.
+
+### **37.3 SLSA**
+
+SLSA is a framework for improving software supply-chain security.
+
+It focuses on reducing risks such as:
+
+- Build-system compromise.
+- Artifact tampering.
+- Untrusted build processes.
+- Unverifiable artifact provenance.
+
+### **37.4 Security Comparison**
+
+| Traditional software delivery    | Modern supply-chain protection          |
+| -------------------------------- | --------------------------------------- |
+| Limited dependency documentation | SBOM                                    |
+| Manual package updates           | Automated dependency monitoring         |
+| Trust in downloaded artifacts    | Signature and provenance verification   |
+| Manual security checks           | Automated CI/CD security scanning       |
+| Inconsistent build processes     | Hardened and controlled build pipelines |
+
+**Important:** An SBOM alone does not make software secure. It provides visibility that supports vulnerability management and supply-chain response.
+
+# **Part 6: Observability, Monitoring and Reliability Engineering**
+
+## **38. Monitoring vs Observability**
+
+Monitoring tells an engineering team whether a system is behaving within expected limits.
+
+Observability helps engineers understand why a system behaves in a particular way.
+
+### **Monitoring**
+
+Examples:
+
+- CPU utilization is 90%.
+- Memory usage is increasing.
+- API response time is above 2 seconds.
+- Database connections are exhausted.
+- Disk space is nearly full.
+
+### **Observability**
+
+Suppose an API response takes 5 seconds.
+
+Monitoring may tell you that the response is slow.
+
+Observability helps investigate:
+
+- Was the database query slow?
+- Did a downstream API time out?
+- Was there network latency?
+- Did a particular service consume excessive CPU?
+- Did a recent deployment introduce a problem?
+
+The three commonly discussed observability signals are:
+
+1. Metrics.
+2. Logs.
+3. Distributed traces.
+
+## **39. OpenTelemetry — Vendor-Neutral Observability**
+
+[See OpenTelemetry: Project Status, How to Get Started and How to Drive Adoption at CNCF Cloud Native Tel Aviv](https://images.openai.com/static-rsc-4/igH4kB511MdWdmjN0p3kDqXk3Foqt8ntG65pxkseZhKY-hBcVcov96-B8Pviy6FULIZ5NYK9uzO18YaND0uURbLLm2dPCbexjxmYJS3EQTCdSuoVoNL1pGecPvUvQ2nHe8sSTVPOuCO96DE4IfaN4f7wlmrPWv_F85CUPIDF7Xk?purpose=inline)
+
+**OpenTelemetry**
+
+Collects and exports metrics, logs, and distributed traces.
+
+[OpenTelemetry overview](https://opentelemetry.io/docs/what-is-opentelemetry/?utm_source=chatgpt.com)
+
+OpenTelemetry is an open-source framework for generating, collecting, and exporting telemetry data.
+
+It is vendor-neutral, meaning application code can be instrumented without being tied to one specific monitoring vendor.
+
+OpenTelemetry is not itself a complete monitoring dashboard or storage system. It provides instrumentation and telemetry pipelines that can send data to other backends.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://opentelemetry.io\&sz=32)
+
+OpenTelemetry+1
+
+
+
+### **39.1 Distributed Tracing**
+
+Consider a request flowing through several microservices:
+
+```
+User Request
+     |
+     v
+API Gateway
+     |
+     v
+Order Service
+     |
+     v
+Payment Service
+     |
+     v
+Inventory Service
+     |
+     v
+Database
+```
+
+A distributed trace helps track the request across these services.
+
+It can reveal which operation caused the delay.
+
+### **39.2 Important Terminologies**
+
+| Term                | Meaning                                                           |
+| ------------------- | ----------------------------------------------------------------- |
+| Trace               | Represents the path of a request through a distributed system     |
+| Span                | A unit of work within a trace                                     |
+| Trace ID            | Identifier connecting spans belonging to one trace                |
+| Span ID             | Identifier for an individual span                                 |
+| Context propagation | Passing trace context across service boundaries                   |
+| Instrumentation     | Adding telemetry collection to application code or infrastructure |
+| Collector           | Receives, processes, and exports telemetry data                   |
+
+### **39.3 OpenTelemetry vs Prometheus**
+
+| OpenTelemetry                                            | Prometheus                                       |
+| -------------------------------------------------------- | ------------------------------------------------ |
+| Vendor-neutral instrumentation framework                 | Monitoring and alerting toolkit                  |
+| Supports traces, metrics, and logs through its ecosystem | Primarily focused on metrics                     |
+| Collects and exports telemetry                           | Scrapes and stores time-series metrics           |
+| Can send data to multiple backends                       | Commonly paired with Grafana and related tooling |
+
+## **40. Prometheus and Grafana — Monitoring and Visualization**
+
+[File:Prometheus software logo.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/pnsFyf5lNL8uCz06xxtepXhPmZAQh72Tx04v3nI5y-9Zl4Tx8pnDfDz_kTeifTlgvNvwOJRceFQaxNdrYWV82oZWH63Z_-4QUzd9Yo9z9Cfkzr8omaX3kM7LFFiON8PS9UTtCmJXgeNP7Nu79Osc9M6YSWTVnZeLIYG2H3VNg1A?purpose=inline)
+
+**Prometheus**
+
+Collects and stores numerical metrics over time.
+
+[Prometheus overview](https://prometheus.io/docs/introduction/overview/?utm_source=chatgpt.com)
+
+[Letar du efter en Grafana konsult | Opslogix](https://images.openai.com/static-rsc-4/NHVCUeNi6R89KilT95MfcP4t_u0mR6N_KhnZ3vKCpTtIdAJQeu3hZZsGmsDTeVwSllGjnqXchwb7Vw865GIFXcrauHwaBOHRfJ0AwZLHiE1PArgg66fISbx6ZqtbhEsolzApoL7tqpWUpqeDkJFvwlAuq3Ngd5Uy3HZRPTeVbjg?purpose=inline)
+
+**Grafana**
+
+Visualizes and analyzes metrics, logs, and traces from supported data sources.
+
+[Grafana alerting documentation](https://grafana.com/docs/grafana/latest/datasources/prometheus/alerting/?utm_source=chatgpt.com)
+
+### **40.1 Prometheus**
+
+Prometheus collects and stores metrics as timestamped time-series data.
+
+Example metrics:
+
+```
+http_requests_total
+cpu_usage_percent
+memory_usage_bytes
+database_connections_active
+```
+
+Each metric can have labels.
+
+Example:
+
+```
+http_requests_total{
+    method="GET",
+    status="200",
+    service="employee-api"
+}
+```
+
+Prometheus supports querying metrics using its PromQL query language.
+
+It is designed for monitoring systems and services, particularly dynamic distributed environments.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://prometheus.io\&sz=32)
+
+Prometheus
+
+
+
+### **40.2 Grafana**
+
+Grafana provides dashboards that visualize information from data sources.
+
+Examples:
+
+- CPU dashboard.
+- Memory dashboard.
+- API latency dashboard.
+- Database performance dashboard.
+- Kubernetes cluster dashboard.
+- Application error dashboard.
+
+It can also support alerting and operational visualization.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://grafana.com\&sz=32)
+
+Grafana documentation
+
+
+
+### **40.3 Prometheus vs Grafana**
+
+| Prometheus                                  | Grafana                                         |
+| ------------------------------------------- | ----------------------------------------------- |
+| Collects and stores metrics                 | Visualizes and analyzes data                    |
+| Uses PromQL                                 | Uses dashboard queries and visualization        |
+| Provides metric-based alerting capabilities | Provides dashboarding and alerting capabilities |
+| Monitoring backend                          | Visualization and observability interface       |
+
+They are complementary technologies rather than direct substitutes.
+
+### **40.4 Other Observability Technologies**
+
+| Technology              | Main function                                  |
+| ----------------------- | ---------------------------------------------- |
+| Jaeger                  | Distributed tracing                            |
+| Grafana Tempo           | Distributed trace storage and querying         |
+| Grafana Loki            | Log aggregation                                |
+| Elasticsearch           | Search and analytics                           |
+| OpenSearch              | Search and analytics                           |
+| Fluent Bit              | Log collection and forwarding                  |
+| Prometheus              | Metrics collection and monitoring              |
+| OpenTelemetry Collector | Telemetry receiving, processing, and exporting |
+
+### **40.5 Logs vs Metrics vs Traces**
+
+| Logs                     | Metrics                           | Traces                                  |
+| ------------------------ | --------------------------------- | --------------------------------------- |
+| Individual event records | Numerical measurements over time  | Request execution paths                 |
+| Explain what happened    | Show system trends and conditions | Explain where time was spent            |
+| Example: Payment failed  | Example: Error rate = 5%          | Example: Payment service took 3 seconds |
+
+## **41. Site Reliability Engineering (SRE)**
+
+Site Reliability Engineering is an engineering discipline that applies software-engineering principles to infrastructure and operations.
+
+Its goal is to create reliable, scalable, and maintainable systems.
+
+### **41.1 Service Level Terminology**
+
+**Service Level Indicator (SLI):** A measurable indicator of service performance.
+
+Example:
+
+\\[ SLI=\text{Percentage of successful requests} \\]
+
+**Service Level Objective (SLO):** A target value for an SLI.
+
+Example:
+
+\\[ SLO=99.9\\%\text{ successful requests} \\]
+
+**Service Level Agreement (SLA):** A formal agreement that may define service expectations and consequences if they are not met.
+
+### **41.2 Error Budget**
+
+An error budget is the amount of unreliability permitted by the SLO over a defined period.
+
+For an SLO of 99.9% availability:
+
+\\[ Error\ Budget=100\\%-99.9\\% \\]
+
+\\[ =0.1\\% \\]
+
+For a 30-day period with 43,200 minutes:
+
+\\[ 43,200\times0.001=43.2\text{ minutes} \\]
+
+Therefore, under this simplified availability calculation, the monthly error budget is:
+
+\\[ \boxed{43.2\text{ minutes}} \\]
+
+The purpose is to balance reliability and the pace of software releases.
+
+### **41.3 SRE vs Traditional IT Operations**
+
+| Traditional operations                                             | SRE                                                                           |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| Frequently relies on manual operational procedures                 | Uses software engineering and automation                                      |
+| May focus on infrastructure availability                           | Measures service reliability using SLIs and SLOs                              |
+| Manual repetitive tasks                                            | Automation of repetitive work                                                 |
+| Reactive incident handling                                         | Incident prevention, measurement, and learning                                |
+| Separate development and operations responsibilities may be common | Strong collaboration between software development and reliability engineering |
+
+## **42. Chaos Engineering**
+
+Chaos Engineering involves deliberately introducing controlled failures into a system to test its resilience.
+
+For example:
+
+- Terminating a non-critical test container.
+- Simulating network delay.
+- Testing service recovery.
+- Disabling a test dependency.
+- Testing failover between replicas.
+
+The objective is to discover weaknesses before real failures occur.
+
+A controlled exercise should have:
+
+- A defined hypothesis.
+- Appropriate safeguards.
+- A limited test scope.
+- Monitoring.
+- A rollback mechanism.
+- Documented results.
+
+Tools include Chaos Mesh and LitmusChaos.
+
+**Important:** Chaos Engineering is not random production disruption. It is controlled experimentation with explicit safety limits.
+
+# **Part 7: Modern Development Frameworks and Developer Productivity**
+
+## **43. TypeScript — More Reliable JavaScript Development**
+
+[Typescript’s new keyword “using”. TypeScript 5.2 presents a fresh… | by Jenifar | Medium](https://images.openai.com/static-rsc-4/bQEw-fBiSCJY2DrYkjLZDwh_7VZ9zzs7DJ0GTNJqOaOhNKX706KtHcEHmAgUQrtSExYxuLnZY-WcFQFapGz2RQfkwiVl0c3Q_bz2dxqMxg8KrtGXt1dCpqKkXb32wzMzpGNBTQzA1jjsmXzT5mBcRBFAEEah0U2BYmWSRtN5Jc4?purpose=inline)
+
+**TypeScript**
+
+JavaScript with a static type system.
+
+JavaScript is dynamically typed.
+
+A variable can hold values of different types at different times, which provides flexibility but can also make large applications harder to maintain.
+
+TypeScript adds a static type system and compiles to JavaScript.
+
+Example JavaScript:
+
+```
+function add(a, b) {
+  return a + b;
+}
+```
+
+The function may produce unexpected results if inappropriate types are supplied.
+
+TypeScript:
+
+```
+function add(a: number, b: number): number {
+  return a + b;
+}
+```
+
+A developer can identify certain type errors during development before runtime.
+
+### **Advantages**
+
+- Static type checking.
+- Improved IDE support.
+- Better code navigation.
+- Easier refactoring.
+- More explicit interfaces.
+- Better maintainability in large projects.
+
+### **TypeScript vs JavaScript**
+
+| JavaScript                                     | TypeScript                                  |
+| ---------------------------------------------- | ------------------------------------------- |
+| Dynamically typed                              | Adds static type checking                   |
+| Executes directly in supported runtimes        | Transpiles/compiles to JavaScript           |
+| Flexible                                       | More structured type system                 |
+| Runtime errors may reveal type-related defects | Can catch many type errors before execution |
+| Good for small and large applications          | Particularly helpful in large codebases     |
+
+**Important:** TypeScript types are generally erased during compilation. TypeScript does not automatically provide runtime validation for untrusted API input.
+
+## **44. React, Next.js, Vue and Modern Frontend Architecture**
+
+### **React**
+
+React is a component-based library for building user interfaces.
+
+Its key concepts include:
+
+- Components.
+- Props.
+- State.
+- Hooks.
+- Virtual DOM and reconciliation.
+- Component composition.
+
+React encourages reusable UI components.
+
+### **Next.js**
+
+Next.js is a web framework built around React.
+
+It provides capabilities such as:
+
+- Server rendering.
+- Static site generation.
+- Routing.
+- Server-side application logic.
+- Data fetching.
+- Performance optimization.
+
+### **Vue.js**
+
+Vue.js is a progressive framework for building user interfaces.
+
+It provides a component system and reactive data model.
+
+### **Comparison**
+
+| Technology | Category                    | Main advantage                                                  |
+| ---------- | --------------------------- | --------------------------------------------------------------- |
+| React      | UI library                  | Component-based interface development                           |
+| Next.js    | React framework             | Full-stack web capabilities and rendering strategies            |
+| Vue.js     | Frontend framework          | Progressive adoption and reactive UI development                |
+| Angular    | Frontend framework          | Comprehensive application framework with integrated conventions |
+| Svelte     | Frontend framework/compiler | Compile-time component transformation and reactive development  |
+
+**Important:** React, Next.js, Vue, and Angular are not simply interchangeable versions of one technology. A React application can use Next.js, whereas Vue and Angular have their own ecosystems.
+
+### **Modern Frontend Advantages**
+
+Compared with older approaches that manually generate large amounts of HTML on the client:
+
+- Reusable components reduce duplication.
+- Reactive updates simplify UI state management.
+- Framework routing improves application structure.
+- Server-side rendering can improve initial rendering and search-engine discoverability for suitable applications.
+- Static generation can reduce server workload for content that changes infrequently.
+
+These benefits depend on application design; adding a framework does not automatically guarantee better performance.
+
+## **45. Modern Backend Frameworks**
+
+Developers select backend frameworks based on the language, system architecture, performance requirements, and team skills.
+
+| Technology    | Language   | Common use                                    |
+| ------------- | ---------- | --------------------------------------------- |
+| Spring Boot   | Java       | Enterprise backend and microservices          |
+| ASP.NET Core  | C#         | Enterprise APIs and web applications          |
+| FastAPI       | Python     | APIs, AI applications, data-oriented backends |
+| Django        | Python     | Full-featured web applications                |
+| Express.js    | JavaScript | Lightweight Node.js APIs                      |
+| NestJS        | TypeScript | Structured and modular Node.js systems        |
+| Laravel       | PHP        | Web applications and APIs                     |
+| Ruby on Rails | Ruby       | Convention-driven web development             |
+| Go            | Go         | Cloud infrastructure and network services     |
+
+### **Why Are Modern Frameworks Preferred?**
+
+They commonly provide:
+
+- Standard application structure.
+- Dependency injection.
+- Request routing.
+- Middleware.
+- Validation.
+- Authentication integration.
+- Database connectivity.
+- Testing support.
+- Security features.
+- Logging and monitoring integration.
+
+### **FastAPI Example**
+
+```
+from fastapi import FastAPIapp = FastAPI()@app.get("/employees/{emp_id}")def get_employee(emp_id: int):    return {        "emp_id": emp_id,        "name": "Ayan"    }
+```
+
+FastAPI automatically generates OpenAPI-compatible API documentation for appropriately declared endpoints.
+
+This is useful when designing services consumed by web clients, mobile applications, and other backend services.
+
+## **46. API Documentation and Contract Management**
+
+Modern systems rely on documented API contracts.
+
+### **OpenAPI**
+
+OpenAPI is a standard specification for describing HTTP APIs.
+
+A specification can define:
+
+- Endpoints.
+- HTTP methods.
+- Parameters.
+- Request bodies.
+- Response structures.
+- Authentication mechanisms.
+- Error responses.
+
+### **Swagger**
+
+Swagger is an ecosystem of tools that work with OpenAPI specifications.
+
+Examples include:
+
+- Swagger UI.
+- Swagger Editor.
+- Swagger Codegen.
+
+### **Why Use OpenAPI?**
+
+- Standardized API documentation.
+- Client code generation.
+- Automated testing.
+- Easier integration between development teams.
+- Better contract management.
+
+### **OpenAPI vs gRPC Protocol Buffers**
+
+| OpenAPI                                    | Protocol Buffers                                       |
+| ------------------------------------------ | ------------------------------------------------------ |
+| Commonly describes HTTP APIs               | Defines structured messages and RPC service interfaces |
+| Often used with JSON REST APIs             | Commonly used with gRPC                                |
+| Human-readable YAML/JSON                   | Compact binary serialization format with a schema      |
+| Strong ecosystem for web API documentation | Strong ecosystem for RPC and code generation           |
+
+## **47. Automated Testing Technologies**
+
+Modern systems use automated testing to detect defects throughout the development process.
+
+### **Testing Levels**
+
+| Test type           | Purpose                                         |
+| ------------------- | ----------------------------------------------- |
+| Unit Testing        | Test individual functions or components         |
+| Integration Testing | Test interactions between components            |
+| End-to-End Testing  | Test complete application workflows             |
+| Contract Testing    | Verify communication contracts between services |
+| Load Testing        | Evaluate performance under expected workload    |
+| Stress Testing      | Test behavior beyond normal capacity            |
+| Security Testing    | Identify security weaknesses                    |
+
+### **Modern Testing Tools**
+
+| Tool           | Purpose                                       |
+| -------------- | --------------------------------------------- |
+| JUnit          | Java unit testing                             |
+| Pytest         | Python testing                                |
+| Jest / Vitest  | JavaScript and TypeScript testing             |
+| Playwright     | Browser-based end-to-end testing              |
+| Cypress        | Frontend end-to-end testing                   |
+| Postman        | API development and testing                   |
+| k6             | Load and performance testing                  |
+| Testcontainers | Test environments using disposable containers |
+
+### **Testcontainers**
+
+Testcontainers allows automated tests to launch real dependencies inside containers.
+
+For example, an integration test can launch:
+
+- PostgreSQL.
+- Redis.
+- Kafka.
+
+The test can then execute against a real service rather than relying entirely on mocks.
+
+This can improve test realism, although test configuration and execution time require consideration.
+
+### **Mock vs Real Dependency Testing**
+
+| Mocking                                                | Real dependency testing              |
+| ------------------------------------------------------ | ------------------------------------ |
+| Replaces dependency with a simulated implementation    | Uses actual dependent service        |
+| Fast and isolated                                      | More realistic integration           |
+| Useful for unit tests                                  | Useful for integration tests         |
+| May not reveal real configuration and protocol defects | Can reveal real integration problems |
+
+# **Part 8: AI-Native and Modern Data Technologies**
+
+## **48. Retrieval-Augmented Generation (RAG)**
+
+Retrieval-Augmented Generation is an architecture that combines information retrieval with generative AI.
+
+It allows an LLM to generate responses using relevant external information retrieved at query time.
+
+### **48.1 Why Is RAG Needed?**
+
+A general-purpose language model may not know:
+
+- A company's internal policies.
+- Newly updated documents.
+- Private organizational data.
+- Recent product documentation.
+- A database of specialized technical manuals.
+
+RAG provides relevant information to the model before it generates a response.
+
+### **48.2 RAG Architecture**
+
+```
+            Document Collection
+                    |
+                    v
+             Document Parsing
+                    |
+                    v
+               Chunking
+                    |
+                    v
+          Embedding Generation
+                    |
+                    v
+             Vector Database
+                    |
+                    |
+User Question       |
+      |             |
+      v             |
+Query Embedding     |
+      |             |
+      v             v
+        Similarity Search
+               |
+               v
+       Relevant Context
+               |
+               v
+          LLM Prompt
+               |
+               v
+       Generated Response
+```
+
+### **48.3 Technologies Used in RAG Systems**
+
+| Layer               | Examples                                              |
+| ------------------- | ----------------------------------------------------- |
+| Document parsing    | Apache Tika, Unstructured                             |
+| Text chunking       | Application-specific libraries                        |
+| Embedding models    | OpenAI embedding models, open-source embedding models |
+| Vector storage      | Pinecone, Qdrant, Milvus, pgvector                    |
+| Retrieval framework | LangChain, LlamaIndex                                 |
+| Reranking           | Cross-encoder and reranker models                     |
+| LLM                 | Hosted or locally deployed language models            |
+| Monitoring          | OpenTelemetry and AI evaluation tools                 |
+
+### **48.4 RAG Advantages**
+
+- Uses current external information.
+- Can retrieve internal documents.
+- Reduces dependence on model training for every data update.
+- Allows source citations when retrieval metadata is preserved.
+- Helps create domain-specific AI assistants.
+
+### **48.5 RAG vs Fine-Tuning**
+
+| RAG                                             | Fine-Tuning                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| Retrieves information at query time             | Modifies model parameters through additional training        |
+| Useful for changing factual knowledge           | Useful for behavior, style, and task adaptation              |
+| External documents can be updated independently | New training or adaptation may be required                   |
+| Can provide retrieved source context            | Does not inherently provide source documents                 |
+| Requires retrieval infrastructure               | Requires suitable training data and model adaptation process |
+
+These techniques can also be combined.
+
+**Exam point:** Fine-tuning is not generally the best way to keep a model updated with frequently changing factual documents. RAG is often more suitable for that purpose.
+
+## **49. AI Agent Frameworks and Tool Integration**
+
+An AI agent is a software system that can use a model to interpret a task, choose actions, invoke tools, and work toward a goal.
+
+An agent might:
+
+1. Receive a user instruction.
+2. Determine what information is needed.
+3. Query a database.
+4. Call an external API.
+5. Process the results.
+6. Update a task record.
+7. Return a response.
+
+### **Important concepts**
+
+| Technology / concept | Purpose                                                                |
+| -------------------- | ---------------------------------------------------------------------- |
+| Function Calling     | Allows a model to request execution of defined application functions   |
+| Tool Use             | Enables interaction with external services                             |
+| RAG                  | Retrieves relevant contextual information                              |
+| MCP                  | Standardized protocol for connecting AI applications to tools and data |
+| Agent Orchestration  | Coordinates multi-step agent workflows                                 |
+| Guardrails           | Constrain model inputs and outputs or tool actions                     |
+| Human-in-the-Loop    | Requires human approval or decision-making at selected stages          |
+
+### **MCP — Model Context Protocol**
+
+Model Context Protocol is a protocol for connecting AI applications with external tools, services, and resources.
+
+It provides a standardized way for an AI client to communicate with MCP servers that expose capabilities such as:
+
+- Reading files.
+- Accessing business systems.
+- Searching databases.
+- Calling APIs.
+- Retrieving information from connected services.
+
+### **Why Is Standardized Tool Integration Important?**
+
+Without standardized interfaces, every AI application may require a custom integration for each external tool.
+
+A common protocol reduces integration duplication and improves interoperability.
+
+**Important:** MCP is a connectivity protocol. It is not itself an AI model, an autonomous agent, or an authorization system. Tool permissions and security controls must still be implemented.
+
+## **50. MLflow — Machine Learning Lifecycle Management**
+
+MLflow is a platform for managing machine-learning development and production workflows.
+
+Common responsibilities include:
+
+- Experiment tracking.
+- Parameter logging.
+- Metric recording.
+- Model artifact storage.
+- Model evaluation.
+- Model registry.
+- Model lifecycle management.
+
+### **Example**
+
+A machine-learning engineer trains three models using different parameters.
+
+| Model   | Learning rate | Accuracy |
+| ------- | ------------- | -------- |
+| Model A | 0.01          | 91%      |
+| Model B | 0.001         | 94%      |
+| Model C | 0.0001        | 92%      |
+
+MLflow can track the experiments so the team can compare configurations and results.
+
+### **Why Use MLflow?**
+
+Without experiment tracking, teams may lose track of:
+
+- Training parameters.
+- Dataset versions.
+- Model artifacts.
+- Performance metrics.
+- Model dependencies.
+- Deployment versions.
+
+MLflow improves reproducibility and collaboration.
+
+### **MLOps**
+
+MLOps combines machine learning, software engineering, and operational practices.
+
+It covers:
+
+- Data pipelines.
+- Model training.
+- Experiment tracking.
+- Evaluation.
+- Versioning.
+- Deployment.
+- Monitoring.
+- Retraining.
+
+## **51. Model Serving and Inference Infrastructure**
+
+Training a model is only one part of a production AI system.
+
+A model must also be deployed so that applications can send it requests and receive predictions.
+
+Important technologies include:
+
+| Technology                     | Common purpose                                   |
+| ------------------------------ | ------------------------------------------------ |
+| NVIDIA Triton Inference Server | Production model inference serving               |
+| vLLM                           | Efficient LLM inference and serving              |
+| ONNX Runtime                   | Cross-platform model inference                   |
+| TensorRT                       | Optimized inference on supported NVIDIA hardware |
+| Ray Serve                      | Scalable model and application serving           |
+| Hugging Face TGI               | Text-generation inference serving                |
+
+### **What Is Model Serving?**
+
+Suppose a fraud-detection model has been trained.
+
+A banking application sends transaction features:
+
+```
+{
+  "amount": 25000,
+  "country": "BD",
+  "device_age_days": 3
+}
+```
+
+The model-serving layer:
+
+1. Receives the request.
+2. Prepares the model input.
+3. Executes inference.
+4. Returns a prediction.
+5. Exposes performance and error metrics.
+
+### **Training vs Inference**
+
+| Training                          | Inference                                       |
+| --------------------------------- | ----------------------------------------------- |
+| Learns model parameters from data | Uses trained model to produce predictions       |
+| Often computationally intensive   | Optimized for prediction latency and throughput |
+| Changes model weights             | Normally does not change model weights          |
+| May use large datasets            | Processes incoming requests or batches          |
+
+# **Part 9: Cloud, Edge and Infrastructure Evolution**
+
+## **52. Cloud Computing: Managed Services vs Self-Managed Infrastructure**
+
+Modern cloud platforms provide services that reduce the operational work required to maintain infrastructure.
+
+Examples include:
+
+- Managed databases.
+- Managed Kubernetes.
+- Object storage.
+- Message queues.
+- Serverless compute.
+- Managed identity.
+- Monitoring services.
+
+### **52.1 Traditional Self-Managed Infrastructure**
+
+An organization may need to:
+
+1. Purchase or rent physical servers.
+2. Install operating systems.
+3. Configure networking.
+4. Install the database.
+5. Configure backups.
+6. Monitor hardware and services.
+7. Perform upgrades.
+8. Manage failover and recovery.
+
+### **52.2 Managed Cloud Services**
+
+A managed service provider takes responsibility for some infrastructure-management tasks.
+
+For example, a managed PostgreSQL service may provide:
+
+- Database provisioning.
+- Automated backups.
+- Monitoring integration.
+- Replication options.
+- Patch and maintenance facilities.
+- Recovery mechanisms.
+
+The organization still remains responsible for appropriate database design, access control, data protection, application queries, and configuration choices.
+
+### **Self-Managed vs Managed Services**
+
+| Self-managed                                  | Managed                                                  |
+| --------------------------------------------- | -------------------------------------------------------- |
+| More control over infrastructure              | Less infrastructure administration                       |
+| Requires operational expertise                | Provider manages defined infrastructure responsibilities |
+| May support highly customized environments    | Uses provider-supported configurations                   |
+| Organization manages upgrades and maintenance | Provider manages some maintenance tasks                  |
+| Can provide flexibility                       | Can reduce operational workload                          |
+
+**Exam point:** Managed services do not eliminate the need for security, governance, backups, monitoring, or disaster recovery planning.
+
+## **53. Edge Computing**
+
+Edge computing processes data close to the location where it is generated or consumed rather than sending all data to a centralized cloud environment.
+
+### **Example**
+
+Consider an industrial facility with hundreds of IoT sensors.
+
+If every sensor reading must travel to a distant cloud data center before a decision is made, latency and network dependence may become problematic.
+
+An edge device can process certain readings locally and send only important information to the cloud.
+
+```
+IoT Sensors
+    |
+    v
+Edge Gateway
+    |
+    +----> Local Processing
+    |            |
+    |            v
+    |       Immediate Action
+    |
+    v
+Cloud Platform
+    |
+    v
+Long-Term Storage / Analytics
+```
+
+### **Advantages**
+
+- Lower latency for local decisions.
+- Reduced bandwidth consumption.
+- Improved operation during connectivity interruptions.
+- Better support for geographically distributed devices.
+- Local data processing.
+
+### **Limitations**
+
+- More distributed infrastructure to manage.
+- Security challenges at remote locations.
+- Resource constraints.
+- Software update and monitoring complexity.
+- Data synchronization requirements.
+
+### **Edge vs Cloud Computing**
+
+| Edge                                        | Cloud                                               |
+| ------------------------------------------- | --------------------------------------------------- |
+| Computing near data source                  | Computing in centralized or regional infrastructure |
+| Useful for latency-sensitive tasks          | Useful for large-scale processing and storage       |
+| May operate with intermittent connectivity  | Usually depends on network connectivity             |
+| Limited local resources in some deployments | Can provide large elastic resources                 |
+
+## **54. CDN — Content Delivery Network**
+
+A Content Delivery Network is a distributed network of servers that delivers content from locations closer to users.
+
+Examples include:
+
+- Cloudflare.
+- Amazon CloudFront.
+- Akamai.
+- Fastly.
+
+### **How a CDN Works**
+
+Suppose a server is located in Europe and a user accesses a website from Bangladesh.
+
+Without a CDN, static files may need to travel from the original server for every request.
+
+With a CDN, frequently requested static resources can be cached at an edge location closer to the user.
+
+```
+User in Bangladesh
+       |
+       v
+  Nearby CDN Edge
+       |
+       +---- Cached Content?
+       |          |
+       |          +---- Yes ---> Return Content
+       |
+       +---- No
+            |
+            v
+       Origin Server
+```
+
+### **Advantages**
+
+- Reduced latency.
+- Lower load on origin servers.
+- Improved content availability.
+- Better global content delivery.
+- Reduced bandwidth usage at the origin.
+
+### **CDN vs Reverse Proxy**
+
+| CDN                                              | Reverse Proxy                                         |
+| ------------------------------------------------ | ----------------------------------------------------- |
+| Distributed content delivery network             | Proxy server forwarding requests to backend servers   |
+| Often caches content across geographic locations | May cache or route content                            |
+| Designed for global delivery                     | Often used within a specific application architecture |
+| Can help absorb traffic spikes                   | Can provide routing and security controls             |
+
+## **55. Modern Storage Technologies**
+
+### **Object Storage**
+
+Object storage stores data as objects within a storage system rather than as conventional file-system blocks or database rows.
+
+An object typically contains:
+
+- Data.
+- Metadata.
+- Unique identifier or key.
+
+Examples:
+
+- Amazon S3.
+- Azure Blob Storage.
+- Google Cloud Storage.
+- MinIO.
+
+Common uses:
+
+- Backups.
+- Images.
+- Videos.
+- Documents.
+- Machine-learning datasets.
+- Logs and data archives.
+
+### **Block Storage vs File Storage vs Object Storage**
+
+| Storage type | Data representation            | Typical use                                 |
+| ------------ | ------------------------------ | ------------------------------------------- |
+| Block        | Fixed-size blocks              | VM disks and databases                      |
+| File         | Files and directories          | Shared folders and file servers             |
+| Object       | Objects with metadata and keys | Backups, media, large unstructured datasets |
+
+### **Why Object Storage Is Important**
+
+It is designed to handle large quantities of unstructured data and is commonly used with cloud-native application architectures.
+
+It does not directly replace a traditional file system or transactional database; the best storage model depends on access patterns and application requirements.
+
+# **Part 10: Modern Data Engineering and Analytics**
+
+## **56. Apache Spark — Distributed Data Processing**
+
+Apache Spark is an engine for large-scale data processing.
+
+It supports:
+
+- Batch processing.
+- SQL queries.
+- Streaming workloads.
+- Machine-learning workloads.
+- Distributed data transformations.
+
+### **Why Spark?**
+
+Traditional single-machine processing may become impractical when datasets exceed available memory, storage, or processing capacity.
+
+Spark distributes computation across a cluster.
+
+Example:
+
+A company has several terabytes of customer transaction records and wants to calculate spending statistics across regions.
+
+Spark can divide the data and computation into tasks executed by multiple worker nodes.
+
+### **Spark vs Traditional Single-Machine Processing**
+
+| Single-machine processing               | Spark                                               |
+| --------------------------------------- | --------------------------------------------------- |
+| Runs primarily on one machine           | Distributes computation across a cluster            |
+| Limited by individual machine resources | Uses resources across multiple machines             |
+| Suitable for smaller workloads          | Suitable for large-scale distributed data workloads |
+| Easier to operate                       | More operational complexity                         |
+
+### **Spark vs Hadoop MapReduce**
+
+| Spark                                       | Hadoop MapReduce                                         |
+| ------------------------------------------- | -------------------------------------------------------- |
+| General distributed data-processing engine  | Batch-processing programming model                       |
+| Supports in-memory computation              | Traditionally emphasizes disk-based intermediate storage |
+| Supports batch, SQL, streaming, and ML APIs | Primarily batch-oriented                                 |
+| Often faster for iterative processing       | May involve more disk I/O between stages                 |
+
+**Important:** Hadoop has not become obsolete. Hadoop's HDFS and YARN ecosystem can still be used in data platforms, while Spark is often selected for its flexible and efficient processing model.
+
+## **57. Apache Flink — Stream Processing**
+
+Apache Flink is a distributed processing engine designed for stateful computations over unbounded and bounded data streams.
+
+### **What Is Stream Processing?**
+
+Suppose a financial platform receives transaction events continuously.
+
+Rather than waiting until the end of the day, it can process transactions as they arrive.
+
+Examples:
+
+- Detect abnormal transaction rates.
+- Monitor IoT sensor readings.
+- Calculate real-time metrics.
+- Generate alerts.
+- Update live dashboards.
+
+### **Spark vs Flink**
+
+| Spark                                 | Flink                                                        |
+| ------------------------------------- | ------------------------------------------------------------ |
+| General distributed data processing   | Designed around stream processing                            |
+| Strong in batch and unified analytics | Strong in stateful continuous stream processing              |
+| Supports streaming APIs               | Provides advanced event-time and stateful streaming features |
+| Common for ETL and analytics          | Common for low-latency stream-processing workflows           |
+
+### **Event Time vs Processing Time**
+
+**Event time:** When an event actually occurred.
+
+**Processing time:** When the system processed the event.
+
+This distinction is essential for systems receiving delayed or out-of-order events.
+
+For example, a sensor may generate a reading at 10:00 AM, but network delay causes it to reach the processing system at 10:03 AM.
+
+Event-time processing considers the original event timestamp.
+
+## **58. Data Lake, Data Warehouse and Lakehouse**
+
+These three concepts are important for modern analytics infrastructure.
+
+### **Data Warehouse**
+
+A data warehouse stores structured, curated data for analytical queries and reporting.
+
+Examples include:
+
+- Snowflake.
+- Google BigQuery.
+- Amazon Redshift.
+- Microsoft Fabric Warehouse.
+
+### **Data Lake**
+
+A data lake stores large quantities of raw or processed data in various formats.
+
+It can store:
+
+- Structured data.
+- Semi-structured data.
+- Unstructured files.
+
+### **Data Lakehouse**
+
+A lakehouse attempts to combine the flexible storage capabilities of a data lake with data-management and analytical capabilities commonly associated with a data warehouse.
+
+Examples of relevant technologies include:
+
+- Delta Lake.
+- Apache Iceberg.
+- Apache Hudi.
+
+### **Comparison**
+
+| Feature         | Data Warehouse                   | Data Lake                                 | Data Lakehouse                                               |
+| --------------- | -------------------------------- | ----------------------------------------- | ------------------------------------------------------------ |
+| Data types      | Primarily structured and curated | Structured, semi-structured, unstructured | Multiple formats                                             |
+| Schema approach | Commonly schema-on-write         | Often schema-on-read                      | Supports structured table metadata and flexible data storage |
+| Main purpose    | Business analytics               | Broad data storage and exploration        | Unified data and analytical platform                         |
+| Governance      | Usually well-defined             | Requires careful data governance          | Designed to provide stronger table and metadata management   |
+| Typical users   | BI analysts                      | Data engineers and data scientists        | Data engineers, analysts, and ML teams                       |
+
+### **Schema-on-Write vs Schema-on-Read**
+
+**Schema-on-Write:** Data structure is defined and validated before or during writing.
+
+**Schema-on-Read:** Data can be stored before a rigid structure is applied, with interpretation performed at query time.
+
+# **Part 11: What Replaced Older Technologies — And What Did Not?**
+
+The term *obsolete technology* should be used carefully. A technology is not obsolete simply because a newer product exists.
+
+A newer alternative may provide better scalability, security, maintainability, or automation for a particular workload, while the older technology remains perfectly suitable for simpler or specialized systems.
+
+## **59. Traditional vs Modern Technologies**
+
+| Older approach                                     | Modern alternative                            | Main improvement                                 |
+| -------------------------------------------------- | --------------------------------------------- | ------------------------------------------------ |
+| Manual server configuration                        | Infrastructure as Code                        | Repeatability and version control                |
+| Applications installed directly on each server     | Containers                                    | Environment consistency and portability          |
+| Manual container management                        | Kubernetes                                    | Automated orchestration                          |
+| Manually managed dependencies                      | Package managers and dependency lockfiles     | Reproducible builds                              |
+| Manual software deployment                         | CI/CD                                         | Automated release pipelines                      |
+| Manual infrastructure changes                      | GitOps                                        | Auditable desired-state management               |
+| Single large, tightly coupled codebase             | Modular monolith or microservices             | Better modularity and independent development    |
+| Direct synchronous calls everywhere                | Event-driven messaging                        | Loose coupling and asynchronous processing       |
+| Centralized relational database for every workload | Polyglot persistence                          | Workload-specific data stores                    |
+| Manual text search using database queries alone    | Search engines                                | Full-text indexing and relevance ranking         |
+| Keyword search alone for contextual retrieval      | Vector and hybrid search                      | Semantic retrieval                               |
+| Manual server monitoring                           | Observability platforms                       | Distributed diagnosis and automated alerts       |
+| Static network perimeter trust                     | Zero Trust Architecture                       | Identity- and context-based access control       |
+| Manual security testing near release time          | DevSecOps                                     | Earlier and continuous security validation       |
+| Password-only authentication                       | MFA and passkeys                              | Stronger authentication against credential theft |
+| Manually maintained infrastructure documentation   | IaC and machine-readable inventory            | Consistent infrastructure visibility             |
+| Traditional full-system analytics jobs             | Stream processing                             | Near-real-time event analysis                    |
+| Dedicated servers for every small workload         | Managed/serverless services where appropriate | Lower infrastructure-management burden           |
+
+## **60. Technologies That Are Not Necessarily Obsolete**
+
+This distinction matters in professional environments and technical examinations.
+
+| Older or established technology | Why it remains useful                                                     |
+| ------------------------------- | ------------------------------------------------------------------------- |
+| C and C++                       | Systems programming, embedded software, performance-critical applications |
+| Java                            | Large enterprise applications, backend services                           |
+| PHP                             | Existing business systems and web applications                            |
+| SQL databases                   | Transactions, consistency, reporting, and relational data                 |
+| Virtual machines                | Stronger OS isolation and separate operating-system environments          |
+| Monolithic architecture         | Simpler deployment and maintenance for suitable systems                   |
+| REST APIs                       | Interoperability, public APIs, and web/mobile integration                 |
+| Traditional relational indexing | Efficient structured queries                                              |
+| Batch processing                | Scheduled business and data workloads                                     |
+| Physical servers                | Specialized hardware, low-latency systems, and infrastructure control     |
+
+### **Key professional principle**
+
+The objective is not to use the newest technology in every project.
+
+The objective is to select technologies that solve the actual problem with acceptable complexity, cost, security, and maintainability.
+
+# **Part 12: Building a Modern Production Technology Stack**
+
+## **61. Example: Modern Enterprise Application Architecture**
+
+Consider an organization building an online platform with:
+
+- Web application.
+- Mobile application.
+- User management.
+- Financial transactions.
+- Search.
+- Notifications.
+- Reporting.
+- AI-powered document assistance.
+
+A modern architecture could use:
+
+**Example production architecture**
+
+**Web / Mobile Applications**
+
+React, Next.js, mobile application
+
+**CDN / WAF / API Gateway**
+
+Cloudflare, gateway, TLS, rate limiting
+
+**Application Services**
+
+**User API**
+
+Spring Boot / FastAPI
+
+**Transaction API**
+
+ASP.NET / Spring Boot
+
+**Search API**
+
+Search service
+
+**AI Service**
+
+RAG / LLM
+
+**Data and Messaging Layer**
+
+**PostgreSQL**
+
+Transactional records
+
+**Redis**
+
+Cache and sessions
+
+**Kafka**
+
+Events
+
+**Pinecone**
+
+Vector retrieval
+
+**Infrastructure and Operations**
+
+Docker · Kubernetes · Terraform · GitOps · Prometheus · Grafana · OpenTelemetry
+
+This architecture is illustrative, not a prescribed stack. An actual system may use a modular monolith, a managed database, or a simpler deployment platform instead of operating every component shown.
+
+### **61.1 Why Use Multiple Databases?**
+
+Different database technologies serve different requirements:
+
+| Requirement                           | Suitable technology        |
+| ------------------------------------- | -------------------------- |
+| Financial and transactional records   | PostgreSQL                 |
+| Fast caching                          | Redis                      |
+| Large-scale distributed event records | Cassandra                  |
+| Searchable documents                  | Elasticsearch / OpenSearch |
+| Analytical reporting                  | ClickHouse                 |
+| AI semantic search                    | Pinecone / pgvector        |
+| Long-term document and media storage  | Object storage             |
+
+This is called polyglot persistence.
+
+### **61.2 Why Use Kafka?**
+
+Kafka separates business operations from downstream processing.
+
+For example, after an order is created:
+
+- Inventory service updates stock.
+- Notification service sends confirmation.
+- Analytics service updates statistics.
+- Reporting service processes transaction information.
+
+These services can consume events independently.
+
+### **61.3 Why Use Kubernetes?**
+
+Kubernetes can manage the containerized application services, deploy updated versions, schedule workloads, and restart failed containers where configured.
+
+### **61.4 Why Use Terraform?**
+
+Terraform can provision the infrastructure:
+
+- Virtual networks.
+- Cloud instances.
+- Managed databases.
+- Storage resources.
+- Security groups.
+- Kubernetes clusters.
+
+### **61.5 Why Use Observability Tools?**
+
+Prometheus monitors operational metrics, OpenTelemetry instruments application telemetry, and Grafana provides dashboards.
+
+This makes it easier to identify performance and reliability issues.
+
+## **62. Modern Architecture Principles for Future-Ready Systems**
+
+There is no technology that guarantees a software system will remain modern forever.
+
+However, a system can be designed to accommodate future changes.
+
+### **62.1 Loose Coupling**
+
+Components should depend on clearly defined interfaces rather than each other's internal implementation.
+
+This enables a module to change without forcing unrelated modules to change.
+
+### **62.2 High Cohesion**
+
+A component should focus on closely related responsibilities.
+
+For example, the payment service should manage payment-related business logic rather than performing unrelated inventory and reporting operations.
+
+### **62.3 Modular Design**
+
+Separate the system into components with well-defined boundaries.
+
+Even if the system begins as a monolith, modular architecture makes later evolution easier.
+
+### **62.4 Open Standards**
+
+Prefer standardized protocols and formats where practical.
+
+Examples:
+
+- HTTP and HTTPS.
+- JSON.
+- OpenAPI.
+- OAuth 2.0 and OIDC.
+- OpenTelemetry.
+- OCI container images.
+- Protocol Buffers.
+- SQL.
+
+Open standards improve interoperability between products.
+
+### **62.5 Infrastructure as Code**
+
+Infrastructure should be documented and version-controlled.
+
+This enables:
+
+- Repeatable environments.
+- Auditing.
+- Automated recovery.
+- Environment consistency.
+- Easier collaboration.
+
+### **62.6 Automated Testing**
+
+A modern system should have automated tests at multiple levels.
+
+This allows developers to change internal implementations without unknowingly breaking established behavior.
+
+### **62.7 Observability by Design**
+
+Applications should emit structured logs, meaningful metrics, and distributed traces from the beginning.
+
+Adding observability only after a major system failure is often more expensive and difficult.
+
+### **62.8 Security by Design**
+
+Security should be part of:
+
+- Requirements.
+- Architecture.
+- Coding.
+- Code review.
+- Testing.
+- Deployment.
+- Runtime monitoring.
+
+### **62.9 Data Portability**
+
+Avoid unnecessary dependence on proprietary data formats and unexportable storage mechanisms.
+
+Maintain:
+
+- Backups.
+- Export procedures.
+- Documented schemas.
+- Migration strategies.
+- Recovery testing.
+
+### **62.10 Avoid Overengineering**
+
+Do not introduce technologies unless they provide a measurable benefit.
+
+For example:
+
+- A small internal application may not need Kubernetes.
+- A simple CRUD application may not need Kafka.
+- A low-volume application may not need Cassandra.
+- A conventional search feature may not need a vector database.
+- A modular monolith may be simpler than 15 microservices.
+
+**Future-proofing is fundamentally about adaptability, not maximizing the number of technologies in the stack.**
+
+# **Part 13: Additional Emerging Technologies and Engineering Practices**
+
+## **63. Platform Engineering and Internal Developer Platforms**
+
+Platform Engineering is the practice of developing and maintaining internal platforms that make it easier for software-development teams to build, test, deploy, and operate applications.
+
+Consider a large company with 100 developers.
+
+Without a standardized platform, each team may independently configure:
+
+- Docker.
+- Kubernetes.
+- CI/CD.
+- Monitoring.
+- Logging.
+- Secrets.
+- Infrastructure.
+- Deployment environments.
+
+This creates duplicated engineering work and inconsistent practices.
+
+Platform engineering attempts to solve this by providing reusable, self-service capabilities.
+
+### **Internal Developer Platform (IDP)**
+
+An Internal Developer Platform is a collection of tools, workflows, and services that developers use to manage application development and deployment.
+
+A platform may provide:
+
+- Project templates.
+- Deployment automation.
+- Standardized CI/CD pipelines.
+- Infrastructure provisioning.
+- Monitoring dashboards.
+- Secrets management.
+- Documentation.
+- Service catalogues.
+
+### **Backstage**
+
+Backstage is an open-source platform for building developer portals.
+
+It can provide:
+
+- Software catalogues.
+- Service ownership information.
+- Documentation portals.
+- Software templates.
+- Integration with engineering tools.
+
+### **Why Platform Engineering Matters**
+
+| Without platform engineering                       | With platform engineering             |
+| -------------------------------------------------- | ------------------------------------- |
+| Teams build infrastructure workflows independently | Reusable standardized workflows       |
+| Duplicated engineering effort                      | Shared capabilities                   |
+| Inconsistent deployment procedures                 | Standardized deployment practices     |
+| Difficult service discovery                        | Centralized service catalogue         |
+| Higher developer operational workload              | More focus on application development |
+
+**Important distinction:** Platform engineering does not replace DevOps. It provides reusable infrastructure and workflows that help development teams adopt DevOps practices consistently.
+
+## **64. Feature Flags — Safer Application Releases**
+
+A feature flag is a mechanism that allows developers to enable or disable application functionality without necessarily deploying a new application version.
+
+Example:
+
+```
+if feature_flags.is_enabled("new_dashboard"):    show_new_dashboard()else:    show_old_dashboard()
+```
+
+A company can:
+
+- Release a feature to internal employees only.
+- Enable a feature for 5% of users.
+- Disable a problematic feature quickly.
+- Test different versions.
+- Perform controlled rollouts.
+
+### **Feature Flags vs Deployment**
+
+| Traditional deployment                             | Feature flags                                          |
+| -------------------------------------------------- | ------------------------------------------------------ |
+| Application version controls functionality         | Configuration controls functionality                   |
+| Changing functionality often requires a deployment | Functionality can be enabled or disabled independently |
+| Rollback may require redeployment                  | A flag can disable a feature quickly                   |
+| Less flexible gradual release                      | Supports controlled feature exposure                   |
+
+### **OpenFeature**
+
+OpenFeature provides a vendor-neutral standard for feature-flagging APIs.
+
+It helps applications use consistent interfaces across different feature-management providers.
+
+**Important:** Feature flags introduce configuration complexity. Old flags should be removed, and sensitive functionality must still be protected by backend authorization.
+
+## **65. eBPF — Advanced Linux Observability and Networking**
+
+eBPF stands for Extended Berkeley Packet Filter.
+
+It is a technology that allows programs to run in a constrained virtual execution environment inside the Linux kernel.
+
+It is used for:
+
+- Network monitoring.
+- Security enforcement.
+- System performance analysis.
+- Observability.
+- Runtime diagnostics.
+- Traffic inspection.
+
+### **Why Is eBPF Important?**
+
+Traditional monitoring agents often need to gather information from multiple user-space components.
+
+eBPF allows suitable programs to observe selected kernel events and system behavior with low overhead when properly designed.
+
+### **Important eBPF-Based Technologies**
+
+| Technology     | Main application                       |
+| -------------- | -------------------------------------- |
+| Cilium         | Kubernetes networking and security     |
+| Pixie          | Kubernetes observability               |
+| Tetragon       | Runtime security and observability     |
+| BCC / bpftrace | Linux tracing and performance analysis |
+
+### **eBPF vs Traditional Monitoring**
+
+| Traditional monitoring                                       | eBPF-based monitoring                                           |
+| ------------------------------------------------------------ | --------------------------------------------------------------- |
+| Often relies on application instrumentation or system agents | Can observe selected kernel-level events                        |
+| May require application-specific integrations                | Can observe certain behaviors without changing application code |
+| Application-level context may be limited                     | Useful for networking, process, and system-level context        |
+| Established monitoring approach                              | Adds deeper kernel-level visibility                             |
+
+eBPF does not replace application-level instrumentation such as OpenTelemetry. The two can complement each other.
+
+## **66. Policy as Code**
+
+Policy as Code means expressing security, compliance, and operational policies in machine-readable rules.
+
+Instead of manually checking whether every deployment follows organizational policy, automated systems evaluate the rules.
+
+Examples:
+
+- Prevent deployment of containers running as root.
+- Require encrypted storage.
+- Reject public databases.
+- Enforce mandatory labels.
+- Restrict infrastructure regions.
+- Ensure resource limits are configured.
+
+### **Important Technologies**
+
+| Technology              | Main purpose                                   |
+| ----------------------- | ---------------------------------------------- |
+| Open Policy Agent (OPA) | General-purpose policy engine                  |
+| Kyverno                 | Kubernetes policy management                   |
+| HashiCorp Sentinel      | Policy-as-code framework                       |
+| Checkov                 | Infrastructure configuration security scanning |
+
+### **Why Is Policy as Code Useful?**
+
+It makes governance repeatable, testable, and auditable.
+
+Organizations can enforce security and operational rules before infrastructure or applications reach production.
+
+## **67. FinOps — Cloud Cost Optimization**
+
+FinOps is a discipline combining financial management, technology, and operational practices to optimize cloud expenditure.
+
+As organizations adopt more cloud services, uncontrolled infrastructure growth can become expensive.
+
+FinOps helps engineering, finance, and operations teams understand and optimize cloud costs.
+
+### **Important Practices**
+
+- Track cost by application or team.
+- Identify idle resources.
+- Rightsize virtual machines.
+- Review storage usage.
+- Monitor data-transfer charges.
+- Use autoscaling appropriately.
+- Optimize database capacity.
+- Apply resource tags.
+- Set budgets and alerts.
+
+### **Traditional Infrastructure Costing vs FinOps**
+
+| Traditional approach                              | FinOps approach                      |
+| ------------------------------------------------- | ------------------------------------ |
+| Infrastructure costs may be reviewed periodically | Continuous cost visibility           |
+| Limited application-level cost attribution        | Cost allocation by team and workload |
+| Resources may remain unused                       | Regular utilization optimization     |
+| Finance and engineering may work separately       | Collaborative cost management        |
+
+**Exam point:** FinOps is not simply reducing cloud expenditure. It is maximizing the business value obtained from cloud spending.
+
+# **Part 14: Technology Selection — Which Tool Should Be Used?**
+
+## **68. Scenario-Based Technology Selection**
+
+This table connects common engineering problems to suitable technologies.
+
+| Problem / Requirement                           | Suitable technology          | Reason                                       |
+| ----------------------------------------------- | ---------------------------- | -------------------------------------------- |
+| Package an application consistently             | Docker                       | Reproducible container images                |
+| Manage many application containers              | Kubernetes                   | Orchestration and automated recovery         |
+| Run containers without a central daemon         | Podman                       | Daemonless architecture                      |
+| Manage multi-container development environments | Docker Compose               | Declarative local service management         |
+| Package reusable Kubernetes deployments         | Helm                         | Templates and versioned application packages |
+| Manage container images in Kubernetes           | containerd / CRI-O           | CRI-compatible runtime                       |
+| Provision cloud infrastructure                  | Terraform                    | Infrastructure as Code                       |
+| Configure existing servers                      | Ansible                      | Automated configuration management           |
+| Deploy Kubernetes applications through Git      | Argo CD                      | GitOps                                       |
+| Automate builds and tests                       | GitHub Actions / GitLab CI   | CI/CD                                        |
+| Handle large event streams                      | Kafka                        | Distributed event streaming                  |
+| Implement complex message routing               | RabbitMQ                     | Broker and queue model                       |
+| Cache frequently accessed data                  | Redis                        | Low-latency in-memory data structures        |
+| Store high-volume distributed records           | Cassandra                    | Distributed wide-column design               |
+| Store transactional business information        | PostgreSQL                   | Relational integrity and ACID transactions   |
+| Store nested JSON-like documents                | MongoDB                      | Document-oriented model                      |
+| Perform large analytical queries                | ClickHouse                   | Column-oriented OLAP                         |
+| Implement AI semantic retrieval                 | Pinecone / Qdrant / pgvector | Vector similarity search                     |
+| Implement full-text search                      | Elasticsearch / OpenSearch   | Search-oriented indexing                     |
+| Collect metrics                                 | Prometheus                   | Time-series monitoring                       |
+| Instrument distributed applications             | OpenTelemetry                | Vendor-neutral telemetry                     |
+| Visualize monitoring data                       | Grafana                      | Dashboards and alerting                      |
+| Secure service-to-service networking            | Istio                        | Service mesh and mTLS                        |
+| Provide distributed application building blocks | Dapr                         | Service invocation, state, pub/sub           |
+| Perform browser automation testing              | Playwright                   | End-to-end browser testing                   |
+| Perform load testing                            | k6                           | Performance testing                          |
+| Manage secrets                                  | Vault / Cloud Secret Manager | Centralized secrets management               |
+| Detect vulnerable application dependencies      | SCA tools                    | Software composition analysis                |
+| Scan source code                                | SAST tools                   | Static security analysis                     |
+| Test a running application for vulnerabilities  | DAST tools                   | Dynamic security analysis                    |
+| Generate software component inventories         | SBOM tools                   | Software supply-chain visibility             |
+
+## **69. Modern Technology Comparison — Essential Exam Questions**
+
+### **Docker vs Kubernetes**
+
+Docker packages and runs containers; Kubernetes orchestrates containerized workloads across a cluster.
+
+### **Cassandra vs MongoDB**
+
+Cassandra is a distributed wide-column database, whereas MongoDB is a document-oriented database.
+
+### **Cassandra vs PostgreSQL**
+
+Cassandra is designed for distributed, high-throughput, highly available workloads. PostgreSQL is a general-purpose relational database with strong transactional and query capabilities.
+
+### **Pinecone vs PostgreSQL**
+
+Pinecone specializes in managed vector and semantic retrieval, whereas PostgreSQL is a relational database. PostgreSQL can also support vector search through pgvector.
+
+### **Redis vs Kafka**
+
+Redis is an in-memory data structure server that also provides streams, whereas Kafka is a distributed event-streaming platform built around persistent, partitioned logs.
+
+### **Kafka vs RabbitMQ**
+
+Kafka is commonly chosen for durable, replayable event streams; RabbitMQ is commonly chosen for message routing and queue-based processing.
+
+### **Terraform vs Ansible**
+
+Terraform primarily provisions infrastructure; Ansible primarily configures systems and automates tasks.
+
+### **Kubernetes vs Docker Compose**
+
+Compose simplifies multi-container application development; Kubernetes manages distributed containerized workloads.
+
+### **Prometheus vs Grafana**
+
+Prometheus collects and stores metrics; Grafana visualizes and analyzes data from monitoring systems.
+
+### **OpenTelemetry vs Jaeger**
+
+OpenTelemetry instruments and exports telemetry; Jaeger is a distributed-tracing backend and visualization system.
+
+### **REST vs GraphQL**
+
+REST organizes APIs around resources and HTTP methods; GraphQL lets clients request specific fields through a schema-based query language.
+
+### **Zero Trust vs Traditional Perimeter Security**
+
+Traditional perimeter security emphasizes network boundaries; Zero Trust evaluates identity, context, and authorization for every access request.
+
+# **Part 15: Exam-Ready Question and Answer Bank**
+
+## **70. Important MCQs**
+
+**Emerging Technologies MCQ Practice**
+
+0/20 answered
+
+**1. Which technology is primarily responsible for container orchestration?**
+
+A. Docker
+
+B. Kubernetes
+
+C. Redis
+
+D. Terraform
+
+**2. What is the primary purpose of Docker?**
+
+A. Database management
+
+B. Containerization
+
+C. Event streaming
+
+D. Infrastructure provisioning
+
+**3. Which component stores Kubernetes cluster state?**
+
+A. Kubelet
+
+B. Scheduler
+
+C. etcd
+
+D. Kube-proxy
+
+**4. Which container runtime interface is used by Kubernetes?**
+
+A. JDBC
+
+B. CRI
+
+C. ODBC
+
+D. CGI
+
+**5. Which technology is best associated with distributed wide-column storage?**
+
+A. MongoDB
+
+B. Cassandra
+
+C. PostgreSQL
+
+D. Redis
+
+**6. Which database is specifically designed for vector similarity search?**
+
+A. Pinecone
+
+B. MySQL
+
+C. SQLite
+
+D. Microsoft Access
+
+**7. Which database is column-oriented and optimized for OLAP workloads?**
+
+A. Redis
+
+B. ClickHouse
+
+C. Cassandra
+
+D. MongoDB
+
+**8. Which technology is commonly used for caching?**
+
+A. Kafka
+
+B. Redis
+
+C. Kubernetes
+
+D. Terraform
+
+**9. Which technology is designed for distributed event streaming?**
+
+A. Apache Kafka
+
+B. PostgreSQL
+
+C. Ansible
+
+D. Grafana
+
+**10. Which technology is used for Infrastructure as Code?**
+
+A. Grafana
+
+B. Terraform
+
+C. Redis
+
+D. RabbitMQ
+
+**11. Which platform follows GitOps principles for Kubernetes continuous delivery?**
+
+A. Argo CD
+
+B. Docker Compose
+
+C. Redis
+
+D. Postman
+
+**12. Which tool provides vendor-neutral instrumentation for traces, metrics and logs?**
+
+A. Prometheus only
+
+B. OpenTelemetry
+
+C. Terraform
+
+D. Helm
+
+**13. Which of the following is an observability visualization platform?**
+
+A. Grafana
+
+B. Cassandra
+
+C. containerd
+
+D. Cilium
+
+**14. What does mTLS provide?**
+
+A. Only server authentication
+
+B. Mutual authentication and encrypted communication
+
+C. Only data compression
+
+D. Database replication
+
+**15. Which security model follows 'never trust, always verify'?**
+
+A. Traditional perimeter security
+
+B. Zero Trust
+
+C. Open access
+
+D. Single sign-on
+
+**16. Which database technology is document-oriented?**
+
+A. Cassandra
+
+B. MongoDB
+
+C. Pinecone
+
+D. ClickHouse
+
+**17. Which standard is commonly used to describe HTTP APIs?**
+
+A. OpenAPI
+
+B. HDFS
+
+C. CRI
+
+D. HNSW
+
+**18. Which model retrieves external information before an LLM generates an answer?**
+
+A. RAG
+
+B. OLAP
+
+C. OLTP
+
+D. DNS
+
+**19. Which technology offers browser-based end-to-end testing?**
+
+A. Playwright
+
+B. Terraform
+
+C. Cassandra
+
+D. Prometheus
+
+**20. What is the main purpose of an SBOM?**
+
+A. Monitor CPU utilization
+
+B. Inventory software components and dependencies
+
+C. Schedule Kubernetes Pods
+
+D. Generate database indexes
+
+Submit answers
+
+## **71. Short Written Questions**
+
+**1. What is containerization?**
+
+Containerization is a method of packaging applications and their dependencies into isolated, portable containers.
+
+**2. What is the main difference between Docker and Kubernetes?**
+
+Docker is primarily used to build and run containers; Kubernetes orchestrates containerized applications across clusters.
+
+**3. What is a Kubernetes Pod?**
+
+A Pod is the smallest deployable unit in Kubernetes and can contain one or more closely related containers.
+
+**4. What is Cassandra?**
+
+Cassandra is a distributed wide-column NoSQL database designed for scalability, availability, and high-throughput workloads.
+
+**5. What is Pinecone?**
+
+Pinecone is a managed vector database used for similarity search, semantic retrieval, and AI applications.
+
+**6. What is an embedding?**
+
+An embedding is a numerical vector representing data such as text, images, or audio in a space where semantic or structural similarity can be measured.
+
+**7. What is RAG?**
+
+RAG combines information retrieval with generative AI by supplying relevant external context to a language model.
+
+**8. What is Kafka?**
+
+Kafka is a distributed event-streaming platform that stores and distributes event records through partitioned topics.
+
+**9. What is Redis?**
+
+Redis is an in-memory data structure server commonly used for caching, fast data access, streams, and application coordination.
+
+**10. What is Terraform?**
+
+Terraform is an Infrastructure as Code tool that provisions and manages infrastructure using declarative configuration.
+
+**11. What is GitOps?**
+
+GitOps is an operational model that uses Git as the source of truth for desired application or infrastructure state.
+
+**12. What is OpenTelemetry?**
+
+OpenTelemetry is an open-source, vendor-neutral framework for generating, collecting, and exporting telemetry data.
+
+**13. What is DevSecOps?**
+
+DevSecOps integrates security practices and automation throughout the software development and deployment lifecycle.
+
+**14. What is Zero Trust?**
+
+Zero Trust is a security model that requires explicit verification and authorization rather than implicitly trusting users or devices based on their network location.
+
+**15. What is WebAssembly?**
+
+WebAssembly is a portable binary instruction format designed for efficient, sandboxed execution across different environments.
+
+**16. What is an SBOM?**
+
+An SBOM is a structured inventory of software components and dependencies used in a software product.
+
+**17. What is microservices architecture?**
+
+It is an architectural approach in which an application consists of independently deployable services organized around distinct business capabilities.
+
+**18. What is a service mesh?**
+
+A service mesh is an infrastructure layer that manages communication, security, traffic, and observability between services.
+
+**19. What is a vector database?**
+
+A vector database stores and retrieves numerical embeddings using similarity-search methods.
+
+**20. What is platform engineering?**
+
+Platform engineering develops internal platforms and reusable capabilities that help software teams build and operate applications efficiently.
+
+# **Part 16: Final Revision and Study Priorities**
+
+## **72. Technologies You Should Know Thoroughly**
+
+For professional IT roles, particularly Assistant Programmer, Assistant Network Engineer, Assistant DBA, and related government technical positions, the following technologies are particularly valuable.
+
+| Priority  | Technology                  | Essential knowledge                                            |
+| --------- | --------------------------- | -------------------------------------------------------------- |
+| Very high | Docker                      | Images, containers, Dockerfile, volumes, networking      
+<truncated 4937 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.

@@ -1,0 +1,6010 @@
+\chapter{Emerging Technologies and Modern Software Engineering}
+\label{ch:emerging_technologies}
+
+This chapter examines the platforms, architectures, distributed data systems, automation toolchains, security practices, observability frameworks, and AI-native infrastructure used to build modern production software systems. It emphasizes engineering trade-offs---what problem each technology solves, how it works internally, when to adopt it, and how it integrates with established systems.
+
+\begin{enumerate}[label=\bfseries Part \Roman*:, leftmargin=*, align=left, itemsep=4pt, parsep=2pt]
+    \item \textbf{Application Containerization and Orchestration:} Docker, Kubernetes architecture, containerd, CRI-O, Podman, Docker Compose, and Helm.
+    \item \textbf{Modern Architecture and Communication:} Monoliths vs. microservices, modular monoliths, REST, GraphQL, gRPC, Apache Kafka, Redis, event-driven messaging, Istio, and Dapr.
+    \item \textbf{Modern Databases and Data Management:} Polyglot persistence, PostgreSQL, Apache Cassandra, MongoDB, ClickHouse, Pinecone vector search, and Elasticsearch/OpenSearch.
+    \item \textbf{Infrastructure Automation and DevOps:} Infrastructure as Code, Terraform vs. Ansible, GitOps, Argo CD, CI/CD, API Gateways, Serverless, and WebAssembly.
+    \item \textbf{Modern Application Security:} NIST SSDF, Zero Trust Architecture, OAuth 2.0 vs. OpenID Connect, Passkeys, Secrets Management, DevSecOps, and SBOM/SLSA.
+    \item \textbf{Observability and Reliability Engineering:} Monitoring vs. observability, OpenTelemetry, Prometheus, Grafana, SRE (SLI/SLO/SLA, error budgets), and Chaos Engineering.
+    \item \textbf{Modern Development Frameworks and Testing:} TypeScript, React/Next.js/Vue, backend frameworks, OpenAPI, and Testcontainers.
+    \item \textbf{AI-Native and Data Technologies:} Retrieval-Augmented Generation (RAG), AI agents and MCP, MLflow, and model serving infrastructure.
+    \item \textbf{Cloud, Edge, and Storage Evolution:} Managed vs. self-managed services, edge computing, CDNs, and object storage.
+    \item \textbf{Modern Data Engineering and Analytics:} Apache Spark, Apache Flink, Data Lakes, Data Warehouses, and Lakehouses.
+    \item \textbf{Technology Evolution and Longevity:} What modern tools replaced and which foundational technologies remain essential.
+    \item \textbf{Production Stack and Architecture Principles:} End-to-end enterprise stack design, loose coupling, and avoiding overengineering.
+    \item \textbf{Emerging Engineering Practices:} Platform Engineering (IDPs/Backstage), Feature Flags, eBPF, Policy as Code (OPA), and FinOps.
+    \item \textbf{Technology Selection Guide:} Scenario-based tool mapping and high-yield technology comparisons.
+    \item \textbf{Exam-Ready Question and Answer Bank:} 20 MCQs with answer key and 20 short written recruitment questions.
+    \item \textbf{Final Revision and Study Priorities:} High-priority technology mastery table.
+\end{enumerate}
+
+This chapter examines the technologies, platforms, frameworks, databases, architectures, and engineering practices used to build modern production systems.
+
+It is designed for technical recruitment examinations and professional software-development knowledge, with particular attention to:
+
+\begin{itemize}
+    \item What a technology does.
+    \item Which limitation of an older approach it addresses.
+    \item Why professional development teams adopt it.
+    \item How it works internally.
+    \item Its advantages, disadvantages, and suitable use cases.
+    \item How it integrates with other technologies in a production system.
+
+\end{itemize}
+\section{Understanding the Evolution of Software Technologies}
+\label{sec:emg_understanding_the_evolution_of_softwar}
+
+Software engineering has evolved from applications running on individual servers to distributed, automated, cloud-native systems.
+
+A simplified evolution looks like this:
+
+\textbf{1. Traditional server-based applications}
+
+Applications installed and configured manually on physical servers.
+
+\textbf{2. Virtualized infrastructure}
+
+Multiple virtual machines share physical hardware through a hypervisor.
+
+\textbf{3. Containerization}
+
+Applications and their dependencies are packaged into portable containers.
+
+\textbf{4. Container orchestration and cloud-native architecture}
+
+Distributed containers are deployed, scaled, monitored, and recovered automatically.
+
+\textbf{5. AI-enabled, automated, distributed platforms}
+
+AI-assisted development, intelligent data retrieval, event streaming, automated infrastructure, and advanced observability.
+
+This evolution does not mean every older technology has become obsolete. Rather, newer technologies have improved particular capabilities such as scalability, automation, portability, reliability, and developer productivity.
+
+For example:
+
+\begin{itemize}
+    \item Containers do not make virtual machines unnecessary.
+    \item Kubernetes does not replace every deployment script.
+    \item Cassandra does not replace relational databases.
+    \item Vector databases do not replace conventional databases.
+    \item Microservices are not inherently better than monolithic applications.
+
+\end{itemize}
+A modern engineer must understand both the advantages and the limitations of each technology.
+
+\subsection{What Does Cloud-Native Mean?}
+
+Cloud-native is an approach to building and operating applications that takes advantage of automation, distributed infrastructure, scalability, resilience, and modern deployment practices.
+
+Common cloud-native technologies include:
+
+\begin{itemize}
+    \item Containers: Docker and OCI-compatible images.
+    \item Orchestration: Kubernetes.
+    \item Service networking: Istio and Envoy.
+    \item Infrastructure automation: Terraform.
+    \item Continuous delivery: Argo CD.
+    \item Monitoring and observability: Prometheus and OpenTelemetry.
+    \item Distributed messaging: Kafka.
+
+\end{itemize}
+Cloud-native does not necessarily mean that an application must run on a public cloud. These technologies can also operate in private data centers and hybrid environments.
+
+\textbf{Industry adoption context:} The CNCF Annual Cloud Native Survey published on January 20, 2026, reported that 82\% of organizations using containers were running Kubernetes in production in 2025, compared with 66\% in 2023. This indicates that Kubernetes has moved beyond an experimental technology into an established production platform. 
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 1: Modern Application Development and Deployment}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Docker --- Application Containerization}
+\label{sec:emg_docker_application_containerization}
+
+\textbf{Docker}
+
+Container engine, image building, packaging, and application development tools.
+
+Official documentation: \href{https://docs.docker.com/engine/}{Docker Engine}.
+
+\subsection{What is Docker?}
+
+Docker is a platform for creating, packaging, distributing, and running applications using containers.
+
+A container packages an application together with its required runtime, libraries, dependencies, and configuration.
+
+Suppose a developer builds a Python application that requires:
+
+\begin{itemize}
+    \item Python 3.x.
+    \item Flask.
+    \item Specific library versions.
+    \item A particular application directory structure.
+    \item Certain environment variables.
+
+\end{itemize}
+Without containerization, the developer may need to install and configure these dependencies separately on every server.
+
+Docker allows the developer to package the application into an image and run containers from that image.
+
+The same image can then be deployed across compatible environments.
+
+\subsection{What Problem Does Docker Solve?}
+
+Consider a common development problem:
+
+A developer says:
+
+\begin{quote}
+"The application works perfectly on my computer, but it crashes on the production server."
+\end{quote}
+
+Possible reasons include:
+
+\begin{itemize}
+    \item Different Python or Java versions.
+    \item Missing libraries.
+    \item Different operating-system packages.
+    \item Different environment configurations.
+    \item Conflicting dependencies.
+    \item Incorrect runtime versions.
+
+\end{itemize}
+Docker reduces these environmental inconsistencies by packaging the application and its dependencies together.
+
+The core principle is:
+
+\[
+\text{Application}+\text{Dependencies}+\text{Runtime Configuration} \rightarrow\text{Container Image}
+\]
+
+\subsection{Important Docker Terminologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Terminology} & \textbf{Meaning} \\
+\midrule
+Image & Read-only packaged template used to create containers \\
+Container & Running or stopped instance created from an image \\
+Dockerfile & Text file containing instructions for building an image \\
+Docker Engine & Software that builds and manages container objects \\
+Docker Daemon & Background service that manages Docker objects \\
+Docker CLI & Command-line interface for interacting with Docker \\
+Docker Registry & Repository for storing and distributing images \\
+Docker Hub & Public container image registry \\
+Volume & Persistent storage managed independently of a container's writable layer \\
+Network & Communication mechanism connecting containers \\
+Compose & Tool for defining and running multi-container applications \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How Docker Works}
+
+The workflow is:
+
+\begin{lstlisting}[style=pseudocode]
+Application Source Code
+          |
+          v
+      Dockerfile
+          |
+          v
+     Docker Build
+          |
+          v
+     Docker Image
+          |
+          v
+     Docker Run
+          |
+          v
+    Running Container
+          |
+          v
+     Application
+\end{lstlisting}
+
+Docker uses a client-server architecture. The Docker CLI communicates with the Docker Engine API, and the daemon creates and manages images, containers, networks, and volumes. 
+
+\subsection{Example: Dockerfile}
+
+Consider a simple Python Flask application.
+
+\begin{lstlisting}[style=pseudocode]
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]
+\end{lstlisting}
+
+Explanation:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Instruction} & \textbf{Purpose} \\
+\midrule
+\texttt{FROM} & Defines the base image \\
+\texttt{WORKDIR} & Sets the working directory \\
+\texttt{COPY} & Copies files into the image \\
+\texttt{RUN} & Executes commands during image building \\
+\texttt{EXPOSE} & Documents the intended application port \\
+\texttt{CMD} & Defines the default command to run \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The \texttt{EXPOSE} instruction does not itself publish the port to the host. Port mapping is configured when the container is run.
+
+\subsection{Important Docker Commands}
+
+\begin{longtable}{p{5.5cm} p{11.5cm}}
+\toprule
+\textbf{Command} & \textbf{Purpose} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Command} & \textbf{Purpose} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{docker --version} & Displays Docker version \\
+\texttt{docker pull nginx} & Downloads an image \\
+\texttt{docker images} & Lists local images \\
+\texttt{docker build -t myapp .} & Builds an image \\
+\texttt{docker run -d -p 8080:80 nginx} & Runs a detached container and maps ports \\
+\texttt{docker ps} & Lists running containers \\
+\texttt{docker ps -a} & Lists all containers \\
+\texttt{docker stop container\_name} & Stops a running container \\
+\texttt{docker start container\_name} & Starts a stopped container \\
+\texttt{docker rm container\_name} & Removes a container \\
+\texttt{docker rmi image\_name} & Removes an image \\
+\texttt{docker logs container\_name} & Displays container logs \\
+\texttt{docker exec -it container\_name sh} & Opens an interactive shell inside a container \\
+\texttt{docker volume ls} & Lists volumes \\
+\texttt{docker network ls} & Lists networks \\
+\end{longtable}
+
+\subsection{Docker vs Virtual Machines}
+
+Very high exam priority
+
+\textbf{Virtual Machine}
+
+\textbf{Container}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Virtual Machine} & \textbf{Container} \\
+\midrule
+Virtualization level & Hardware & Operating-system level \\
+OS & Usually includes a guest OS & Shares the host kernel \\
+Resource consumption & Generally higher & Generally lower \\
+Startup & Usually slower & Usually faster \\
+Isolation & Generally stronger OS-level boundary & Process and namespace isolation, with a shared kernel \\
+Portability & Portable VM images & Portable container images \\
+Typical use & Separate operating environments & Packaging and deploying applications \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} Containers are not simply lightweight virtual machines. A conventional Linux container shares the host's Linux kernel, whereas a full virtual machine runs its own guest operating system.
+
+\subsection{Docker Advantages Over Traditional Application Deployment}
+
+Traditional deployment often requires manually configuring servers and installing software dependencies.
+
+Docker improves this through:
+
+\begin{enumerate}
+    \item Environment consistency.
+    \item Reusable images.
+    \item Faster deployment.
+    \item Better resource utilization.
+    \item Isolation between application processes.
+    \item Simplified dependency management.
+    \item Easier CI/CD integration.
+    \item More predictable application delivery.
+
+\end{enumerate}
+\subsection{Limitations of Docker}
+
+Docker does not automatically provide:
+
+\begin{itemize}
+    \item Complete host-level security.
+    \item High availability across multiple machines.
+    \item Automatic orchestration of a large container fleet.
+    \item A complete monitoring system.
+    \item Application-level fault tolerance.
+    \item Persistent storage without an appropriate storage arrangement.
+
+\end{itemize}
+For large-scale containerized environments, orchestration technologies such as Kubernetes become useful.
+
+\section{Kubernetes --- Container Orchestration}
+\label{sec:emg_kubernetes_container_orchestration}
+
+\textbf{Kubernetes}
+
+Automated deployment, scaling, service discovery, recovery, and management of containerized workloads.
+
+Official documentation: \href{https://kubernetes.io/docs/concepts/overview/}{Kubernetes overview}.
+
+\subsection{What is Kubernetes?}
+
+Kubernetes is an open-source container orchestration platform.
+
+Docker helps build and run containers. Kubernetes manages containerized applications across a cluster of machines.
+
+Imagine an e-commerce application with:
+
+\begin{itemize}
+    \item 10 application containers.
+    \item 3 database-related services.
+    \item 5 background workers.
+    \item Multiple API instances.
+    \item A load balancer.
+    \item Monitoring services.
+
+\end{itemize}
+Manually starting, stopping, scaling, and recovering every component would become difficult.
+
+Kubernetes automates much of this management.
+
+\subsection{What Problems Does Kubernetes Solve?}
+
+Consider the following production scenarios.
+
+\textbf{Scenario 1: Container failure}
+
+If an application container crashes, Kubernetes can restart or replace it according to the workload's configuration.
+
+\textbf{Scenario 2: Traffic increase}
+
+An application usually runs three instances.
+
+During a promotional campaign, traffic increases significantly.
+
+Kubernetes can increase the number of application replicas through configured scaling mechanisms.
+
+\textbf{Scenario 3: Application deployment}
+
+The new application version must be deployed without interrupting every user simultaneously.
+
+Kubernetes supports rolling deployment strategies and controlled replacement of existing replicas.
+
+\textbf{Scenario 4: Resource optimization}
+
+Multiple application containers must share available CPU and memory efficiently.
+
+Kubernetes schedules workloads across available cluster nodes according to resource requirements and scheduling constraints.
+
+Its documented capabilities include automated rollouts and rollbacks, service discovery, load balancing, self-healing, storage orchestration, and horizontal scaling. 
+
+\subsection{Kubernetes Architecture}
+
+Kubernetes has two main architectural areas:
+
+\begin{enumerate}
+    \item Control Plane.
+    \item Worker Nodes.
+
+\end{enumerate}
+\textbf{Kubernetes Cluster}
+
+Control Plane
+
+\textbf{API Server}
+
+Central interface through which users and cluster components communicate.
+
+\textbf{Scheduler}
+
+Selects a suitable worker node for new Pods.
+
+\textbf{Controller Manager}
+
+Reconciles actual state with desired state.
+
+\textbf{etcd}
+
+Distributed key-value store containing cluster state.
+
+Worker Node 1
+
+\textbf{Kubelet}
+
+Communicates with the control plane.
+
+\textbf{Container Runtime}
+
+Runs containers.
+
+\textbf{Pods}
+
+Run application containers.
+
+Worker Node 2
+
+\textbf{Kubelet}
+
+Communicates with the control plane.
+
+\textbf{Container Runtime}
+
+Runs containers.
+
+\textbf{Pods}
+
+Run application containers.
+
+\subsection{Important Kubernetes Components}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Component} & \textbf{Responsibility} \\
+\midrule
+API Server & Exposes the Kubernetes API \\
+etcd & Stores cluster configuration and state \\
+Scheduler & Assigns unscheduled Pods to nodes \\
+Controller Manager & Runs controllers that maintain desired state \\
+Kubelet & Ensures Pods and containers run on a node \\
+Kube-proxy & Implements service networking behavior on nodes, depending on the network implementation \\
+Container Runtime & Executes containers \\
+Pod & Smallest deployable Kubernetes unit \\
+Node & Machine that runs Pods \\
+Cluster & Collection of control-plane and worker resources \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pod vs Container}
+
+A Pod is the smallest deployable unit in Kubernetes.
+
+A Pod can contain one or more containers that share certain resources, including network identity and configured storage volumes.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+Kubernetes Cluster
+       |
+       v
+      Pod
+   /       \
+App       Sidecar
+Container Container
+\end{lstlisting}
+
+A single-container Pod is common, but multi-container Pods can be used when tightly coupled containers must operate together.
+
+\subsection{Deployment and ReplicaSet}
+
+A \textbf{Deployment} manages stateless application replicas and their updates.
+
+A \textbf{ReplicaSet} ensures that a specified number of Pod replicas are running.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+\end{lstlisting}
+
+This declares a desired state of three replicas.
+
+The Kubernetes controllers attempt to make the actual state match that desired state.
+
+\subsection{Important Kubernetes Concepts}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Concept} & \textbf{Meaning} \\
+\midrule
+Service & Stable network endpoint for accessing Pods \\
+Ingress & HTTP/HTTPS routing into cluster services \\
+ConfigMap & Stores non-confidential configuration \\
+Secret & Stores sensitive configuration data \\
+Namespace & Logical separation of cluster resources \\
+PersistentVolume (PV) & Storage resource in a cluster \\
+PersistentVolumeClaim (PVC) & Request for storage \\
+StatefulSet & Manages stateful applications with stable identities and storage relationships \\
+DaemonSet & Ensures a Pod runs on selected nodes \\
+Job & Runs tasks that complete \\
+CronJob & Schedules Jobs \\
+Horizontal Pod Autoscaler & Scales replicas based on configured metrics \\
+Helm & Package manager for Kubernetes applications \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Security note:} Kubernetes Secrets are not automatically a complete secure secret-management solution. Their protection also depends on encryption at rest, access control, cluster configuration, and how applications retrieve them.
+
+\subsection{Kubernetes vs Docker}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Docker} & \textbf{Kubernetes} \\
+\midrule
+Container building and management tools & Container orchestration platform \\
+Builds images & Schedules workloads using images \\
+Runs individual containers & Manages Pods across cluster nodes \\
+Useful for local development & Commonly used for production orchestration \\
+Provides Docker Compose for multi-container development workflows & Provides declarative cluster workload management \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Crucial technical update:} Kubernetes removed its built-in Docker Engine integration called \texttt{dockershim} in version 1.24. This does not mean Docker-built images stopped working. Kubernetes can run compatible OCI images using supported runtimes such as containerd or CRI-O. Docker remains useful for building images and developing applications. 
+
+\subsection{Kubernetes Advantages}
+
+\begin{itemize}
+    \item Automatic workload scheduling.
+    \item Self-healing.
+    \item Horizontal scaling.
+    \item Rolling updates.
+    \item Service discovery.
+    \item Load balancing.
+    \item Declarative deployment.
+    \item Integration with monitoring and logging systems.
+    \item Support for on-premises, public cloud, and hybrid environments.
+
+\end{itemize}
+\subsection{Kubernetes Limitations}
+
+\begin{itemize}
+    \item Operational complexity.
+    \item Requires cluster administration expertise.
+    \item Can be excessive for small applications.
+    \item Incorrect configuration can create security risks.
+    \item Distributed debugging can be difficult.
+    \item Persistent storage and stateful workloads require careful design.
+
+\end{itemize}
+\textbf{Exam point:} Docker primarily containerizes applications; Kubernetes orchestrates containerized workloads.
+
+\section{Containerd and CRI-O --- Container Runtimes}
+\label{sec:emg_containerd_and_cri_o_container_runtime}
+
+These technologies are important because Kubernetes does not require Docker Engine to execute containers.
+
+\subsection{Containerd}
+
+\textbf{containerd}
+
+A container runtime responsible for managing container lifecycle and images.
+
+Containerd manages:
+
+\begin{itemize}
+    \item Image transfer and storage.
+    \item Container execution.
+    \item Container lifecycle.
+    \item Snapshot management.
+    \item Runtime integration.
+
+\end{itemize}
+\subsection{CRI-O}
+
+\textbf{CRI-O}
+
+A lightweight container runtime designed specifically to integrate with Kubernetes.
+
+\subsection{Why Are They Used?}
+
+Kubernetes communicates with container runtimes using the Container Runtime Interface (CRI).
+
+Containerd and CRI-O are common CRI-compatible choices.
+
+\subsection{Comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology} & \textbf{Purpose} \\
+\midrule
+Docker Engine & Build and manage containers \\
+containerd & Manage container lifecycle and execution \\
+CRI-O & Provide Kubernetes-focused container runtime functionality \\
+Kubernetes & Orchestrate containers across a cluster \\
+OCI & Defines open container image and runtime specifications \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Remember:} Docker, containerd, and Kubernetes are related, but they are not interchangeable technologies.
+
+\section{Podman --- Daemonless Container Management}
+\label{sec:emg_podman_daemonless_container_management}
+
+\textbf{Podman}
+
+Container engine commonly used as an alternative to Docker Engine.
+
+Podman provides commands for building, running, and managing containers.
+
+Its key design characteristics include:
+
+\begin{itemize}
+    \item Daemonless architecture.
+    \item Rootless container execution support.
+    \item Docker-compatible command-line workflows for many common operations.
+    \item Pod-oriented container organization.
+    \item Support for container images.
+
+\end{itemize}
+\subsection{Docker vs Podman}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Docker} & \textbf{Podman} \\
+\midrule
+Traditionally uses a central daemon & Daemonless architecture \\
+Commonly uses a client-server model & Direct process interaction \\
+Rootless support is available & Rootless operation is a core design capability \\
+Mature ecosystem & Strong integration with several Linux environments \\
+Docker CLI ecosystem & Docker-like CLI in many workflows \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Why use Podman?}
+
+Organizations may prefer it for daemonless operation, rootless containers, and Linux-focused integration.
+
+It is not a universal replacement for Docker; the appropriate choice depends on the development workflow and deployment environment.
+
+\section{Docker Compose --- Multi-Container Development}
+\label{sec:emg_docker_compose_multi_container_develop}
+
+Docker Compose simplifies the management of multiple related containers.
+
+Consider a web application requiring:
+
+\begin{itemize}
+    \item Frontend.
+    \item Backend API.
+    \item PostgreSQL database.
+    \item Redis cache.
+
+\end{itemize}
+Without Compose, developers must execute several commands manually and manage their networks and configurations.
+
+With Compose, these services can be described in a YAML file.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: example
+
+  redis:
+    image: redis:7
+\end{lstlisting}
+
+This is a simplified development example. Production systems should use securely managed credentials, pinned image versions, persistent storage, and appropriate health checks.
+
+Start the services:
+
+\begin{lstlisting}[style=pseudocode]
+docker compose up -d
+\end{lstlisting}
+
+Stop the services:
+
+\begin{lstlisting}[style=pseudocode]
+docker compose down
+\end{lstlisting}
+
+\subsection{Compose vs Kubernetes}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Docker Compose} & \textbf{Kubernetes} \\
+\midrule
+Simple multi-container application management & Full container orchestration \\
+Common for local development and small deployments & Common for large or complex production environments \\
+Easier to learn & More complex \\
+No full cluster scheduler & Distributed workload scheduler \\
+Limited orchestration capabilities & Supports extensive scaling, scheduling, recovery, and rollout mechanisms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Helm --- Kubernetes Package Management}
+\label{sec:emg_helm_kubernetes_package_management}
+
+\textbf{Helm}
+
+Packages, configures, and installs Kubernetes applications.
+
+Kubernetes applications often require multiple YAML manifest files:
+
+\begin{itemize}
+    \item Deployment.
+    \item Service.
+    \item ConfigMap.
+    \item Secret references.
+    \item Ingress.
+    \item Persistent volume configuration.
+
+\end{itemize}
+Helm groups related Kubernetes resources into packages called \textbf{Charts}.
+
+A Helm Chart contains templates, default values, and metadata for deploying an application.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Terminology} & \textbf{Meaning} \\
+\midrule
+Chart & Package containing Kubernetes resource definitions \\
+Release & Installed instance of a chart \\
+Repository & Location where charts are stored \\
+\texttt{values.yaml} & Default configuration values \\
+Template & Parameterized Kubernetes manifest \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Advantages}
+
+\begin{itemize}
+    \item Reusable application deployment packages.
+    \item Configurable deployment parameters.
+    \item Version management.
+    \item Easier upgrades and rollbacks.
+    \item Simplified installation of complex applications.
+
+\end{itemize}
+Helm is particularly useful when the same application needs to be deployed across development, staging, and production environments with different configurations.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 2: Modern Application Architecture and Communication}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Monolithic Architecture vs Microservices}
+\label{sec:emg_monolithic_architecture_vs_microservic}
+
+Before discussing distributed-system technologies, it is important to understand the architectural problem they address.
+
+\subsection{Monolithic Architecture}
+
+A monolithic application is built and deployed as one integrated application unit.
+
+For example, an e-commerce system may contain:
+
+\begin{itemize}
+    \item User management.
+    \item Product catalogue.
+    \item Shopping cart.
+    \item Payment processing.
+    \item Order management.
+    \item Reporting.
+
+\end{itemize}
+In a traditional monolithic design, these modules are packaged and deployed together.
+
+\textbf{Monolithic application}
+
+\textbf{E-commerce System}
+
+Users
+
+Products
+
+Orders
+
+Payments
+
+Reporting
+
+One application unit, commonly deployed together.
+
+\textbf{Advantages:}
+
+\begin{itemize}
+    \item Easier to develop initially.
+    \item Simpler deployment architecture.
+    \item Easier local debugging.
+    \item Fewer network calls between components.
+    \item Often easier transactional consistency within a single database.
+
+\end{itemize}
+\textbf{Limitations:}
+
+\begin{itemize}
+    \item Changes to one module may require deploying the entire application.
+    \item Scaling one heavily used module may require scaling the whole application.
+    \item Large codebases may become difficult to maintain.
+    \item A failure in a tightly coupled component can affect the whole application.
+    \item Technology choices may become difficult to change independently.
+
+\end{itemize}
+\subsection{Microservices Architecture}
+
+Microservices architecture divides an application into independently deployable services.
+
+For example:
+
+\textbf{E-commerce system using microservices}
+
+\textbf{API Gateway}
+
+Routes client requests
+
+\textbf{User Service}
+
+Identity and profiles
+
+Independent
+
+\textbf{Product Service}
+
+Product catalogue
+
+Independent
+
+\textbf{Order Service}
+
+Order lifecycle
+
+Independent
+
+\textbf{Payment Service}
+
+Payment processing
+
+Independent
+
+\textbf{Message Broker / Event Bus}
+
+Asynchronous communication between services
+
+Each service owns a specific business capability and can often be developed, deployed, and scaled independently.
+
+\subsection{Why Are Microservices Preferred in Large Systems?}
+
+Consider an online shopping platform where the product catalogue receives 100,000 requests per minute, while the reporting module receives only 100 requests per minute.
+
+With a tightly coupled monolith, scaling the entire application may be wasteful.
+
+With independently deployable services, the product service can be scaled separately.
+
+Advantages include:
+
+\begin{enumerate}
+    \item Independent deployment.
+    \item Independent horizontal scaling.
+    \item Better alignment with business capabilities.
+    \item Technology flexibility.
+    \item Team autonomy.
+    \item Fault isolation, when designed appropriately.
+    \item Easier evolution of individual services.
+
+\end{enumerate}
+\subsection{Microservices vs Monolithic Architecture}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Monolith} & \textbf{Microservices} \\
+\midrule
+Deployment & Often one application unit & Multiple independent services \\
+Scaling & Commonly scales the whole application & Services can scale independently \\
+Initial complexity & Lower & Higher \\
+Network communication & Mostly in-process & Frequently HTTP, gRPC, or messaging \\
+Data management & Often a shared database & Commonly service-owned data \\
+Failure handling & Internal failures can affect the whole process & Failures can be isolated, but distributed dependencies introduce new risks \\
+Development teams & Often work on one codebase & Teams can own separate services \\
+Suitability & Small and medium applications, many enterprise systems & Large systems with independently evolving capabilities \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Critical exam and professional point:} Microservices are not automatically better. For a small system, a well-structured monolith is frequently easier to develop, test, deploy, and operate.
+
+\subsection{Modular Monolith --- A Practical Middle Ground}
+
+A modular monolith is one deployable application divided into well-defined internal modules.
+
+For example:
+
+\begin{lstlisting}[style=pseudocode]
+Application
+|-- User Module
+|-- Product Module
+|-- Order Module
+|-- Payment Module
+\-- Reporting Module
+\end{lstlisting}
+
+Modules communicate through defined interfaces rather than directly depending on each other's internal implementation.
+
+It provides:
+
+\begin{itemize}
+    \item Simpler deployment than microservices.
+    \item Better maintainability than a tightly coupled monolith.
+    \item Less network complexity.
+    \item A potential migration path toward microservices when independently scaling or deploying modules becomes necessary.
+
+\end{itemize}
+This is often a strong starting architecture for new business systems.
+
+\section{REST API, GraphQL, and gRPC}
+\label{sec:emg_rest_api_graphql_and_grpc}
+
+Modern applications commonly communicate through APIs.
+
+Three technologies and approaches worth understanding are REST, GraphQL, and gRPC.
+
+\subsection{REST --- Representational State Transfer}
+
+REST is an architectural style for designing network APIs.
+
+A RESTful API commonly uses HTTP methods to operate on resources.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+GET /users/101
+POST /users
+PUT /users/101
+PATCH /users/101
+DELETE /users/101
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{HTTP method} & \textbf{Typical purpose} \\
+\midrule
+GET & Retrieve resource \\
+POST & Create a resource or submit an operation \\
+PUT & Replace a resource \\
+PATCH & Partially update a resource \\
+DELETE & Delete a resource \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Example request:
+
+\begin{lstlisting}[style=pseudocode]
+GET /api/employees/101
+\end{lstlisting}
+
+Possible JSON response:
+
+\begin{lstlisting}[style=pseudocode]
+{
+  "emp_id": 101,
+  "name": "Shoaib",
+  "department": "IT"
+}
+\end{lstlisting}
+
+\textbf{Advantages:}
+
+\begin{itemize}
+    \item Simple and widely supported.
+    \item Uses familiar HTTP concepts.
+    \item Easy integration with web and mobile applications.
+    \item Works well with standard HTTP infrastructure.
+    \item Large ecosystem of frameworks and tools.
+
+\end{itemize}
+\textbf{Limitations:}
+
+\begin{itemize}
+    \item Clients may retrieve more data than required.
+    \item Complex screens may require multiple API requests.
+    \item API versioning and compatibility require planning.
+
+\end{itemize}
+\subsection{GraphQL}
+
+GraphQL allows a client to request the specific fields it needs from an API.
+
+Example query:
+
+\begin{lstlisting}[style=pseudocode]
+query {
+  employee(id: 101) {
+    name
+    department {
+      name
+    }
+  }
+}
+\end{lstlisting}
+
+Possible response:
+
+\begin{lstlisting}[style=pseudocode]
+{
+  "data": {
+    "employee": {
+      "name": "Shoaib",
+      "department": {
+        "name": "IT"
+      }
+    }
+  }
+}
+\end{lstlisting}
+
+The key advantage is flexible data selection.
+
+Traditional REST may expose separate endpoints, whereas GraphQL commonly uses a schema-based API endpoint where the client specifies the shape of the result.
+
+\textbf{Advantages:}
+
+\begin{itemize}
+    \item Flexible data retrieval.
+    \item Useful for complex client applications.
+    \item Strongly typed API schema.
+    \item Supports schema introspection.
+    \item Can reduce unnecessary data transfer.
+
+\end{itemize}
+\textbf{Limitations:}
+
+\begin{itemize}
+    \item Query complexity can become difficult to control.
+    \item Caching can require additional design.
+    \item Poorly designed resolvers can create the N+1 query problem.
+    \item Requires careful authorization at field and object levels.
+
+\end{itemize}
+\subsection{gRPC}
+
+gRPC is a high-performance remote procedure call framework.
+
+It commonly uses:
+
+\begin{itemize}
+    \item HTTP/2 transport.
+    \item Protocol Buffers for message serialization.
+    \item Generated client and server code.
+    \item Strongly defined service contracts.
+
+\end{itemize}
+Example service definition:
+
+\begin{lstlisting}[style=pseudocode]
+syntax = "proto3";
+
+service EmployeeService {
+  rpc GetEmployee(EmployeeRequest)
+      returns (EmployeeResponse);
+}
+
+message EmployeeRequest {
+  int32 emp_id = 1;
+}
+
+message EmployeeResponse {
+  int32 emp_id = 1;
+  string name = 2;
+}
+\end{lstlisting}
+
+The application can generate client and server code from the service definition.
+
+\textbf{Advantages:}
+
+\begin{itemize}
+    \item Efficient binary serialization.
+    \item Strong service contracts.
+    \item Support for streaming.
+    \item Suitable for internal service-to-service communication.
+    \item Code generation across supported languages.
+
+\end{itemize}
+\textbf{Limitations:}
+
+\begin{itemize}
+    \item Less convenient for direct browser access without additional infrastructure.
+    \item Binary payloads are less human-readable than JSON.
+    \item Requires more specialized debugging tools than simple REST endpoints.
+
+\end{itemize}
+\subsection{REST vs GraphQL vs gRPC}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Feature} & \textbf{REST} & \textbf{GraphQL} & \textbf{gRPC} \\
+\midrule
+Main concept & Resource-based HTTP API & Client-defined query structure & Remote procedure calls \\
+Common data format & JSON & Commonly JSON over HTTP & Protocol Buffers \\
+Transport & Usually HTTP & Commonly HTTP & Commonly HTTP/2 \\
+Data selection & Endpoint-defined & Client selects fields & Defined by service methods \\
+Streaming & Possible through other protocols/mechanisms & Subscription support through suitable transports & Built-in streaming RPC patterns \\
+Browser friendliness & Excellent & Excellent with suitable HTTP integration & Requires browser-compatible transport support \\
+Best suited for & Public and general-purpose APIs & Complex data requirements & Internal high-performance service communication \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Practical approach:} A production platform can use REST for public APIs, GraphQL for a frontend with complex data requirements, and gRPC for communication between internal services.
+
+\section{Apache Kafka --- Distributed Event Streaming}
+\label{sec:emg_apache_kafka_distributed_event_streami}
+
+\textbf{Apache Kafka}
+
+Distributed event storage, publishing, consuming, and processing.
+
+\href{https://kafka.apache.org/0100/getting-started/introduction/}{Kafka introduction} $\cdot$ \href{https://kafka.apache.org/documentation/streams/architecture/}{Kafka Streams architecture}
+
+\subsection{What is Kafka?}
+
+Apache Kafka is a distributed event-streaming platform designed to handle large volumes of events across distributed systems.
+
+It allows applications to publish events and other applications to consume them independently.
+
+Consider an e-commerce application:
+
+When a customer places an order, several operations may need to happen:
+
+\begin{itemize}
+    \item Save the order.
+    \item Process payment.
+    \item Update inventory.
+    \item Send an email notification.
+    \item Update analytics.
+    \item Inform the delivery service.
+
+\end{itemize}
+Without an event-driven architecture, the order service may need to call each system directly.
+
+This creates tight coupling.
+
+Kafka allows the order service to publish an event:
+
+\begin{lstlisting}[style=pseudocode]
+{
+  "event": "OrderCreated",
+  "order_id": 5001,
+  "customer_id": 101
+}
+\end{lstlisting}
+
+Other services subscribe to the relevant event stream.
+
+\subsection{How Kafka Works}
+
+Important concepts:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+Producer & Application that publishes events \\
+Consumer & Application that reads events \\
+Broker & Kafka server that stores and serves event data \\
+Topic & Named category of events \\
+Partition & Ordered subdivision of a topic \\
+Offset & Position of a record within a partition \\
+Consumer Group & Group of consumers sharing partitioned work \\
+Replication & Copies of partitions maintained across brokers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A Kafka topic is divided into partitions. Each partition is an ordered log of records, and records are identified by offsets.
+
+Kafka retains events according to its configured retention policy rather than automatically deleting an event merely because one consumer has read it. 
+
+\subsection{Why Kafka Is Preferred for Large Event-Driven Systems}
+
+\begin{itemize}
+    \item High-throughput event handling.
+    \item Distributed partitioning.
+    \item Persistent event storage.
+    \item Multiple independent consumers.
+    \item Scalable processing.
+    \item Event replay.
+    \item Useful integration with real-time analytics.
+
+\end{itemize}
+\subsection{Kafka vs Traditional Point-to-Point Communication}
+
+Traditional synchronous design:
+
+\begin{lstlisting}[style=pseudocode]
+Order Service
+     |
+     +----> Payment Service
+     |
+     +----> Inventory Service
+     |
+     +----> Notification Service
+\end{lstlisting}
+
+Event-driven design:
+
+\begin{lstlisting}[style=pseudocode]
+                Order Service
+                      |
+                      v
+               Kafka Topic
+                /    |    \
+               v     v     v
+           Payment Inventory Notification
+           Service  Service  Service
+\end{lstlisting}
+
+The order service no longer needs to know the internal implementation of every subscriber.
+
+\subsection{Kafka vs RabbitMQ}
+
+RabbitMQ is a message broker that supports message queues, routing, and acknowledgments.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Kafka} & \textbf{RabbitMQ} \\
+\midrule
+Primary model & Distributed event log & Message broker and queue \\
+Data structure & Topics and partitions & Exchanges and queues \\
+Retention & Configurable event retention & Commonly queue-based delivery and acknowledgment \\
+Replay & Natural support through offsets and retained records & Not the main design objective \\
+Common use & Streaming, event pipelines, analytics & Task queues, routing, asynchronous jobs \\
+Ordering & Within each partition & Depends on queue and consumer configuration \\
+Work distribution & Consumer groups & Competing consumers and queues \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Neither is universally superior.
+
+\begin{itemize}
+    \item Choose Kafka when durable, replayable event streams and large-scale data pipelines are central.
+    \item Choose RabbitMQ when sophisticated message routing and traditional task-queue workflows are more important.
+
+\end{itemize}
+\section{Redis --- In-Memory Data Structures and Caching}
+\label{sec:emg_redis_in_memory_data_structures_and_ca}
+
+\textbf{Redis}
+
+Caching, fast data access, data structures, streams, and application coordination.
+
+\href{https://redis.io/docs/latest/develop/data-types/}{Redis data types documentation}
+
+\subsection{What is Redis?}
+
+Redis is an in-memory data structure server that provides data structures such as:
+
+\begin{itemize}
+    \item Strings.
+    \item Lists.
+    \item Sets.
+    \item Sorted sets.
+    \item Hashes.
+    \item Streams.
+    \item Time series.
+    \item Specialized vector data structures.
+
+\end{itemize}
+It is frequently used as a cache or low-latency data store.
+
+\subsection{Why Is Redis Used?}
+
+Suppose an application repeatedly retrieves a user's profile from PostgreSQL.
+
+Without caching:
+
+\begin{lstlisting}[style=pseudocode]
+Client
+  |
+  v
+Application
+  |
+  v
+PostgreSQL
+  |
+  v
+Response
+\end{lstlisting}
+
+If the same data is requested thousands of times, the database repeatedly performs similar work.
+
+With Redis:
+
+\begin{lstlisting}[style=pseudocode]
+Client
+  |
+  v
+Application
+  |
+  v
+Redis Cache
+  |
+  +---- Cache Hit ----> Return Data
+  |
+  +---- Cache Miss ---> PostgreSQL
+\end{lstlisting}
+
+The application first checks Redis.
+
+\begin{itemize}
+    \item If the data exists, it returns the cached value.
+    \item If the data does not exist, it queries the database, stores the result in Redis, and returns it.
+
+\end{itemize}
+\subsection{Common Redis Use Cases}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Use case} & \textbf{Explanation} \\
+\midrule
+Caching & Store frequently accessed data \\
+Session storage & Maintain application session state \\
+Rate limiting & Track and restrict request frequency \\
+Leaderboards & Use sorted sets for rankings \\
+Queue-like processing & Use lists or streams \\
+Pub/Sub & Distribute messages to subscribers \\
+Temporary tokens & Store short-lived authentication or verification state \\
+Counters & Perform atomic increments and related operations \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Redis vs Traditional Relational Database}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Redis} & \textbf{PostgreSQL / MySQL} \\
+\midrule
+Primarily in-memory data access & General-purpose relational storage \\
+Very low-latency access for appropriate workloads & Supports complex joins and SQL transactions \\
+Uses specialized data structures & Uses relational tables \\
+Commonly used as a cache & Commonly used as the primary system of record \\
+Persistence features are available & Durable transactional storage is a core use case \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} Redis does support persistence mechanisms. It is not accurate to describe it as purely volatile or as unsuitable for every primary-data workload. However, the application must deliberately select the appropriate persistence, replication, consistency, and recovery configuration.
+
+Redis Streams also support event logs and consumer groups, making Redis useful beyond simple caching. 
+
+\subsection{Cache Invalidation}
+
+A common problem in caching is stale data.
+
+Suppose a customer changes their phone number in PostgreSQL, but Redis continues to contain the old number.
+
+The application may return outdated information.
+
+Common strategies include:
+
+\begin{itemize}
+    \item Time-to-live (TTL).
+    \item Cache invalidation after updates.
+    \item Write-through caching.
+    \item Cache-aside.
+    \item Refresh-ahead.
+
+\end{itemize}
+This leads to the well-known engineering principle:
+
+\begin{quote}
+Cache invalidation is one of the difficult parts of designing reliable caching systems.
+\end{quote}
+
+\section{Event-Driven Architecture and Message Queues}
+\label{sec:emg_event_driven_architecture_and_message_}
+
+Event-driven architecture allows independent components to communicate through events.
+
+An event represents something that has happened.
+
+Examples:
+
+\begin{itemize}
+    \item \texttt{UserRegistered}
+    \item \texttt{OrderCreated}
+    \item \texttt{PaymentCompleted}
+    \item \texttt{InvoiceGenerated}
+    \item \texttt{ShipmentDispatched}
+
+\end{itemize}
+\subsection{Synchronous vs Asynchronous Communication}
+
+\textbf{Synchronous communication}
+
+A service sends a request and waits for a response.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+Order Service
+     |
+     v
+Payment Service
+     |
+     v
+Response
+\end{lstlisting}
+
+The caller waits for the other service.
+
+\textbf{Asynchronous communication}
+
+A service publishes a message and continues without waiting for every consumer to complete its work.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+Order Service
+     |
+     v
+Message Broker
+   /    |    \
+  v     v     v
+Stock  Email  Analytics
+\end{lstlisting}
+
+\subsection{Advantages of Asynchronous Architecture}
+
+\begin{itemize}
+    \item Loose coupling.
+    \item Better handling of temporary downstream failures.
+    \item Independent processing.
+    \item Improved scalability.
+    \item Support for event-driven workflows.
+
+\end{itemize}
+\subsection{Important Technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology} & \textbf{Main purpose} \\
+\midrule
+Apache Kafka & Distributed event streaming \\
+RabbitMQ & Message broker and routing \\
+Redis Streams & In-memory append-only streams and consumer groups \\
+Amazon SQS & Managed message queue \\
+NATS & Messaging and distributed communication \\
+Apache Pulsar & Distributed messaging and streaming \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Amazon SQS, for example, is designed to decouple and scale distributed application components. 
+
+\subsection{Message Delivery Semantics}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Delivery model} & \textbf{Meaning} \\
+\midrule
+At-most-once & A message is delivered zero or one time; loss is possible \\
+At-least-once & A message may be delivered more than once \\
+Exactly-once & Processing effects are designed to occur exactly once within a specified system boundary \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} Exactly-once delivery is not a universal property that can be guaranteed across arbitrary external systems simply by using a message broker. Applications frequently need idempotency, transactions, deduplication, and careful failure handling.
+
+An \textbf{idempotent operation} produces the same intended result when executed repeatedly with the same logical input.
+
+For example, processing a payment request twice must not charge the customer twice.
+
+\subsection{Outbox Pattern}
+
+The Transactional Outbox Pattern solves a common problem in distributed systems.
+
+Suppose an application:
+
+\begin{enumerate}
+    \item Saves an order to PostgreSQL.
+    \item Publishes an \texttt{OrderCreated} event to Kafka.
+
+\end{enumerate}
+What happens if the database transaction commits but Kafka is unavailable?
+
+The order exists, but other services may never receive the event.
+
+The outbox pattern stores the business record and an event record in the same database transaction. A separate process publishes the outbox event to the message broker.
+
+This improves reliability between database transactions and asynchronous messaging.
+
+\section{Service Mesh --- Istio and Linkerd}
+\label{sec:emg_service_mesh_istio_and_linkerd}
+
+\textbf{Istio}
+
+Service-to-service networking, security, observability, and traffic control.
+
+\href{https://istio.io/latest/docs/overview/what-is-istio/}{Istio overview}
+
+A service mesh is an infrastructure layer that manages communication between services in a distributed application.
+
+In a microservices architecture, services must handle:
+
+\begin{itemize}
+    \item Service discovery.
+    \item Encryption.
+    \item Authentication.
+    \item Authorization.
+    \item Retries.
+    \item Timeouts.
+    \item Load balancing.
+    \item Traffic routing.
+    \item Monitoring and tracing.
+
+\end{itemize}
+Implementing all these features separately in every service can cause duplicated code and inconsistent policies.
+
+A service mesh centralizes many of these communication responsibilities.
+
+\subsection{Sidecar Architecture}
+
+Traditional service meshes may use a sidecar proxy alongside each application service.
+
+\begin{lstlisting}[style=pseudocode]
+Pod A                       Pod B
+
++------------------+        +------------------+
+| Application A    |        | Application B    |
+|        |         |        |        |         |
+| Sidecar Proxy    | <----> | Sidecar Proxy    |
++------------------+        +------------------+
+\end{lstlisting}
+
+The proxies handle much of the network traffic between services.
+
+Modern service-mesh implementations can also use different data-plane architectures, so the sidecar pattern is not universal.
+
+\subsection{Important Features}
+
+\begin{itemize}
+    \item Mutual TLS (mTLS).
+    \item Identity-based authorization.
+    \item Traffic management.
+    \item Load balancing.
+    \item Retries and failovers.
+    \item Observability.
+    \item Rate limiting and policy integration.
+
+\end{itemize}
+Istio specifically supports encrypted service-to-service communication, traffic management, access controls, and telemetry collection. 
+
+\subsection{What is mTLS?}
+
+Traditional TLS usually authenticates the server to the client.
+
+Mutual TLS authenticates both communication parties.
+
+It provides:
+
+\begin{itemize}
+    \item Encryption.
+    \item Server authentication.
+    \item Client authentication.
+
+\end{itemize}
+mTLS is particularly useful for securing communication between internal services.
+
+\subsection{Istio vs API Gateway}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{API Gateway} & \textbf{Service Mesh} \\
+\midrule
+Primarily handles external client-to-service traffic & Primarily manages service-to-service communication \\
+Central entry point & Distributed communication infrastructure \\
+Authentication, routing, quotas, rate limits & mTLS, service identity, retries, traffic policies, telemetry \\
+Protects and exposes APIs & Secures and manages internal service communication \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Dapr --- Distributed Application Runtime}
+\label{sec:emg_dapr_distributed_application_runtime}
+
+\textbf{Dapr}
+
+Provides reusable building blocks for distributed application development.
+
+\href{https://docs.dapr.io/overview}{Dapr overview}
+
+Dapr stands for Distributed Application Runtime.
+
+It provides standard APIs for common distributed-system problems.
+
+Examples:
+
+\begin{itemize}
+    \item Service invocation.
+    \item Pub/Sub messaging.
+    \item State management.
+    \item Secret management.
+    \item Configuration.
+    \item Workflow orchestration.
+    \item Observability integration.
+
+\end{itemize}
+\subsection{Why Is Dapr Useful?}
+
+Suppose a microservice needs to publish messages to a broker.
+
+Without abstraction, the application may contain technology-specific code for Kafka, RabbitMQ, or another broker.
+
+With Dapr's pub/sub building block, application code can use a common API while the underlying broker is selected through configuration and components.
+
+Dapr exposes building blocks through standard HTTP or gRPC APIs and supports multiple underlying implementations. 
+
+\subsection{Dapr vs Service Mesh}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Dapr} & \textbf{Service Mesh} \\
+\midrule
+Provides application-level distributed-system building blocks & Manages network communication between services \\
+Offers state, pub/sub, workflow, and service invocation APIs & Offers traffic management, mTLS, service identity, and telemetry \\
+Commonly interacts with application code through APIs & Can operate transparently through the networking layer \\
+Helps application developers & Helps platform/network engineering teams \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+They can complement each other rather than being direct substitutes.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 3: Modern Databases and Data Management Technologies}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Why Are New Database Technologies Needed?}
+\label{sec:emg_why_are_new_database_technologies_need}
+
+Traditional relational databases such as PostgreSQL, MySQL, and Oracle remain extremely important. However, modern applications often handle data with different requirements:
+
+\begin{itemize}
+    \item Billions of records.
+    \item Globally distributed users.
+    \item Extremely high request rates.
+    \item Semi-structured documents.
+    \item Real-time analytics.
+    \item Time-series measurements.
+    \item Graph relationships.
+    \item AI embeddings and semantic search.
+
+\end{itemize}
+A single database architecture is not necessarily ideal for every workload.
+
+This led to the development and widespread use of specialized database technologies.
+
+\section{Database Categories and Their Modern Applications}
+\label{sec:emg_database_categories_and_their_modern_a}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Database type} & \textbf{Data organization} & \textbf{Typical applications} & \textbf{Examples} \\
+\midrule
+Relational (RDBMS) & Tables and relationships & Transactions, business records & PostgreSQL, MySQL \\
+Document database & JSON-like documents & Flexible application records & MongoDB \\
+Wide-column database & Partitioned rows and column families & Distributed, high-throughput data & Cassandra \\
+Key-value database & Key-value pairs & Caching, sessions & Redis \\
+Graph database & Nodes and relationships & Network and relationship analysis & Neo4j \\
+Time-series database & Timestamped measurements & Monitoring, IoT & InfluxDB, TimescaleDB \\
+Columnar analytical database & Column-oriented storage & Large-scale analytics & ClickHouse \\
+Vector database & High-dimensional vectors & Semantic search and AI retrieval & Pinecone, Qdrant \\
+Search engine & Inverted indexes and search-oriented structures & Full-text search and log analysis & Elasticsearch, OpenSearch \\
+Object storage & Objects with metadata & Documents, images, backups, datasets & Amazon S3-compatible storage \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The key development is not that newer databases have eliminated traditional databases. Instead, modern systems frequently use multiple specialized data stores.
+
+This approach is called \textbf{polyglot persistence}.
+
+A system might use:
+
+\begin{itemize}
+    \item PostgreSQL for financial transactions.
+    \item Redis for caching.
+    \item Cassandra for high-volume distributed records.
+    \item Kafka for event streaming.
+    \item ClickHouse for analytics.
+    \item Pinecone for vector similarity search.
+
+\end{itemize}
+Each technology handles a specific workload.
+
+\section{PostgreSQL --- Advanced Open-Source Relational Database}
+\label{sec:emg_postgresql_advanced_open_source_relati}
+
+\textbf{PostgreSQL} is a powerful relational database management system.
+
+Its capabilities include:
+
+\begin{itemize}
+    \item ACID transactions.
+    \item SQL.
+    \item Foreign keys and constraints.
+    \item Complex joins.
+    \item Indexing.
+    \item JSON and JSONB storage.
+    \item Full-text search.
+    \item Extensibility through extensions.
+    \item Advanced indexing and partitioning.
+
+\end{itemize}
+\subsection{Why Is PostgreSQL Important in Modern Development?}
+
+It combines the reliability and consistency of a traditional relational database with several features commonly associated with specialized databases.
+
+For example, PostgreSQL can store semi-structured JSONB data while still providing relational tables, joins, and transactions.
+
+It also supports table partitioning, which can improve query performance for suitable workloads. 
+
+\subsection{PostgreSQL vs Traditional File-Based Data Storage}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{File-based storage} & \textbf{PostgreSQL} \\
+\midrule
+Data is stored in files & Structured relational storage \\
+Developers manage consistency manually & Transaction and constraint mechanisms \\
+Complex querying requires custom code & SQL queries \\
+Concurrent access is harder to manage & Concurrency control and transactions \\
+Relationships require custom implementation & Foreign keys and joins \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When Should PostgreSQL Be Preferred?}
+
+Use PostgreSQL when the application requires:
+
+\begin{itemize}
+    \item Strong relational integrity.
+    \item Complex queries.
+    \item Financial or administrative transactions.
+    \item Structured records.
+    \item ACID transactions.
+    \item Relationships between entities.
+    \item A reliable primary database.
+
+\end{itemize}
+\textbf{Important:} PostgreSQL is not an outdated database. It remains a strong choice for both conventional and modern applications.
+
+\section{Apache Cassandra --- Distributed Wide-Column Database}
+\label{sec:emg_apache_cassandra_distributed_wide_colu}
+
+\textbf{Apache Cassandra}
+
+High availability, distributed storage, horizontal scalability, and large-scale data workloads.
+
+\href{https://cassandra.apache.org/doc/stable/cassandra/architecture/overview.html}{Cassandra architecture} $\cdot$ \href{https://cassandra.apache.org/doc/stable/cassandra/architecture/guarantees.html}{Cassandra guarantees}
+
+\subsection{What is Cassandra?}
+
+Apache Cassandra is an open-source, distributed NoSQL database.
+
+It uses a \textbf{partitioned wide-column data model} and is designed for systems that need to distribute data and request processing across multiple nodes.
+
+It is particularly useful for applications requiring:
+
+\begin{itemize}
+    \item High write throughput.
+    \item Large datasets.
+    \item High availability.
+    \item Horizontal scalability.
+    \item Multi-data-center replication.
+    \item Distributed operation without a single central database server.
+
+\end{itemize}
+Cassandra's architecture combines concepts from Dynamo-style distributed storage and Bigtable-style data modeling. 
+
+\subsection{Why Was Cassandra Developed?}
+
+Traditional centralized database architectures can become difficult to scale when applications need:
+
+\begin{itemize}
+    \item Very high write rates.
+    \item Globally distributed operation.
+    \item Continuous availability despite individual node failures.
+    \item Large data volumes.
+    \item Horizontal expansion using additional machines.
+
+\end{itemize}
+Cassandra was designed around distributed nodes and replication rather than depending on one primary database server.
+
+\subsection{Cassandra Architecture}
+
+Cassandra generally uses a peer-to-peer architecture.
+
+There is no traditional single master node through which all writes must pass.
+
+Each node can participate in read and write operations.
+
+\begin{lstlisting}[style=pseudocode]
+                 Cassandra Cluster
+               (Peer-to-Peer Nodes)
+
+        +-------------+   +-------------+
+        |   Node A    |---|   Node B    |
+        +-------------+   +-------------+
+               \              /
+                \            /
+                 \          /
+                +-------------+
+                |   Node C    |
+                +-------------+
+\end{lstlisting}
+
+Data is distributed across nodes according to a partitioning strategy.
+
+Replication maintains multiple copies of data across the cluster.
+
+\subsection{Important Cassandra Terminologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+Node & Individual Cassandra server \\
+Cluster & Collection of Cassandra nodes \\
+Data Center & Logical grouping of nodes \\
+Keyspace & Container defining replication strategy and containing tables \\
+Table & Collection of rows and columns \\
+Partition Key & Determines the partition where data is stored \\
+Clustering Key & Determines the ordering of rows within a partition \\
+Replication Factor & Number of replicas of data \\
+Gossip Protocol & Mechanism for exchanging node and cluster-state information \\
+Consistency Level & Number/condition of replicas that must respond to an operation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How Does Cassandra Distribute Data?}
+
+Consider:
+
+\begin{lstlisting}[style=pseudocode]
+Employee(emp_id, name, department, salary)
+\end{lstlisting}
+
+The application may partition records using \texttt{emp\_id}.
+
+A partition key determines which partition stores the record.
+
+Conceptually:
+
+\begin{lstlisting}[style=pseudocode]
+emp_id = 101  -> Node A
+emp_id = 102  -> Node B
+emp_id = 103  -> Node C
+\end{lstlisting}
+
+Real placement depends on the partitioner, token ranges, replication strategy, and cluster configuration.
+
+\subsection{Replication Factor}
+
+A replication factor indicates how many copies of data are maintained.
+
+Suppose:
+
+\[
+RF=3
+\]
+
+This means that three replicas of each partition's data are maintained across the configured replication scope.
+
+Replication helps improve availability and fault tolerance.
+
+\subsection{Cassandra Consistency Levels}
+
+Cassandra supports configurable consistency levels.
+
+A simplified example:
+
+\begin{itemize}
+    \item \texttt{ONE}: One replica response is required.
+    \item \texttt{QUORUM}: A quorum of replicas is required.
+    \item \texttt{ALL}: All relevant replicas must respond.
+
+\end{itemize}
+For a replication factor of 3:
+
+\[
+QUORUM=\left\lfloor\frac{3}{2}\right\rfloor+1=2
+\]
+
+Thus, two replica responses are needed for a quorum operation in that replica group.
+
+\subsection{Cassandra and the CAP Theorem}
+
+The CAP theorem states that a distributed data store facing a network partition cannot simultaneously guarantee both strong consistency and availability for every request.
+
+The three properties are:
+
+\begin{itemize}
+    \item Consistency.
+    \item Availability.
+    \item Partition tolerance.
+
+\end{itemize}
+Cassandra is commonly characterized as an AP-oriented distributed system in this framework, prioritizing availability and partition tolerance while providing tunable consistency and additional mechanisms such as lightweight transactions.
+
+However, it is inaccurate to say that Cassandra has no consistency guarantees. It supports different consistency levels, and lightweight transactions offer stronger linearizable behavior for supported operations. 
+
+\subsection{Cassandra vs PostgreSQL}
+
+Very high exam priority
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Cassandra} & \textbf{PostgreSQL} \\
+\midrule
+Database model & Wide-column NoSQL & Relational \\
+Architecture & Distributed peer-to-peer & Traditionally primary/replica architecture, with additional distributed extensions and deployment patterns available \\
+Scalability & Horizontal scale-out is a core design objective & Vertical scaling and multiple horizontal strategies \\
+Transactions & Tunable consistency; limited transaction model compared with relational databases & Strong ACID transaction support \\
+Joins & Not designed for general-purpose relational joins & Full relational joins \\
+Schema & Query-oriented flexible modeling & Structured relational schema with flexible JSON support \\
+Availability & Designed for distributed availability & Depends on deployment, replication, and failover architecture \\
+Query language & CQL & SQL \\
+Best fit & High-volume distributed workloads & Transaction-heavy relational applications \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When Should Cassandra Be Used?}
+
+Good examples:
+
+\begin{itemize}
+    \item Large-scale activity logging.
+    \item IoT telemetry ingestion.
+    \item High-volume event data.
+    \item Distributed user activity records.
+    \item Time-oriented records with known access patterns.
+    \item Applications requiring global multi-data-center availability.
+
+\end{itemize}
+\subsection{When Should Cassandra Not Be Used?}
+
+Avoid choosing Cassandra simply because an application is large.
+
+It may be inappropriate when the application needs:
+
+\begin{itemize}
+    \item Many complex relational joins.
+    \item Highly normalized data.
+    \item Complex multi-row ACID transactions.
+    \item Flexible ad hoc querying.
+    \item Frequent queries without known partition-key access patterns.
+
+\end{itemize}
+\textbf{Exam takeaway:} Cassandra is selected for distributed, highly available, high-throughput workloads---not as a universal replacement for SQL databases.
+
+\section{MongoDB --- Document-Oriented NoSQL Database}
+\label{sec:emg_mongodb_document_oriented_nosql_databa}
+
+\textbf{MongoDB}
+
+Flexible document storage using BSON.
+
+MongoDB stores records as documents rather than conventional relational rows.
+
+Example document:
+
+\begin{lstlisting}[style=pseudocode]
+{
+  "_id": 101,
+  "name": "Shoaib",
+  "age": 24,
+  "department": {
+    "name": "IT",
+    "building": "Block A"
+  },
+  "skills": ["Python", "SQL", "Docker"]
+}
+\end{lstlisting}
+
+\subsection{Why Use MongoDB?}
+
+Traditional relational designs often require multiple related tables and joins.
+
+For data that naturally fits into nested documents, MongoDB can store related information together.
+
+Advantages:
+
+\begin{itemize}
+    \item Flexible document schema.
+    \item Natural fit for JSON-like data.
+    \item Nested documents and arrays.
+    \item Horizontal scaling through sharding.
+    \item Rich query and aggregation capabilities.
+    \item Replication and high-availability mechanisms.
+
+\end{itemize}
+\subsection{MongoDB vs Cassandra}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Feature} & \textbf{MongoDB} & \textbf{Cassandra} \\
+\midrule
+Data model & Document & Wide-column \\
+Main unit & BSON document & Partitioned rows \\
+Query approach & Document-oriented queries & Query-oriented partition design \\
+Relationships & Embedding and references & Denormalization is commonly used \\
+Best suited for & Flexible application documents & High-throughput distributed workloads \\
+Schema flexibility & High & Flexible table-column model, with a defined table schema \\
+Typical use & Content management, catalogues, user profiles & Logs, telemetry, event records \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When to Choose MongoDB}
+
+\begin{itemize}
+    \item Product catalogues.
+    \item User profiles with varying attributes.
+    \item Content management platforms.
+    \item Applications storing nested JSON-like records.
+    \item Systems that benefit from flexible document structures.
+
+\end{itemize}
+\textbf{Important:} MongoDB supports transactions. It is incorrect to claim that NoSQL databases cannot provide transactions.
+
+\section{ClickHouse --- Column-Oriented Analytical Database}
+\label{sec:emg_clickhouse_column_oriented_analytical_}
+
+\textbf{ClickHouse}
+
+High-performance analytical queries over massive datasets.
+
+\href{https://clickhouse.com/docs/get-started/about/intro}{ClickHouse introduction}
+
+\subsection{Row-Oriented vs Column-Oriented Storage}
+
+Traditional relational databases commonly use row-oriented storage for transactional workloads.
+
+Consider:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{emp\_id} & \textbf{name} & \textbf{age} & \textbf{salary} \\
+\midrule
+101 & Shoaib & 24 & 40000 \\
+102 & Ramim & 32 & 50000 \\
+103 & Tonmoy & 29 & 45000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A row-oriented layout stores the fields of each record together.
+
+A column-oriented layout stores the values of each column together.
+
+Simplified conceptual storage:
+
+\begin{lstlisting}[style=pseudocode]
+Row-oriented:
+[101, Shoaib, 24, 40000]
+[102, Ramim, 32, 50000]
+[103, Tonmoy, 29, 45000]
+
+Column-oriented:
+[101, 102, 103]
+[Shoaib, Ramim, Tonmoy]
+[24, 32, 29]
+[40000, 50000, 45000]
+\end{lstlisting}
+
+\subsection{Why Is Columnar Storage Useful?}
+
+Suppose a company wants to calculate the average salary of 100 million employees.
+
+It needs only the salary column.
+
+A columnar database can efficiently read the required column without needing to retrieve every field of every row.
+
+Advantages include:
+
+\begin{itemize}
+    \item Efficient analytical aggregation.
+    \item Better compression opportunities.
+    \item Reduced data scanned for selected columns.
+    \item High performance for suitable large-scale analytical queries.
+
+\end{itemize}
+ClickHouse is designed as a column-oriented database for OLAP workloads, including analytical queries that process large amounts of data. 
+
+\subsection{OLTP vs OLAP}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{OLTP} & \textbf{OLAP} \\
+\midrule
+Online Transaction Processing & Online Analytical Processing \\
+Handles operational transactions & Handles analytical queries \\
+Frequently reads/writes individual records & Commonly scans and aggregates large datasets \\
+Example: Transfer money & Example: Analyze five years of transactions \\
+Common database: PostgreSQL & Common database: ClickHouse \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When to Use ClickHouse}
+
+\begin{itemize}
+    \item Real-time analytics.
+    \item Application event analysis.
+    \item Large-scale reporting.
+    \item System metrics analysis.
+    \item Product and user behavior analytics.
+    \item Business intelligence workloads.
+
+\end{itemize}
+\section{Pinecone --- Vector Database for AI Applications}
+\label{sec:emg_pinecone_vector_database_for_ai_applic}
+
+\textbf{Pinecone}
+
+Vector storage, semantic retrieval, similarity search, and AI application data retrieval.
+
+\href{https://docs.pinecone.io/guides/get-started/overview}{Pinecone Database overview} $\cdot$ \href{https://docs.pinecone.io/guides/search/search-overview}{Search overview}
+
+\subsection{What Is a Vector Database?}
+
+A vector database is designed to store and search high-dimensional numerical vectors.
+
+Vectors are commonly generated by machine-learning models using a process called \textbf{embedding}.
+
+For example, an embedding model may convert text into a numerical vector.
+
+\begin{lstlisting}[style=pseudocode]
+"How can I reset my password?"
+                  |
+                  v
+             Embedding Model
+                  |
+                  v
+[0.12, -0.43, 0.87, 0.31, ...]
+\end{lstlisting}
+
+The vector numerically represents semantic properties of the text.
+
+Texts with similar meaning can produce vectors that are close to one another according to a selected similarity or distance measure.
+
+\subsection{Why Is a Vector Database Needed?}
+
+Suppose a user asks:
+
+\begin{quote}
+How do I change my account password?
+\end{quote}
+
+A conventional keyword search might look for documents containing the exact words \texttt{change}, \texttt{account}, and \texttt{password}.
+
+But a relevant document may say:
+
+\begin{quote}
+Steps to reset your login credentials.
+\end{quote}
+
+The wording differs, but the meaning is related.
+
+Semantic search attempts to retrieve relevant content based on meaning rather than exact keyword overlap.
+
+\subsection{How Pinecone Works}
+
+A simplified retrieval architecture:
+
+\begin{lstlisting}[style=pseudocode]
+Documents
+    |
+    v
+Document Chunking
+    |
+    v
+Embedding Model
+    |
+    v
+Numerical Vectors
+    |
+    v
+Pinecone Index
+    |
+    v
+Similarity Search
+    |
+    v
+Relevant Documents
+    |
+    v
+Application / LLM
+\end{lstlisting}
+
+A vector record commonly includes:
+
+\begin{itemize}
+    \item Unique identifier.
+    \item Vector embedding.
+    \item Metadata.
+    \item Optional source or reference information.
+
+\end{itemize}
+Pinecone provides vector-based retrieval and also supports full-text, sparse-vector, and hybrid search in its newer document-index model. Metadata filtering and namespaces help organize and narrow searches. 
+
+\subsection{Important Vector Search Concepts}
+
+\textbf{Embedding:} Converting text, images, audio, or other inputs into numerical vectors using a machine-learning model.
+
+\textbf{Similarity Search:} Finding vectors that are similar to a query vector.
+
+\textbf{Cosine Similarity:} Measures the angle between two vectors.
+
+\[
+\cos(\theta)=\frac{A\cdot B}{\|A\|\|B\|}
+\]
+
+\textbf{Euclidean Distance:} Measures the straight-line distance between vectors.
+
+\[
+d(A,B)=\sqrt{\sum_i(A_i-B_i)^2}
+\]
+
+\textbf{Approximate Nearest Neighbor (ANN):} Finds highly similar vectors efficiently without necessarily examining every vector exactly.
+
+\textbf{HNSW:} Hierarchical Navigable Small World, a graph-based indexing technique frequently used for approximate nearest-neighbor search.
+
+\textbf{Metadata Filtering:} Restricts results using structured attributes.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+{
+  "department": "IT",
+  "document_type": "policy",
+  "year": 2026
+}
+\end{lstlisting}
+
+A search can retrieve semantically related content while restricting results to the IT department's policy documents.
+
+\subsection{Pinecone vs PostgreSQL with pgvector}
+
+PostgreSQL can support vector similarity search through the \texttt{pgvector} extension.
+
+\texttt{pgvector} provides exact and approximate nearest-neighbor search, distance operators, and HNSW and IVFFlat indexing options. It also allows vectors to be stored with conventional relational data. 
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Feature} & \textbf{Pinecone} & \textbf{PostgreSQL + pgvector} \\
+\midrule
+Primary design & Managed AI retrieval and vector database & Relational database with vector extension \\
+Vector search & Native & Extension \\
+Operational management & Managed service & Depends on PostgreSQL hosting and operations \\
+Relational transactions & Not a substitute for a relational DBMS & Native PostgreSQL transactions \\
+SQL joins & Not a conventional SQL relational engine & Yes \\
+Scaling & Managed infrastructure and product-specific scaling options & PostgreSQL deployment and scaling architecture \\
+Best use & Dedicated production vector retrieval & Applications combining relational data and vector search \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Other Vector Database Technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology} & \textbf{Key characteristic} \\
+\midrule
+Pinecone & Managed vector retrieval platform \\
+Qdrant & Vector search engine with filtering and indexing \\
+Weaviate & Vector database with schema and semantic search capabilities \\
+Milvus & Distributed vector database for large-scale similarity search \\
+Chroma & Developer-friendly vector database, commonly used in prototypes and AI applications \\
+pgvector & Adds vector search capabilities to PostgreSQL \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When Should a Vector Database Be Used?}
+
+\begin{itemize}
+    \item RAG applications.
+    \item Semantic document search.
+    \item AI-powered recommendations.
+    \item Similar-image retrieval.
+    \item Long-term retrieval for AI agents.
+    \item Knowledge-base search.
+    \item Natural-language search systems.
+
+\end{itemize}
+\textbf{Important exam distinction:} A conventional relational database answers structured queries through values and conditions; a vector database is designed for similarity search over numerical representations. They serve different but complementary purposes.
+
+\section{Elasticsearch and OpenSearch --- Search and Analytics}
+\label{sec:emg_elasticsearch_and_opensearch_search_an}
+
+\textbf{Elasticsearch} and \textbf{OpenSearch} are technologies used for indexing, searching, and analyzing large volumes of information.
+
+\subsection{What Problem Do They Solve?}
+
+A conventional database can support text search, but specialized search engines are designed for advanced search workloads.
+
+Examples:
+
+\begin{itemize}
+    \item Search a large product catalogue.
+    \item Find error messages across millions of logs.
+    \item Search document contents.
+    \item Support autocomplete.
+    \item Filter and rank search results.
+    \item Perform faceted search.
+
+\end{itemize}
+\subsection{Inverted Index}
+
+An inverted index maps terms to the documents containing those terms.
+
+Example:
+
+Documents:
+
+\begin{lstlisting}[style=pseudocode]
+D1: Docker is a container platform.
+D2: Kubernetes manages containers.
+D3: Docker and Kubernetes are cloud technologies.
+\end{lstlisting}
+
+Simplified inverted index:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Term} & \textbf{Documents} \\
+\midrule
+Docker & D1, D3 \\
+Kubernetes & D2, D3 \\
+containers & D2 \\
+platform & D1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+When a user searches for \texttt{Docker}, the index quickly identifies the relevant documents.
+
+\subsection{Elasticsearch vs Traditional SQL Search}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Traditional SQL database} & \textbf{Search engine} \\
+\midrule
+Strong relational transactions & Search-oriented indexing \\
+Structured joins and constraints & Text ranking and search \\
+Suitable for operational data & Suitable for search-intensive workloads \\
+Can support full-text search & Advanced search features are central to its design \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When to Use Search Engines}
+
+\begin{itemize}
+    \item Large-scale text search.
+    \item Application log analysis.
+    \item Website search.
+    \item Product catalogue search.
+    \item Search dashboards.
+    \item Operational analytics.
+
+\end{itemize}
+A search engine often complements, rather than replaces, the primary transactional database.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 4: Infrastructure Automation, Deployment and DevOps}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Infrastructure as Code (IaC)}
+\label{sec:emg_infrastructure_as_code_iac}
+
+Traditionally, administrators configured servers, networks, storage, firewalls, and other infrastructure manually.
+
+This can result in:
+
+\begin{itemize}
+    \item Configuration inconsistencies.
+    \item Human errors.
+    \item Difficulty reproducing environments.
+    \item Poor infrastructure documentation.
+    \item Slow deployment.
+    \item Configuration drift.
+
+\end{itemize}
+\textbf{Infrastructure as Code (IaC)} solves this by defining infrastructure through machine-readable configuration files.
+
+Instead of manually creating a virtual machine, the administrator defines the required resources in code.
+
+The infrastructure can then be provisioned and managed automatically.
+
+\subsection{Important IaC Technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology} & \textbf{Main purpose} \\
+\midrule
+Terraform & Infrastructure provisioning through declarative configuration \\
+OpenTofu & Open-source infrastructure-as-code tool \\
+Ansible & Configuration management and automation \\
+Pulumi & Infrastructure provisioning using general-purpose programming languages \\
+AWS CloudFormation & AWS infrastructure provisioning \\
+Azure Bicep & Declarative Azure infrastructure definitions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Terraform --- Infrastructure Provisioning}
+\label{sec:emg_terraform_infrastructure_provisioning}
+
+\textbf{Terraform}
+
+Defines, provisions, and manages cloud and on-premises infrastructure.
+
+\href{https://developer.hashicorp.com/terraform/intro}{Terraform introduction}
+
+Terraform is an Infrastructure as Code tool that uses declarative configuration to create and manage infrastructure resources.
+
+\subsection{Example}
+
+Suppose an organization needs:
+
+\begin{itemize}
+    \item Two virtual machines.
+    \item A virtual network.
+    \item A firewall or security group.
+    \item A load balancer.
+
+\end{itemize}
+Instead of creating these resources manually, an engineer describes the desired infrastructure in Terraform configuration files.
+
+Simplified example:
+
+\begin{lstlisting}[style=pseudocode]
+resource "aws_instance" "web" {
+  ami           = "ami-example"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "WebServer"
+  }
+}
+\end{lstlisting}
+
+This is an illustrative configuration; a real deployment requires a valid provider setup, region, image identifier, security configuration, and credentials.
+
+\subsection{Terraform Workflow}
+
+Terraform follows three main stages:
+
+\textbf{1. Write}
+
+Describe infrastructure using configuration files.
+
+\textbf{2. Plan}
+
+Generate a proposed infrastructure change plan.
+
+\textbf{3. Apply}
+
+Apply the approved changes to the target infrastructure.
+
+Terraform uses providers to interact with infrastructure platforms through their APIs and maintains state information to track managed resources. 
+
+\subsection{Advantages of Terraform}
+
+\begin{itemize}
+    \item Repeatable infrastructure deployment.
+    \item Version-controlled infrastructure.
+    \item Multi-cloud and hybrid infrastructure support.
+    \item Reusable modules.
+    \item Dependency-aware resource provisioning.
+    \item Reviewable infrastructure changes.
+    \item Reduced manual configuration errors.
+
+\end{itemize}
+\subsection{Terraform vs Ansible}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Terraform} & \textbf{Ansible} \\
+\midrule
+Primarily infrastructure provisioning & Primarily configuration management and task automation \\
+Declarative resource definitions & Playbooks describing tasks and desired configuration \\
+Maintains infrastructure state & Generally does not maintain Terraform-style resource state \\
+Creates and manages infrastructure resources & Installs packages, configures services, manages systems \\
+Commonly uses HCL & Commonly uses YAML playbooks \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Example:}
+
+\begin{itemize}
+    \item Use Terraform to create a virtual machine.
+    \item Use Ansible to install Nginx, configure firewall rules, and deploy the application on that virtual machine.
+
+\end{itemize}
+The tools can be used together.
+
+\section{GitOps --- Managing Infrastructure and Deployments Through Git}
+\label{sec:emg_gitops_managing_infrastructure_and_dep}
+
+GitOps is an operational model in which Git repositories serve as the source of truth for the desired state of applications and infrastructure.
+
+Instead of manually changing production systems, engineers modify version-controlled configuration files.
+
+An automated controller observes the repository and reconciles the live environment with the declared state.
+
+\subsection{Traditional Deployment vs GitOps}
+
+\textbf{Traditional deployment:}
+
+\begin{lstlisting}[style=pseudocode]
+Developer
+    |
+    v
+Build Application
+    |
+    v
+Run Deployment Commands
+    |
+    v
+Production Server
+\end{lstlisting}
+
+\textbf{GitOps:}
+
+\begin{lstlisting}[style=pseudocode]
+Developer
+    |
+    v
+Update Git Repository
+    |
+    v
+GitOps Controller
+    |
+    v
+Compare Desired and Actual State
+    |
+    v
+Reconcile Production
+\end{lstlisting}
+
+\subsection{Advantages}
+
+\begin{itemize}
+    \item Version-controlled deployment configuration.
+    \item Auditable change history.
+    \item Reproducible deployments.
+    \item Automated reconciliation.
+    \item Easier rollback to known configurations.
+    \item Reduced manual production changes.
+
+\end{itemize}
+\subsection{Argo CD}
+
+\textbf{Argo CD}
+
+Declarative continuous delivery for Kubernetes.
+
+\href{https://argoproj.github.io/argo-cd/}{Argo CD overview}
+
+Argo CD monitors the desired deployment state stored in Git and manages its application within the target Kubernetes environment.
+
+It supports configuration sources such as:
+
+\begin{itemize}
+    \item Kubernetes YAML manifests.
+    \item Helm Charts.
+    \item Kustomize.
+    \item Jsonnet.
+    \item Custom configuration-management tools.
+
+\end{itemize}
+Argo CD is especially useful for organizations deploying many services across multiple Kubernetes clusters or environments. 
+
+\subsection{GitOps vs CI/CD}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{CI/CD} & \textbf{GitOps} \\
+\midrule
+Builds, tests, packages, and deploys applications & Uses version-controlled desired state and automated reconciliation \\
+May use imperative deployment commands & Commonly uses declarative configuration \\
+Pipeline often initiates changes & Controller continuously observes and reconciles state \\
+Broader software delivery practice & Specific operational model that can form part of CD \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+GitOps does not replace CI. A mature workflow often combines both.
+
+\section{CI/CD --- Continuous Integration and Continuous Delivery/Deployment}
+\label{sec:emg_ci_cd_continuous_integration_and_conti}
+
+CI/CD automates the process of integrating, testing, building, and delivering software.
+
+\subsection{Continuous Integration (CI)}
+
+Developers frequently merge code changes into a shared repository.
+
+Automated workflows execute:
+
+\begin{itemize}
+    \item Code compilation.
+    \item Unit tests.
+    \item Integration tests.
+    \item Static analysis.
+    \item Security scanning.
+    \item Build validation.
+
+\end{itemize}
+\subsection{Continuous Delivery}
+
+The software is kept in a deployable condition, but production deployment may require a manual approval.
+
+\subsection{Continuous Deployment}
+
+Every qualifying change that passes the deployment pipeline is automatically deployed to production.
+
+\subsection{Common CI/CD Platforms}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Platform} & \textbf{Main purpose} \\
+\midrule
+GitHub Actions & Repository-based workflow automation \\
+GitLab CI/CD & Integrated repository and pipeline automation \\
+Jenkins & Extensible automation server \\
+Azure DevOps Pipelines & Build and deployment pipelines \\
+CircleCI & Cloud-based CI/CD automation \\
+Argo CD & GitOps-oriented Kubernetes delivery \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+GitHub Actions, for example, supports workflows triggered by repository events, with jobs running on hosted or self-hosted runners. 
+
+\subsection{Example CI/CD Pipeline}
+
+\begin{lstlisting}[style=pseudocode]
+Developer Pushes Code
+        |
+        v
+Source Repository
+        |
+        v
+CI Pipeline Triggered
+        |
+        v
+Install Dependencies
+        |
+        v
+Compile / Build
+        |
+        v
+Run Tests
+        |
+        v
+Security Checks
+        |
+        v
+Build Container Image
+        |
+        v
+Push Image to Registry
+        |
+        v
+Deploy to Staging
+        |
+        v
+Approval / Automated Gate
+        |
+        v
+Deploy to Production
+\end{lstlisting}
+
+\subsection{Deployment Strategies}
+
+\textbf{Rolling Deployment:} Replaces old application instances gradually with new ones.
+
+\textbf{Blue-Green Deployment:} Maintains two environments. One serves production traffic while the other receives the new release; traffic switches after validation.
+
+\textbf{Canary Deployment:} Releases a new version to a small percentage of users before expanding deployment.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Strategy} & \textbf{Main advantage} & \textbf{Main limitation} \\
+\midrule
+Rolling & Gradual replacement & Multiple versions may run simultaneously \\
+Blue-Green & Rapid traffic switch and rollback option & Requires capacity for two environments \\
+Canary & Limited initial exposure & Requires traffic control and monitoring \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{API Gateway and Reverse Proxy}
+\label{sec:emg_api_gateway_and_reverse_proxy}
+
+An API Gateway acts as an entry point for clients accessing backend services.
+
+It commonly handles:
+
+\begin{itemize}
+    \item Request routing.
+    \item Authentication integration.
+    \item Rate limiting.
+    \item TLS termination.
+    \item API version routing.
+    \item Request/response transformation.
+    \item Logging.
+    \item Traffic policies.
+
+\end{itemize}
+Examples include:
+
+\begin{itemize}
+    \item Kong.
+    \item NGINX.
+    \item Envoy.
+    \item Traefik.
+    \item Managed cloud API gateways.
+
+\end{itemize}
+\subsection{Reverse Proxy vs API Gateway vs Load Balancer}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology} & \textbf{Primary purpose} \\
+\midrule
+Reverse Proxy & Receives client requests and forwards them to backend servers \\
+API Gateway & Manages API access, routing, security, and policies \\
+Load Balancer & Distributes traffic across backend instances \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These roles can overlap within a single product, but their conceptual responsibilities are different.
+
+\section{Serverless Computing}
+\label{sec:emg_serverless_computing}
+
+Serverless computing allows developers to run application code without directly managing the underlying servers.
+
+The cloud provider manages much of the infrastructure, including provisioning and scaling.
+
+The developer focuses primarily on application logic.
+
+\subsection{Function as a Service (FaaS)}
+
+FaaS allows developers to deploy individual functions that execute in response to events.
+
+Examples:
+
+\begin{itemize}
+    \item AWS Lambda.
+    \item Azure Functions.
+    \item Google Cloud Functions / Cloud Run functions.
+
+\end{itemize}
+Example workflow:
+
+\begin{lstlisting}[style=pseudocode]
+User Uploads File
+       |
+       v
+Object Storage Event
+       |
+       v
+Serverless Function
+       |
+       v
+Process Image
+       |
+       v
+Save Result
+\end{lstlisting}
+
+\subsection{Serverless Advantages}
+
+\begin{itemize}
+    \item Reduced server management.
+    \item Automatic scaling in supported platforms.
+    \item Pay-per-use billing models.
+    \item Event-driven execution.
+    \item Faster deployment of small services.
+
+\end{itemize}
+\subsection{Serverless Limitations}
+
+\begin{itemize}
+    \item Cold-start delays in some environments.
+    \item Execution duration and resource constraints.
+    \item Vendor-specific integration.
+    \item Distributed debugging complexity.
+    \item Potentially difficult cost prediction under unpredictable usage.
+    \item Not always suitable for continuously running workloads.
+
+\end{itemize}
+\subsection{Serverless vs Containers}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Serverless} & \textbf{Containers} \\
+\midrule
+Infrastructure largely abstracted & Runtime environment is packaged explicitly \\
+Often event-driven & Suitable for long-running services and batch jobs \\
+Scaling managed by platform & Scaling may be managed manually or through orchestration \\
+Billing may be based on execution and resource usage & Billing commonly depends on provisioned infrastructure \\
+Less infrastructure control & More deployment and runtime control \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Serverless and containers can also be combined.
+
+\section{WebAssembly (Wasm)}
+\label{sec:emg_webassembly_wasm}
+
+\textbf{WebAssembly}
+
+Portable, compact, sandboxed execution of compiled code.
+
+\href{https://webassembly.org/?lang=en\&utm_source=chatgpt.com}{WebAssembly overview} $\cdot$ \href{https://webassembly.github.io/spec/core/intro/introduction.html}{WebAssembly 3.0 specification}
+
+WebAssembly is a portable binary instruction format designed for efficient execution.
+
+It was initially created to enable high-performance applications on the web, but it is also used in non-browser environments.
+
+\subsection{Advantages}
+
+\begin{itemize}
+    \item Portable execution format.
+    \item Compact binaries.
+    \item Sandboxed execution model.
+    \item Support for multiple source languages.
+    \item Useful for browser and server-side workloads.
+    \item Can bring computationally intensive functionality to web applications.
+
+\end{itemize}
+\subsection{JavaScript vs WebAssembly}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{JavaScript} & \textbf{WebAssembly} \\
+\midrule
+High-level scripting language & Low-level binary instruction format \\
+Direct access to browser APIs & Typically accesses host functionality through interfaces \\
+Dynamically typed language & Commonly generated from statically typed languages \\
+Excellent for application logic and web interaction & Useful for portable performance-oriented modules \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+WebAssembly is not intended to replace JavaScript in general. The technologies can work together.
+
+Its official 3.0 specification, published on December 2, 2026, continues to define a safe, portable format intended for efficient execution across different environments. 
+
+\section{Infrastructure Management: Traditional vs Modern Approaches}
+\label{sec:emg_infrastructure_management_traditional_}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Traditional approach} & \textbf{Modern approach} & \textbf{Main improvement} \\
+\midrule
+Manual server provisioning & Terraform / IaC & Reproducibility and automation \\
+Manual server configuration & Ansible & Automated configuration \\
+Manual application deployment & CI/CD & Repeatable software delivery \\
+Manual Kubernetes deployment & Helm / Kustomize & Reusable deployment definitions \\
+Manual production changes & GitOps / Argo CD & Version-controlled desired state \\
+Manual service monitoring & Prometheus / OpenTelemetry & Automated telemetry collection \\
+Manual scaling & Kubernetes autoscaling / managed scaling & Demand-driven resource allocation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 5: Modern Application Security and Software Supply-Chain Protection}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Why Modern Security Engineering Is Necessary}
+\label{sec:emg_why_modern_security_engineering_is_nec}
+
+Traditional security approaches often focused primarily on perimeter protection:
+
+\begin{itemize}
+    \item Firewall.
+    \item Antivirus.
+    \item Network access controls.
+    \item Manual security audits.
+
+\end{itemize}
+Modern systems are more distributed.
+
+Applications operate across:
+
+\begin{itemize}
+    \item Cloud platforms.
+    \item Containers.
+    \item Microservices.
+    \item Third-party APIs.
+    \item External identity providers.
+    \item Open-source packages.
+    \item CI/CD pipelines.
+    \item Remote development environments.
+
+\end{itemize}
+A security weakness in a single dependency, service, API, or deployment configuration may affect the entire application.
+
+This is why professional software engineering increasingly integrates security throughout the development lifecycle.
+
+The NIST Secure Software Development Framework (SSDF) recommends incorporating security practices into existing software-development processes, protecting software components, reducing vulnerabilities, and handling residual risks. 
+
+\section{Zero Trust Architecture}
+\label{sec:emg_zero_trust_architecture}
+
+Zero Trust is a security model based on the principle:
+
+\textbf{Never automatically trust a user or device merely because it is inside the network.}
+
+Every access request should be evaluated according to identity, authorization, device condition, context, and policy.
+
+\subsection{Traditional Perimeter Security}
+
+\begin{lstlisting}[style=pseudocode]
+Internet
+   |
+   v
+Firewall
+   |
+   v
+Internal Network
+   |
+   v
+Applications
+\end{lstlisting}
+
+The internal network may historically have been treated as more trusted.
+
+\subsection{Zero Trust}
+
+\begin{lstlisting}[style=pseudocode]
+User / Device / Service
+          |
+          v
+     Identity Check
+          |
+          v
+   Policy Evaluation
+          |
+          v
+      Authorization
+          |
+          v
+      Application
+\end{lstlisting}
+
+\subsection{Important Principles}
+
+\begin{itemize}
+    \item Explicit verification.
+    \item Least-privilege access.
+    \item Continuous evaluation.
+    \item Identity-based security.
+    \item Device and workload trust assessment.
+    \item Segmentation.
+    \item Monitoring and auditing.
+
+\end{itemize}
+\subsection{Traditional Security vs Zero Trust}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Traditional perimeter model} & \textbf{Zero Trust} \\
+\midrule
+Strong emphasis on network boundaries & Strong emphasis on identity and context \\
+Internal access may receive greater trust & Every request requires appropriate verification \\
+Trust often tied to network location & Trust based on policy and evidence \\
+More dependent on perimeter security & Supports distributed and cloud-based environments \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{OAuth 2.0 and OpenID Connect}
+\label{sec:emg_oauth_2_0_and_openid_connect}
+
+Authentication and authorization are frequently confused.
+
+\textbf{Authentication} answers:
+
+\begin{quote}
+Who are you?
+\end{quote}
+
+\textbf{Authorization} answers:
+
+\begin{quote}
+What are you allowed to access?
+\end{quote}
+
+\subsection{OAuth 2.0}
+
+OAuth 2.0 is an authorization framework that allows an application to obtain limited access to protected resources on behalf of a user or another entity.
+
+Example:
+
+A user allows a calendar application to access calendar events without providing the user's password directly to the application.
+
+\subsection{OpenID Connect (OIDC)}
+
+OpenID Connect builds on OAuth 2.0 and adds an identity layer for authentication.
+
+It allows clients to verify a user's identity using an ID token.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{OAuth 2.0} & \textbf{OpenID Connect} \\
+\midrule
+Authorization framework & Authentication and identity layer built on OAuth 2.0 \\
+Grants access to protected resources & Verifies user identity \\
+Uses access tokens & Uses ID tokens and commonly access tokens \\
+Does not itself define user authentication & Standardizes identity information \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Important Terms}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+Access Token & Used to access protected resources \\
+Refresh Token & Used to obtain new access tokens under defined conditions \\
+ID Token & Carries user identity information in OIDC \\
+Authorization Server & Issues tokens \\
+Resource Server & Hosts protected resources \\
+Client & Application requesting access \\
+Scope & Defines requested permissions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Exam point:} OAuth 2.0 is not itself a user authentication protocol; OpenID Connect adds standardized authentication and identity functionality.
+
+\section{Passwordless Authentication and Passkeys}
+\label{sec:emg_passwordless_authentication_and_passke}
+
+Traditional passwords have several weaknesses:
+
+\begin{itemize}
+    \item Password reuse.
+    \item Phishing.
+    \item Weak password selection.
+    \item Credential stuffing.
+    \item Password database exposure.
+    \item Password reset attacks.
+
+\end{itemize}
+Passwordless authentication reduces dependence on manually entered passwords.
+
+\subsection{Passkeys}
+
+Passkeys are based on public-key cryptography and are commonly implemented using WebAuthn and related standards.
+
+A simplified model:
+
+\begin{enumerate}
+    \item The user's device creates a key pair.
+    \item The private key remains protected by the authenticator.
+    \item The public key is registered with the service.
+    \item During authentication, the service issues a challenge.
+    \item The authenticator signs the challenge.
+    \item The service verifies the signature using the public key.
+
+\end{enumerate}
+\subsection{Password vs Passkey}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Password} & \textbf{Passkey} \\
+\midrule
+Shared secret & Public/private key pair \\
+Can be entered into a phishing website & Designed to resist phishing through origin binding \\
+Can be reused across sites & Credentials are bound to the relevant relying party \\
+Often stored as password hashes on servers & Server stores the public key, not the private key \\
+Users must remember or manage credentials & Authenticator manages key material \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Passkeys can improve authentication security and usability, but account recovery and device-loss processes still need careful design.
+
+\section{Secrets Management --- HashiCorp Vault and Cloud Secret Managers}
+\label{sec:emg_secrets_management_hashicorp_vault_and}
+
+Applications often need sensitive information:
+
+\begin{itemize}
+    \item Database passwords.
+    \item API keys.
+    \item Private keys.
+    \item OAuth client secrets.
+    \item Database connection credentials.
+    \item Encryption keys.
+
+\end{itemize}
+Embedding such secrets directly into source code is dangerous.
+
+Example of a bad practice:
+
+\begin{lstlisting}[style=pseudocode]
+DATABASE_PASSWORD = "hardcoded-password"
+\end{lstlisting}
+
+If this code enters a public repository, the password may be exposed.
+
+Modern systems use dedicated secret-management services.
+
+\subsection{Common technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology} & \textbf{Purpose} \\
+\midrule
+HashiCorp Vault & Centralized secret management \\
+AWS Secrets Manager & Managed secrets in AWS \\
+Azure Key Vault & Secrets, certificates, and keys in Azure \\
+Google Secret Manager & Managed secrets in Google Cloud \\
+Kubernetes Secrets & Kubernetes object for sensitive configuration data \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Advantages}
+
+\begin{itemize}
+    \item Centralized secret management.
+    \item Access control.
+    \item Rotation.
+    \item Audit trails.
+    \item Reduced hardcoding.
+    \item Integration with applications and deployment platforms.
+
+\end{itemize}
+\section{DevSecOps --- Integrating Security into DevOps}
+\label{sec:emg_devsecops_integrating_security_into_de}
+
+DevSecOps means integrating security throughout software development, testing, deployment, and operation.
+
+Instead of performing security checks only before a product release, teams automate checks throughout the CI/CD pipeline.
+
+\subsection{Important Security Testing Technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Category} & \textbf{Tool examples} & \textbf{Purpose} \\
+\midrule
+SAST & Semgrep, SonarQube, CodeQL & Analyze source code for potential security defects \\
+DAST & OWASP ZAP & Test running applications from the outside \\
+SCA & Dependabot, Snyk, OSV-based scanners & Identify vulnerable dependencies \\
+Container scanning & Trivy, Grype & Scan container images \\
+IaC scanning & Checkov, tfsec & Identify risky infrastructure configuration \\
+Secret scanning & GitHub Secret Scanning, Gitleaks & Detect exposed credentials \\
+Software composition analysis & Dependency scanners & Analyze third-party libraries and licences \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{SAST vs DAST vs IAST}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{SAST} & \textbf{DAST} & \textbf{IAST} \\
+\midrule
+Static Application Security Testing & Dynamic Application Security Testing & Interactive Application Security Testing \\
+Examines source code or compiled artifacts & Tests a running application & Combines runtime observations with application instrumentation \\
+Does not require normal production execution & Requires an executable test target & Usually runs with instrumentation during testing \\
+Finds coding weaknesses & Finds exploitable behavior and runtime issues & Identifies weaknesses with runtime context \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why DevSecOps Is Preferred Over Late Security Testing}
+
+\begin{itemize}
+    \item Earlier vulnerability detection.
+    \item Lower remediation cost in many cases.
+    \item Faster feedback to developers.
+    \item Repeatable security checks.
+    \item Better dependency visibility.
+    \item Consistent deployment standards.
+
+\end{itemize}
+The OWASP Top 10:2025 is the current OWASP Top 10 release as of this chapter's date and provides an awareness framework for critical web application security risks. OWASP also emphasizes secure coding, code review, automated security testing, and software supply-chain protection. 
+
+\section{Software Supply-Chain Security}
+\label{sec:emg_software_supply_chain_security}
+
+Modern applications depend on external components:
+
+\begin{itemize}
+    \item Open-source libraries.
+    \item Container base images.
+    \item Package registries.
+    \item Build tools.
+    \item CI/CD workflows.
+    \item Third-party services.
+
+\end{itemize}
+A vulnerability in a dependency may affect every application that uses it.
+
+Modern software supply-chain security uses several complementary mechanisms.
+
+\subsection{Software Bill of Materials (SBOM)}
+
+An SBOM is a structured inventory of software components and dependencies used to build a software product.
+
+It can include:
+
+\begin{itemize}
+    \item Component name.
+    \item Version.
+    \item Supplier.
+    \item Dependency relationships.
+    \item Package identifiers.
+    \item Licence information.
+
+\end{itemize}
+Formats include:
+
+\begin{itemize}
+    \item SPDX.
+    \item CycloneDX.
+
+\end{itemize}
+\textbf{Why is an SBOM important?}
+
+If a widely used library is found to contain a vulnerability, an organization can inspect its software inventory to identify affected applications and versions.
+
+\subsection{Software Signing}
+
+Code and container-image signing help establish the integrity and origin of software artifacts.
+
+Signing supports verification that an artifact has not been modified unexpectedly and was produced by an authorized identity or process.
+
+\subsection{SLSA}
+
+SLSA is a framework for improving software supply-chain security.
+
+It focuses on reducing risks such as:
+
+\begin{itemize}
+    \item Build-system compromise.
+    \item Artifact tampering.
+    \item Untrusted build processes.
+    \item Unverifiable artifact provenance.
+
+\end{itemize}
+\subsection{Security Comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Traditional software delivery} & \textbf{Modern supply-chain protection} \\
+\midrule
+Limited dependency documentation & SBOM \\
+Manual package updates & Automated dependency monitoring \\
+Trust in downloaded artifacts & Signature and provenance verification \\
+Manual security checks & Automated CI/CD security scanning \\
+Inconsistent build processes & Hardened and controlled build pipelines \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} An SBOM alone does not make software secure. It provides visibility that supports vulnerability management and supply-chain response.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 6: Observability, Monitoring and Reliability Engineering}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Monitoring vs Observability}
+\label{sec:emg_monitoring_vs_observability}
+
+Monitoring tells an engineering team whether a system is behaving within expected limits.
+
+Observability helps engineers understand why a system behaves in a particular way.
+
+\subsection{Monitoring}
+
+Examples:
+
+\begin{itemize}
+    \item CPU utilization is 90\%.
+    \item Memory usage is increasing.
+    \item API response time is above 2 seconds.
+    \item Database connections are exhausted.
+    \item Disk space is nearly full.
+
+\end{itemize}
+\subsection{Observability}
+
+Suppose an API response takes 5 seconds.
+
+Monitoring may tell you that the response is slow.
+
+Observability helps investigate:
+
+\begin{itemize}
+    \item Was the database query slow?
+    \item Did a downstream API time out?
+    \item Was there network latency?
+    \item Did a particular service consume excessive CPU?
+    \item Did a recent deployment introduce a problem?
+
+\end{itemize}
+The three commonly discussed observability signals are:
+
+\begin{enumerate}
+    \item Metrics.
+    \item Logs.
+    \item Distributed traces.
+
+\end{enumerate}
+\section{OpenTelemetry --- Vendor-Neutral Observability}
+\label{sec:emg_opentelemetry_vendor_neutral_observabi}
+
+\textbf{OpenTelemetry}
+
+Collects and exports metrics, logs, and distributed traces.
+
+\href{https://opentelemetry.io/docs/what-is-opentelemetry/}{OpenTelemetry overview}
+
+OpenTelemetry is an open-source framework for generating, collecting, and exporting telemetry data.
+
+It is vendor-neutral, meaning application code can be instrumented without being tied to one specific monitoring vendor.
+
+OpenTelemetry is not itself a complete monitoring dashboard or storage system. It provides instrumentation and telemetry pipelines that can send data to other backends. 
+
+\subsection{Distributed Tracing}
+
+Consider a request flowing through several microservices:
+
+\begin{lstlisting}[style=pseudocode]
+User Request
+     |
+     v
+API Gateway
+     |
+     v
+Order Service
+     |
+     v
+Payment Service
+     |
+     v
+Inventory Service
+     |
+     v
+Database
+\end{lstlisting}
+
+A distributed trace helps track the request across these services.
+
+It can reveal which operation caused the delay.
+
+\subsection{Important Terminologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+Trace & Represents the path of a request through a distributed system \\
+Span & A unit of work within a trace \\
+Trace ID & Identifier connecting spans belonging to one trace \\
+Span ID & Identifier for an individual span \\
+Context propagation & Passing trace context across service boundaries \\
+Instrumentation & Adding telemetry collection to application code or infrastructure \\
+Collector & Receives, processes, and exports telemetry data \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{OpenTelemetry vs Prometheus}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{OpenTelemetry} & \textbf{Prometheus} \\
+\midrule
+Vendor-neutral instrumentation framework & Monitoring and alerting toolkit \\
+Supports traces, metrics, and logs through its ecosystem & Primarily focused on metrics \\
+Collects and exports telemetry & Scrapes and stores time-series metrics \\
+Can send data to multiple backends & Commonly paired with Grafana and related tooling \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Prometheus and Grafana --- Monitoring and Visualization}
+\label{sec:emg_prometheus_and_grafana_monitoring_and_}
+
+\textbf{Prometheus}
+
+Collects and stores numerical metrics over time.
+
+\href{https://prometheus.io/docs/introduction/overview/}{Prometheus overview}
+
+\textbf{Grafana}
+
+Visualizes and analyzes metrics, logs, and traces from supported data sources.
+
+\href{https://grafana.com/docs/grafana/latest/datasources/prometheus/alerting/}{Grafana alerting documentation}
+
+\subsection{Prometheus}
+
+Prometheus collects and stores metrics as timestamped time-series data.
+
+Example metrics:
+
+\begin{lstlisting}[style=pseudocode]
+http_requests_total
+cpu_usage_percent
+memory_usage_bytes
+database_connections_active
+\end{lstlisting}
+
+Each metric can have labels.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+http_requests_total{
+    method="GET",
+    status="200",
+    service="employee-api"
+}
+\end{lstlisting}
+
+Prometheus supports querying metrics using its PromQL query language.
+
+It is designed for monitoring systems and services, particularly dynamic distributed environments. 
+
+\subsection{Grafana}
+
+Grafana provides dashboards that visualize information from data sources.
+
+Examples:
+
+\begin{itemize}
+    \item CPU dashboard.
+    \item Memory dashboard.
+    \item API latency dashboard.
+    \item Database performance dashboard.
+    \item Kubernetes cluster dashboard.
+    \item Application error dashboard.
+
+\end{itemize}
+It can also support alerting and operational visualization. 
+
+\subsection{Prometheus vs Grafana}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Prometheus} & \textbf{Grafana} \\
+\midrule
+Collects and stores metrics & Visualizes and analyzes data \\
+Uses PromQL & Uses dashboard queries and visualization \\
+Provides metric-based alerting capabilities & Provides dashboarding and alerting capabilities \\
+Monitoring backend & Visualization and observability interface \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+They are complementary technologies rather than direct substitutes.
+
+\subsection{Other Observability Technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Technology} & \textbf{Main function} \\
+\midrule
+Jaeger & Distributed tracing \\
+Grafana Tempo & Distributed trace storage and querying \\
+Grafana Loki & Log aggregation \\
+Elasticsearch & Search and analytics \\
+OpenSearch & Search and analytics \\
+Fluent Bit & Log collection and forwarding \\
+Prometheus & Metrics collection and monitoring \\
+OpenTelemetry Collector & Telemetry receiving, processing, and exporting \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Logs vs Metrics vs Traces}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Logs} & \textbf{Metrics} & \textbf{Traces} \\
+\midrule
+Individual event records & Numerical measurements over time & Request execution paths \\
+Explain what happened & Show system trends and conditions & Explain where time was spent \\
+Example: Payment failed & Example: Error rate = 5\% & Example: Payment service took 3 seconds \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Site Reliability Engineering (SRE)}
+\label{sec:emg_site_reliability_engineering_sre}
+
+Site Reliability Engineering is an engineering discipline that applies software-engineering principles to infrastructure and operations.
+
+Its goal is to create reliable, scalable, and maintainable systems.
+
+\subsection{Service Level Terminology}
+
+\textbf{Service Level Indicator (SLI):} A measurable indicator of service performance.
+
+Example:
+
+\[
+SLI=\text{Percentage of successful requests}
+\]
+
+\textbf{Service Level Objective (SLO):} A target value for an SLI.
+
+Example:
+
+\[
+SLO=99.9\\%\text{ successful requests}
+\]
+
+\textbf{Service Level Agreement (SLA):} A formal agreement that may define service expectations and consequences if they are not met.
+
+\subsection{Error Budget}
+
+An error budget is the amount of unreliability permitted by the SLO over a defined period.
+
+For an SLO of 99.9\% availability:
+
+\[
+Error\ Budget=100\\%-99.9\\%
+\]
+
+\[
+=0.1\\%
+\]
+
+For a 30-day period with 43,200 minutes:
+
+\[
+43,200\times0.001=43.2\text{ minutes}
+\]
+
+Therefore, under this simplified availability calculation, the monthly error budget is:
+
+\[
+\boxed{43.2\text{ minutes}}
+\]
+
+The purpose is to balance reliability and the pace of software releases.
+
+\subsection{SRE vs Traditional IT Operations}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Traditional operations} & \textbf{SRE} \\
+\midrule
+Frequently relies on manual operational procedures & Uses software engineering and automation \\
+May focus on infrastructure availability & Measures service reliability using SLIs and SLOs \\
+Manual repetitive tasks & Automation of repetitive work \\
+Reactive incident handling & Incident prevention, measurement, and learning \\
+Separate development and operations responsibilities may be common & Strong collaboration between software development and reliability engineering \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Chaos Engineering}
+\label{sec:emg_chaos_engineering}
+
+Chaos Engineering involves deliberately introducing controlled failures into a system to test its resilience.
+
+For example:
+
+\begin{itemize}
+    \item Terminating a non-critical test container.
+    \item Simulating network delay.
+    \item Testing service recovery.
+    \item Disabling a test dependency.
+    \item Testing failover between replicas.
+
+\end{itemize}
+The objective is to discover weaknesses before real failures occur.
+
+A controlled exercise should have:
+
+\begin{itemize}
+    \item A defined hypothesis.
+    \item Appropriate safeguards.
+    \item A limited test scope.
+    \item Monitoring.
+    \item A rollback mechanism.
+    \item Documented results.
+
+\end{itemize}
+Tools include Chaos Mesh and LitmusChaos.
+
+\textbf{Important:} Chaos Engineering is not random production disruption. It is controlled experimentation with explicit safety limits.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 7: Modern Development Frameworks and Developer Productivity}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{TypeScript --- More Reliable JavaScript Development}
+\label{sec:emg_typescript_more_reliable_javascript_de}
+
+\textbf{TypeScript}
+
+JavaScript with a static type system.
+
+JavaScript is dynamically typed.
+
+A variable can hold values of different types at different times, which provides flexibility but can also make large applications harder to maintain.
+
+TypeScript adds a static type system and compiles to JavaScript.
+
+Example JavaScript:
+
+\begin{lstlisting}[style=pseudocode]
+function add(a, b) {
+  return a + b;
+}
+\end{lstlisting}
+
+The function may produce unexpected results if inappropriate types are supplied.
+
+TypeScript:
+
+\begin{lstlisting}[style=pseudocode]
+function add(a: number, b: number): number {
+  return a + b;
+}
+\end{lstlisting}
+
+A developer can identify certain type errors during development before runtime.
+
+\subsection{Advantages}
+
+\begin{itemize}
+    \item Static type checking.
+    \item Improved IDE support.
+    \item Better code navigation.
+    \item Easier refactoring.
+    \item More explicit interfaces.
+    \item Better maintainability in large projects.
+
+\end{itemize}
+\subsection{TypeScript vs JavaScript}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{JavaScript} & \textbf{TypeScript} \\
+\midrule
+Dynamically typed & Adds static type checking \\
+Executes directly in supported runtimes & Transpiles/compiles to JavaScript \\
+Flexible & More structured type system \\
+Runtime errors may reveal type-related defects & Can catch many type errors before execution \\
+Good for small and large applications & Particularly helpful in large codebases \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} TypeScript types are generally erased during compilation. TypeScript does not automatically provide runtime validation for untrusted API input.
+
+\section{React, Next.js, Vue and Modern Frontend Architecture}
+\label{sec:emg_react_next_js_vue_and_modern_frontend_}
+
+\subsection{React}
+
+React is a component-based library for building user interfaces.
+
+Its key concepts include:
+
+\begin{itemize}
+    \item Components.
+    \item Props.
+    \item State.
+    \item Hooks.
+    \item Virtual DOM and reconciliation.
+    \item Component composition.
+
+\end{itemize}
+React encourages reusable UI components.
+
+\subsection{Next.js}
+
+Next.js is a web framework built around React.
+
+It provides capabilities such as:
+
+\begin{itemize}
+    \item Server rendering.
+    \item Static site generation.
+    \item Routing.
+    \item Server-side application logic.
+    \item Data fetching.
+    \item Performance optimization.
+
+\end{itemize}
+\subsection{Vue.js}
+
+Vue.js is a progressive framework for building user interfaces.
+
+It provides a component system and reactive data model.
+
+\subsection{Comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Technology} & \textbf{Category} & \textbf{Main advantage} \\
+\midrule
+React & UI library & Component-based interface development \\
+Next.js & React framework & Full-stack web capabilities and rendering strategies \\
+Vue.js & Frontend framework & Progressive adoption and reactive UI development \\
+Angular & Frontend framework & Comprehensive application framework with integrated conventions \\
+Svelte & Frontend framework/compiler & Compile-time component transformation and reactive development \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} React, Next.js, Vue, and Angular are not simply interchangeable versions of one technology. A React application can use Next.js, whereas Vue and Angular have their own ecosystems.
+
+\subsection{Modern Frontend Advantages}
+
+Compared with older approaches that manually generate large amounts of HTML on the client:
+
+\begin{itemize}
+    \item Reusable components reduce duplication.
+    \item Reactive updates simplify UI state management.
+    \item Framework routing improves application structure.
+    \item Server-side rendering can improve initial rendering and search-engine discoverability for suitable applications.
+    \item Static generation can reduce server workload for content that changes infrequently.
+
+\end{itemize}
+These benefits depend on application design; adding a framework does not automatically guarantee better performance.
+
+\section{Modern Backend Frameworks}
+\label{sec:emg_modern_backend_frameworks}
+
+Developers select backend frameworks based on the language, system architecture, performance requirements, and team skills.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Technology} & \textbf{Language} & \textbf{Common use} \\
+\midrule
+Spring Boot & Java & Enterprise backend and microservices \\
+ASP.NET Core & C\# & Enterprise APIs and web applications \\
+FastAPI & Python & APIs, AI applications, data-oriented backends \\
+Django & Python & Full-featured web applications \\
+Express.js & JavaScript & Lightweight Node.js APIs \\
+NestJS & TypeScript & Structured and modular Node.js systems \\
+Laravel & PHP & Web applications and APIs \\
+Ruby on Rails & Ruby & Convention-driven web development \\
+Go & Go & Cloud infrastructure and network services \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why Are Modern Frameworks Preferred?}
+
+They commonly provide:
+
+\begin{itemize}
+    \item Standard application structure.
+    \item Dependency injection.
+    \item Request routing.
+    \item Middleware.
+    \item Validation.
+    \item Authentication integration.
+    \item Database connectivity.
+    \item Testing support.
+    \item Security features.
+    \item Logging and monitoring integration.
+
+\end{itemize}
+\subsection{FastAPI Example}
+
+\begin{lstlisting}[style=pseudocode]
+from fastapi import FastAPI
+app = FastAPI()
+
+@app.get("/employees/{emp_id}")
+def get_employee(emp_id: int):
+    return {
+        "emp_id": emp_id,
+        "name": "Shoaib"
+    }
+\end{lstlisting}
+
+FastAPI automatically generates OpenAPI-compatible API documentation for appropriately declared endpoints.
+
+This is useful when designing services consumed by web clients, mobile applications, and other backend services.
+
+\section{API Documentation and Contract Management}
+\label{sec:emg_api_documentation_and_contract_managem}
+
+Modern systems rely on documented API contracts.
+
+\subsection{OpenAPI}
+
+OpenAPI is a standard specification for describing HTTP APIs.
+
+A specification can define:
+
+\begin{itemize}
+    \item Endpoints.
+    \item HTTP methods.
+    \item Parameters.
+    \item Request bodies.
+    \item Response structures.
+    \item Authentication mechanisms.
+    \item Error responses.
+
+\end{itemize}
+\subsection{Swagger}
+
+Swagger is an ecosystem of tools that work with OpenAPI specifications.
+
+Examples include:
+
+\begin{itemize}
+    \item Swagger UI.
+    \item Swagger Editor.
+    \item Swagger Codegen.
+
+\end{itemize}
+\subsection{Why Use OpenAPI?}
+
+\begin{itemize}
+    \item Standardized API documentation.
+    \item Client code generation.
+    \item Automated testing.
+    \item Easier integration between development teams.
+    \item Better contract management.
+
+\end{itemize}
+\subsection{OpenAPI vs gRPC Protocol Buffers}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{OpenAPI} & \textbf{Protocol Buffers} \\
+\midrule
+Commonly describes HTTP APIs & Defines structured messages and RPC service interfaces \\
+Often used with JSON REST APIs & Commonly used with gRPC \\
+Human-readable YAML/JSON & Compact binary serialization format with a schema \\
+Strong ecosystem for web API documentation & Strong ecosystem for RPC and code generation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Automated Testing Technologies}
+\label{sec:emg_automated_testing_technologies}
+
+Modern systems use automated testing to detect defects throughout the development process.
+
+\subsection{Testing Levels}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Test type} & \textbf{Purpose} \\
+\midrule
+Unit Testing & Test individual functions or components \\
+Integration Testing & Test interactions between components \\
+End-to-End Testing & Test complete application workflows \\
+Contract Testing & Verify communication contracts between services \\
+Load Testing & Evaluate performance under expected workload \\
+Stress Testing & Test behavior beyond normal capacity \\
+Security Testing & Identify security weaknesses \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Modern Testing Tools}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Tool} & \textbf{Purpose} \\
+\midrule
+JUnit & Java unit testing \\
+Pytest & Python testing \\
+Jest / Vitest & JavaScript and TypeScript testing \\
+Playwright & Browser-based end-to-end testing \\
+Cypress & Frontend end-to-end testing \\
+Postman & API development and testing \\
+k6 & Load and performance testing \\
+Testcontainers & Test environments using disposable containers \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Testcontainers}
+
+Testcontainers allows automated tests to launch real dependencies inside containers.
+
+For example, an integration test can launch:
+
+\begin{itemize}
+    \item PostgreSQL.
+    \item Redis.
+    \item Kafka.
+
+\end{itemize}
+The test can then execute against a real service rather than relying entirely on mocks.
+
+This can improve test realism, although test configuration and execution time require consideration.
+
+\subsection{Mock vs Real Dependency Testing}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Mocking} & \textbf{Real dependency testing} \\
+\midrule
+Replaces dependency with a simulated implementation & Uses actual dependent service \\
+Fast and isolated & More realistic integration \\
+Useful for unit tests & Useful for integration tests \\
+May not reveal real configuration and protocol defects & Can reveal real integration problems \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 8: AI-Native and Modern Data Technologies}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Retrieval-Augmented Generation (RAG)}
+\label{sec:emg_retrieval_augmented_generation_rag}
+
+Retrieval-Augmented Generation is an architecture that combines information retrieval with generative AI.
+
+It allows an LLM to generate responses using relevant external information retrieved at query time.
+
+\subsection{Why Is RAG Needed?}
+
+A general-purpose language model may not know:
+
+\begin{itemize}
+    \item A company's internal policies.
+    \item Newly updated documents.
+    \item Private organizational data.
+    \item Recent product documentation.
+    \item A database of specialized technical manuals.
+
+\end{itemize}
+RAG provides relevant information to the model before it generates a response.
+
+\subsection{RAG Architecture}
+
+\begin{lstlisting}[style=pseudocode]
+            Document Collection
+                    |
+                    v
+             Document Parsing
+                    |
+                    v
+               Chunking
+                    |
+                    v
+          Embedding Generation
+                    |
+                    v
+             Vector Database
+                    |
+                    |
+User Question       |
+      |             |
+      v             |
+Query Embedding     |
+      |             |
+      v             v
+        Similarity Search
+               |
+               v
+       Relevant Context
+               |
+               v
+          LLM Prompt
+               |
+               v
+       Generated Response
+\end{lstlisting}
+
+\subsection{Technologies Used in RAG Systems}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Layer} & \textbf{Examples} \\
+\midrule
+Document parsing & Apache Tika, Unstructured \\
+Text chunking & Application-specific libraries \\
+Embedding models & OpenAI embedding models, open-source embedding models \\
+Vector storage & Pinecone, Qdrant, Milvus, pgvector \\
+Retrieval framework & LangChain, LlamaIndex \\
+Reranking & Cross-encoder and reranker models \\
+LLM & Hosted or locally deployed language models \\
+Monitoring & OpenTelemetry and AI evaluation tools \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{RAG Advantages}
+
+\begin{itemize}
+    \item Uses current external information.
+    \item Can retrieve internal documents.
+    \item Reduces dependence on model training for every data update.
+    \item Allows source citations when retrieval metadata is preserved.
+    \item Helps create domain-specific AI assistants.
+
+\end{itemize}
+\subsection{RAG vs Fine-Tuning}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{RAG} & \textbf{Fine-Tuning} \\
+\midrule
+Retrieves information at query time & Modifies model parameters through additional training \\
+Useful for changing factual knowledge & Useful for behavior, style, and task adaptation \\
+External documents can be updated independently & New training or adaptation may be required \\
+Can provide retrieved source context & Does not inherently provide source documents \\
+Requires retrieval infrastructure & Requires suitable training data and model adaptation process \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These techniques can also be combined.
+
+\textbf{Exam point:} Fine-tuning is not generally the best way to keep a model updated with frequently changing factual documents. RAG is often more suitable for that purpose.
+
+\section{AI Agent Frameworks and Tool Integration}
+\label{sec:emg_ai_agent_frameworks_and_tool_integrati}
+
+An AI agent is a software system that can use a model to interpret a task, choose actions, invoke tools, and work toward a goal.
+
+An agent might:
+
+\begin{enumerate}
+    \item Receive a user instruction.
+    \item Determine what information is needed.
+    \item Query a database.
+    \item Call an external API.
+    \item Process the results.
+    \item Update a task record.
+    \item Return a response.
+
+\end{enumerate}
+\subsection{Important concepts}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology / concept} & \textbf{Purpose} \\
+\midrule
+Function Calling & Allows a model to request execution of defined application functions \\
+Tool Use & Enables interaction with external services \\
+RAG & Retrieves relevant contextual information \\
+MCP & Standardized protocol for connecting AI applications to tools and data \\
+Agent Orchestration & Coordinates multi-step agent workflows \\
+Guardrails & Constrain model inputs and outputs or tool actions \\
+Human-in-the-Loop & Requires human approval or decision-making at selected stages \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{MCP --- Model Context Protocol}
+
+Model Context Protocol is a protocol for connecting AI applications with external tools, services, and resources.
+
+It provides a standardized way for an AI client to communicate with MCP servers that expose capabilities such as:
+
+\begin{itemize}
+    \item Reading files.
+    \item Accessing business systems.
+    \item Searching databases.
+    \item Calling APIs.
+    \item Retrieving information from connected services.
+
+\end{itemize}
+\subsection{Why Is Standardized Tool Integration Important?}
+
+Without standardized interfaces, every AI application may require a custom integration for each external tool.
+
+A common protocol reduces integration duplication and improves interoperability.
+
+\textbf{Important:} MCP is a connectivity protocol. It is not itself an AI model, an autonomous agent, or an authorization system. Tool permissions and security controls must still be implemented.
+
+\section{MLflow --- Machine Learning Lifecycle Management}
+\label{sec:emg_mlflow_machine_learning_lifecycle_mana}
+
+MLflow is a platform for managing machine-learning development and production workflows.
+
+Common responsibilities include:
+
+\begin{itemize}
+    \item Experiment tracking.
+    \item Parameter logging.
+    \item Metric recording.
+    \item Model artifact storage.
+    \item Model evaluation.
+    \item Model registry.
+    \item Model lifecycle management.
+
+\end{itemize}
+\subsection{Example}
+
+A machine-learning engineer trains three models using different parameters.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Model} & \textbf{Learning rate} & \textbf{Accuracy} \\
+\midrule
+Model A & 0.01 & 91\% \\
+Model B & 0.001 & 94\% \\
+Model C & 0.0001 & 92\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+MLflow can track the experiments so the team can compare configurations and results.
+
+\subsection{Why Use MLflow?}
+
+Without experiment tracking, teams may lose track of:
+
+\begin{itemize}
+    \item Training parameters.
+    \item Dataset versions.
+    \item Model artifacts.
+    \item Performance metrics.
+    \item Model dependencies.
+    \item Deployment versions.
+
+\end{itemize}
+MLflow improves reproducibility and collaboration.
+
+\subsection{MLOps}
+
+MLOps combines machine learning, software engineering, and operational practices.
+
+It covers:
+
+\begin{itemize}
+    \item Data pipelines.
+    \item Model training.
+    \item Experiment tracking.
+    \item Evaluation.
+    \item Versioning.
+    \item Deployment.
+    \item Monitoring.
+    \item Retraining.
+
+\end{itemize}
+\section{Model Serving and Inference Infrastructure}
+\label{sec:emg_model_serving_and_inference_infrastruc}
+
+Training a model is only one part of a production AI system.
+
+A model must also be deployed so that applications can send it requests and receive predictions.
+
+Important technologies include:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Technology} & \textbf{Common purpose} \\
+\midrule
+NVIDIA Triton Inference Server & Production model inference serving \\
+vLLM & Efficient LLM inference and serving \\
+ONNX Runtime & Cross-platform model inference \\
+TensorRT & Optimized inference on supported NVIDIA hardware \\
+Ray Serve & Scalable model and application serving \\
+Hugging Face TGI & Text-generation inference serving \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What Is Model Serving?}
+
+Suppose a fraud-detection model has been trained.
+
+A banking application sends transaction features:
+
+\begin{lstlisting}[style=pseudocode]
+{
+  "amount": 25000,
+  "country": "BD",
+  "device_age_days": 3
+}
+\end{lstlisting}
+
+The model-serving layer:
+
+\begin{enumerate}
+    \item Receives the request.
+    \item Prepares the model input.
+    \item Executes inference.
+    \item Returns a prediction.
+    \item Exposes performance and error metrics.
+
+\end{enumerate}
+\subsection{Training vs Inference}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Training} & \textbf{Inference} \\
+\midrule
+Learns model parameters from data & Uses trained model to produce predictions \\
+Often computationally intensive & Optimized for prediction latency and throughput \\
+Changes model weights & Normally does not change model weights \\
+May use large datasets & Processes incoming requests or batches \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 9: Cloud, Edge and Infrastructure Evolution}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Cloud Computing: Managed Services vs Self-Managed Infrastructure}
+\label{sec:emg_cloud_computing_managed_services_vs_se}
+
+Modern cloud platforms provide services that reduce the operational work required to maintain infrastructure.
+
+Examples include:
+
+\begin{itemize}
+    \item Managed databases.
+    \item Managed Kubernetes.
+    \item Object storage.
+    \item Message queues.
+    \item Serverless compute.
+    \item Managed identity.
+    \item Monitoring services.
+
+\end{itemize}
+\subsection{Traditional Self-Managed Infrastructure}
+
+An organization may need to:
+
+\begin{enumerate}
+    \item Purchase or rent physical servers.
+    \item Install operating systems.
+    \item Configure networking.
+    \item Install the database.
+    \item Configure backups.
+    \item Monitor hardware and services.
+    \item Perform upgrades.
+    \item Manage failover and recovery.
+
+\end{enumerate}
+\subsection{Managed Cloud Services}
+
+A managed service provider takes responsibility for some infrastructure-management tasks.
+
+For example, a managed PostgreSQL service may provide:
+
+\begin{itemize}
+    \item Database provisioning.
+    \item Automated backups.
+    \item Monitoring integration.
+    \item Replication options.
+    \item Patch and maintenance facilities.
+    \item Recovery mechanisms.
+
+\end{itemize}
+The organization still remains responsible for appropriate database design, access control, data protection, application queries, and configuration choices.
+
+\subsection{Self-Managed vs Managed Services}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Self-managed} & \textbf{Managed} \\
+\midrule
+More control over infrastructure & Less infrastructure administration \\
+Requires operational expertise & Provider manages defined infrastructure responsibilities \\
+May support highly customized environments & Uses provider-supported configurations \\
+Organization manages upgrades and maintenance & Provider manages some maintenance tasks \\
+Can provide flexibility & Can reduce operational workload \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Exam point:} Managed services do not eliminate the need for security, governance, backups, monitoring, or disaster recovery planning.
+
+\section{Edge Computing}
+\label{sec:emg_edge_computing}
+
+Edge computing processes data close to the location where it is generated or consumed rather than sending all data to a centralized cloud environment.
+
+\subsection{Example}
+
+Consider an industrial facility with hundreds of IoT sensors.
+
+If every sensor reading must travel to a distant cloud data center before a decision is made, latency and network dependence may become problematic.
+
+An edge device can process certain readings locally and send only important information to the cloud.
+
+\begin{lstlisting}[style=pseudocode]
+IoT Sensors
+    |
+    v
+Edge Gateway
+    |
+    +----> Local Processing
+    |            |
+    |            v
+    |       Immediate Action
+    |
+    v
+Cloud Platform
+    |
+    v
+Long-Term Storage / Analytics
+\end{lstlisting}
+
+\subsection{Advantages}
+
+\begin{itemize}
+    \item Lower latency for local decisions.
+    \item Reduced bandwidth consumption.
+    \item Improved operation during connectivity interruptions.
+    \item Better support for geographically distributed devices.
+    \item Local data processing.
+
+\end{itemize}
+\subsection{Limitations}
+
+\begin{itemize}
+    \item More distributed infrastructure to manage.
+    \item Security challenges at remote locations.
+    \item Resource constraints.
+    \item Software update and monitoring complexity.
+    \item Data synchronization requirements.
+
+\end{itemize}
+\subsection{Edge vs Cloud Computing}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Edge} & \textbf{Cloud} \\
+\midrule
+Computing near data source & Computing in centralized or regional infrastructure \\
+Useful for latency-sensitive tasks & Useful for large-scale processing and storage \\
+May operate with intermittent connectivity & Usually depends on network connectivity \\
+Limited local resources in some deployments & Can provide large elastic resources \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{CDN --- Content Delivery Network}
+\label{sec:emg_cdn_content_delivery_network}
+
+A Content Delivery Network is a distributed network of servers that delivers content from locations closer to users.
+
+Examples include:
+
+\begin{itemize}
+    \item Cloudflare.
+    \item Amazon CloudFront.
+    \item Akamai.
+    \item Fastly.
+
+\end{itemize}
+\subsection{How a CDN Works}
+
+Suppose a server is located in Europe and a user accesses a website from Bangladesh.
+
+Without a CDN, static files may need to travel from the original server for every request.
+
+With a CDN, frequently requested static resources can be cached at an edge location closer to the user.
+
+\begin{lstlisting}[style=pseudocode]
+User in Bangladesh
+       |
+       v
+  Nearby CDN Edge
+       |
+       +---- Cached Content?
+       |          |
+       |          +---- Yes ---> Return Content
+       |
+       +---- No
+            |
+            v
+       Origin Server
+\end{lstlisting}
+
+\subsection{Advantages}
+
+\begin{itemize}
+    \item Reduced latency.
+    \item Lower load on origin servers.
+    \item Improved content availability.
+    \item Better global content delivery.
+    \item Reduced bandwidth usage at the origin.
+
+\end{itemize}
+\subsection{CDN vs Reverse Proxy}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{CDN} & \textbf{Reverse Proxy} \\
+\midrule
+Distributed content delivery network & Proxy server forwarding requests to backend servers \\
+Often caches content across geographic locations & May cache or route content \\
+Designed for global delivery & Often used within a specific application architecture \\
+Can help absorb traffic spikes & Can provide routing and security controls \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modern Storage Technologies}
+\label{sec:emg_modern_storage_technologies}
+
+\subsection{Object Storage}
+
+Object storage stores data as objects within a storage system rather than as conventional file-system blocks or database rows.
+
+An object typically contains:
+
+\begin{itemize}
+    \item Data.
+    \item Metadata.
+    \item Unique identifier or key.
+
+\end{itemize}
+Examples:
+
+\begin{itemize}
+    \item Amazon S3.
+    \item Azure Blob Storage.
+    \item Google Cloud Storage.
+    \item MinIO.
+
+\end{itemize}
+Common uses:
+
+\begin{itemize}
+    \item Backups.
+    \item Images.
+    \item Videos.
+    \item Documents.
+    \item Machine-learning datasets.
+    \item Logs and data archives.
+
+\end{itemize}
+\subsection{Block Storage vs File Storage vs Object Storage}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Storage type} & \textbf{Data representation} & \textbf{Typical use} \\
+\midrule
+Block & Fixed-size blocks & VM disks and databases \\
+File & Files and directories & Shared folders and file servers \\
+Object & Objects with metadata and keys & Backups, media, large unstructured datasets \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why Object Storage Is Important}
+
+It is designed to handle large quantities of unstructured data and is commonly used with cloud-native application architectures.
+
+It does not directly replace a traditional file system or transactional database; the best storage model depends on access patterns and application requirements.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 10: Modern Data Engineering and Analytics}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Apache Spark --- Distributed Data Processing}
+\label{sec:emg_apache_spark_distributed_data_processi}
+
+Apache Spark is an engine for large-scale data processing.
+
+It supports:
+
+\begin{itemize}
+    \item Batch processing.
+    \item SQL queries.
+    \item Streaming workloads.
+    \item Machine-learning workloads.
+    \item Distributed data transformations.
+
+\end{itemize}
+\subsection{Why Spark?}
+
+Traditional single-machine processing may become impractical when datasets exceed available memory, storage, or processing capacity.
+
+Spark distributes computation across a cluster.
+
+Example:
+
+A company has several terabytes of customer transaction records and wants to calculate spending statistics across regions.
+
+Spark can divide the data and computation into tasks executed by multiple worker nodes.
+
+\subsection{Spark vs Traditional Single-Machine Processing}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Single-machine processing} & \textbf{Spark} \\
+\midrule
+Runs primarily on one machine & Distributes computation across a cluster \\
+Limited by individual machine resources & Uses resources across multiple machines \\
+Suitable for smaller workloads & Suitable for large-scale distributed data workloads \\
+Easier to operate & More operational complexity \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Spark vs Hadoop MapReduce}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Spark} & \textbf{Hadoop MapReduce} \\
+\midrule
+General distributed data-processing engine & Batch-processing programming model \\
+Supports in-memory computation & Traditionally emphasizes disk-based intermediate storage \\
+Supports batch, SQL, streaming, and ML APIs & Primarily batch-oriented \\
+Often faster for iterative processing & May involve more disk I/O between stages \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important:} Hadoop has not become obsolete. Hadoop's HDFS and YARN ecosystem can still be used in data platforms, while Spark is often selected for its flexible and efficient processing model.
+
+\section{Apache Flink --- Stream Processing}
+\label{sec:emg_apache_flink_stream_processing}
+
+Apache Flink is a distributed processing engine designed for stateful computations over unbounded and bounded data streams.
+
+\subsection{What Is Stream Processing?}
+
+Suppose a financial platform receives transaction events continuously.
+
+Rather than waiting until the end of the day, it can process transactions as they arrive.
+
+Examples:
+
+\begin{itemize}
+    \item Detect abnormal transaction rates.
+    \item Monitor IoT sensor readings.
+    \item Calculate real-time metrics.
+    \item Generate alerts.
+    \item Update live dashboards.
+
+\end{itemize}
+\subsection{Spark vs Flink}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Spark} & \textbf{Flink} \\
+\midrule
+General distributed data processing & Designed around stream processing \\
+Strong in batch and unified analytics & Strong in stateful continuous stream processing \\
+Supports streaming APIs & Provides advanced event-time and stateful streaming features \\
+Common for ETL and analytics & Common for low-latency stream-processing workflows \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Event Time vs Processing Time}
+
+\textbf{Event time:} When an event actually occurred.
+
+\textbf{Processing time:} When the system processed the event.
+
+This distinction is essential for systems receiving delayed or out-of-order events.
+
+For example, a sensor may generate a reading at 10:00 AM, but network delay causes it to reach the processing system at 10:03 AM.
+
+Event-time processing considers the original event timestamp.
+
+\section{Data Lake, Data Warehouse and Lakehouse}
+\label{sec:emg_data_lake_data_warehouse_and_lakehouse}
+
+These three concepts are important for modern analytics infrastructure.
+
+\subsection{Data Warehouse}
+
+A data warehouse stores structured, curated data for analytical queries and reporting.
+
+Examples include:
+
+\begin{itemize}
+    \item Snowflake.
+    \item Google BigQuery.
+    \item Amazon Redshift.
+    \item Microsoft Fabric Warehouse.
+
+\end{itemize}
+\subsection{Data Lake}
+
+A data lake stores large quantities of raw or processed data in various formats.
+
+It can store:
+
+\begin{itemize}
+    \item Structured data.
+    \item Semi-structured data.
+    \item Unstructured files.
+
+\end{itemize}
+\subsection{Data Lakehouse}
+
+A lakehouse attempts to combine the flexible storage capabilities of a data lake with data-management and analytical capabilities commonly associated with a data warehouse.
+
+Examples of relevant technologies include:
+
+\begin{itemize}
+    \item Delta Lake.
+    \item Apache Iceberg.
+    \item Apache Hudi.
+
+\end{itemize}
+\subsection{Comparison}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.0cm} X X X}
+\toprule
+\textbf{Feature} & \textbf{Data Warehouse} & \textbf{Data Lake} & \textbf{Data Lakehouse} \\
+\midrule
+Data types & Primarily structured and curated & Structured, semi-structured, unstructured & Multiple formats \\
+Schema approach & Commonly schema-on-write & Often schema-on-read & Supports structured table metadata and flexible data storage \\
+Main purpose & Business analytics & Broad data storage and exploration & Unified data and analytical platform \\
+Governance & Usually well-defined & Requires careful data governance & Designed to provide stronger table and metadata management \\
+Typical users & BI analysts & Data engineers and data scientists & Data engineers, analysts, and ML teams \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Schema-on-Write vs Schema-on-Read}
+
+\textbf{Schema-on-Write:} Data structure is defined and validated before or during writing.
+
+\textbf{Schema-on-Read:} Data can be stored before a rigid structure is applied, with interpretation performed at query time.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 11: What Replaced Older Technologies --- And What Did Not?}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+The term \textit{obsolete technology} should be used carefully. A technology is not obsolete simply because a newer product exists.
+
+A newer alternative may provide better scalability, security, maintainability, or automation for a particular workload, while the older technology remains perfectly suitable for simpler or specialized systems.
+
+\section{Traditional vs Modern Technologies}
+\label{sec:emg_traditional_vs_modern_technologies}
+
+\begin{longtable}{p{4.2cm} p{6.2cm} p{6.2cm}}
+\toprule
+\textbf{Older approach} & \textbf{Modern alternative} & \textbf{Main improvement} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Older approach} & \textbf{Modern alternative} & \textbf{Main improvement} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Manual server configuration & Infrastructure as Code & Repeatability and version control \\
+Applications installed directly on each server & Containers & Environment consistency and portability \\
+Manual container management & Kubernetes & Automated orchestration \\
+Manually managed dependencies & Package managers and dependency lockfiles & Reproducible builds \\
+Manual software deployment & CI/CD & Automated release pipelines \\
+Manual infrastructure changes & GitOps & Auditable desired-state management \\
+Single large, tightly coupled codebase & Modular monolith or microservices & Better modularity and independent development \\
+Direct synchronous calls everywhere & Event-driven messaging & Loose coupling and asynchronous processing \\
+Centralized relational database for every workload & Polyglot persistence & Workload-specific data stores \\
+Manual text search using database queries alone & Search engines & Full-text indexing and relevance ranking \\
+Keyword search alone for contextual retrieval & Vector and hybrid search & Semantic retrieval \\
+Manual server monitoring & Observability platforms & Distributed diagnosis and automated alerts \\
+Static network perimeter trust & Zero Trust Architecture & Identity- and context-based access control \\
+Manual security testing near release time & DevSecOps & Earlier and continuous security validation \\
+Password-only authentication & MFA and passkeys & Stronger authentication against credential theft \\
+Manually maintained infrastructure documentation & IaC and machine-readable inventory & Consistent infrastructure visibility \\
+Traditional full-system analytics jobs & Stream processing & Near-real-time event analysis \\
+Dedicated servers for every small workload & Managed/serverless services where appropriate & Lower infrastructure-management burden \\
+\end{longtable}
+
+\section{Technologies That Are Not Necessarily Obsolete}
+\label{sec:emg_technologies_that_are_not_necessarily_}
+
+This distinction matters in professional environments and technical examinations.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Older or established technology} & \textbf{Why it remains useful} \\
+\midrule
+C and C++ & Systems programming, embedded software, performance-critical applications \\
+Java & Large enterprise applications, backend services \\
+PHP & Existing business systems and web applications \\
+SQL databases & Transactions, consistency, reporting, and relational data \\
+Virtual machines & Stronger OS isolation and separate operating-system environments \\
+Monolithic architecture & Simpler deployment and maintenance for suitable systems \\
+REST APIs & Interoperability, public APIs, and web/mobile integration \\
+Traditional relational indexing & Efficient structured queries \\
+Batch processing & Scheduled business and data workloads \\
+Physical servers & Specialized hardware, low-latency systems, and infrastructure control \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Key professional principle}
+
+The objective is not to use the newest technology in every project.
+
+The objective is to select technologies that solve the actual problem with acceptable complexity, cost, security, and maintainability.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 12: Building a Modern Production Technology Stack}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Example: Modern Enterprise Application Architecture}
+\label{sec:emg_example_modern_enterprise_application_}
+
+Consider an organization building an online platform with:
+
+\begin{itemize}
+    \item Web application.
+    \item Mobile application.
+    \item User management.
+    \item Financial transactions.
+    \item Search.
+    \item Notifications.
+    \item Reporting.
+    \item AI-powered document assistance.
+
+\end{itemize}
+A modern architecture could use:
+
+\textbf{Example production architecture}
+
+\textbf{Web / Mobile Applications}
+
+React, Next.js, mobile application
+
+\textbf{CDN / WAF / API Gateway}
+
+Cloudflare, gateway, TLS, rate limiting
+
+\textbf{Application Services}
+
+\textbf{User API}
+
+Spring Boot / FastAPI
+
+\textbf{Transaction API}
+
+ASP.NET / Spring Boot
+
+\textbf{Search API}
+
+Search service
+
+\textbf{AI Service}
+
+RAG / LLM
+
+\textbf{Data and Messaging Layer}
+
+\textbf{PostgreSQL}
+
+Transactional records
+
+\textbf{Redis}
+
+Cache and sessions
+
+\textbf{Kafka}
+
+Events
+
+\textbf{Pinecone}
+
+Vector retrieval
+
+\textbf{Infrastructure and Operations}
+
+Docker $\cdot$ Kubernetes $\cdot$ Terraform $\cdot$ GitOps $\cdot$ Prometheus $\cdot$ Grafana $\cdot$ OpenTelemetry
+
+This architecture is illustrative, not a prescribed stack. An actual system may use a modular monolith, a managed database, or a simpler deployment platform instead of operating every component shown.
+
+\subsection{Why Use Multiple Databases?}
+
+Different database technologies serve different requirements:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Requirement} & \textbf{Suitable technology} \\
+\midrule
+Financial and transactional records & PostgreSQL \\
+Fast caching & Redis \\
+Large-scale distributed event records & Cassandra \\
+Searchable documents & Elasticsearch / OpenSearch \\
+Analytical reporting & ClickHouse \\
+AI semantic search & Pinecone / pgvector \\
+Long-term document and media storage & Object storage \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This is called polyglot persistence.
+
+\subsection{Why Use Kafka?}
+
+Kafka separates business operations from downstream processing.
+
+For example, after an order is created:
+
+\begin{itemize}
+    \item Inventory service updates stock.
+    \item Notification service sends confirmation.
+    \item Analytics service updates statistics.
+    \item Reporting service processes transaction information.
+
+\end{itemize}
+These services can consume events independently.
+
+\subsection{Why Use Kubernetes?}
+
+Kubernetes can manage the containerized application services, deploy updated versions, schedule workloads, and restart failed containers where configured.
+
+\subsection{Why Use Terraform?}
+
+Terraform can provision the infrastructure:
+
+\begin{itemize}
+    \item Virtual networks.
+    \item Cloud instances.
+    \item Managed databases.
+    \item Storage resources.
+    \item Security groups.
+    \item Kubernetes clusters.
+
+\end{itemize}
+\subsection{Why Use Observability Tools?}
+
+Prometheus monitors operational metrics, OpenTelemetry instruments application telemetry, and Grafana provides dashboards.
+
+This makes it easier to identify performance and reliability issues.
+
+\section{Modern Architecture Principles for Future-Ready Systems}
+\label{sec:emg_modern_architecture_principles_for_fut}
+
+There is no technology that guarantees a software system will remain modern forever.
+
+However, a system can be designed to accommodate future changes.
+
+\subsection{Loose Coupling}
+
+Components should depend on clearly defined interfaces rather than each other's internal implementation.
+
+This enables a module to change without forcing unrelated modules to change.
+
+\subsection{High Cohesion}
+
+A component should focus on closely related responsibilities.
+
+For example, the payment service should manage payment-related business logic rather than performing unrelated inventory and reporting operations.
+
+\subsection{Modular Design}
+
+Separate the system into components with well-defined boundaries.
+
+Even if the system begins as a monolith, modular architecture makes later evolution easier.
+
+\subsection{Open Standards}
+
+Prefer standardized protocols and formats where practical.
+
+Examples:
+
+\begin{itemize}
+    \item HTTP and HTTPS.
+    \item JSON.
+    \item OpenAPI.
+    \item OAuth 2.0 and OIDC.
+    \item OpenTelemetry.
+    \item OCI container images.
+    \item Protocol Buffers.
+    \item SQL.
+
+\end{itemize}
+Open standards improve interoperability between products.
+
+\subsection{Infrastructure as Code}
+
+Infrastructure should be documented and version-controlled.
+
+This enables:
+
+\begin{itemize}
+    \item Repeatable environments.
+    \item Auditing.
+    \item Automated recovery.
+    \item Environment consistency.
+    \item Easier collaboration.
+
+\end{itemize}
+\subsection{Automated Testing}
+
+A modern system should have automated tests at multiple levels.
+
+This allows developers to change internal implementations without unknowingly breaking established behavior.
+
+\subsection{Observability by Design}
+
+Applications should emit structured logs, meaningful metrics, and distributed traces from the beginning.
+
+Adding observability only after a major system failure is often more expensive and difficult.
+
+\subsection{Security by Design}
+
+Security should be part of:
+
+\begin{itemize}
+    \item Requirements.
+    \item Architecture.
+    \item Coding.
+    \item Code review.
+    \item Testing.
+    \item Deployment.
+    \item Runtime monitoring.
+
+\end{itemize}
+\subsection{Data Portability}
+
+Avoid unnecessary dependence on proprietary data formats and unexportable storage mechanisms.
+
+Maintain:
+
+\begin{itemize}
+    \item Backups.
+    \item Export procedures.
+    \item Documented schemas.
+    \item Migration strategies.
+    \item Recovery testing.
+
+\end{itemize}
+\subsection{Avoid Overengineering}
+
+Do not introduce technologies unless they provide a measurable benefit.
+
+For example:
+
+\begin{itemize}
+    \item A small internal application may not need Kubernetes.
+    \item A simple CRUD application may not need Kafka.
+    \item A low-volume application may not need Cassandra.
+    \item A conventional search feature may not need a vector database.
+    \item A modular monolith may be simpler than 15 microservices.
+
+\end{itemize}
+\textbf{Future-proofing is fundamentally about adaptability, not maximizing the number of technologies in the stack.}
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 13: Additional Emerging Technologies and Engineering Practices}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Platform Engineering and Internal Developer Platforms}
+\label{sec:emg_platform_engineering_and_internal_deve}
+
+Platform Engineering is the practice of developing and maintaining internal platforms that make it easier for software-development teams to build, test, deploy, and operate applications.
+
+Consider a large company with 100 developers.
+
+Without a standardized platform, each team may independently configure:
+
+\begin{itemize}
+    \item Docker.
+    \item Kubernetes.
+    \item CI/CD.
+    \item Monitoring.
+    \item Logging.
+    \item Secrets.
+    \item Infrastructure.
+    \item Deployment environments.
+
+\end{itemize}
+This creates duplicated engineering work and inconsistent practices.
+
+Platform engineering attempts to solve this by providing reusable, self-service capabilities.
+
+\subsection{Internal Developer Platform (IDP)}
+
+An Internal Developer Platform is a collection of tools, workflows, and services that developers use to manage application development and deployment.
+
+A platform may provide:
+
+\begin{itemize}
+    \item Project templates.
+    \item Deployment automation.
+    \item Standardized CI/CD pipelines.
+    \item Infrastructure provisioning.
+    \item Monitoring dashboards.
+    \item Secrets management.
+    \item Documentation.
+    \item Service catalogues.
+
+\end{itemize}
+\subsection{Backstage}
+
+Backstage is an open-source platform for building developer portals.
+
+It can provide:
+
+\begin{itemize}
+    \item Software catalogues.
+    \item Service ownership information.
+    \item Documentation portals.
+    \item Software templates.
+    \item Integration with engineering tools.
+
+\end{itemize}
+\subsection{Why Platform Engineering Matters}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Without platform engineering} & \textbf{With platform engineering} \\
+\midrule
+Teams build infrastructure workflows independently & Reusable standardized workflows \\
+Duplicated engineering effort & Shared capabilities \\
+Inconsistent deployment procedures & Standardized deployment practices \\
+Difficult service discovery & Centralized service catalogue \\
+Higher developer operational workload & More focus on application development \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Important distinction:} Platform engineering does not replace DevOps. It provides reusable infrastructure and workflows that help development teams adopt DevOps practices consistently.
+
+\section{Feature Flags --- Safer Application Releases}
+\label{sec:emg_feature_flags_safer_application_releas}
+
+A feature flag is a mechanism that allows developers to enable or disable application functionality without necessarily deploying a new application version.
+
+Example:
+
+\begin{lstlisting}[style=pseudocode]
+if feature_flags.is_enabled("new_dashboard"):
+    show_new_dashboard()
+else:
+    show_old_dashboard()
+\end{lstlisting}
+
+A company can:
+
+\begin{itemize}
+    \item Release a feature to internal employees only.
+    \item Enable a feature for 5\% of users.
+    \item Disable a problematic feature quickly.
+    \item Test different versions.
+    \item Perform controlled rollouts.
+
+\end{itemize}
+\subsection{Feature Flags vs Deployment}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Traditional deployment} & \textbf{Feature flags} \\
+\midrule
+Application version controls functionality & Configuration controls functionality \\
+Changing functionality often requires a deployment & Functionality can be enabled or disabled independently \\
+Rollback may require redeployment & A flag can disable a feature quickly \\
+Less flexible gradual release & Supports controlled feature exposure \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{OpenFeature}
+
+OpenFeature provides a vendor-neutral standard for feature-flagging APIs.
+
+It helps applications use consistent interfaces across different feature-management providers.
+
+\textbf{Important:} Feature flags introduce configuration complexity. Old flags should be removed, and sensitive functionality must still be protected by backend authorization.
+
+\section{eBPF --- Advanced Linux Observability and Networking}
+\label{sec:emg_ebpf_advanced_linux_observability_and_}
+
+eBPF stands for Extended Berkeley Packet Filter.
+
+It is a technology that allows programs to run in a constrained virtual execution environment inside the Linux kernel.
+
+It is used for:
+
+\begin{itemize}
+    \item Network monitoring.
+    \item Security enforcement.
+    \item System performance analysis.
+    \item Observability.
+    \item Runtime diagnostics.
+    \item Traffic inspection.
+
+\end{itemize}
+\subsection{Why Is eBPF Important?}
+
+Traditional monitoring agents often need to gather information from multiple user-space components.
+
+eBPF allows suitable programs to observe selected kernel events and system behavior with low overhead when properly designed.
+
+\subsection{Important eBPF-Based Technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Technology} & \textbf{Main application} \\
+\midrule
+Cilium & Kubernetes networking and security \\
+Pixie & Kubernetes observability \\
+Tetragon & Runtime security and observability \\
+BCC / bpftrace & Linux tracing and performance analysis \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{eBPF vs Traditional Monitoring}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Traditional monitoring} & \textbf{eBPF-based monitoring} \\
+\midrule
+Often relies on application instrumentation or system agents & Can observe selected kernel-level events \\
+May require application-specific integrations & Can observe certain behaviors without changing application code \\
+Application-level context may be limited & Useful for networking, process, and system-level context \\
+Established monitoring approach & Adds deeper kernel-level visibility \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+eBPF does not replace application-level instrumentation such as OpenTelemetry. The two can complement each other.
+
+\section{Policy as Code}
+\label{sec:emg_policy_as_code}
+
+Policy as Code means expressing security, compliance, and operational policies in machine-readable rules.
+
+Instead of manually checking whether every deployment follows organizational policy, automated systems evaluate the rules.
+
+Examples:
+
+\begin{itemize}
+    \item Prevent deployment of containers running as root.
+    \item Require encrypted storage.
+    \item Reject public databases.
+    \item Enforce mandatory labels.
+    \item Restrict infrastructure regions.
+    \item Ensure resource limits are configured.
+
+\end{itemize}
+\subsection{Important Technologies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Technology} & \textbf{Main purpose} \\
+\midrule
+Open Policy Agent (OPA) & General-purpose policy engine \\
+Kyverno & Kubernetes policy management \\
+HashiCorp Sentinel & Policy-as-code framework \\
+Checkov & Infrastructure configuration security scanning \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why Is Policy as Code Useful?}
+
+It makes governance repeatable, testable, and auditable.
+
+Organizations can enforce security and operational rules before infrastructure or applications reach production.
+
+\section{FinOps --- Cloud Cost Optimization}
+\label{sec:emg_finops_cloud_cost_optimization}
+
+FinOps is a discipline combining financial management, technology, and operational practices to optimize cloud expenditure.
+
+As organizations adopt more cloud services, uncontrolled infrastructure growth can become expensive.
+
+FinOps helps engineering, finance, and operations teams understand and optimize cloud costs.
+
+\subsection{Important Practices}
+
+\begin{itemize}
+    \item Track cost by application or team.
+    \item Identify idle resources.
+    \item Rightsize virtual machines.
+    \item Review storage usage.
+    \item Monitor data-transfer charges.
+    \item Use autoscaling appropriately.
+    \item Optimize database capacity.
+    \item Apply resource tags.
+    \item Set budgets and alerts.
+
+\end{itemize}
+\subsection{Traditional Infrastructure Costing vs FinOps}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4.8cm} X}
+\toprule
+\textbf{Traditional approach} & \textbf{FinOps approach} \\
+\midrule
+Infrastructure costs may be reviewed periodically & Continuous cost visibility \\
+Limited application-level cost attribution & Cost allocation by team and workload \\
+Resources may remain unused & Regular utilization optimization \\
+Finance and engineering may work separately & Collaborative cost management \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Exam point:} FinOps is not simply reducing cloud expenditure. It is maximizing the business value obtained from cloud spending.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 14: Technology Selection --- Which Tool Should Be Used?}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Scenario-Based Technology Selection}
+\label{sec:emg_scenario_based_technology_selection}
+
+This table connects common engineering problems to suitable technologies.
+
+\begin{longtable}{p{4.2cm} p{6.2cm} p{6.2cm}}
+\toprule
+\textbf{Problem / Requirement} & \textbf{Suitable technology} & \textbf{Reason} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Problem / Requirement} & \textbf{Suitable technology} & \textbf{Reason} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Package an application consistently & Docker & Reproducible container images \\
+Manage many application containers & Kubernetes & Orchestration and automated recovery \\
+Run containers without a central daemon & Podman & Daemonless architecture \\
+Manage multi-container development environments & Docker Compose & Declarative local service management \\
+Package reusable Kubernetes deployments & Helm & Templates and versioned application packages \\
+Manage container images in Kubernetes & containerd / CRI-O & CRI-compatible runtime \\
+Provision cloud infrastructure & Terraform & Infrastructure as Code \\
+Configure existing servers & Ansible & Automated configuration management \\
+Deploy Kubernetes applications through Git & Argo CD & GitOps \\
+Automate builds and tests & GitHub Actions / GitLab CI & CI/CD \\
+Handle large event streams & Kafka & Distributed event streaming \\
+Implement complex message routing & RabbitMQ & Broker and queue model \\
+Cache frequently accessed data & Redis & Low-latency in-memory data structures \\
+Store high-volume distributed records & Cassandra & Distributed wide-column design \\
+Store transactional business information & PostgreSQL & Relational integrity and ACID transactions \\
+Store nested JSON-like documents & MongoDB & Document-oriented model \\
+Perform large analytical queries & ClickHouse & Column-oriented OLAP \\
+Implement AI semantic retrieval & Pinecone / Qdrant / pgvector & Vector similarity search \\
+Implement full-text search & Elasticsearch / OpenSearch & Search-oriented indexing \\
+Collect metrics & Prometheus & Time-series monitoring \\
+Instrument distributed applications & OpenTelemetry & Vendor-neutral telemetry \\
+Visualize monitoring data & Grafana & Dashboards and alerting \\
+Secure service-to-service networking & Istio & Service mesh and mTLS \\
+Provide distributed application building blocks & Dapr & Service invocation, state, pub/sub \\
+Perform browser automation testing & Playwright & End-to-end browser testing \\
+Perform load testing & k6 & Performance testing \\
+Manage secrets & Vault / Cloud Secret Manager & Centralized secrets management \\
+Detect vulnerable application dependencies & SCA tools & Software composition analysis \\
+Scan source code & SAST tools & Static security analysis \\
+Test a running application for vulnerabilities & DAST tools & Dynamic security analysis \\
+Generate software component inventories & SBOM tools & Software supply-chain visibility \\
+\end{longtable}
+
+\section{Modern Technology Comparison --- Essential Exam Questions}
+\label{sec:emg_modern_technology_comparison_essential}
+
+\subsection{Docker vs Kubernetes}
+
+Docker packages and runs containers; Kubernetes orchestrates containerized workloads across a cluster.
+
+\subsection{Cassandra vs MongoDB}
+
+Cassandra is a distributed wide-column database, whereas MongoDB is a document-oriented database.
+
+\subsection{Cassandra vs PostgreSQL}
+
+Cassandra is designed for distributed, high-throughput, highly available workloads. PostgreSQL is a general-purpose relational database with strong transactional and query capabilities.
+
+\subsection{Pinecone vs PostgreSQL}
+
+Pinecone specializes in managed vector and semantic retrieval, whereas PostgreSQL is a relational database. PostgreSQL can also support vector search through pgvector.
+
+\subsection{Redis vs Kafka}
+
+Redis is an in-memory data structure server that also provides streams, whereas Kafka is a distributed event-streaming platform built around persistent, partitioned logs.
+
+\subsection{Kafka vs RabbitMQ}
+
+Kafka is commonly chosen for durable, replayable event streams; RabbitMQ is commonly chosen for message routing and queue-based processing.
+
+\subsection{Terraform vs Ansible}
+
+Terraform primarily provisions infrastructure; Ansible primarily configures systems and automates tasks.
+
+\subsection{Kubernetes vs Docker Compose}
+
+Compose simplifies multi-container application development; Kubernetes manages distributed containerized workloads.
+
+\subsection{Prometheus vs Grafana}
+
+Prometheus collects and stores metrics; Grafana visualizes and analyzes data from monitoring systems.
+
+\subsection{OpenTelemetry vs Jaeger}
+
+OpenTelemetry instruments and exports telemetry; Jaeger is a distributed-tracing backend and visualization system.
+
+\subsection{REST vs GraphQL}
+
+REST organizes APIs around resources and HTTP methods; GraphQL lets clients request specific fields through a schema-based query language.
+
+\subsection{Zero Trust vs Traditional Perimeter Security}
+
+Traditional perimeter security emphasizes network boundaries; Zero Trust evaluates identity, context, and authorization for every access request.
+
+\clearpage
+\vspace{1.5em}
+{\Large\bfseries\color{primary} Part 15: Exam-Ready Question and Answer Bank}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Important MCQs}
+\label{sec:emg_important_mcqs}
+
+\textbf{1. Which technology is primarily responsible for container orchestration?}
+
+A. Docker
+
+B. Kubernetes
+
+C. Redis
+
+D. Terraform
+
+\textbf{2. What is the primary purpose of Docker?}
+
+A. Database management
+
+B. Containerization
+
+C. Event streaming
+
+D. Infrastructure provisioning
+
+\textbf{3. Which component stores Kubernetes cluster state?}
+
+A. Kubelet
+
+B. Scheduler
+
+C. etcd
+
+D. Kube-proxy
+
+\textbf{4. Which container runtime interface is used by Kubernetes?}
+
+A. JDBC
+
+B. CRI
+
+C. ODBC
+
+D. CGI
+
+\textbf{5. Which technology is best associated with distributed wide-column storage?}
+
+A. MongoDB
+
+B. Cassandra
+
+C. PostgreSQL
+
+D. Redis
+
+\textbf{6. Which database is specifically designed for vector similarity search?}
+
+A. Pinecone
+
+B. MySQL
+
+C. SQLite
+
+D. Microsoft Access
+
+\textbf{7. Which database is column-oriented and optimized for OLAP workloads?}
+
+A. Redis
+
+B. ClickHouse
+
+C. Cassandra
+
+D. MongoDB
+
+\textbf{8. Which technology is commonly used for caching?}
+
+A. Kafka
+
+B. Redis
+
+C. Kubernetes
+
+D. Terraform
+
+\textbf{9. Which technology is designed for distributed event streaming?}
+
+A. Apache Kafka
+
+B. PostgreSQL
+
+C. Ansible
+
+D. Grafana
+
+\textbf{10. Which technology is used for Infrastructure as Code?}
+
+A. Grafana
+
+B. Terraform
+
+C. Redis
+
+D. RabbitMQ
+
+\textbf{11. Which platform follows GitOps principles for Kubernetes continuous delivery?}
+
+A. Argo CD
+
+B. Docker Compose
+
+C. Redis
+
+D. Postman
+
+\textbf{12. Which tool provides vendor-neutral instrumentation for traces, metrics and logs?}
+
+A. Prometheus only
+
+B. OpenTelemetry
+
+C. Terraform
+
+D. Helm
+
+\textbf{13. Which of the following is an observability visualization platform?}
+
+A. Grafana
+
+B. Cassandra
+
+C. containerd
+
+D. Cilium
+
+\textbf{14. What does mTLS provide?}
+
+A. Only server authentication
+
+B. Mutual authentication and encrypted communication
+
+C. Only data compression
+
+D. Database replication
+
+\textbf{15. Which security model follows 'never trust, always verify'?}
+
+A. Traditional perimeter security
+
+B. Zero Trust
+
+C. Open access
+
+D. Single sign-on
+
+\textbf{16. Which database technology is document-oriented?}
+
+A. Cassandra
+
+B. MongoDB
+
+C. Pinecone
+
+D. ClickHouse
+
+\textbf{17. Which standard is commonly used to describe HTTP APIs?}
+
+A. OpenAPI
+
+B. HDFS
+
+C. CRI
+
+D. HNSW
+
+\textbf{18. Which model retrieves external information before an LLM generates an answer?}
+
+A. RAG
+
+B. OLAP
+
+C. OLTP
+
+D. DNS
+
+\textbf{19. Which technology offers browser-based end-to-end testing?}
+
+A. Playwright
+
+B. Terraform
+
+C. Cassandra
+
+D. Prometheus
+
+\textbf{20. What is the main purpose of an SBOM?}
+
+A. Monitor CPU utilization
+
+B. Inventory software components and dependencies
+
+C. Schedule Kubernetes Pods
+
+D. Generate database indexes
+
+\section{Short Written Questions}
+\label{sec:emg_short_written_questions}
+
+\textbf{1. What is containerization?}
+
+Containerization is a method of packaging applications and their dependencies into isolated, portable containers.
+
+\textbf{2. What is the main difference between Docker and Kubernetes?}
+
+Docker is primarily used to build and run containers; Kubernetes orchestrates containerized applications across clusters.
+
+\textbf{3. What is a Kubernetes Pod?}
+
+A Pod is the smallest deployable unit in Kubernetes and can contain one or more closely related containers.
+
+\textbf{4. What is Cassandra?}
+
+Cassandra is a distributed wide-column NoSQL database designed for scalability, availability, and high-throughput workloads.
+
+\textbf{5. What is Pinecone?}
+
+Pinecone is a managed vector database used for similarity search, semantic retrieval, and AI applications.
+
+\textbf{6. What is an embedding?}
+
+An embedding is a numerical vector representing data such as text, images, or audio in a space where semantic or structural similarity can be measured.
+
+\textbf{7. What is RAG?}
+
+RAG combines information retrieval with generative AI by supplying relevant external context to a language model.
+
+\textbf{8. What is Kafka?}
+
+Kafka is a distributed event-streaming platform that stores and distributes event records through partitioned topics.
+
+\textbf{9. What is Redis?}
+
+Redis is an in-memory data structure server commonly used for caching, fast data access, streams, and application coordination.
+
+\textbf{10. What is Terraform?}
+
+Terraform is an Infrastructure as Code tool that provisions and manages infrastructure using declarative configuration.
+
+\textbf{11. What is GitOps?}
+
+GitOps is an operational model that uses Git as the source of truth for desired application or infrastructure state.
+
+\textbf{12. What is OpenTelemetry?}
+
+OpenTelemetry is an open-source, vendor-neutral framework for generating, collecting, and exporting telemetry data.
+
+\textbf{13. What is DevSecOps?}
+
+DevSecOps integrates security practices and automation throughout the software development and deployment lifecycle.
+
+\textbf{14. What is Zero Trust?}
+
+Zero Trust is a security model that requires explicit verification and authorization rather than implicitly trusting users or devices based on their network location.
+
+\textbf{15. What is WebAssembly?}
+
+WebAssembly is a portable binary instruction format designed for efficient, sandboxed execution across different environments.
+
+\textbf{16. What is an SBOM?}
+
+An SBOM is a structured inventory of software components and dependencies used in a software product.
+
+\textbf{17. What is microservices architecture?}
+
+It is an architectural approach in which an application consists of independently deployable services organized around distinct business capabilities.
+
+\textbf{18. What is a service mesh?}
+
+A service mesh is an infrastructure layer that manages communication, security, traffic, and observability between services.
+
+\textbf{19. What is a vector database?}
+
+A vector database stores and retrieves numerical embeddings using similarity-search methods.
+
+\textbf{20. What is platform engineering?}
+
+Platform engineering develops internal platforms and reusable capabilities that help software teams build and operate applications efficiently.
+
+\clearpage
+\vspace{1.5em}
+
+\textbf{MCQ Answer Key:} 1-B, 2-B, 3-C, 4-B, 5-B, 6-A, 7-B, 8-B, 9-A, 10-B, 11-A, 12-B, 13-A, 14-B, 15-B, 16-B, 17-A, 18-A, 19-A, 20-B.
+
+{\Large\bfseries\color{primary} Part 16: Final Revision and Study Priorities}\\[3pt]
+{\color{primary}\rule{0.5\textwidth}{1.5pt}}
+\vspace{1em}
+
+\section{Technologies You Should Know Thoroughly}
+\label{sec:emg_technologies_you_should_know_thoroughl}
+
+For professional IT roles, particularly Assistant Programmer, Assistant Network Engineer, Assistant DBA, and related government technical positions, the following technologies are particularly valuable.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm} X X}
+\toprule
+\textbf{Priority} & \textbf{Technology} & \textbf{Essential knowledge} \\
+\midrule
+Very high & Docker & Images, containers, Dockerfile, volumes, networking \\
+Very high & Kubernetes & Pods, Deployments, Services, ConfigMaps, Secrets, scaling \\
+Very high & PostgreSQL & ACID transactions, relational modeling, indexing, JSONB \\
+Very high & Redis & In-memory caching, TTL, pub/sub, rate limiting, streams \\
+Very high & Apache Kafka & Topics, partitions, offsets, consumer groups, event-driven systems \\
+High & Cassandra & Wide-column distributed model, partition keys, tunable consistency \\
+High & MongoDB & BSON documents, embedding vs. referencing, sharding \\
+High & Terraform & Declarative IaC, state management, plan/apply workflow \\
+High & CI/CD & GitOps & Automated build/test pipelines, Argo CD reconciliation \\
+High & Observability & OpenTelemetry, Prometheus, Grafana (metrics, logs, traces) \\
+High & Modern Security & Zero Trust, OAuth 2.0 / OIDC, mTLS, secrets management, SBOM \\
+High & AI-Native Stack & Embeddings, vector databases (Pinecone / pgvector), RAG, MCP \\
+\bottomrule
+\end{tabularx}
+\end{table}

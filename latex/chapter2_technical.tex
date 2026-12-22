@@ -246,7 +246,7 @@ Cache is implemented using faster memory technology, typically SRAM, and is phys
 
 The hierarchy is approximately:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Registers
    $\downarrow$
 L1 Cache
@@ -429,7 +429,7 @@ Computers use binary because digital electronic circuits naturally represent two
 
 Digital hardware can reliably distinguish two states, such as:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 High voltage $\rightarrow$ 1
 Low voltage  $\rightarrow$ 0
 \end{lstlisting}
@@ -621,7 +621,7 @@ An array is a collection of elements stored in contiguous memory locations, typi
 
 Because the address of an element can be calculated directly:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 address = base + index $\times$ element_size
 \end{lstlisting}
 
@@ -803,7 +803,7 @@ A queue where the end wraps around to the beginning, allowing efficient reuse of
 
 \subsection{Stack vs queue?}
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Stack:
 Last in $\rightarrow$ First out
 
@@ -914,12 +914,12 @@ Big-O describes an asymptotic upper bound on growth rate.
 
 Common complexities:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 O(1)
 O(log n)
 O(n)
 O(n log n)
-O(n\textsuperscript{2})
+$O(n^2)$
 O(2)
 O(n!)
 \end{lstlisting}
@@ -1039,7 +1039,7 @@ Arranging data according to a specified order.
 
 Example:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 5 2 9 1
 $\downarrow$
 1 2 5 9
@@ -1051,8 +1051,8 @@ $\downarrow$
 
 Worst case:
 
-\begin{lstlisting}
-O(n\textsuperscript{2})
+\begin{lstlisting}[mathescape=true]
+$O(n^2)$
 \end{lstlisting}
 
 Best case with optimization:
@@ -1067,8 +1067,8 @@ O(n)
 
 Generally:
 
-\begin{lstlisting}
-O(n\textsuperscript{2})
+\begin{lstlisting}[mathescape=true]
+$O(n^2)$
 \end{lstlisting}
 
 even in the best case.
@@ -1077,9 +1077,9 @@ even in the best case.
 
 \subsection{Insertion sort complexity?}
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Best:  O(n)
-Worst: O(n\textsuperscript{2})
+Worst: $O(n^2)$
 \end{lstlisting}
 
 It works particularly well for small or nearly sorted datasets.
@@ -1107,8 +1107,8 @@ O(n log n)
 
 Worst:
 
-\begin{lstlisting}
-O(n\textsuperscript{2})
+\begin{lstlisting}[mathescape=true]
+$O(n^2)$
 \end{lstlisting}
 
 depending on pivot choices.
@@ -1275,7 +1275,7 @@ Inheritance allows a class to derive properties and behavior from another class.
 
 Example:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Vehicle
    $\downarrow$
 Car
@@ -1598,7 +1598,7 @@ Because they use different allocation/deallocation mechanisms.
 
 Correct pairs:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 malloc  $\rightarrow$ free
 new     $\rightarrow$ delete
 new[]   $\rightarrow$ delete[]
@@ -1630,7 +1630,7 @@ A structure groups related variables, potentially of different types, under one 
 
 The main default access difference:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 struct $\rightarrow$ public
 class  $\rightarrow$ private
 \end{lstlisting}
@@ -1715,7 +1715,7 @@ unordered
 
 Java source is compiled into bytecode, which runs on a Java Virtual Machine.
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Java source
     $\downarrow$
 Bytecode
@@ -1778,7 +1778,7 @@ Garbage collection prevents many manual-memory errors, but objects can remain re
 
 Example:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Static collection
      $\downarrow$
 Object retained forever
@@ -2368,7 +2368,7 @@ Joining a table with itself.
 
 Example:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Employee $\rightarrow$ Manager
 \end{lstlisting}
 
@@ -2871,7 +2871,7 @@ Domain Name System translates domain names into information such as IP addresses
 
 Example:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 google.com
     $\downarrow$
 IP address
@@ -2883,7 +2883,7 @@ IP address
 
 Because DNS is organized into levels:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Root
  $\downarrow$
 TLD
@@ -2991,7 +2991,7 @@ Software Development Life Cycle.
 
 Common stages:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Requirements
     $\downarrow$
 Design
@@ -3115,7 +3115,7 @@ Determines whether the system meets business/user acceptance criteria.
 
 Conceptually:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Fetch
  $\downarrow$
 Decode
@@ -3137,7 +3137,7 @@ Pipelining overlaps different stages of multiple instructions.
 
 Example:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Instruction 1: Fetch $\rightarrow$ Decode $\rightarrow$ Execute
 Instruction 2:         Fetch $\rightarrow$ Decode $\rightarrow$ Execute
 Instruction 3:                 Fetch $\rightarrow$ Decode $\rightarrow$ Execute
@@ -3229,13 +3229,13 @@ Modern implementations often combine interpretation with JIT compilation.
 
 Traditional compiler:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Source $\rightarrow$ compiled program $\rightarrow$ execute
 \end{lstlisting}
 
 Traditional interpreter:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Source $\rightarrow$ runtime execution
 \end{lstlisting}
 
@@ -3247,7 +3247,7 @@ Modern language implementations frequently combine both techniques.
 
 A simplified compiler pipeline:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Lexical Analysis
        $\downarrow$
 Syntax Analysis
@@ -3365,7 +3365,7 @@ A file descriptor is a small integer handle used by Unix-like operating systems 
 
 Standard descriptors:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 0 $\rightarrow$ stdin
 1 $\rightarrow$ stdout
 2 $\rightarrow$ stderr
@@ -3703,7 +3703,7 @@ Docker is a common container technology.
 
 VM:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Hardware
  $\downarrow$
 Hypervisor
@@ -3715,7 +3715,7 @@ Application
 
 Container:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Hardware
  $\downarrow$
 Host OS
@@ -3862,9 +3862,9 @@ Softmax converts logits into a probability distribution over classes.
 
 For class i:
 
-\$\$
-P\_i = \textbackslash\{\}frac\{e\textasciicircum{}\{z\_i\}\}\{\textbackslash\{\}sum\_j e\textasciicircum{}\{z\_j\}\}
-\$\$
+\[
+P_i = \frac{e^{z_i}}{\sum_j e^{z_j}}
+\]
 
 \medskip
 
@@ -3874,16 +3874,16 @@ An optimization algorithm that updates parameters in the direction that reduces 
 
 Conceptually:
 
-\$\$
-\textbackslash\{\}theta \textbackslash\{\}leftarrow \textbackslash\{\}theta-\textbackslash\{\}eta\textbackslash\{\}nabla\_\textbackslash\{\}theta L
-\$\$
+\[
+\theta \leftarrow \theta - \eta \nabla_{\theta} L
+\]
 
 where:
 
 \begin{itemize}
-  \item  = parameters
-  \item  = learning rate
-  \item L = loss
+  \item $\theta$ = parameters
+  \item $\eta$ = learning rate
+  \item $L$ = loss
 \end{itemize}
 
 \medskip
@@ -3924,11 +3924,9 @@ One parameter-update step.
 
 Approximately:
 
-\$\$
-\textbackslash\{\}text\{iterations per epoch\}
-=
-\textbackslash\{\}frac\{\textbackslash\{\}text\{training samples\}\}\{\textbackslash\{\}text\{batch size\}\}
-\$\$
+\[
+\text{iterations per epoch} = \frac{\text{training samples}}{\text{batch size}}
+\]
 
 \medskip
 
@@ -3950,17 +3948,17 @@ Actual Neg       FP       TN
 
 \subsection{Accuracy?}
 
-\$\$
-Accuracy=\textbackslash\{\}frac\{TP+TN\}\{TP+TN+FP+FN\}
-\$\$
+\[
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\]
 
 \medskip
 
 \subsection{Precision?}
 
-\$\$
-Precision=\textbackslash\{\}frac\{TP\}\{TP+FP\}
-\$\$
+\[
+\text{Precision} = \frac{TP}{TP + FP}
+\]
 
 It answers:
 
@@ -3972,9 +3970,9 @@ Of predicted positives, how many were actually positive?\\
 
 \subsection{Recall?}
 
-\$\$
-Recall=\textbackslash\{\}frac\{TP\}\{TP+FN\}
-\$\$
+\[
+\text{Recall} = \frac{TP}{TP + FN}
+\]
 
 It answers:
 
@@ -3988,9 +3986,9 @@ Of actual positives, how many did we identify?\\
 
 Harmonic mean of precision and recall:
 
-\$\$
-F1=2\textbackslash\{\}frac\{Precision\textbackslash\{\}times Recall\}\{Precision+Recall\}
-\$\$
+\[
+F_1 = 2 \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\]
 
 \medskip
 
@@ -4062,7 +4060,7 @@ It makes software:
 
 Five object-oriented design principles:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 S $\rightarrow$ Single Responsibility
 O $\rightarrow$ Open/Closed
 L $\rightarrow$ Liskov Substitution
@@ -4230,7 +4228,7 @@ These are \textbf{high-value viva questions} because interviewers love compariso
 
 \subsection{Compiler vs interpreter}
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Compiler:
 Source $\rightarrow$ translation $\rightarrow$ executable/IR
 
@@ -4368,9 +4366,9 @@ Useful for:
 
 For adjacency-list representation:
 
-\$\$
+\[
 O(V+E)
-\$\$
+\]
 
 \medskip
 
@@ -4378,9 +4376,9 @@ O(V+E)
 
 Also:
 
-\$\$
+\[
 O(V+E)
-\$\$
+\]
 
 with adjacency lists.
 
@@ -4392,9 +4390,9 @@ A connected acyclic graph.
 
 For a tree with n vertices:
 
-\$\$
-E=n-1
-\$\$
+\[
+E = n - 1
+\]
 
 \medskip
 
@@ -4454,13 +4452,13 @@ A complete binary tree satisfying a heap-order property.
 
 Max heap:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 parent $\geq$ children
 \end{lstlisting}
 
 Min heap:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 parent $\leq$ children
 \end{lstlisting}
 
@@ -4525,7 +4523,7 @@ A graph consists of:
 
 It can model relationships such as:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Cities $\leftrightarrow$ Roads
 Users $\leftrightarrow$ Friendships
 Computers $\leftrightarrow$ Network links
@@ -4537,7 +4535,7 @@ Computers $\leftrightarrow$ Network links
 
 Directed:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 A $\rightarrow$ B
 \end{lstlisting}
 
@@ -4592,7 +4590,7 @@ Algorithms:
 
 A linear ordering of vertices in a directed acyclic graph such that:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 u $\rightarrow$ v
 \end{lstlisting}
 
@@ -4780,13 +4778,13 @@ Attention allows a model to assign different weights to different parts of the i
 
 Traditional ML often predicts or classifies:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Input $\rightarrow$ Prediction
 \end{lstlisting}
 
 Generative AI can produce new content:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Prompt/Input $\rightarrow$ Generated content
 \end{lstlisting}
 
@@ -4915,7 +4913,7 @@ Then benchmark changes rather than assuming an index will always help.
 
 I'd follow a measurement-driven process:
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Reproduce
    $\downarrow$
 Measure
@@ -5006,7 +5004,7 @@ O(n log n).
 
 \subsubsection{Worst-case quicksort?}
 
-O(n\textbackslash\{\}textsuperscript\{2\}).
+$O(n^2)$.
 
 \subsubsection{Hash table average lookup?}
 
@@ -5322,7 +5320,7 @@ How does TCP establish a connection?\\
 
 $\rightarrow$ Three-way handshake.
 
-\begin{lstlisting}
+\begin{lstlisting}[mathescape=true]
 Client $\rightarrow$ SYN
 Server $\rightarrow$ SYN-ACK
 Client $\rightarrow$ ACK
