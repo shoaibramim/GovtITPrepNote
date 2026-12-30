@@ -3143,704 +3143,866 @@
 \contentsline {section}{\numberline {13.70}Important MCQs}{1405}{section.13.70}%
 \contentsline {section}{\numberline {13.71}Short Written Questions}{1408}{section.13.71}%
 \contentsline {section}{\numberline {13.72}Technologies You Should Know Thoroughly}{1411}{section.13.72}%
-\contentsline {part}{II\hspace {1em}Comprehensive Viva \& Recruitment Question Bank}{1413}{part.2}%
-\contentsline {chapter}{\numberline {14}Location Specific Questions}{1415}{chapter.14}%
-\contentsline {subsection}{\numberline {14.0.1}The 60-second Cox's Bazar answer}{1415}{subsection.14.0.1}%
-\contentsline {section}{\numberline {14.1}First: Where exactly is Cox's Bazar?}{1415}{section.14.1}%
-\contentsline {subsubsection}{\numberline {14.1.0.1}Viva question}{1416}{subsubsection.14.1.0.1}%
-\contentsline {section}{\numberline {14.2}Why is Cox's Bazar famous?}{1416}{section.14.2}%
-\contentsline {section}{\numberline {14.3}Cox's Bazar Sea Beach}{1417}{section.14.3}%
-\contentsline {section}{\numberline {14.4}Why is the beach geographically significant?}{1418}{section.14.4}%
-\contentsline {subsubsection}{\numberline {14.4.0.1}Potential question}{1418}{subsubsection.14.4.0.1}%
-\contentsline {section}{\numberline {14.5}The origin of the name ``Cox's Bazar''}{1418}{section.14.5}%
-\contentsline {section}{\numberline {14.6}Who was Captain Hiram Cox?}{1419}{section.14.6}%
-\contentsline {subsubsection}{\numberline {14.6.0.1}Viva answer}{1419}{subsubsection.14.6.0.1}%
-\contentsline {section}{\numberline {14.7}An interesting historical fact: Shah Shuja}{1419}{section.14.7}%
-\contentsline {subsubsection}{\numberline {14.7.0.1}Why is this worth remembering?}{1419}{subsubsection.14.7.0.1}%
-\contentsline {section}{\numberline {14.8}Cox's Bazar's historical rulers}{1420}{section.14.8}%
-\contentsline {section}{\numberline {14.9}When did Cox's Bazar become a formal administrative area?}{1420}{section.14.9}%
-\contentsline {section}{\numberline {14.10}The eight upazilas --- memorize these}{1421}{section.14.10}%
-\contentsline {section}{\numberline {14.11}Himchari National Park}{1422}{section.14.11}%
-\contentsline {subsubsection}{\numberline {14.11.0.1}Why is it important?}{1422}{subsubsection.14.11.0.1}%
-\contentsline {section}{\numberline {14.12}Inani Beach}{1422}{section.14.12}%
-\contentsline {subsubsection}{\numberline {14.12.0.1}If asked:}{1422}{subsubsection.14.12.0.1}%
-\contentsline {section}{\numberline {14.13}Marine Drive}{1423}{section.14.13}%
-\contentsline {section}{\numberline {14.14}Maheshkhali --- extremely important}{1423}{section.14.14}%
-\contentsline {subsubsection}{\numberline {14.14.0.1}Viva question}{1423}{subsubsection.14.14.0.1}%
-\contentsline {section}{\numberline {14.15}Adinath Temple}{1424}{section.14.15}%
-\contentsline {subsubsection}{\numberline {14.15.0.1}Important nuance}{1424}{subsubsection.14.15.0.1}%
-\contentsline {section}{\numberline {14.16}Ramu --- Buddhist heritage}{1424}{section.14.16}%
-\contentsline {section}{\numberline {14.17}Rangkut Bonasram Buddha Bihar}{1424}{section.14.17}%
-\contentsline {section}{\numberline {14.18}The giant reclining Buddha at Ramu}{1425}{section.14.18}%
-\contentsline {section}{\numberline {14.19}Why Ramu is particularly important historically}{1425}{section.14.19}%
-\contentsline {section}{\numberline {14.20}St. Martin's Island}{1425}{section.14.20}%
-\contentsline {subsubsection}{\numberline {14.20.0.1}Why is it important?}{1426}{subsubsection.14.20.0.1}%
-\contentsline {section}{\numberline {14.21}Don't confuse St. Martin's with Maheshkhali}{1426}{section.14.21}%
-\contentsline {section}{\numberline {14.22}Kutubdia}{1426}{section.14.22}%
-\contentsline {section}{\numberline {14.23}Sonadia Island}{1427}{section.14.23}%
-\contentsline {section}{\numberline {14.24}Teknaf}{1427}{section.14.24}%
-\contentsline {subsubsection}{\numberline {14.24.0.1}Why is Teknaf important?}{1427}{subsubsection.14.24.0.1}%
-\contentsline {section}{\numberline {14.25}Mathin's Well}{1427}{section.14.25}%
-\contentsline {section}{\numberline {14.26}Dulahazara Safari Park}{1428}{section.14.26}%
-\contentsline {section}{\numberline {14.27}Submarine Cable Landing Station}{1428}{section.14.27}%
-\contentsline {subsubsection}{\numberline {14.27.0.1}Why is this interesting?}{1429}{subsubsection.14.27.0.1}%
-\contentsline {subsubsection}{\numberline {14.27.0.2}If the board asks:}{1429}{subsubsection.14.27.0.2}%
-\contentsline {section}{\numberline {14.28}Cox's Bazar and the Rakhine community}{1429}{section.14.28}%
-\contentsline {section}{\numberline {14.29}Cox's Bazar's Buddhist heritage}{1430}{section.14.29}%
-\contentsline {section}{\numberline {14.30}Cox's Bazar and the Liberation War}{1430}{section.14.30}%
-\contentsline {section}{\numberline {14.31}Ukhia during the Liberation War}{1431}{section.14.31}%
-\contentsline {section}{\numberline {14.32}Maheshkhali during the Liberation War}{1431}{section.14.32}%
-\contentsline {section}{\numberline {14.33}A notable local martyr: Jnanendralal Chowdhury}{1431}{section.14.33}%
-\contentsline {section}{\numberline {14.34}Notable person \#1 --- Muhammad Nurul Huda}{1432}{section.14.34}%
-\contentsline {subsubsection}{\numberline {14.34.0.1}Muhammad Nurul Huda}{1432}{subsubsection.14.34.0.1}%
-\contentsline {subsubsection}{\numberline {14.34.0.2}What should you say?}{1432}{subsubsection.14.34.0.2}%
-\contentsline {section}{\numberline {14.35}Why Muhammad Nurul Huda is particularly notable}{1432}{section.14.35}%
-\contentsline {section}{\numberline {14.36}Notable person \#2 --- Shahid Saber}{1433}{section.14.36}%
-\contentsline {section}{\numberline {14.37}Notable person \#3 --- Mohammad Abdur Rashid Siddiqui}{1434}{section.14.37}%
-\contentsline {section}{\numberline {14.38}Notable person \#4 --- Salimullah Khan}{1435}{section.14.38}%
-\contentsline {section}{\numberline {14.39}Be careful with ``famous people'' lists}{1435}{section.14.39}%
-\contentsline {section}{\numberline {14.40}Moshtaq Ahmed}{1435}{section.14.40}%
-\contentsline {subsubsection}{\numberline {14.40.0.1}Tier 1 --- definitely memorize}{1436}{subsubsection.14.40.0.1}%
-\contentsline {subsubsection}{\numberline {14.40.0.2}Tier 2 --- useful for deeper preparation}{1436}{subsubsection.14.40.0.2}%
-\contentsline {section}{\numberline {14.41}Cox's Bazar's educational heritage}{1436}{section.14.41}%
-\contentsline {subsubsection}{\numberline {14.41.0.1}Particularly notable:}{1436}{subsubsection.14.41.0.1}%
-\contentsline {section}{\numberline {14.42}Cox's Bazar Government College}{1436}{section.14.42}%
-\contentsline {section}{\numberline {14.43}Cox's Bazar's economic activities}{1437}{section.14.43}%
-\contentsline {section}{\numberline {14.44}Salt production}{1437}{section.14.44}%
-\contentsline {section}{\numberline {14.45}Fisheries}{1438}{section.14.45}%
-\contentsline {section}{\numberline {14.46}Cox's Bazar as a tourism economy}{1438}{section.14.46}%
-\contentsline {section}{\numberline {14.47}Cox's Bazar's marine biodiversity}{1438}{section.14.47}%
-\contentsline {section}{\numberline {14.48}A fascinating geographical fact: land is constantly changing}{1439}{section.14.48}%
-\contentsline {section}{\numberline {14.49}Major environmental challenges}{1439}{section.14.49}%
-\contentsline {subsubsection}{\numberline {14.49.0.1}Coastal erosion}{1439}{subsubsection.14.49.0.1}%
-\contentsline {subsubsection}{\numberline {14.49.0.2}Cyclones}{1439}{subsubsection.14.49.0.2}%
-\contentsline {subsubsection}{\numberline {14.49.0.3}Tourism pressure}{1440}{subsubsection.14.49.0.3}%
-\contentsline {subsubsection}{\numberline {14.49.0.4}Ecosystem degradation}{1440}{subsubsection.14.49.0.4}%
-\contentsline {subsubsection}{\numberline {14.49.0.5}Climate change}{1440}{subsubsection.14.49.0.5}%
-\contentsline {section}{\numberline {14.50}Rohingya refugee crisis --- important but handle carefully}{1440}{section.14.50}%
-\contentsline {subsubsection}{\numberline {14.50.0.1}Viva question}{1441}{subsubsection.14.50.0.1}%
-\contentsline {section}{\numberline {14.51}Why the Myanmar border matters}{1441}{section.14.51}%
-\contentsline {section}{\numberline {14.52}The Naf River}{1441}{section.14.52}%
-\contentsline {section}{\numberline {14.53}Cox's Bazar's important rivers}{1442}{section.14.53}%
-\contentsline {section}{\numberline {14.54}Cox's Bazar's islands}{1442}{section.14.54}%
-\contentsline {section}{\numberline {14.55}Rapid-fire geography questions}{1442}{section.14.55}%
-\contentsline {section}{\numberline {14.56}Rapid-fire history questions}{1443}{section.14.56}%
-\contentsline {section}{\numberline {14.57}Rapid-fire culture questions}{1444}{section.14.57}%
-\contentsline {section}{\numberline {14.58}Rapid-fire tourism questions}{1444}{section.14.58}%
-\contentsline {section}{\numberline {14.59}The five personalities I would memorize}{1445}{section.14.59}%
-\contentsline {section}{\numberline {14.60}The ten places I would memorize}{1445}{section.14.60}%
-\contentsline {section}{\numberline {14.61}The five technological/economic facts I would know}{1446}{section.14.61}%
-\contentsline {subsubsection}{\numberline {14.61.0.1}Submarine cable}{1446}{subsubsection.14.61.0.1}%
-\contentsline {subsubsection}{\numberline {14.61.0.2}Tourism}{1446}{subsubsection.14.61.0.2}%
-\contentsline {subsubsection}{\numberline {14.61.0.3}Fisheries}{1446}{subsubsection.14.61.0.3}%
-\contentsline {subsubsection}{\numberline {14.61.0.4}Salt}{1446}{subsubsection.14.61.0.4}%
-\contentsline {subsubsection}{\numberline {14.61.0.5}Digital infrastructure}{1446}{subsubsection.14.61.0.5}%
-\contentsline {section}{\numberline {14.62}A particularly impressive answer if they ask ``What is Cox's Bazar famous for?''}{1446}{section.14.62}%
-\contentsline {section}{\numberline {14.63}A deeper historical answer}{1447}{section.14.63}%
-\contentsline {section}{\numberline {14.64}Your ``favorite place in Cox's Bazar'' answer}{1447}{section.14.64}%
-\contentsline {section}{\numberline {14.65}If they ask: ``What is unique about your district?''}{1447}{section.14.65}%
-\contentsline {section}{\numberline {14.66}One subtle point about St. Martin's}{1448}{section.14.66}%
-\contentsline {section}{\numberline {14.67}One subtle point about Cox's Bazar's tourism}{1448}{section.14.67}%
-\contentsline {section}{\numberline {14.68}Your final Cox's Bazar knowledge map}{1449}{section.14.68}%
-\contentsline {section}{\numberline {14.69}The 20 facts I would memorize before your viva}{1450}{section.14.69}%
-\contentsline {subsection}{\numberline {14.69.1}One thing I would particularly prepare in your case}{1450}{subsection.14.69.1}%
-\contentsline {chapter}{\numberline {15}Technical Questions}{1453}{chapter.15}%
-\contentsline {section}{\numberline {15.1}Assistant Programmer Viva: 300+ CSE Questions \& Answers}{1453}{section.15.1}%
-\contentsline {subsection}{\numberline {15.1.1}How to use this}{1453}{subsection.15.1.1}%
-\contentsline {section}{\numberline {15.2}Computer Fundamentals}{1453}{section.15.2}%
-\contentsline {subsection}{\numberline {15.2.1}What is a computer?}{1453}{subsection.15.2.1}%
-\contentsline {subsection}{\numberline {15.2.2}What is the difference between data and information?}{1454}{subsection.15.2.2}%
-\contentsline {subsection}{\numberline {15.2.3}What is hardware?}{1454}{subsection.15.2.3}%
-\contentsline {subsection}{\numberline {15.2.4}What is software?}{1454}{subsection.15.2.4}%
-\contentsline {subsection}{\numberline {15.2.5}What are the major types of software?}{1454}{subsection.15.2.5}%
-\contentsline {subsection}{\numberline {15.2.6}What is firmware?}{1455}{subsection.15.2.6}%
-\contentsline {subsection}{\numberline {15.2.7}What is an operating system?}{1455}{subsection.15.2.7}%
-\contentsline {subsection}{\numberline {15.2.8}What is a kernel?}{1455}{subsection.15.2.8}%
-\contentsline {subsection}{\numberline {15.2.9}What is a process?}{1455}{subsection.15.2.9}%
-\contentsline {subsection}{\numberline {15.2.10}What is a thread?}{1455}{subsection.15.2.10}%
-\contentsline {subsection}{\numberline {15.2.11}Process vs program?}{1456}{subsection.15.2.11}%
-\contentsline {subsection}{\numberline {15.2.12}What is a CPU?}{1456}{subsection.15.2.12}%
-\contentsline {subsection}{\numberline {15.2.13}What is ALU?}{1456}{subsection.15.2.13}%
-\contentsline {subsection}{\numberline {15.2.14}What is the Control Unit?}{1456}{subsection.15.2.14}%
-\contentsline {subsection}{\numberline {15.2.15}What is a register?}{1456}{subsection.15.2.15}%
-\contentsline {subsection}{\numberline {15.2.16}Why is RAM faster than SSD?}{1457}{subsection.15.2.16}%
-\contentsline {subsection}{\numberline {15.2.17}Why is cache faster than RAM?}{1457}{subsection.15.2.17}%
-\contentsline {subsection}{\numberline {15.2.18}What is cache memory?}{1457}{subsection.15.2.18}%
-\contentsline {subsection}{\numberline {15.2.19}What is locality of reference?}{1457}{subsection.15.2.19}%
-\contentsline {subsubsection}{\numberline {15.2.19.1}Temporal locality}{1457}{subsubsection.15.2.19.1}%
-\contentsline {subsubsection}{\numberline {15.2.19.2}Spatial locality}{1458}{subsubsection.15.2.19.2}%
-\contentsline {subsection}{\numberline {15.2.20}What is ROM?}{1458}{subsection.15.2.20}%
-\contentsline {subsection}{\numberline {15.2.21}RAM vs ROM?}{1458}{subsection.15.2.21}%
-\contentsline {subsection}{\numberline {15.2.22}What is volatile memory?}{1458}{subsection.15.2.22}%
-\contentsline {subsection}{\numberline {15.2.23}What is non-volatile memory?}{1458}{subsection.15.2.23}%
-\contentsline {subsection}{\numberline {15.2.24}What is a bit?}{1459}{subsection.15.2.24}%
-\contentsline {subsection}{\numberline {15.2.25}What is a byte?}{1459}{subsection.15.2.25}%
-\contentsline {subsection}{\numberline {15.2.26}What is ASCII?}{1459}{subsection.15.2.26}%
-\contentsline {subsection}{\numberline {15.2.27}What is Unicode?}{1459}{subsection.15.2.27}%
-\contentsline {subsection}{\numberline {15.2.28}ASCII vs Unicode?}{1459}{subsection.15.2.28}%
-\contentsline {subsection}{\numberline {15.2.29}What is binary?}{1459}{subsection.15.2.29}%
-\contentsline {subsection}{\numberline {15.2.30}Why do computers use binary?}{1460}{subsection.15.2.30}%
-\contentsline {section}{\numberline {15.3}Number Systems \& Digital Logic}{1460}{section.15.3}%
-\contentsline {subsection}{\numberline {15.3.1}What number systems are commonly used in computing?}{1460}{subsection.15.3.1}%
-\contentsline {subsection}{\numberline {15.3.2}Why is hexadecimal useful?}{1460}{subsection.15.3.2}%
-\contentsline {subsection}{\numberline {15.3.3}What is a logic gate?}{1460}{subsection.15.3.3}%
-\contentsline {subsection}{\numberline {15.3.4}Why are NAND and NOR called universal gates?}{1460}{subsection.15.3.4}%
-\contentsline {subsection}{\numberline {15.3.5}AND vs OR?}{1461}{subsection.15.3.5}%
-\contentsline {subsection}{\numberline {15.3.6}XOR?}{1461}{subsection.15.3.6}%
-\contentsline {subsection}{\numberline {15.3.7}Where is XOR useful?}{1461}{subsection.15.3.7}%
-\contentsline {subsection}{\numberline {15.3.8}What is a flip-flop?}{1461}{subsection.15.3.8}%
-\contentsline {subsection}{\numberline {15.3.9}Combinational vs sequential circuit?}{1461}{subsection.15.3.9}%
-\contentsline {section}{\numberline {15.4}Data Structures}{1462}{section.15.4}%
-\contentsline {subsection}{\numberline {15.4.1}What is a data structure?}{1462}{subsection.15.4.1}%
-\contentsline {subsection}{\numberline {15.4.2}Why do we need data structures?}{1462}{subsection.15.4.2}%
-\contentsline {subsection}{\numberline {15.4.3}What are linear data structures?}{1462}{subsection.15.4.3}%
-\contentsline {subsection}{\numberline {15.4.4}What are non-linear data structures?}{1462}{subsection.15.4.4}%
-\contentsline {section}{\numberline {15.5}Arrays}{1462}{section.15.5}%
-\contentsline {subsection}{\numberline {15.5.1}What is an array?}{1462}{subsection.15.5.1}%
-\contentsline {subsection}{\numberline {15.5.2}Why is array access O(1)?}{1463}{subsection.15.5.2}%
-\contentsline {subsection}{\numberline {15.5.3}Array advantages?}{1463}{subsection.15.5.3}%
-\contentsline {subsection}{\numberline {15.5.4}Array disadvantages?}{1463}{subsection.15.5.4}%
-\contentsline {subsection}{\numberline {15.5.5}Array insertion complexity?}{1463}{subsection.15.5.5}%
-\contentsline {section}{\numberline {15.6}Linked Lists}{1463}{section.15.6}%
-\contentsline {subsection}{\numberline {15.6.1}What is a linked list?}{1463}{subsection.15.6.1}%
-\contentsline {subsection}{\numberline {15.6.2}Array vs linked list?}{1464}{subsection.15.6.2}%
-\contentsline {subsection}{\numberline {15.6.3}Types of linked lists?}{1464}{subsection.15.6.3}%
-\contentsline {subsection}{\numberline {15.6.4}What is a doubly linked list?}{1464}{subsection.15.6.4}%
-\contentsline {subsection}{\numberline {15.6.5}What is a circular linked list?}{1464}{subsection.15.6.5}%
-\contentsline {section}{\numberline {15.7}Stack}{1464}{section.15.7}%
-\contentsline {subsection}{\numberline {15.7.1}What is a stack?}{1464}{subsection.15.7.1}%
-\contentsline {subsection}{\numberline {15.7.2}Stack applications?}{1464}{subsection.15.7.2}%
-\contentsline {subsection}{\numberline {15.7.3}What are stack operations?}{1465}{subsection.15.7.3}%
-\contentsline {section}{\numberline {15.8}Queue}{1465}{section.15.8}%
-\contentsline {subsection}{\numberline {15.8.1}What is a queue?}{1465}{subsection.15.8.1}%
-\contentsline {subsection}{\numberline {15.8.2}Queue applications?}{1465}{subsection.15.8.2}%
-\contentsline {subsection}{\numberline {15.8.3}What is a circular queue?}{1465}{subsection.15.8.3}%
-\contentsline {subsection}{\numberline {15.8.4}Stack vs queue?}{1465}{subsection.15.8.4}%
-\contentsline {section}{\numberline {15.9}Hash Table}{1466}{section.15.9}%
-\contentsline {subsection}{\numberline {15.9.1}What is a hash table?}{1466}{subsection.15.9.1}%
-\contentsline {subsection}{\numberline {15.9.2}Average lookup complexity?}{1466}{subsection.15.9.2}%
-\contentsline {subsection}{\numberline {15.9.3}What is a hash collision?}{1466}{subsection.15.9.3}%
-\contentsline {subsection}{\numberline {15.9.4}How can collisions be handled?}{1466}{subsection.15.9.4}%
-\contentsline {subsection}{\numberline {15.9.5}What is a hash function?}{1466}{subsection.15.9.5}%
-\contentsline {section}{\numberline {15.10}Algorithms \& Complexity}{1466}{section.15.10}%
-\contentsline {subsection}{\numberline {15.10.1}What is an algorithm?}{1467}{subsection.15.10.1}%
-\contentsline {subsection}{\numberline {15.10.2}What makes a good algorithm?}{1467}{subsection.15.10.2}%
-\contentsline {subsection}{\numberline {15.10.3}What is time complexity?}{1467}{subsection.15.10.3}%
-\contentsline {subsection}{\numberline {15.10.4}What is space complexity?}{1467}{subsection.15.10.4}%
-\contentsline {subsection}{\numberline {15.10.5}What is Big-O?}{1467}{subsection.15.10.5}%
-\contentsline {subsection}{\numberline {15.10.6}Which is better: O(n) or O(n\textsuperscript {2})?}{1467}{subsection.15.10.6}%
-\contentsline {subsection}{\numberline {15.10.7}What is O(1)?}{1467}{subsection.15.10.7}%
-\contentsline {subsection}{\numberline {15.10.8}What is O(log n)?}{1468}{subsection.15.10.8}%
-\contentsline {subsection}{\numberline {15.10.9}Why is binary search O(log n)?}{1468}{subsection.15.10.9}%
-\contentsline {subsection}{\numberline {15.10.10}What is O(n log n)?}{1468}{subsection.15.10.10}%
-\contentsline {section}{\numberline {15.11}Searching}{1468}{section.15.11}%
-\contentsline {subsection}{\numberline {15.11.1}Linear search?}{1468}{subsection.15.11.1}%
-\contentsline {subsection}{\numberline {15.11.2}Binary search?}{1469}{subsection.15.11.2}%
-\contentsline {subsection}{\numberline {15.11.3}Why must binary search normally use sorted data?}{1469}{subsection.15.11.3}%
-\contentsline {section}{\numberline {15.12}Sorting}{1469}{section.15.12}%
-\contentsline {subsection}{\numberline {15.12.1}What is sorting?}{1469}{subsection.15.12.1}%
-\contentsline {subsection}{\numberline {15.12.2}Bubble sort complexity?}{1469}{subsection.15.12.2}%
-\contentsline {subsection}{\numberline {15.12.3}Selection sort complexity?}{1469}{subsection.15.12.3}%
-\contentsline {subsection}{\numberline {15.12.4}Insertion sort complexity?}{1470}{subsection.15.12.4}%
-\contentsline {subsection}{\numberline {15.12.5}Merge sort complexity?}{1470}{subsection.15.12.5}%
-\contentsline {subsection}{\numberline {15.12.6}Quick sort complexity?}{1470}{subsection.15.12.6}%
-\contentsline {subsection}{\numberline {15.12.7}Heap sort complexity?}{1470}{subsection.15.12.7}%
-\contentsline {subsection}{\numberline {15.12.8}Which sorting algorithm is stable?}{1470}{subsection.15.12.8}%
-\contentsline {subsection}{\numberline {15.12.9}What is a stable sort?}{1471}{subsection.15.12.9}%
-\contentsline {section}{\numberline {15.13}Recursion}{1471}{section.15.13}%
-\contentsline {subsection}{\numberline {15.13.1}What is recursion?}{1471}{subsection.15.13.1}%
-\contentsline {subsection}{\numberline {15.13.2}What happens if there is no base case?}{1471}{subsection.15.13.2}%
-\contentsline {subsection}{\numberline {15.13.3}Recursion vs iteration?}{1471}{subsection.15.13.3}%
-\contentsline {section}{\numberline {15.14}Object-Oriented Programming}{1471}{section.15.14}%
-\contentsline {subsection}{\numberline {15.14.1}What is OOP?}{1471}{subsection.15.14.1}%
-\contentsline {subsection}{\numberline {15.14.2}Four pillars of OOP?}{1471}{subsection.15.14.2}%
-\contentsline {subsection}{\numberline {15.14.3}What is a class?}{1471}{subsection.15.14.3}%
-\contentsline {subsection}{\numberline {15.14.4}What is an object?}{1472}{subsection.15.14.4}%
-\contentsline {subsection}{\numberline {15.14.5}Class vs object?}{1472}{subsection.15.14.5}%
-\contentsline {subsection}{\numberline {15.14.6}What is encapsulation?}{1472}{subsection.15.14.6}%
-\contentsline {subsection}{\numberline {15.14.7}Why use private variables?}{1472}{subsection.15.14.7}%
-\contentsline {subsection}{\numberline {15.14.8}What is abstraction?}{1472}{subsection.15.14.8}%
-\contentsline {subsection}{\numberline {15.14.9}Encapsulation vs abstraction?}{1472}{subsection.15.14.9}%
-\contentsline {subsection}{\numberline {15.14.10}What is inheritance?}{1473}{subsection.15.14.10}%
-\contentsline {subsection}{\numberline {15.14.11}Why use inheritance?}{1473}{subsection.15.14.11}%
-\contentsline {subsection}{\numberline {15.14.12}What is polymorphism?}{1473}{subsection.15.14.12}%
-\contentsline {subsection}{\numberline {15.14.13}Method overloading?}{1473}{subsection.15.14.13}%
-\contentsline {subsection}{\numberline {15.14.14}Method overriding?}{1473}{subsection.15.14.14}%
-\contentsline {subsection}{\numberline {15.14.15}Overloading vs overriding?}{1474}{subsection.15.14.15}%
-\contentsline {subsection}{\numberline {15.14.16}What is a constructor?}{1474}{subsection.15.14.16}%
-\contentsline {subsection}{\numberline {15.14.17}Does a constructor have a return type?}{1474}{subsection.15.14.17}%
-\contentsline {subsection}{\numberline {15.14.18}What is a destructor?}{1474}{subsection.15.14.18}%
-\contentsline {subsection}{\numberline {15.14.19}What is an interface?}{1474}{subsection.15.14.19}%
-\contentsline {subsection}{\numberline {15.14.20}Abstract class vs interface?}{1474}{subsection.15.14.20}%
-\contentsline {subsection}{\numberline {15.14.21}What is composition?}{1475}{subsection.15.14.21}%
-\contentsline {subsection}{\numberline {15.14.22}Inheritance vs composition?}{1475}{subsection.15.14.22}%
-\contentsline {section}{\numberline {15.15}C / C++}{1475}{section.15.15}%
-\contentsline {subsection}{\numberline {15.15.1}What is C?}{1475}{subsection.15.15.1}%
-\contentsline {subsection}{\numberline {15.15.2}What is C++?}{1475}{subsection.15.15.2}%
-\contentsline {subsection}{\numberline {15.15.3}C vs C++?}{1475}{subsection.15.15.3}%
-\contentsline {subsection}{\numberline {15.15.4}What is a pointer?}{1476}{subsection.15.15.4}%
-\contentsline {subsection}{\numberline {15.15.5}What is a reference in C++?}{1476}{subsection.15.15.5}%
-\contentsline {subsection}{\numberline {15.15.6}Pointer vs reference?}{1476}{subsection.15.15.6}%
-\contentsline {subsection}{\numberline {15.15.7}What is a null pointer?}{1476}{subsection.15.15.7}%
-\contentsline {subsection}{\numberline {15.15.8}What is a dangling pointer?}{1476}{subsection.15.15.8}%
-\contentsline {subsection}{\numberline {15.15.9}What is a memory leak?}{1476}{subsection.15.15.9}%
-\contentsline {subsection}{\numberline {15.15.10}Stack vs heap memory?}{1477}{subsection.15.15.10}%
-\contentsline {subsubsection}{\numberline {15.15.10.1}Stack}{1477}{subsubsection.15.15.10.1}%
-\contentsline {subsubsection}{\numberline {15.15.10.2}Heap}{1477}{subsubsection.15.15.10.2}%
-\contentsline {subsection}{\numberline {15.15.11}What is dynamic memory allocation?}{1477}{subsection.15.15.11}%
-\contentsline {subsection}{\numberline {15.15.12}malloc vs calloc?}{1477}{subsection.15.15.12}%
-\contentsline {subsection}{\numberline {15.15.13}malloc vs new?}{1477}{subsection.15.15.13}%
-\contentsline {subsection}{\numberline {15.15.14}What is free()?}{1477}{subsection.15.15.14}%
-\contentsline {subsection}{\numberline {15.15.15}What is delete?}{1478}{subsection.15.15.15}%
-\contentsline {subsection}{\numberline {15.15.16}Why should we not mix malloc/free with new/delete?}{1478}{subsection.15.15.16}%
-\contentsline {subsection}{\numberline {15.15.17}What is a segmentation fault?}{1478}{subsection.15.15.17}%
-\contentsline {subsection}{\numberline {15.15.18}What is a structure?}{1478}{subsection.15.15.18}%
-\contentsline {subsection}{\numberline {15.15.19}Structure vs class in C++?}{1478}{subsection.15.15.19}%
-\contentsline {subsection}{\numberline {15.15.20}What is STL?}{1478}{subsection.15.15.20}%
-\contentsline {subsection}{\numberline {15.15.21}vector vs array?}{1479}{subsection.15.15.21}%
-\contentsline {subsection}{\numberline {15.15.22}vector vs linked list?}{1479}{subsection.15.15.22}%
-\contentsline {subsection}{\numberline {15.15.23}map vs unordered\_map?}{1479}{subsection.15.15.23}%
-\contentsline {subsection}{\numberline {15.15.24}set vs unordered\_set?}{1479}{subsection.15.15.24}%
-\contentsline {section}{\numberline {15.16}Java}{1479}{section.15.16}%
-\contentsline {subsection}{\numberline {15.16.1}Why is Java platform independent?}{1479}{subsection.15.16.1}%
-\contentsline {subsection}{\numberline {15.16.2}What is JVM?}{1480}{subsection.15.16.2}%
-\contentsline {subsection}{\numberline {15.16.3}JDK vs JRE vs JVM?}{1480}{subsection.15.16.3}%
-\contentsline {subsubsection}{\numberline {15.16.3.1}JVM}{1480}{subsubsection.15.16.3.1}%
-\contentsline {subsubsection}{\numberline {15.16.3.2}JRE}{1480}{subsubsection.15.16.3.2}%
-\contentsline {subsubsection}{\numberline {15.16.3.3}JDK}{1480}{subsubsection.15.16.3.3}%
-\contentsline {subsection}{\numberline {15.16.4}Why is Java not purely object-oriented?}{1480}{subsection.15.16.4}%
-\contentsline {subsection}{\numberline {15.16.5}What is garbage collection?}{1480}{subsection.15.16.5}%
-\contentsline {subsection}{\numberline {15.16.6}Can Java have memory leaks?}{1480}{subsection.15.16.6}%
-\contentsline {subsection}{\numberline {15.16.7}What is final?}{1481}{subsection.15.16.7}%
-\contentsline {subsection}{\numberline {15.16.8}What is static?}{1481}{subsection.15.16.8}%
-\contentsline {subsection}{\numberline {15.16.9}What is an exception?}{1481}{subsection.15.16.9}%
-\contentsline {subsection}{\numberline {15.16.10}Checked vs unchecked exception?}{1481}{subsection.15.16.10}%
-\contentsline {section}{\numberline {15.17}Operating Systems}{1481}{section.15.17}%
-\contentsline {subsection}{\numberline {15.17.1}Main functions of an OS?}{1481}{subsection.15.17.1}%
-\contentsline {subsection}{\numberline {15.17.2}What is process scheduling?}{1482}{subsection.15.17.2}%
-\contentsline {subsection}{\numberline {15.17.3}Common CPU scheduling algorithms?}{1482}{subsection.15.17.3}%
-\contentsline {subsection}{\numberline {15.17.4}What is FCFS?}{1482}{subsection.15.17.4}%
-\contentsline {subsection}{\numberline {15.17.5}What is SJF?}{1482}{subsection.15.17.5}%
-\contentsline {subsection}{\numberline {15.17.6}What is Round Robin?}{1482}{subsection.15.17.6}%
-\contentsline {subsection}{\numberline {15.17.7}What happens if the time quantum is too small?}{1482}{subsection.15.17.7}%
-\contentsline {subsection}{\numberline {15.17.8}What if quantum is too large?}{1482}{subsection.15.17.8}%
-\contentsline {subsection}{\numberline {15.17.9}What is context switching?}{1483}{subsection.15.17.9}%
-\contentsline {subsection}{\numberline {15.17.10}What is a PCB?}{1483}{subsection.15.17.10}%
-\contentsline {section}{\numberline {15.18}Threads}{1483}{section.15.18}%
-\contentsline {subsection}{\numberline {15.18.1}Process vs thread?}{1483}{subsection.15.18.1}%
-\contentsline {subsection}{\numberline {15.18.2}What is multithreading?}{1483}{subsection.15.18.2}%
-\contentsline {subsection}{\numberline {15.18.3}Advantage of multithreading?}{1483}{subsection.15.18.3}%
-\contentsline {subsection}{\numberline {15.18.4}Concurrency vs parallelism?}{1483}{subsection.15.18.4}%
-\contentsline {section}{\numberline {15.19}Synchronization}{1484}{section.15.19}%
-\contentsline {subsection}{\numberline {15.19.1}What is a race condition?}{1484}{subsection.15.19.1}%
-\contentsline {subsection}{\numberline {15.19.2}What is a critical section?}{1484}{subsection.15.19.2}%
-\contentsline {subsection}{\numberline {15.19.3}What is a mutex?}{1484}{subsection.15.19.3}%
-\contentsline {subsection}{\numberline {15.19.4}What is a semaphore?}{1484}{subsection.15.19.4}%
-\contentsline {subsection}{\numberline {15.19.5}Mutex vs semaphore?}{1484}{subsection.15.19.5}%
-\contentsline {section}{\numberline {15.20}Deadlock}{1484}{section.15.20}%
-\contentsline {subsection}{\numberline {15.20.1}What is deadlock?}{1484}{subsection.15.20.1}%
-\contentsline {subsection}{\numberline {15.20.2}Four necessary conditions for deadlock?}{1484}{subsection.15.20.2}%
-\contentsline {subsection}{\numberline {15.20.3}How can deadlock be prevented?}{1485}{subsection.15.20.3}%
-\contentsline {subsection}{\numberline {15.20.4}Deadlock vs starvation?}{1485}{subsection.15.20.4}%
-\contentsline {subsection}{\numberline {15.20.5}What is livelock?}{1485}{subsection.15.20.5}%
-\contentsline {section}{\numberline {15.21}Memory Management}{1485}{section.15.21}%
-\contentsline {subsection}{\numberline {15.21.1}What is virtual memory?}{1485}{subsection.15.21.1}%
-\contentsline {subsection}{\numberline {15.21.2}What is paging?}{1485}{subsection.15.21.2}%
-\contentsline {subsection}{\numberline {15.21.3}What is a page fault?}{1485}{subsection.15.21.3}%
-\contentsline {subsection}{\numberline {15.21.4}What is segmentation?}{1486}{subsection.15.21.4}%
-\contentsline {subsection}{\numberline {15.21.5}What is fragmentation?}{1486}{subsection.15.21.5}%
-\contentsline {subsubsection}{\numberline {15.21.5.1}Internal fragmentation}{1486}{subsubsection.15.21.5.1}%
-\contentsline {subsubsection}{\numberline {15.21.5.2}External fragmentation}{1486}{subsubsection.15.21.5.2}%
-\contentsline {section}{\numberline {15.22}DBMS}{1486}{section.15.22}%
-\contentsline {subsection}{\numberline {15.22.1}What is a DBMS?}{1486}{subsection.15.22.1}%
-\contentsline {subsection}{\numberline {15.22.2}What is a database?}{1486}{subsection.15.22.2}%
-\contentsline {subsection}{\numberline {15.22.3}DBMS vs RDBMS?}{1486}{subsection.15.22.3}%
-\contentsline {subsection}{\numberline {15.22.4}What is a table?}{1487}{subsection.15.22.4}%
-\contentsline {subsection}{\numberline {15.22.5}What is a row?}{1487}{subsection.15.22.5}%
-\contentsline {subsection}{\numberline {15.22.6}What is a column?}{1487}{subsection.15.22.6}%
-\contentsline {section}{\numberline {15.23}Keys}{1487}{section.15.23}%
-\contentsline {subsection}{\numberline {15.23.1}What is a primary key?}{1487}{subsection.15.23.1}%
-\contentsline {subsection}{\numberline {15.23.2}What is a foreign key?}{1487}{subsection.15.23.2}%
-\contentsline {subsection}{\numberline {15.23.3}Primary key vs unique key?}{1487}{subsection.15.23.3}%
-\contentsline {subsection}{\numberline {15.23.4}What is a candidate key?}{1487}{subsection.15.23.4}%
-\contentsline {subsection}{\numberline {15.23.5}What is a super key?}{1487}{subsection.15.23.5}%
-\contentsline {section}{\numberline {15.24}Normalization}{1488}{section.15.24}%
-\contentsline {subsection}{\numberline {15.24.1}What is normalization?}{1488}{subsection.15.24.1}%
-\contentsline {subsection}{\numberline {15.24.2}What is 1NF?}{1488}{subsection.15.24.2}%
-\contentsline {subsection}{\numberline {15.24.3}What is 2NF?}{1488}{subsection.15.24.3}%
-\contentsline {subsection}{\numberline {15.24.4}What is 3NF?}{1488}{subsection.15.24.4}%
-\contentsline {subsection}{\numberline {15.24.5}What is BCNF?}{1488}{subsection.15.24.5}%
-\contentsline {subsection}{\numberline {15.24.6}Why normalize databases?}{1488}{subsection.15.24.6}%
-\contentsline {subsection}{\numberline {15.24.7}Can over-normalization be bad?}{1489}{subsection.15.24.7}%
-\contentsline {section}{\numberline {15.25}SQL}{1489}{section.15.25}%
-\contentsline {subsection}{\numberline {15.25.1}What is SQL?}{1489}{subsection.15.25.1}%
-\contentsline {subsection}{\numberline {15.25.2}SQL categories?}{1489}{subsection.15.25.2}%
-\contentsline {subsubsection}{\numberline {15.25.2.1}DDL}{1489}{subsubsection.15.25.2.1}%
-\contentsline {subsubsection}{\numberline {15.25.2.2}DML}{1489}{subsubsection.15.25.2.2}%
-\contentsline {subsubsection}{\numberline {15.25.2.3}DQL}{1489}{subsubsection.15.25.2.3}%
-\contentsline {subsubsection}{\numberline {15.25.2.4}DCL}{1489}{subsubsection.15.25.2.4}%
-\contentsline {subsubsection}{\numberline {15.25.2.5}TCL}{1489}{subsubsection.15.25.2.5}%
-\contentsline {subsection}{\numberline {15.25.3}DELETE vs TRUNCATE vs DROP?}{1490}{subsection.15.25.3}%
-\contentsline {subsubsection}{\numberline {15.25.3.1}DELETE}{1490}{subsubsection.15.25.3.1}%
-\contentsline {subsubsection}{\numberline {15.25.3.2}TRUNCATE}{1490}{subsubsection.15.25.3.2}%
-\contentsline {subsubsection}{\numberline {15.25.3.3}DROP}{1490}{subsubsection.15.25.3.3}%
-\contentsline {subsection}{\numberline {15.25.4}What is a JOIN?}{1490}{subsection.15.25.4}%
-\contentsline {subsection}{\numberline {15.25.5}Types of joins?}{1490}{subsection.15.25.5}%
-\contentsline {subsection}{\numberline {15.25.6}INNER JOIN?}{1490}{subsection.15.25.6}%
-\contentsline {subsection}{\numberline {15.25.7}LEFT JOIN?}{1490}{subsection.15.25.7}%
-\contentsline {subsection}{\numberline {15.25.8}What is a self join?}{1490}{subsection.15.25.8}%
-\contentsline {subsection}{\numberline {15.25.9}WHERE vs HAVING?}{1491}{subsection.15.25.9}%
-\contentsline {subsection}{\numberline {15.25.10}GROUP BY?}{1491}{subsection.15.25.10}%
-\contentsline {subsection}{\numberline {15.25.11}Common aggregate functions?}{1491}{subsection.15.25.11}%
-\contentsline {subsection}{\numberline {15.25.12}What is a subquery?}{1491}{subsection.15.25.12}%
-\contentsline {subsection}{\numberline {15.25.13}JOIN vs subquery?}{1491}{subsection.15.25.13}%
-\contentsline {subsection}{\numberline {15.25.14}What is a view?}{1491}{subsection.15.25.14}%
-\contentsline {subsection}{\numberline {15.25.15}What is an index?}{1491}{subsection.15.25.15}%
-\contentsline {subsection}{\numberline {15.25.16}Why can too many indexes be harmful?}{1492}{subsection.15.25.16}%
-\contentsline {section}{\numberline {15.26}Transactions}{1492}{section.15.26}%
-\contentsline {subsection}{\numberline {15.26.1}What is a transaction?}{1492}{subsection.15.26.1}%
-\contentsline {subsection}{\numberline {15.26.2}ACID properties?}{1492}{subsection.15.26.2}%
-\contentsline {subsubsection}{\numberline {15.26.2.1}Atomicity}{1492}{subsubsection.15.26.2.1}%
-\contentsline {subsubsection}{\numberline {15.26.2.2}Consistency}{1492}{subsubsection.15.26.2.2}%
-\contentsline {subsubsection}{\numberline {15.26.2.3}Isolation}{1492}{subsubsection.15.26.2.3}%
-\contentsline {subsubsection}{\numberline {15.26.2.4}Durability}{1492}{subsubsection.15.26.2.4}%
-\contentsline {subsection}{\numberline {15.26.3}COMMIT?}{1492}{subsection.15.26.3}%
-\contentsline {subsection}{\numberline {15.26.4}ROLLBACK?}{1492}{subsection.15.26.4}%
-\contentsline {subsection}{\numberline {15.26.5}What is a transaction isolation level?}{1492}{subsection.15.26.5}%
-\contentsline {section}{\numberline {15.27}Computer Networks}{1493}{section.15.27}%
-\contentsline {subsection}{\numberline {15.27.1}What is a computer network?}{1493}{subsection.15.27.1}%
-\contentsline {subsection}{\numberline {15.27.2}LAN?}{1493}{subsection.15.27.2}%
-\contentsline {subsection}{\numberline {15.27.3}WAN?}{1493}{subsection.15.27.3}%
-\contentsline {subsection}{\numberline {15.27.4}What is the Internet?}{1493}{subsection.15.27.4}%
-\contentsline {section}{\numberline {15.28}OSI Model}{1493}{section.15.28}%
-\contentsline {subsection}{\numberline {15.28.1}Seven OSI layers?}{1493}{subsection.15.28.1}%
-\contentsline {subsection}{\numberline {15.28.2}TCP/IP model?}{1494}{subsection.15.28.2}%
-\contentsline {subsection}{\numberline {15.28.3}What is the Physical layer?}{1494}{subsection.15.28.3}%
-\contentsline {subsection}{\numberline {15.28.4}Data Link layer?}{1494}{subsection.15.28.4}%
-\contentsline {subsection}{\numberline {15.28.5}Network layer?}{1494}{subsection.15.28.5}%
-\contentsline {subsection}{\numberline {15.28.6}Transport layer?}{1495}{subsection.15.28.6}%
-\contentsline {subsection}{\numberline {15.28.7}Application layer?}{1495}{subsection.15.28.7}%
-\contentsline {section}{\numberline {15.29}TCP / UDP}{1495}{section.15.29}%
-\contentsline {subsection}{\numberline {15.29.1}TCP?}{1495}{subsection.15.29.1}%
-\contentsline {subsection}{\numberline {15.29.2}UDP?}{1495}{subsection.15.29.2}%
-\contentsline {subsection}{\numberline {15.29.3}TCP vs UDP?}{1496}{subsection.15.29.3}%
-\contentsline {subsection}{\numberline {15.29.4}Where is UDP useful?}{1496}{subsection.15.29.4}%
-\contentsline {section}{\numberline {15.30}IP}{1496}{section.15.30}%
-\contentsline {subsection}{\numberline {15.30.1}What is an IP address?}{1496}{subsection.15.30.1}%
-\contentsline {subsection}{\numberline {15.30.2}IPv4?}{1496}{subsection.15.30.2}%
-\contentsline {subsection}{\numberline {15.30.3}IPv6?}{1496}{subsection.15.30.3}%
-\contentsline {subsection}{\numberline {15.30.4}Why was IPv6 introduced?}{1497}{subsection.15.30.4}%
-\contentsline {subsection}{\numberline {15.30.5}Private IPv4 addresses?}{1497}{subsection.15.30.5}%
-\contentsline {subsection}{\numberline {15.30.6}What is NAT?}{1497}{subsection.15.30.6}%
-\contentsline {section}{\numberline {15.31}Subnetting}{1497}{section.15.31}%
-\contentsline {subsection}{\numberline {15.31.1}What is subnetting?}{1497}{subsection.15.31.1}%
-\contentsline {subsection}{\numberline {15.31.2}What does /24 mean?}{1497}{subsection.15.31.2}%
-\contentsline {subsection}{\numberline {15.31.3}/27?}{1497}{subsection.15.31.3}%
-\contentsline {subsection}{\numberline {15.31.4}What is a default gateway?}{1498}{subsection.15.31.4}%
-\contentsline {section}{\numberline {15.32}Network Devices}{1498}{section.15.32}%
-\contentsline {subsection}{\numberline {15.32.1}Hub vs switch?}{1498}{subsection.15.32.1}%
-\contentsline {subsection}{\numberline {15.32.2}Switch vs router?}{1498}{subsection.15.32.2}%
-\contentsline {subsection}{\numberline {15.32.3}What is a MAC address?}{1498}{subsection.15.32.3}%
-\contentsline {subsection}{\numberline {15.32.4}MAC vs IP?}{1498}{subsection.15.32.4}%
-\contentsline {section}{\numberline {15.33}DNS}{1499}{section.15.33}%
-\contentsline {subsection}{\numberline {15.33.1}What is DNS?}{1499}{subsection.15.33.1}%
-\contentsline {subsection}{\numberline {15.33.2}Why is DNS called hierarchical?}{1499}{subsection.15.33.2}%
-\contentsline {subsection}{\numberline {15.33.3}What is DHCP?}{1499}{subsection.15.33.3}%
-\contentsline {section}{\numberline {15.34}HTTP}{1499}{section.15.34}%
-\contentsline {subsection}{\numberline {15.34.1}What is HTTP?}{1499}{subsection.15.34.1}%
-\contentsline {subsection}{\numberline {15.34.2}HTTP vs HTTPS?}{1499}{subsection.15.34.2}%
-\contentsline {subsection}{\numberline {15.34.3}Common HTTP methods?}{1500}{subsection.15.34.3}%
-\contentsline {subsection}{\numberline {15.34.4}GET vs POST?}{1500}{subsection.15.34.4}%
-\contentsline {subsection}{\numberline {15.34.5}What is REST?}{1500}{subsection.15.34.5}%
-\contentsline {subsection}{\numberline {15.34.6}What is an API?}{1500}{subsection.15.34.6}%
-\contentsline {section}{\numberline {15.35}Software Engineering}{1500}{section.15.35}%
-\contentsline {subsection}{\numberline {15.35.1}What is software engineering?}{1501}{subsection.15.35.1}%
-\contentsline {subsection}{\numberline {15.35.2}SDLC?}{1501}{subsection.15.35.2}%
-\contentsline {subsection}{\numberline {15.35.3}Waterfall model?}{1501}{subsection.15.35.3}%
-\contentsline {subsection}{\numberline {15.35.4}Agile?}{1501}{subsection.15.35.4}%
-\contentsline {subsection}{\numberline {15.35.5}Scrum?}{1501}{subsection.15.35.5}%
-\contentsline {subsection}{\numberline {15.35.6}What is version control?}{1502}{subsection.15.35.6}%
-\contentsline {subsection}{\numberline {15.35.7}Git vs GitHub?}{1502}{subsection.15.35.7}%
-\contentsline {subsection}{\numberline {15.35.8}What is debugging?}{1502}{subsection.15.35.8}%
-\contentsline {subsection}{\numberline {15.35.9}Verification vs validation?}{1502}{subsection.15.35.9}%
-\contentsline {subsection}{\numberline {15.35.10}Unit testing?}{1502}{subsection.15.35.10}%
-\contentsline {subsection}{\numberline {15.35.11}Integration testing?}{1502}{subsection.15.35.11}%
-\contentsline {subsection}{\numberline {15.35.12}System testing?}{1502}{subsection.15.35.12}%
-\contentsline {subsection}{\numberline {15.35.13}Acceptance testing?}{1503}{subsection.15.35.13}%
-\contentsline {section}{\numberline {15.36}Computer Architecture}{1503}{section.15.36}%
-\contentsline {subsection}{\numberline {15.36.1}What is instruction cycle?}{1503}{subsection.15.36.1}%
-\contentsline {subsection}{\numberline {15.36.2}What is pipelining?}{1503}{subsection.15.36.2}%
-\contentsline {subsection}{\numberline {15.36.3}What is a pipeline hazard?}{1503}{subsection.15.36.3}%
-\contentsline {subsection}{\numberline {15.36.4}What is RISC?}{1503}{subsection.15.36.4}%
-\contentsline {subsection}{\numberline {15.36.5}What is CISC?}{1504}{subsection.15.36.5}%
-\contentsline {subsection}{\numberline {15.36.6}What is clock speed?}{1504}{subsection.15.36.6}%
-\contentsline {subsection}{\numberline {15.36.7}Why doesn't higher GHz always mean faster CPU?}{1504}{subsection.15.36.7}%
-\contentsline {subsection}{\numberline {15.36.8}What is multicore processing?}{1504}{subsection.15.36.8}%
-\contentsline {section}{\numberline {15.37}Compiler \& Programming Languages}{1504}{section.15.37}%
-\contentsline {subsection}{\numberline {15.37.1}What is a compiler?}{1504}{subsection.15.37.1}%
-\contentsline {subsection}{\numberline {15.37.2}What is an interpreter?}{1504}{subsection.15.37.2}%
-\contentsline {subsection}{\numberline {15.37.3}Compiler vs interpreter?}{1505}{subsection.15.37.3}%
-\contentsline {subsection}{\numberline {15.37.4}Compiler phases?}{1505}{subsection.15.37.4}%
-\contentsline {subsection}{\numberline {15.37.5}What is lexical analysis?}{1505}{subsection.15.37.5}%
-\contentsline {subsection}{\numberline {15.37.6}What is parsing?}{1506}{subsection.15.37.6}%
-\contentsline {subsection}{\numberline {15.37.7}What is semantic analysis?}{1506}{subsection.15.37.7}%
-\contentsline {subsection}{\numberline {15.37.8}Syntax error vs semantic error?}{1506}{subsection.15.37.8}%
-\contentsline {section}{\numberline {15.38}Operating System + File Systems}{1506}{section.15.38}%
-\contentsline {subsection}{\numberline {15.38.1}What is a file system?}{1506}{subsection.15.38.1}%
-\contentsline {subsection}{\numberline {15.38.2}What is a file?}{1506}{subsection.15.38.2}%
-\contentsline {subsection}{\numberline {15.38.3}What is a directory?}{1506}{subsection.15.38.3}%
-\contentsline {subsection}{\numberline {15.38.4}Absolute vs relative path?}{1507}{subsection.15.38.4}%
-\contentsline {subsection}{\numberline {15.38.5}What is a file descriptor?}{1507}{subsection.15.38.5}%
-\contentsline {section}{\numberline {15.39}Cybersecurity}{1507}{section.15.39}%
-\contentsline {subsection}{\numberline {15.39.1}What is cybersecurity?}{1507}{subsection.15.39.1}%
-\contentsline {subsection}{\numberline {15.39.2}CIA triad?}{1507}{subsection.15.39.2}%
-\contentsline {subsubsection}{\numberline {15.39.2.1}Confidentiality}{1507}{subsubsection.15.39.2.1}%
-\contentsline {subsubsection}{\numberline {15.39.2.2}Integrity}{1507}{subsubsection.15.39.2.2}%
-\contentsline {subsubsection}{\numberline {15.39.2.3}Availability}{1507}{subsubsection.15.39.2.3}%
-\contentsline {subsection}{\numberline {15.39.3}Authentication vs authorization?}{1507}{subsection.15.39.3}%
-\contentsline {subsection}{\numberline {15.39.4}Encryption?}{1508}{subsection.15.39.4}%
-\contentsline {subsection}{\numberline {15.39.5}Symmetric encryption?}{1508}{subsection.15.39.5}%
-\contentsline {subsection}{\numberline {15.39.6}Asymmetric encryption?}{1508}{subsection.15.39.6}%
-\contentsline {subsection}{\numberline {15.39.7}Hashing vs encryption?}{1508}{subsection.15.39.7}%
-\contentsline {subsection}{\numberline {15.39.8}Why shouldn't passwords be stored using plain encryption?}{1508}{subsection.15.39.8}%
-\contentsline {subsection}{\numberline {15.39.9}What is SQL injection?}{1509}{subsection.15.39.9}%
-\contentsline {subsection}{\numberline {15.39.10}What is XSS?}{1509}{subsection.15.39.10}%
-\contentsline {subsection}{\numberline {15.39.11}What is CSRF?}{1509}{subsection.15.39.11}%
-\contentsline {subsection}{\numberline {15.39.12}What is a firewall?}{1509}{subsection.15.39.12}%
-\contentsline {subsection}{\numberline {15.39.13}What is malware?}{1509}{subsection.15.39.13}%
-\contentsline {subsection}{\numberline {15.39.14}Virus vs worm?}{1510}{subsection.15.39.14}%
-\contentsline {section}{\numberline {15.40}Web \& Modern Application Architecture}{1510}{section.15.40}%
-\contentsline {subsection}{\numberline {15.40.1}Frontend vs backend?}{1510}{subsection.15.40.1}%
-\contentsline {subsection}{\numberline {15.40.2}What is a database server?}{1510}{subsection.15.40.2}%
-\contentsline {subsection}{\numberline {15.40.3}What is a web server?}{1510}{subsection.15.40.3}%
-\contentsline {subsection}{\numberline {15.40.4}What is a reverse proxy?}{1510}{subsection.15.40.4}%
-\contentsline {subsection}{\numberline {15.40.5}What is load balancing?}{1511}{subsection.15.40.5}%
-\contentsline {subsection}{\numberline {15.40.6}Vertical vs horizontal scaling?}{1511}{subsection.15.40.6}%
-\contentsline {subsubsection}{\numberline {15.40.6.1}Vertical scaling}{1511}{subsubsection.15.40.6.1}%
-\contentsline {subsubsection}{\numberline {15.40.6.2}Horizontal scaling}{1511}{subsubsection.15.40.6.2}%
-\contentsline {section}{\numberline {15.41}Cloud Computing}{1511}{section.15.41}%
-\contentsline {subsection}{\numberline {15.41.1}What is cloud computing?}{1511}{subsection.15.41.1}%
-\contentsline {subsection}{\numberline {15.41.2}IaaS?}{1511}{subsection.15.41.2}%
-\contentsline {subsection}{\numberline {15.41.3}PaaS?}{1512}{subsection.15.41.3}%
-\contentsline {subsection}{\numberline {15.41.4}SaaS?}{1512}{subsection.15.41.4}%
-\contentsline {subsection}{\numberline {15.41.5}Public vs private cloud?}{1512}{subsection.15.41.5}%
-\contentsline {subsection}{\numberline {15.41.6}What is virtualization?}{1512}{subsection.15.41.6}%
-\contentsline {subsection}{\numberline {15.41.7}What is a container?}{1512}{subsection.15.41.7}%
-\contentsline {subsection}{\numberline {15.41.8}Container vs virtual machine?}{1512}{subsection.15.41.8}%
-\contentsline {section}{\numberline {15.42}Artificial Intelligence \& Machine Learning}{1513}{section.15.42}%
-\contentsline {subsection}{\numberline {15.42.1}What is AI?}{1513}{subsection.15.42.1}%
-\contentsline {subsection}{\numberline {15.42.2}Machine learning?}{1513}{subsection.15.42.2}%
-\contentsline {subsection}{\numberline {15.42.3}Deep learning?}{1513}{subsection.15.42.3}%
-\contentsline {subsection}{\numberline {15.42.4}Supervised learning?}{1513}{subsection.15.42.4}%
-\contentsline {subsection}{\numberline {15.42.5}Unsupervised learning?}{1513}{subsection.15.42.5}%
-\contentsline {subsection}{\numberline {15.42.6}Classification vs regression?}{1514}{subsection.15.42.6}%
-\contentsline {subsection}{\numberline {15.42.7}What is overfitting?}{1514}{subsection.15.42.7}%
-\contentsline {subsection}{\numberline {15.42.8}How can overfitting be reduced?}{1514}{subsection.15.42.8}%
-\contentsline {subsection}{\numberline {15.42.9}What is underfitting?}{1514}{subsection.15.42.9}%
-\contentsline {subsection}{\numberline {15.42.10}Bias vs variance?}{1514}{subsection.15.42.10}%
-\contentsline {subsection}{\numberline {15.42.11}What is a neural network?}{1514}{subsection.15.42.11}%
-\contentsline {subsection}{\numberline {15.42.12}What is an activation function?}{1515}{subsection.15.42.12}%
-\contentsline {subsection}{\numberline {15.42.13}Why is ReLU popular?}{1515}{subsection.15.42.13}%
-\contentsline {subsection}{\numberline {15.42.14}What is softmax?}{1515}{subsection.15.42.14}%
-\contentsline {subsection}{\numberline {15.42.15}What is gradient descent?}{1515}{subsection.15.42.15}%
-\contentsline {subsection}{\numberline {15.42.16}What is learning rate?}{1515}{subsection.15.42.16}%
-\contentsline {subsection}{\numberline {15.42.17}What is an epoch?}{1516}{subsection.15.42.17}%
-\contentsline {subsection}{\numberline {15.42.18}What is batch size?}{1516}{subsection.15.42.18}%
-\contentsline {subsection}{\numberline {15.42.19}What is an iteration?}{1516}{subsection.15.42.19}%
-\contentsline {subsection}{\numberline {15.42.20}What is a confusion matrix?}{1516}{subsection.15.42.20}%
-\contentsline {subsection}{\numberline {15.42.21}Accuracy?}{1516}{subsection.15.42.21}%
-\contentsline {subsection}{\numberline {15.42.22}Precision?}{1516}{subsection.15.42.22}%
-\contentsline {subsection}{\numberline {15.42.23}Recall?}{1517}{subsection.15.42.23}%
-\contentsline {subsection}{\numberline {15.42.24}F1-score?}{1517}{subsection.15.42.24}%
-\contentsline {subsection}{\numberline {15.42.25}Why can accuracy be misleading?}{1517}{subsection.15.42.25}%
-\contentsline {subsection}{\numberline {15.42.26}What is transfer learning?}{1517}{subsection.15.42.26}%
-\contentsline {subsection}{\numberline {15.42.27}What is fine-tuning?}{1517}{subsection.15.42.27}%
-\contentsline {section}{\numberline {15.43}Software Design}{1517}{section.15.43}%
-\contentsline {subsection}{\numberline {15.43.1}What is modularity?}{1517}{subsection.15.43.1}%
-\contentsline {subsection}{\numberline {15.43.2}What is cohesion?}{1518}{subsection.15.43.2}%
-\contentsline {subsection}{\numberline {15.43.3}What is coupling?}{1518}{subsection.15.43.3}%
-\contentsline {subsection}{\numberline {15.43.4}High cohesion and low coupling --- why desirable?}{1518}{subsection.15.43.4}%
-\contentsline {subsection}{\numberline {15.43.5}What is SOLID?}{1518}{subsection.15.43.5}%
-\contentsline {subsection}{\numberline {15.43.6}Single Responsibility Principle?}{1518}{subsection.15.43.6}%
-\contentsline {subsection}{\numberline {15.43.7}Open/Closed Principle?}{1518}{subsection.15.43.7}%
-\contentsline {subsection}{\numberline {15.43.8}Liskov Substitution Principle?}{1518}{subsection.15.43.8}%
-\contentsline {subsection}{\numberline {15.43.9}Dependency Inversion Principle?}{1519}{subsection.15.43.9}%
-\contentsline {section}{\numberline {15.44}Git \& Development}{1519}{section.15.44}%
-\contentsline {subsection}{\numberline {15.44.1}What is Git?}{1519}{subsection.15.44.1}%
-\contentsline {subsection}{\numberline {15.44.2}What is a commit?}{1519}{subsection.15.44.2}%
-\contentsline {subsection}{\numberline {15.44.3}What is a branch?}{1519}{subsection.15.44.3}%
-\contentsline {subsection}{\numberline {15.44.4}What is merge?}{1519}{subsection.15.44.4}%
-\contentsline {subsection}{\numberline {15.44.5}What is a merge conflict?}{1519}{subsection.15.44.5}%
-\contentsline {subsection}{\numberline {15.44.6}What is git clone?}{1519}{subsection.15.44.6}%
-\contentsline {subsection}{\numberline {15.44.7}What is git pull?}{1519}{subsection.15.44.7}%
-\contentsline {subsection}{\numberline {15.44.8}What is git fetch?}{1519}{subsection.15.44.8}%
-\contentsline {section}{\numberline {15.45}Common Programming Viva Traps}{1520}{section.15.45}%
-\contentsline {subsection}{\numberline {15.45.1}What is the difference between = and ==?}{1520}{subsection.15.45.1}%
-\contentsline {subsection}{\numberline {15.45.2}What is ++i vs i++?}{1520}{subsection.15.45.2}%
-\contentsline {subsection}{\numberline {15.45.3}What is pass-by-value?}{1520}{subsection.15.45.3}%
-\contentsline {subsection}{\numberline {15.45.4}What is pass-by-reference?}{1520}{subsection.15.45.4}%
-\contentsline {subsection}{\numberline {15.45.5}What is scope?}{1520}{subsection.15.45.5}%
-\contentsline {subsection}{\numberline {15.45.6}What is lifetime?}{1520}{subsection.15.45.6}%
-\contentsline {subsection}{\numberline {15.45.7}What is static variable?}{1520}{subsection.15.45.7}%
-\contentsline {subsection}{\numberline {15.45.8}What is constant?}{1521}{subsection.15.45.8}%
-\contentsline {section}{\numberline {15.46}Important Conceptual Comparisons}{1521}{section.15.46}%
-\contentsline {subsection}{\numberline {15.46.1}Compiler vs interpreter}{1521}{subsection.15.46.1}%
-\contentsline {subsection}{\numberline {15.46.2}Stack vs heap}{1521}{subsection.15.46.2}%
-\contentsline {subsection}{\numberline {15.46.3}TCP vs UDP}{1521}{subsection.15.46.3}%
-\contentsline {subsection}{\numberline {15.46.4}Process vs thread}{1522}{subsection.15.46.4}%
-\contentsline {subsection}{\numberline {15.46.5}Primary key vs foreign key}{1522}{subsection.15.46.5}%
-\contentsline {subsection}{\numberline {15.46.6}WHERE vs HAVING}{1522}{subsection.15.46.6}%
-\contentsline {subsection}{\numberline {15.46.7}DELETE vs TRUNCATE vs DROP}{1522}{subsection.15.46.7}%
-\contentsline {subsection}{\numberline {15.46.8}Array vs linked list}{1522}{subsection.15.46.8}%
-\contentsline {subsection}{\numberline {15.46.9}BFS vs DFS}{1523}{subsection.15.46.9}%
-\contentsline {subsubsection}{\numberline {15.46.9.1}BFS}{1523}{subsubsection.15.46.9.1}%
-\contentsline {subsubsection}{\numberline {15.46.9.2}DFS}{1523}{subsubsection.15.46.9.2}%
-\contentsline {subsection}{\numberline {15.46.10}What is BFS complexity?}{1523}{subsection.15.46.10}%
-\contentsline {subsection}{\numberline {15.46.11}DFS complexity?}{1523}{subsection.15.46.11}%
-\contentsline {subsection}{\numberline {15.46.12}What is a tree?}{1523}{subsection.15.46.12}%
-\contentsline {subsection}{\numberline {15.46.13}What is a binary tree?}{1524}{subsection.15.46.13}%
-\contentsline {subsection}{\numberline {15.46.14}What is a binary search tree?}{1524}{subsection.15.46.14}%
-\contentsline {subsection}{\numberline {15.46.15}BST search complexity?}{1524}{subsection.15.46.15}%
-\contentsline {subsection}{\numberline {15.46.16}What is AVL tree?}{1524}{subsection.15.46.16}%
-\contentsline {subsection}{\numberline {15.46.17}What is a heap?}{1524}{subsection.15.46.17}%
-\contentsline {subsection}{\numberline {15.46.18}Heap applications?}{1525}{subsection.15.46.18}%
-\contentsline {section}{\numberline {15.47}Advanced CS Questions}{1525}{section.15.47}%
-\contentsline {subsection}{\numberline {15.47.1}What is dynamic programming?}{1525}{subsection.15.47.1}%
-\contentsline {subsection}{\numberline {15.47.2}Greedy vs dynamic programming?}{1525}{subsection.15.47.2}%
-\contentsline {subsection}{\numberline {15.47.3}What is divide and conquer?}{1525}{subsection.15.47.3}%
-\contentsline {subsection}{\numberline {15.47.4}What is a graph?}{1525}{subsection.15.47.4}%
-\contentsline {subsection}{\numberline {15.47.5}Directed vs undirected graph?}{1526}{subsection.15.47.5}%
-\contentsline {subsection}{\numberline {15.47.6}Weighted graph?}{1526}{subsection.15.47.6}%
-\contentsline {subsection}{\numberline {15.47.7}Dijkstra's algorithm?}{1526}{subsection.15.47.7}%
-\contentsline {subsection}{\numberline {15.47.8}Can Dijkstra handle negative edges?}{1526}{subsection.15.47.8}%
-\contentsline {subsection}{\numberline {15.47.9}What is a minimum spanning tree?}{1526}{subsection.15.47.9}%
-\contentsline {subsection}{\numberline {15.47.10}What is topological sorting?}{1526}{subsection.15.47.10}%
-\contentsline {subsection}{\numberline {15.47.11}Where is topological sorting used?}{1527}{subsection.15.47.11}%
-\contentsline {section}{\numberline {15.48}Distributed Systems}{1527}{section.15.48}%
-\contentsline {subsection}{\numberline {15.48.1}What is a distributed system?}{1527}{subsection.15.48.1}%
-\contentsline {subsection}{\numberline {15.48.2}Why use distributed systems?}{1527}{subsection.15.48.2}%
-\contentsline {subsection}{\numberline {15.48.3}What is replication?}{1527}{subsection.15.48.3}%
-\contentsline {subsection}{\numberline {15.48.4}What is sharding?}{1527}{subsection.15.48.4}%
-\contentsline {subsection}{\numberline {15.48.5}Replication vs sharding?}{1527}{subsection.15.48.5}%
-\contentsline {subsection}{\numberline {15.48.6}What is CAP theorem?}{1528}{subsection.15.48.6}%
-\contentsline {subsection}{\numberline {15.48.7}What is eventual consistency?}{1528}{subsection.15.48.7}%
-\contentsline {section}{\numberline {15.49}Modern Technology Questions}{1528}{section.15.49}%
-\contentsline {subsection}{\numberline {15.49.1}What is cloud computing?}{1528}{subsection.15.49.1}%
-\contentsline {subsection}{\numberline {15.49.2}What is edge computing?}{1528}{subsection.15.49.2}%
-\contentsline {subsection}{\numberline {15.49.3}What is IoT?}{1528}{subsection.15.49.3}%
-\contentsline {subsection}{\numberline {15.49.4}What is blockchain?}{1529}{subsection.15.49.4}%
-\contentsline {subsection}{\numberline {15.49.5}What is generative AI?}{1529}{subsection.15.49.5}%
-\contentsline {subsection}{\numberline {15.49.6}What is an LLM?}{1529}{subsection.15.49.6}%
-\contentsline {subsection}{\numberline {15.49.7}What is a Transformer?}{1529}{subsection.15.49.7}%
-\contentsline {subsection}{\numberline {15.49.8}What is attention?}{1529}{subsection.15.49.8}%
-\contentsline {subsection}{\numberline {15.49.9}What is Generative AI vs traditional ML?}{1529}{subsection.15.49.9}%
-\contentsline {section}{\numberline {15.50}High-Probability Technical Questions}{1530}{section.15.50}%
-\contentsline {subsection}{\numberline {15.50.1}Why is data structure important for a programmer?}{1530}{subsection.15.50.1}%
-\contentsline {subsection}{\numberline {15.50.2}Which language would you use for system-level programming?}{1530}{subsection.15.50.2}%
-\contentsline {subsection}{\numberline {15.50.3}Which language would you choose for enterprise application development?}{1530}{subsection.15.50.3}%
-\contentsline {subsection}{\numberline {15.50.4}How would you design an employee management system?}{1530}{subsection.15.50.4}%
-\contentsline {subsubsection}{\numberline {15.50.4.1}Entities}{1531}{subsubsection.15.50.4.1}%
-\contentsline {subsection}{\numberline {15.50.5}How would you secure an organization's employee database?}{1531}{subsection.15.50.5}%
-\contentsline {subsection}{\numberline {15.50.6}How would you improve a slow database query?}{1531}{subsection.15.50.6}%
-\contentsline {subsection}{\numberline {15.50.7}How would you troubleshoot a slow application?}{1532}{subsection.15.50.7}%
-\contentsline {subsection}{\numberline {15.50.8}What would you do if a program suddenly crashes?}{1532}{subsection.15.50.8}%
-\contentsline {subsection}{\numberline {15.50.9}What is the most important skill of a programmer?}{1533}{subsection.15.50.9}%
-\contentsline {section}{\numberline {15.51}Very Short Rapid-Fire Round}{1533}{section.15.51}%
-\contentsline {subsubsection}{\numberline {15.51.0.1}What is an algorithm?}{1533}{subsubsection.15.51.0.1}%
-\contentsline {subsubsection}{\numberline {15.51.0.2}What is a data structure?}{1533}{subsubsection.15.51.0.2}%
-\contentsline {subsubsection}{\numberline {15.51.0.3}Stack principle?}{1533}{subsubsection.15.51.0.3}%
-\contentsline {subsubsection}{\numberline {15.51.0.4}Queue principle?}{1533}{subsubsection.15.51.0.4}%
-\contentsline {subsubsection}{\numberline {15.51.0.5}Binary search complexity?}{1533}{subsubsection.15.51.0.5}%
-\contentsline {subsubsection}{\numberline {15.51.0.6}Linear search complexity?}{1533}{subsubsection.15.51.0.6}%
-\contentsline {subsubsection}{\numberline {15.51.0.7}Merge sort?}{1533}{subsubsection.15.51.0.7}%
-\contentsline {subsubsection}{\numberline {15.51.0.8}Worst-case quicksort?}{1533}{subsubsection.15.51.0.8}%
-\contentsline {subsubsection}{\numberline {15.51.0.9}Hash table average lookup?}{1533}{subsubsection.15.51.0.9}%
-\contentsline {subsubsection}{\numberline {15.51.0.10}Tree with no cycles?}{1534}{subsubsection.15.51.0.10}%
-\contentsline {subsubsection}{\numberline {15.51.0.11}Tree with two children maximum?}{1534}{subsubsection.15.51.0.11}%
-\contentsline {subsubsection}{\numberline {15.51.0.12}Sorted binary tree?}{1534}{subsubsection.15.51.0.12}%
-\contentsline {subsubsection}{\numberline {15.51.0.13}Graph shortest path with nonnegative weights?}{1534}{subsubsection.15.51.0.13}%
-\contentsline {subsubsection}{\numberline {15.51.0.14}Graph traversal using queue?}{1534}{subsubsection.15.51.0.14}%
-\contentsline {subsubsection}{\numberline {15.51.0.15}Graph traversal using stack?}{1534}{subsubsection.15.51.0.15}%
-\contentsline {subsubsection}{\numberline {15.51.0.16}SQL full form?}{1534}{subsubsection.15.51.0.16}%
-\contentsline {subsubsection}{\numberline {15.51.0.17}DBMS full form?}{1534}{subsubsection.15.51.0.17}%
-\contentsline {subsubsection}{\numberline {15.51.0.18}Primary key?}{1534}{subsubsection.15.51.0.18}%
-\contentsline {subsubsection}{\numberline {15.51.0.19}Foreign key?}{1534}{subsubsection.15.51.0.19}%
-\contentsline {subsubsection}{\numberline {15.51.0.20}ACID?}{1534}{subsubsection.15.51.0.20}%
-\contentsline {subsubsection}{\numberline {15.51.0.21}OS full form?}{1534}{subsubsection.15.51.0.21}%
-\contentsline {subsubsection}{\numberline {15.51.0.22}CPU?}{1534}{subsubsection.15.51.0.22}%
-\contentsline {subsubsection}{\numberline {15.51.0.23}RAM?}{1535}{subsubsection.15.51.0.23}%
-\contentsline {subsubsection}{\numberline {15.51.0.24}ROM?}{1535}{subsubsection.15.51.0.24}%
-\contentsline {subsubsection}{\numberline {15.51.0.25}HTTP?}{1535}{subsubsection.15.51.0.25}%
-\contentsline {subsubsection}{\numberline {15.51.0.26}HTTPS?}{1535}{subsubsection.15.51.0.26}%
-\contentsline {subsubsection}{\numberline {15.51.0.27}IP?}{1535}{subsubsection.15.51.0.27}%
-\contentsline {subsubsection}{\numberline {15.51.0.28}TCP?}{1535}{subsubsection.15.51.0.28}%
-\contentsline {subsubsection}{\numberline {15.51.0.29}UDP?}{1535}{subsubsection.15.51.0.29}%
-\contentsline {subsubsection}{\numberline {15.51.0.30}DNS?}{1535}{subsubsection.15.51.0.30}%
-\contentsline {subsubsection}{\numberline {15.51.0.31}DHCP?}{1535}{subsubsection.15.51.0.31}%
-\contentsline {subsubsection}{\numberline {15.51.0.32}LAN?}{1535}{subsubsection.15.51.0.32}%
-\contentsline {subsubsection}{\numberline {15.51.0.33}WAN?}{1535}{subsubsection.15.51.0.33}%
-\contentsline {subsubsection}{\numberline {15.51.0.34}API?}{1535}{subsubsection.15.51.0.34}%
-\contentsline {subsubsection}{\numberline {15.51.0.35}OOP pillars?}{1535}{subsubsection.15.51.0.35}%
-\contentsline {subsubsection}{\numberline {15.51.0.36}Git?}{1536}{subsubsection.15.51.0.36}%
-\contentsline {subsubsection}{\numberline {15.51.0.37}Compiler?}{1536}{subsubsection.15.51.0.37}%
-\contentsline {subsubsection}{\numberline {15.51.0.38}Deadlock?}{1536}{subsubsection.15.51.0.38}%
-\contentsline {subsubsection}{\numberline {15.51.0.39}Race condition?}{1536}{subsubsection.15.51.0.39}%
-\contentsline {subsubsection}{\numberline {15.51.0.40}Semaphore?}{1536}{subsubsection.15.51.0.40}%
-\contentsline {subsubsection}{\numberline {15.51.0.41}Mutex?}{1536}{subsubsection.15.51.0.41}%
-\contentsline {subsubsection}{\numberline {15.51.0.42}Virtual memory?}{1536}{subsubsection.15.51.0.42}%
-\contentsline {subsubsection}{\numberline {15.51.0.43}Page fault?}{1536}{subsubsection.15.51.0.43}%
-\contentsline {subsubsection}{\numberline {15.51.0.44}Cache?}{1536}{subsubsection.15.51.0.44}%
-\contentsline {subsubsection}{\numberline {15.51.0.45}AI?}{1536}{subsubsection.15.51.0.45}%
-\contentsline {subsubsection}{\numberline {15.51.0.46}ML?}{1536}{subsubsection.15.51.0.46}%
-\contentsline {subsubsection}{\numberline {15.51.0.47}CNN?}{1536}{subsubsection.15.51.0.47}%
-\contentsline {subsubsection}{\numberline {15.51.0.48}RNN?}{1536}{subsubsection.15.51.0.48}%
-\contentsline {subsubsection}{\numberline {15.51.0.49}Transformer?}{1537}{subsubsection.15.51.0.49}%
-\contentsline {subsubsection}{\numberline {15.51.0.50}Overfitting?}{1537}{subsubsection.15.51.0.50}%
-\contentsline {section}{\numberline {15.52}Questions the Board May Ask After Your Answer}{1537}{section.15.52}%
-\contentsline {section}{\numberline {15.53}Follow-up Chains You Should Practice}{1538}{section.15.53}%
-\contentsline {subsection}{\numberline {15.53.1}Chain 1: Array}{1538}{subsection.15.53.1}%
-\contentsline {section}{\numberline {15.54}Chain 2: Database}{1538}{section.15.54}%
-\contentsline {section}{\numberline {15.55}Chain 3: Networking}{1539}{section.15.55}%
-\contentsline {section}{\numberline {15.56}Chain 4: Operating System}{1539}{section.15.56}%
-\contentsline {section}{\numberline {15.57}Chain 5: OOP}{1540}{section.15.57}%
-\contentsline {section}{\numberline {15.58}Chain 6: Algorithm}{1540}{section.15.58}%
-\contentsline {section}{\numberline {15.59}Chain 7: Security}{1541}{section.15.59}%
-\contentsline {chapter}{\numberline {16}Banking Sector \& Institution Profiles}{1543}{chapter.16}%
-\contentsline {section}{\numberline {16.1}First-Choice Defense: Sonali Bank PLC}{1543}{section.16.1}%
-\contentsline {subsection}{\numberline {16.1.1}Why is Sonali Bank PLC Your First Choice?}{1543}{subsection.16.1.1}%
-\contentsline {subsection}{\numberline {16.1.2}Sonali Bank PLC: Institutional Factsheet}{1544}{subsection.16.1.2}%
-\contentsline {subsection}{\numberline {16.1.3}Managerial Structure and Corporate Governance}{1544}{subsection.16.1.3}%
-\contentsline {subsection}{\numberline {16.1.4}Special Government \& Agency Functions of Sonali Bank}{1545}{subsection.16.1.4}%
-\contentsline {subsection}{\numberline {16.1.5}Sonali Bank's Digital Ecosystem \& IT Initiatives}{1546}{subsection.16.1.5}%
-\contentsline {section}{\numberline {16.2}Key Financial Institutions of Bangladesh}{1546}{section.16.2}%
-\contentsline {subsection}{\numberline {16.2.1}Bangladesh Bank (The Central Bank)}{1546}{subsection.16.2.1}%
-\contentsline {subsection}{\numberline {16.2.2}State-Owned Commercial Banks (SOCBs)}{1547}{subsection.16.2.2}%
-\contentsline {subsection}{\numberline {16.2.3}Specialized Banks \& State-Owned Financial Institutions}{1549}{subsection.16.2.3}%
-\contentsline {section}{\numberline {16.3}How Banks Operate \& Generate Profit (Commercial Mechanics)}{1551}{section.16.3}%
-\contentsline {subsection}{\numberline {16.3.1}A Bank's Balance Sheet: Why Deposits Are Liabilities}{1551}{subsection.16.3.1}%
-\contentsline {subsection}{\numberline {16.3.2}End-to-End Working Procedure of a Commercial Bank}{1553}{subsection.16.3.2}%
-\contentsline {subsection}{\numberline {16.3.3}How Commercial Banks Make Profit}{1553}{subsection.16.3.3}%
-\contentsline {section}{\numberline {16.4}Essential Banking Terms \& Viva Concepts}{1553}{section.16.4}%
-\contentsline {subsection}{\numberline {16.4.1}Central Banking \& Monetary Policy Tools}{1553}{subsection.16.4.1}%
-\contentsline {subsection}{\numberline {16.4.2}Bank Account Types \& Operational Instruments}{1554}{subsection.16.4.2}%
-\contentsline {subsection}{\numberline {16.4.3}Cheques \& The Negotiable Instruments Act, 1881}{1554}{subsection.16.4.3}%
-\contentsline {subsection}{\numberline {16.4.4}Lending, Securities \& Credit Terminology}{1555}{subsection.16.4.4}%
-\contentsline {subsection}{\numberline {16.4.5}Non-Performing Loans (NPL) \& Recovery}{1555}{subsection.16.4.5}%
-\contentsline {subsection}{\numberline {16.4.6}Prudential Standards: Basel III \& CAMELS}{1556}{subsection.16.4.6}%
-\contentsline {subsection}{\numberline {16.4.7}Foreign Exchange, Remittance \& Trade Finance}{1557}{subsection.16.4.7}%
-\contentsline {section}{\numberline {16.5}Information Technology \& Fintech in Banking}{1557}{section.16.5}%
-\contentsline {subsection}{\numberline {16.5.1}Core Banking Solutions (CBS)}{1557}{subsection.16.5.1}%
-\contentsline {subsection}{\numberline {16.5.2}National Payment Systems \& Switches of Bangladesh}{1558}{subsection.16.5.2}%
-\contentsline {subsection}{\numberline {16.5.3}Cybersecurity in Banking \& Lessons from 2016 BB Heist}{1559}{subsection.16.5.3}%
-\contentsline {subsection}{\numberline {16.5.4}Anti-Money Laundering (AML) \& Regulatory Technology}{1559}{subsection.16.5.4}%
-\contentsline {section}{\numberline {16.6}High-Yield Banking IT Viva Questions \& Answers}{1560}{section.16.6}%
-\contentsline {subsection}{\numberline {16.6.1}Why should an IT graduate join a bank instead of a software development firm?}{1560}{subsection.16.6.1}%
-\contentsline {subsection}{\numberline {16.6.2}What happens behind the scenes when a cardholder withdraws money from an ATM?}{1560}{subsection.16.6.2}%
-\contentsline {subsection}{\numberline {16.6.3}How do you prevent insider threats and unauthorized data alterations in a bank's database?}{1560}{subsection.16.6.3}%
-\contentsline {subsection}{\numberline {16.6.4}What is the difference between BEFTN, RTGS, and NPSB in terms of speed, amount, and use cases?}{1561}{subsection.16.6.4}%
-\contentsline {subsection}{\numberline {16.6.5}What is your perspective on Central Bank Digital Currency (CBDC) for Bangladesh?}{1561}{subsection.16.6.5}%
-\contentsline {subsection}{\numberline {16.6.6}How does a commercial bank generate profit, and why are customer deposits considered liabilities?}{1562}{subsection.16.6.6}%
-\contentsline {subsection}{\numberline {16.6.7}How does Bangladesh Bank earn revenue, and what happens to its net profit?}{1562}{subsection.16.6.7}%
-\contentsline {subsection}{\numberline {16.6.8}What is the difference between a Scheduled Bank, a Non-Scheduled Bank, and an NBFI?}{1562}{subsection.16.6.8}%
-\contentsline {subsection}{\numberline {16.6.9}What is the role of the Bankers' Selection Committee (BSC) and the Financial Institutions Division (FID)?}{1563}{subsection.16.6.9}%
-\contentsline {subsection}{\numberline {16.6.10}Why was Sammilito Islami Bank PLC created, and how does the Bank Resolution framework work?}{1563}{subsection.16.6.10}%
+\contentsline {chapter}{\numberline {14}Practice Problems and Solutions: Comprehensive Written Examination Question Bank}{1413}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Important Bangladesh Bank-specific examination context}{1414}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Data Structures}{1415}{section.14.2}%
+\contentsline {subsection}{\numberline {14.2.1}Q1. A financial institution processes millions of transactions daily. Explain how selecting appropriate data structures affects the performance of its banking applications.}{1415}{subsection.14.2.1}%
+\contentsline {subsection}{\numberline {14.2.2}Q2. Explain how a hash table works. Why can its performance deteriorate, and how can this be prevented?}{1416}{subsection.14.2.2}%
+\contentsline {subsection}{\numberline {14.2.3}Q3. A bank needs to maintain customer account information with efficient searching, insertion and deletion. Should it use a hash table, B-tree or B+ tree? Justify your answer.}{1418}{subsection.14.2.3}%
+\contentsline {subsection}{\numberline {14.2.4}Q4. Explain the difference between a stack, queue, circular queue and priority queue. Give practical financial-system applications.}{1418}{subsection.14.2.4}%
+\contentsline {subsection}{\numberline {14.2.5}Q5. Explain how graphs are used in banking applications.}{1419}{subsection.14.2.5}%
+\contentsline {section}{\numberline {14.3}Digital Logic and Algorithms}{1419}{section.14.3}%
+\contentsline {subsection}{\numberline {14.3.1}Q6. Explain why NAND and NOR gates are called universal gates. Demonstrate how basic logic gates can be implemented using them.}{1420}{subsection.14.3.1}%
+\contentsline {subsection}{\numberline {14.3.2}Q7. Explain the difference between combinational and sequential logic circuits. Why is a flip-flop important in a computer system?}{1420}{subsection.14.3.2}%
+\contentsline {subsection}{\numberline {14.3.3}Q8. Explain how the performance of an algorithm can be assessed. Compare time complexity and space complexity.}{1421}{subsection.14.3.3}%
+\contentsline {subsection}{\numberline {14.3.4}Q9. A bank needs to sort 50 million transaction records by timestamp. Which sorting algorithm should be selected? Explain your reasoning.}{1422}{subsection.14.3.4}%
+\contentsline {subsection}{\numberline {14.3.5}Q10. A banking application needs to search for a particular transaction among 10 million sorted records. Explain how binary search improves performance.}{1423}{subsection.14.3.5}%
+\contentsline {subsection}{\numberline {14.3.6}Q11. A financial institution must identify suspicious transactions involving a common set of accounts. Which algorithmic approaches can be used?}{1423}{subsection.14.3.6}%
+\contentsline {subsection}{\numberline {14.3.7}Q12. Explain dynamic programming and how it differs from greedy algorithms.}{1424}{subsection.14.3.7}%
+\contentsline {section}{\numberline {14.4}Software Engineering and System Design}{1425}{section.14.4}%
+\contentsline {subsection}{\numberline {14.4.1}Q13. A central bank plans to develop a mission-critical payment processing system. Explain how the SDLC should be applied.}{1425}{subsection.14.4.1}%
+\contentsline {subsection}{\numberline {14.4.2}Q14. Compare Waterfall, Agile and DevOps. Which approach is appropriate for a banking application?}{1426}{subsection.14.4.2}%
+\contentsline {subsection}{\numberline {14.4.3}Q15. Explain microservices architecture and compare it with monolithic architecture.}{1426}{subsection.14.4.3}%
+\contentsline {subsection}{\numberline {14.4.4}Q16. What is the difference between horizontal and vertical scaling? Which one is preferable for a high-volume financial transaction platform?}{1427}{subsection.14.4.4}%
+\contentsline {subsection}{\numberline {14.4.5}Q17. A software update causes a critical banking application to stop working. Explain the ideal change-management and recovery process.}{1428}{subsection.14.4.5}%
+\contentsline {section}{\numberline {14.5}Structured Programming and Object-Oriented Programming}{1428}{section.14.5}%
+\contentsline {subsection}{\numberline {14.5.1}Q18. Compare procedural programming and object-oriented programming with banking application examples.}{1428}{subsection.14.5.1}%
+\contentsline {subsection}{\numberline {14.5.2}Q19. Explain how polymorphism, abstraction and interfaces improve a banking payment application.}{1429}{subsection.14.5.2}%
+\contentsline {subsection}{\numberline {14.5.3}Q20. Explain memory management, pointers and common programming errors in C/C++. Why are these relevant to financial applications?}{1430}{subsection.14.5.3}%
+\contentsline {section}{\numberline {14.6}Database Management Systems and Advanced SQL}{1430}{section.14.6}%
+\contentsline {subsection}{\numberline {14.6.1}Q21. Explain ACID properties of database transactions with a practical banking example. What happens if any of these properties is violated?}{1431}{subsection.14.6.1}%
+\contentsline {subsection}{\numberline {14.6.2}Q22. Two customers simultaneously attempt to withdraw money from the same account. Explain the problem and different solutions.}{1432}{subsection.14.6.2}%
+\contentsline {subsection}{\numberline {14.6.3}Q23. Explain database normalization. Why is it important for banking applications?}{1433}{subsection.14.6.3}%
+\contentsline {subsection}{\numberline {14.6.4}Q24. Explain the differences between database indexes, primary keys, foreign keys and unique constraints.}{1434}{subsection.14.6.4}%
+\contentsline {subsection}{\numberline {14.6.5}Q25. Explain database isolation levels and the anomalies they prevent.}{1435}{subsection.14.6.5}%
+\contentsline {subsection}{\numberline {14.6.6}Q26. What is a database deadlock? Explain how it occurs and how it can be prevented.}{1436}{subsection.14.6.6}%
+\contentsline {subsection}{\numberline {14.6.7}Q27. A bank's transaction database is becoming increasingly slow despite having adequate CPU and RAM. How would you investigate and solve the problem?}{1437}{subsection.14.6.7}%
+\contentsline {subsection}{\numberline {14.6.8}Q28. Explain database replication, sharding and partitioning. How are they different?}{1438}{subsection.14.6.8}%
+\contentsline {subsection}{\numberline {14.6.9}Q29. Explain how database backups and transaction logs help recover a financial database after a crash.}{1439}{subsection.14.6.9}%
+\contentsline {subsection}{\numberline {14.6.10}Q30. Explain the difference between SQL and NoSQL databases. Can a bank replace its traditional relational database with MongoDB or Cassandra?}{1439}{subsection.14.6.10}%
+\contentsline {section}{\numberline {14.7}Client-Server Architecture and Web Programming}{1440}{section.14.7}%
+\contentsline {subsection}{\numberline {14.7.1}Q31. Explain the three-tier architecture of a banking application. Why is it preferable to a two-tier architecture for enterprise systems?}{1440}{subsection.14.7.1}%
+\contentsline {subsection}{\numberline {14.7.2}Q32. Explain the differences between REST and SOAP APIs. Which is suitable for an interbank integration system?}{1441}{subsection.14.7.2}%
+\contentsline {subsection}{\numberline {14.7.3}Q33. Explain how HTTPS works. What role do digital certificates and TLS play in secure online banking?}{1442}{subsection.14.7.3}%
+\contentsline {subsection}{\numberline {14.7.4}Q34. Explain cookies, sessions, JWT and OAuth 2.0. What security issues should be considered in an internet banking application?}{1443}{subsection.14.7.4}%
+\contentsline {subsection}{\numberline {14.7.5}Q35. What are load balancers and reverse proxies? Explain how they support a high-availability banking application.}{1444}{subsection.14.7.5}%
+\contentsline {section}{\numberline {14.8}Secure Programming and Application Security}{1444}{section.14.8}%
+\contentsline {subsection}{\numberline {14.8.1}Q36. A banking web application is vulnerable to SQL injection. Explain how the attack occurs and how it should be prevented.}{1445}{subsection.14.8.1}%
+\contentsline {subsection}{\numberline {14.8.2}Q37. Explain XSS, CSRF, SSRF and command injection. How are they different?}{1445}{subsection.14.8.2}%
+\contentsline {subsection}{\numberline {14.8.3}Q38. Explain the principle of least privilege and role-based access control in a banking institution.}{1446}{subsection.14.8.3}%
+\contentsline {subsection}{\numberline {14.8.4}Q39. A bank's API allows a customer to retrieve another customer's account information by changing an account ID in the request. Identify the vulnerability and propose solutions.}{1447}{subsection.14.8.4}%
+\contentsline {subsection}{\numberline {14.8.5}Q40. What is DevSecOps? Explain how security can be integrated into the software development pipeline.}{1447}{subsection.14.8.5}%
+\contentsline {subsection}{\numberline {14.8.6}Q41. What are buffer overflow, race condition and TOCTOU vulnerabilities? Why are they important in secure programming?}{1448}{subsection.14.8.6}%
+\contentsline {section}{\numberline {14.9}Internet, Web Technology and Cybersecurity}{1449}{section.14.9}%
+\contentsline {subsection}{\numberline {14.9.1}Q42. Explain the TCP/IP model and OSI model. How does data travel from a banking application to another server?}{1449}{subsection.14.9.1}%
+\contentsline {subsection}{\numberline {14.9.2}Q43. Compare TCP and UDP. Why is TCP commonly used for financial transaction applications?}{1449}{subsection.14.9.2}%
+\contentsline {subsection}{\numberline {14.9.3}Q44. Explain DNS resolution and diagnose a case where a banking website can be accessed through its IP address but not through its domain name.}{1450}{subsection.14.9.3}%
+\contentsline {subsection}{\numberline {14.9.4}Q45. Explain the difference between a firewall, IDS and IPS.}{1451}{subsection.14.9.4}%
+\contentsline {subsection}{\numberline {14.9.5}Q46. Explain the CIA triad and how it applies to banking information systems.}{1451}{subsection.14.9.5}%
+\contentsline {subsection}{\numberline {14.9.6}Q47. Compare encryption, hashing and digital signatures. Explain their importance in financial applications.}{1452}{subsection.14.9.6}%
+\contentsline {subsection}{\numberline {14.9.7}Q48. Explain symmetric and asymmetric encryption. Why is hybrid encryption preferred in modern secure communications?}{1453}{subsection.14.9.7}%
+\contentsline {subsection}{\numberline {14.9.8}Q49. What is a zero-day vulnerability? How should a central bank respond when one is discovered in a critical banking application?}{1454}{subsection.14.9.8}%
+\contentsline {subsection}{\numberline {14.9.9}Q50. Explain SIEM, SOC and SOAR. How do they improve a bank's cyber-defence capabilities?}{1454}{subsection.14.9.9}%
+\contentsline {section}{\numberline {14.10}Data Communication and Computer Networking}{1455}{section.14.10}%
+\contentsline {subsection}{\numberline {14.10.1}Q51. Explain the difference between a switch, router, hub and gateway. How are they used in a banking network?}{1455}{subsection.14.10.1}%
+\contentsline {subsection}{\numberline {14.10.2}Q52. Explain VLANs, inter-VLAN routing and network segmentation. Why should a bank not place all its devices in one network?}{1456}{subsection.14.10.2}%
+\contentsline {subsection}{\numberline {14.10.3}Q53. Explain the difference between static routing, RIP, OSPF and BGP. Which is suitable for a large banking network?}{1457}{subsection.14.10.3}%
+\contentsline {subsection}{\numberline {14.10.4}Q54. What is subnetting? A bank is assigned the network 192.168.10.0/24. It needs four equally sized subnets. Calculate the subnet addresses, usable hosts and broadcast addresses.}{1458}{subsection.14.10.4}%
+\contentsline {subsection}{\numberline {14.10.5}Q55. A bank has four departments requiring 100, 50, 25 and 10 host addresses respectively. Design an efficient VLSM allocation using 192.168.1.0/24.}{1459}{subsection.14.10.5}%
+\contentsline {subsection}{\numberline {14.10.6}Q56. Explain NAT, PAT, Static NAT and Dynamic NAT. Why are they used in enterprise networks?}{1461}{subsection.14.10.6}%
+\contentsline {subsection}{\numberline {14.10.7}Q57. Explain how Spanning Tree Protocol prevents switching loops. What happens if STP is incorrectly configured?}{1461}{subsection.14.10.7}%
+\contentsline {subsection}{\numberline {14.10.8}Q58. Explain DHCP snooping and Dynamic ARP Inspection. How do they improve LAN security?}{1462}{subsection.14.10.8}%
+\contentsline {subsection}{\numberline {14.10.9}Q59. Compare IPv4 and IPv6. What are the major challenges in migrating a banking network from IPv4 to IPv6?}{1463}{subsection.14.10.9}%
+\contentsline {subsection}{\numberline {14.10.10}Q60. A branch office cannot access the central banking server, but all local systems are working. Describe a structured troubleshooting approach.}{1463}{subsection.14.10.10}%
+\contentsline {section}{\numberline {14.11}Operating Systems and System Administration}{1464}{section.14.11}%
+\contentsline {subsection}{\numberline {14.11.1}Q61. Explain processes, threads and context switching. Why are they important in high-volume transaction processing?}{1464}{subsection.14.11.1}%
+\contentsline {subsection}{\numberline {14.11.2}Q62. Compare FCFS, SJF, Round Robin and Priority Scheduling. Calculate average waiting time for a scheduling scenario.}{1465}{subsection.14.11.2}%
+\contentsline {subsection}{\numberline {14.11.3}Q63. What is deadlock in operating systems? Explain the Banker's Algorithm.}{1466}{subsection.14.11.3}%
+\contentsline {subsection}{\numberline {14.11.4}Q64. Explain virtual memory, paging, segmentation, page faults and thrashing.}{1468}{subsection.14.11.4}%
+\contentsline {subsection}{\numberline {14.11.5}Q65. A bank's Linux server becomes unusually slow. Explain how you would investigate the problem using Linux commands.}{1469}{subsection.14.11.5}%
+\contentsline {subsection}{\numberline {14.11.6}Q66. Explain RAID levels and recommend a suitable arrangement for a critical database server.}{1470}{subsection.14.11.6}%
+\contentsline {section}{\numberline {14.12}Emerging Technologies and Modern System Architecture}{1470}{section.14.12}%
+\contentsline {subsection}{\numberline {14.12.1}Q67. What is Docker? Explain how containerization differs from traditional virtualization.}{1471}{subsection.14.12.1}%
+\contentsline {subsection}{\numberline {14.12.2}Q68. What is Kubernetes? Why is it needed when Docker already exists?}{1472}{subsection.14.12.2}%
+\contentsline {subsection}{\numberline {14.12.3}Q69. Compare Docker Compose, Kubernetes and virtual machines. When should each be used?}{1473}{subsection.14.12.3}%
+\contentsline {subsection}{\numberline {14.12.4}Q70. What is Infrastructure as Code (IaC)? Explain its importance in financial-sector IT infrastructure.}{1474}{subsection.14.12.4}%
+\contentsline {subsection}{\numberline {14.12.5}Q71. Compare monolithic architecture, microservices, serverless computing and event-driven architecture.}{1474}{subsection.14.12.5}%
+\contentsline {subsection}{\numberline {14.12.6}Q72. Explain Apache Kafka. Why would a central bank or financial institution use it?}{1475}{subsection.14.12.6}%
+\contentsline {subsection}{\numberline {14.12.7}Q73. Compare Apache Kafka and RabbitMQ. Which should be selected for a banking transaction environment?}{1476}{subsection.14.12.7}%
+\contentsline {subsection}{\numberline {14.12.8}Q74. Explain Redis. How can caching improve a banking application's performance, and what risks must be considered?}{1477}{subsection.14.12.8}%
+\contentsline {subsection}{\numberline {14.12.9}Q75. Explain the difference between Elasticsearch, OpenSearch and traditional relational database search.}{1478}{subsection.14.12.9}%
+\contentsline {subsection}{\numberline {14.12.10}Q76. What is Infrastructure Monitoring and Observability? Explain metrics, logs and traces.}{1478}{subsection.14.12.10}%
+\contentsline {subsection}{\numberline {14.12.11}Q77. Explain Zero Trust Architecture. Why is the traditional perimeter-based security model insufficient?}{1480}{subsection.14.12.11}%
+\contentsline {subsection}{\numberline {14.12.12}Q78. A bank wants to modernize its legacy systems using containers and microservices. Explain a suitable migration strategy and its risks.}{1480}{subsection.14.12.12}%
+\contentsline {section}{\numberline {14.13}Fintech, Digital Banking and Payment Systems}{1482}{section.14.13}%
+\contentsline {subsection}{\numberline {14.13.1}Q79. Explain the different payment systems operated or facilitated by Bangladesh Bank. Compare their purposes, working mechanisms and applications.}{1482}{subsection.14.13.1}%
+\contentsline {subsection}{\numberline {14.13.2}Q80. Explain the difference between payment, clearing and settlement. Why is this distinction important in an interbank payment system?}{1484}{subsection.14.13.2}%
+\contentsline {subsection}{\numberline {14.13.3}Q81. Compare Real Time Gross Settlement (RTGS) with Deferred Net Settlement (DNS). Why does RTGS reduce settlement risk?}{1485}{subsection.14.13.3}%
+\contentsline {subsection}{\numberline {14.13.4}Q82. What is settlement finality? Why is it critical for a central bank-operated payment system?}{1486}{subsection.14.13.4}%
+\contentsline {subsection}{\numberline {14.13.5}Q83. Describe the architecture of an interbank electronic payment system. What security and reliability controls should be implemented?}{1487}{subsection.14.13.5}%
+\contentsline {subsection}{\numberline {14.13.6}Q84. A customer's account is debited, but the beneficiary's bank reports that no money was received. How should the bank investigate the transaction?}{1488}{subsection.14.13.6}%
+\contentsline {subsection}{\numberline {14.13.7}Q85. Explain idempotency. Why is it essential in digital payment systems?}{1489}{subsection.14.13.7}%
+\contentsline {subsection}{\numberline {14.13.8}Q86. Explain Mobile Financial Services (MFS), Payment Service Providers (PSPs) and Payment System Operators (PSOs). Differentiate them with examples.}{1490}{subsection.14.13.8}%
+\contentsline {subsection}{\numberline {14.13.9}Q87. Explain Financial Technology (Fintech). How can emerging financial technologies improve banking operations and financial inclusion in Bangladesh?}{1491}{subsection.14.13.9}%
+\contentsline {subsection}{\numberline {14.13.10}Q88. Explain open banking and API banking. What risks should Bangladesh's financial institutions consider when adopting them?}{1492}{subsection.14.13.10}%
+\contentsline {section}{\numberline {14.14}Big Data, Distributed Databases and Data Engineering}{1493}{section.14.14}%
+\contentsline {subsection}{\numberline {14.14.1}Q89. What is Big Data? Explain the 5Vs and their relevance to central-bank operations.}{1493}{subsection.14.14.1}%
+\contentsline {subsection}{\numberline {14.14.2}Q90. Explain the architecture of a Big Data processing platform.}{1494}{subsection.14.14.2}%
+\contentsline {subsection}{\numberline {14.14.3}Q91. Explain Hadoop and Spark. Why is Apache Spark generally preferred over traditional MapReduce for many analytical workloads?}{1495}{subsection.14.14.3}%
+\contentsline {subsection}{\numberline {14.14.4}Q92. Compare MongoDB and Apache Cassandra. Why are these databases preferred for specific distributed-data workloads?}{1496}{subsection.14.14.4}%
+\contentsline {subsection}{\numberline {14.14.5}Q93. What is a data lake? Compare a data lake, data warehouse and data lakehouse.}{1497}{subsection.14.14.5}%
+\contentsline {subsection}{\numberline {14.14.6}Q94. Explain the concept of a vector database. What are Pinecone and vector embeddings? How are they different from traditional database search?}{1498}{subsection.14.14.6}%
+\contentsline {subsection}{\numberline {14.14.7}Q95. Explain Retrieval-Augmented Generation (RAG). How can a central bank use it for internal knowledge management?}{1499}{subsection.14.14.7}%
+\contentsline {subsection}{\numberline {14.14.8}Q96. Explain Artificial Intelligence, Machine Learning, Deep Learning and Generative AI. How can these technologies support central-bank operations?}{1500}{subsection.14.14.8}%
+\contentsline {subsection}{\numberline {14.14.9}Q97. Explain the differences among supervised learning, unsupervised learning and reinforcement learning.}{1501}{subsection.14.14.9}%
+\contentsline {section}{\numberline {14.15}Data Security, Privacy and Cryptographic Infrastructure}{1502}{section.14.15}%
+\contentsline {subsection}{\numberline {14.15.1}Q98. Explain the data security lifecycle. How should a bank protect sensitive customer information throughout its lifecycle?}{1502}{subsection.14.15.1}%
+\contentsline {subsection}{\numberline {14.15.2}Q99. Compare data encryption, tokenization and data masking. When should each be used?}{1503}{subsection.14.15.2}%
+\contentsline {subsection}{\numberline {14.15.3}Q100. What is a Hardware Security Module (HSM)? Why is it important for banks?}{1504}{subsection.14.15.3}%
+\contentsline {subsection}{\numberline {14.15.4}Q101. Explain Data Loss Prevention (DLP). How does it help prevent sensitive information from leaving a banking institution?}{1505}{subsection.14.15.4}%
+\contentsline {subsection}{\numberline {14.15.5}Q102. Explain the differences between authentication, authorization, identification and accounting in network security.}{1506}{subsection.14.15.5}%
+\contentsline {subsection}{\numberline {14.15.6}Q103. What is the difference between symmetric encryption, asymmetric encryption, hashing, digital certificates and digital signatures in a PKI environment?}{1506}{subsection.14.15.6}%
+\contentsline {subsection}{\numberline {14.15.7}Q104. A bank discovers that an employee has accessed and copied confidential customer data without authorization. Explain how the incident should be investigated and managed.}{1507}{subsection.14.15.7}%
+\contentsline {section}{\numberline {14.16}Central Bank Digital Currency (CBDC)}{1508}{section.14.16}%
+\contentsline {subsection}{\numberline {14.16.1}Q105. What is Central Bank Digital Currency? How does it differ from cryptocurrency, commercial bank money and mobile financial services?}{1508}{subsection.14.16.1}%
+\contentsline {subsection}{\numberline {14.16.2}Q106. Differentiate retail CBDC and wholesale CBDC.}{1509}{subsection.14.16.2}%
+\contentsline {subsection}{\numberline {14.16.3}Q107. Explain account-based and token-based CBDC models. How do they differ?}{1510}{subsection.14.16.3}%
+\contentsline {subsection}{\numberline {14.16.4}Q108. Should a CBDC use blockchain? Discuss the advantages and disadvantages of using Distributed Ledger Technology.}{1511}{subsection.14.16.4}%
+\contentsline {subsection}{\numberline {14.16.5}Q109. What are the major cybersecurity and privacy risks associated with CBDC?}{1511}{subsection.14.16.5}%
+\contentsline {subsection}{\numberline {14.16.6}Q110. What are the potential economic and monetary-policy implications of CBDC?}{1512}{subsection.14.16.6}%
+\contentsline {subsection}{\numberline {14.16.7}Q111. What is the current position of Bangladesh regarding CBDC? Discuss the feasibility of introducing a digital Taka.}{1513}{subsection.14.16.7}%
+\contentsline {section}{\numberline {14.17}Data Centre Infrastructure and Disaster Recovery}{1514}{section.14.17}%
+\contentsline {subsection}{\numberline {14.17.1}Q112. Explain the components of an enterprise data centre. Why is a data centre critical for a central bank?}{1514}{subsection.14.17.1}%
+\contentsline {subsection}{\numberline {14.17.2}Q113. Compare Tier I, Tier II, Tier III and Tier IV data centres.}{1516}{subsection.14.17.2}%
+\contentsline {subsection}{\numberline {14.17.3}Q114. Explain the differences between hot, warm and cold disaster recovery sites. Which should be used for a core banking application?}{1517}{subsection.14.17.3}%
+\contentsline {subsection}{\numberline {14.17.4}Q115. Explain RTO and RPO. Calculate their implications using a practical banking disaster scenario.}{1517}{subsection.14.17.4}%
+\contentsline {subsection}{\numberline {14.17.5}Q116. A bank's primary data centre becomes unavailable due to an electrical failure. Describe the disaster recovery procedure.}{1518}{subsection.14.17.5}%
+\contentsline {subsection}{\numberline {14.17.6}Q117. Explain the difference between backup, replication and high availability.}{1519}{subsection.14.17.6}%
+\contentsline {section}{\numberline {14.18}Cloud Computing and Virtualization}{1520}{section.14.18}%
+\contentsline {subsection}{\numberline {14.18.1}Q118. Explain cloud computing and compare IaaS, PaaS and SaaS with banking applications.}{1520}{subsection.14.18.1}%
+\contentsline {subsection}{\numberline {14.18.2}Q119. Differentiate public, private, hybrid and community cloud deployment models.}{1521}{subsection.14.18.2}%
+\contentsline {subsection}{\numberline {14.18.3}Q120. Explain the different types of virtualization and how a bank can benefit from them.}{1522}{subsection.14.18.3}%
+\contentsline {subsection}{\numberline {14.18.4}Q121. Compare hypervisor Type 1 and Type 2. Which is more suitable for an enterprise data centre?}{1523}{subsection.14.18.4}%
+\contentsline {subsection}{\numberline {14.18.5}Q122. Compare virtualization and containerization. Can containers completely replace virtual machines in a central-bank data centre?}{1523}{subsection.14.18.5}%
+\contentsline {subsection}{\numberline {14.18.6}Q123. A bank wants to migrate customer-facing applications to cloud infrastructure. Explain how to conduct a secure cloud migration.}{1524}{subsection.14.18.6}%
+\contentsline {subsection}{\numberline {14.18.7}Q124. What are the major security risks of cloud computing? Explain the shared responsibility model.}{1525}{subsection.14.18.7}%
+\contentsline {subsection}{\numberline {14.18.8}Q125. Explain cloud lock-in and how a financial institution can avoid excessive dependency on a particular cloud service provider.}{1526}{subsection.14.18.8}%
+\contentsline {section}{\numberline {14.19}Bangladesh Bank's ICT Governance, Cybersecurity Regulations and Operational Resilience}{1527}{section.14.19}%
+\contentsline {subsection}{\numberline {14.19.1}Q126. Explain Bangladesh Bank's ICT Security Governance Framework. What governance mechanisms should a financial institution establish?}{1527}{subsection.14.19.1}%
+\contentsline {subsection}{\numberline {14.19.2}Q127. Explain the six core functions of the NIST Cybersecurity Framework. How can Bangladesh Bank's 2026 Cybersecurity Framework be applied?}{1528}{subsection.14.19.2}%
+\contentsline {subsection}{\numberline {14.19.3}Q128. What is the difference between vulnerability assessment and penetration testing?}{1529}{subsection.14.19.3}%
+\contentsline {subsection}{\numberline {14.19.4}Q129. Explain incident response and the importance of a Computer Incident Response Team (CIRT).}{1530}{subsection.14.19.4}%
+\contentsline {section}{\numberline {14.20}Advanced Scenario-Based and Case-Study Questions}{1532}{section.14.20}%
+\contentsline {subsection}{\numberline {14.20.1}Case 1. Payment transaction processing failure}{1532}{subsection.14.20.1}%
+\contentsline {subsection}{\numberline {14.20.2}Q130. A bank's mobile banking platform reports that a large number of transactions have timed out. Customers complain that money has been deducted, but beneficiaries have not received their payments. What could be the causes, and how should the bank resolve the situation?}{1532}{subsection.14.20.2}%
+\contentsline {subsection}{\numberline {14.20.3}Case 2. Database corruption and financial inconsistency}{1533}{subsection.14.20.3}%
+\contentsline {subsection}{\numberline {14.20.4}Q131. A database server crashes during a peak transaction period. After restarting, the system discovers discrepancies between transaction records and account balances. Explain how you would recover the database while preserving financial integrity.}{1533}{subsection.14.20.4}%
+\contentsline {subsection}{\numberline {14.20.5}Case 3. Ransomware attack on the primary data centre}{1534}{subsection.14.20.5}%
+\contentsline {subsection}{\numberline {14.20.6}Q132. A ransomware incident disrupts a bank's primary data centre. What steps should be taken to restore banking services while protecting the integrity of financial records?}{1534}{subsection.14.20.6}%
+\contentsline {subsection}{\numberline {14.20.7}Case 4. Severe performance degradation in internet banking}{1536}{subsection.14.20.7}%
+\contentsline {subsection}{\numberline {14.20.8}Q133. A bank's internet banking service works normally during regular hours but becomes extremely slow during salary-payment periods. Explain how you would identify the bottleneck and redesign the architecture.}{1536}{subsection.14.20.8}%
+\contentsline {subsection}{\numberline {14.20.9}Case 5. Unauthorized access to a payment-processing network}{1537}{subsection.14.20.9}%
+\contentsline {subsection}{\numberline {14.20.10}Q134. A bank detects that an unauthorized device has connected to its internal payment-processing network. Explain the security risks and immediate corrective actions.}{1537}{subsection.14.20.10}%
+\contentsline {subsection}{\numberline {14.20.11}Case 6. Fraudulent or disputed QR payment}{1538}{subsection.14.20.11}%
+\contentsline {subsection}{\numberline {14.20.12}Q135. A merchant claims that a customer made a Bangla QR payment, but the merchant's account has not been credited. The customer has received a successful payment notification. How should the financial institutions investigate?}{1538}{subsection.14.20.12}%
+\contentsline {part}{II\hspace {1em}Comprehensive Viva \& Recruitment Question Bank}{1539}{part.2}%
+\contentsline {chapter}{\numberline {15}Location Specific Questions}{1541}{chapter.15}%
+\contentsline {subsection}{\numberline {15.0.1}The 60-second Cox's Bazar answer}{1541}{subsection.15.0.1}%
+\contentsline {section}{\numberline {15.1}First: Where exactly is Cox's Bazar?}{1541}{section.15.1}%
+\contentsline {subsubsection}{\numberline {15.1.0.1}Viva question}{1542}{subsubsection.15.1.0.1}%
+\contentsline {section}{\numberline {15.2}Why is Cox's Bazar famous?}{1542}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Cox's Bazar Sea Beach}{1543}{section.15.3}%
+\contentsline {section}{\numberline {15.4}Why is the beach geographically significant?}{1544}{section.15.4}%
+\contentsline {subsubsection}{\numberline {15.4.0.1}Potential question}{1544}{subsubsection.15.4.0.1}%
+\contentsline {section}{\numberline {15.5}The origin of the name ``Cox's Bazar''}{1544}{section.15.5}%
+\contentsline {section}{\numberline {15.6}Who was Captain Hiram Cox?}{1545}{section.15.6}%
+\contentsline {subsubsection}{\numberline {15.6.0.1}Viva answer}{1545}{subsubsection.15.6.0.1}%
+\contentsline {section}{\numberline {15.7}An interesting historical fact: Shah Shuja}{1545}{section.15.7}%
+\contentsline {subsubsection}{\numberline {15.7.0.1}Why is this worth remembering?}{1545}{subsubsection.15.7.0.1}%
+\contentsline {section}{\numberline {15.8}Cox's Bazar's historical rulers}{1546}{section.15.8}%
+\contentsline {section}{\numberline {15.9}When did Cox's Bazar become a formal administrative area?}{1546}{section.15.9}%
+\contentsline {section}{\numberline {15.10}The eight upazilas --- memorize these}{1547}{section.15.10}%
+\contentsline {section}{\numberline {15.11}Himchari National Park}{1548}{section.15.11}%
+\contentsline {subsubsection}{\numberline {15.11.0.1}Why is it important?}{1548}{subsubsection.15.11.0.1}%
+\contentsline {section}{\numberline {15.12}Inani Beach}{1548}{section.15.12}%
+\contentsline {subsubsection}{\numberline {15.12.0.1}If asked:}{1548}{subsubsection.15.12.0.1}%
+\contentsline {section}{\numberline {15.13}Marine Drive}{1549}{section.15.13}%
+\contentsline {section}{\numberline {15.14}Maheshkhali --- extremely important}{1549}{section.15.14}%
+\contentsline {subsubsection}{\numberline {15.14.0.1}Viva question}{1549}{subsubsection.15.14.0.1}%
+\contentsline {section}{\numberline {15.15}Adinath Temple}{1550}{section.15.15}%
+\contentsline {subsubsection}{\numberline {15.15.0.1}Important nuance}{1550}{subsubsection.15.15.0.1}%
+\contentsline {section}{\numberline {15.16}Ramu --- Buddhist heritage}{1550}{section.15.16}%
+\contentsline {section}{\numberline {15.17}Rangkut Bonasram Buddha Bihar}{1550}{section.15.17}%
+\contentsline {section}{\numberline {15.18}The giant reclining Buddha at Ramu}{1551}{section.15.18}%
+\contentsline {section}{\numberline {15.19}Why Ramu is particularly important historically}{1551}{section.15.19}%
+\contentsline {section}{\numberline {15.20}St. Martin's Island}{1551}{section.15.20}%
+\contentsline {subsubsection}{\numberline {15.20.0.1}Why is it important?}{1552}{subsubsection.15.20.0.1}%
+\contentsline {section}{\numberline {15.21}Don't confuse St. Martin's with Maheshkhali}{1552}{section.15.21}%
+\contentsline {section}{\numberline {15.22}Kutubdia}{1552}{section.15.22}%
+\contentsline {section}{\numberline {15.23}Sonadia Island}{1553}{section.15.23}%
+\contentsline {section}{\numberline {15.24}Teknaf}{1553}{section.15.24}%
+\contentsline {subsubsection}{\numberline {15.24.0.1}Why is Teknaf important?}{1553}{subsubsection.15.24.0.1}%
+\contentsline {section}{\numberline {15.25}Mathin's Well}{1553}{section.15.25}%
+\contentsline {section}{\numberline {15.26}Dulahazara Safari Park}{1554}{section.15.26}%
+\contentsline {section}{\numberline {15.27}Submarine Cable Landing Station}{1554}{section.15.27}%
+\contentsline {subsubsection}{\numberline {15.27.0.1}Why is this interesting?}{1555}{subsubsection.15.27.0.1}%
+\contentsline {subsubsection}{\numberline {15.27.0.2}If the board asks:}{1555}{subsubsection.15.27.0.2}%
+\contentsline {section}{\numberline {15.28}Cox's Bazar and the Rakhine community}{1555}{section.15.28}%
+\contentsline {section}{\numberline {15.29}Cox's Bazar's Buddhist heritage}{1556}{section.15.29}%
+\contentsline {section}{\numberline {15.30}Cox's Bazar and the Liberation War}{1556}{section.15.30}%
+\contentsline {section}{\numberline {15.31}Ukhia during the Liberation War}{1557}{section.15.31}%
+\contentsline {section}{\numberline {15.32}Maheshkhali during the Liberation War}{1557}{section.15.32}%
+\contentsline {section}{\numberline {15.33}A notable local martyr: Jnanendralal Chowdhury}{1557}{section.15.33}%
+\contentsline {section}{\numberline {15.34}Notable person \#1 --- Muhammad Nurul Huda}{1558}{section.15.34}%
+\contentsline {subsubsection}{\numberline {15.34.0.1}Muhammad Nurul Huda}{1558}{subsubsection.15.34.0.1}%
+\contentsline {subsubsection}{\numberline {15.34.0.2}What should you say?}{1558}{subsubsection.15.34.0.2}%
+\contentsline {section}{\numberline {15.35}Why Muhammad Nurul Huda is particularly notable}{1558}{section.15.35}%
+\contentsline {section}{\numberline {15.36}Notable person \#2 --- Shahid Saber}{1559}{section.15.36}%
+\contentsline {section}{\numberline {15.37}Notable person \#3 --- Mohammad Abdur Rashid Siddiqui}{1560}{section.15.37}%
+\contentsline {section}{\numberline {15.38}Notable person \#4 --- Salimullah Khan}{1561}{section.15.38}%
+\contentsline {section}{\numberline {15.39}Be careful with ``famous people'' lists}{1561}{section.15.39}%
+\contentsline {section}{\numberline {15.40}Moshtaq Ahmed}{1561}{section.15.40}%
+\contentsline {subsubsection}{\numberline {15.40.0.1}Tier 1 --- definitely memorize}{1562}{subsubsection.15.40.0.1}%
+\contentsline {subsubsection}{\numberline {15.40.0.2}Tier 2 --- useful for deeper preparation}{1562}{subsubsection.15.40.0.2}%
+\contentsline {section}{\numberline {15.41}Cox's Bazar's educational heritage}{1562}{section.15.41}%
+\contentsline {subsubsection}{\numberline {15.41.0.1}Particularly notable:}{1562}{subsubsection.15.41.0.1}%
+\contentsline {section}{\numberline {15.42}Cox's Bazar Government College}{1562}{section.15.42}%
+\contentsline {section}{\numberline {15.43}Cox's Bazar's economic activities}{1563}{section.15.43}%
+\contentsline {section}{\numberline {15.44}Salt production}{1563}{section.15.44}%
+\contentsline {section}{\numberline {15.45}Fisheries}{1564}{section.15.45}%
+\contentsline {section}{\numberline {15.46}Cox's Bazar as a tourism economy}{1564}{section.15.46}%
+\contentsline {section}{\numberline {15.47}Cox's Bazar's marine biodiversity}{1564}{section.15.47}%
+\contentsline {section}{\numberline {15.48}A fascinating geographical fact: land is constantly changing}{1565}{section.15.48}%
+\contentsline {section}{\numberline {15.49}Major environmental challenges}{1565}{section.15.49}%
+\contentsline {subsubsection}{\numberline {15.49.0.1}Coastal erosion}{1565}{subsubsection.15.49.0.1}%
+\contentsline {subsubsection}{\numberline {15.49.0.2}Cyclones}{1565}{subsubsection.15.49.0.2}%
+\contentsline {subsubsection}{\numberline {15.49.0.3}Tourism pressure}{1566}{subsubsection.15.49.0.3}%
+\contentsline {subsubsection}{\numberline {15.49.0.4}Ecosystem degradation}{1566}{subsubsection.15.49.0.4}%
+\contentsline {subsubsection}{\numberline {15.49.0.5}Climate change}{1566}{subsubsection.15.49.0.5}%
+\contentsline {section}{\numberline {15.50}Rohingya refugee crisis --- important but handle carefully}{1566}{section.15.50}%
+\contentsline {subsubsection}{\numberline {15.50.0.1}Viva question}{1567}{subsubsection.15.50.0.1}%
+\contentsline {section}{\numberline {15.51}Why the Myanmar border matters}{1567}{section.15.51}%
+\contentsline {section}{\numberline {15.52}The Naf River}{1567}{section.15.52}%
+\contentsline {section}{\numberline {15.53}Cox's Bazar's important rivers}{1568}{section.15.53}%
+\contentsline {section}{\numberline {15.54}Cox's Bazar's islands}{1568}{section.15.54}%
+\contentsline {section}{\numberline {15.55}Rapid-fire geography questions}{1568}{section.15.55}%
+\contentsline {section}{\numberline {15.56}Rapid-fire history questions}{1569}{section.15.56}%
+\contentsline {section}{\numberline {15.57}Rapid-fire culture questions}{1570}{section.15.57}%
+\contentsline {section}{\numberline {15.58}Rapid-fire tourism questions}{1570}{section.15.58}%
+\contentsline {section}{\numberline {15.59}The five personalities I would memorize}{1571}{section.15.59}%
+\contentsline {section}{\numberline {15.60}The ten places I would memorize}{1571}{section.15.60}%
+\contentsline {section}{\numberline {15.61}The five technological/economic facts I would know}{1572}{section.15.61}%
+\contentsline {subsubsection}{\numberline {15.61.0.1}Submarine cable}{1572}{subsubsection.15.61.0.1}%
+\contentsline {subsubsection}{\numberline {15.61.0.2}Tourism}{1572}{subsubsection.15.61.0.2}%
+\contentsline {subsubsection}{\numberline {15.61.0.3}Fisheries}{1572}{subsubsection.15.61.0.3}%
+\contentsline {subsubsection}{\numberline {15.61.0.4}Salt}{1572}{subsubsection.15.61.0.4}%
+\contentsline {subsubsection}{\numberline {15.61.0.5}Digital infrastructure}{1572}{subsubsection.15.61.0.5}%
+\contentsline {section}{\numberline {15.62}A particularly impressive answer if they ask ``What is Cox's Bazar famous for?''}{1572}{section.15.62}%
+\contentsline {section}{\numberline {15.63}A deeper historical answer}{1573}{section.15.63}%
+\contentsline {section}{\numberline {15.64}Your ``favorite place in Cox's Bazar'' answer}{1573}{section.15.64}%
+\contentsline {section}{\numberline {15.65}If they ask: ``What is unique about your district?''}{1573}{section.15.65}%
+\contentsline {section}{\numberline {15.66}One subtle point about St. Martin's}{1574}{section.15.66}%
+\contentsline {section}{\numberline {15.67}One subtle point about Cox's Bazar's tourism}{1574}{section.15.67}%
+\contentsline {section}{\numberline {15.68}Your final Cox's Bazar knowledge map}{1575}{section.15.68}%
+\contentsline {section}{\numberline {15.69}The 20 facts I would memorize before your viva}{1576}{section.15.69}%
+\contentsline {subsection}{\numberline {15.69.1}One thing I would particularly prepare in your case}{1576}{subsection.15.69.1}%
+\contentsline {chapter}{\numberline {16}Technical Questions}{1579}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Assistant Programmer Viva: 300+ CSE Questions \& Answers}{1579}{section.16.1}%
+\contentsline {subsection}{\numberline {16.1.1}How to use this}{1579}{subsection.16.1.1}%
+\contentsline {section}{\numberline {16.2}Computer Fundamentals}{1579}{section.16.2}%
+\contentsline {subsection}{\numberline {16.2.1}What is a computer?}{1579}{subsection.16.2.1}%
+\contentsline {subsection}{\numberline {16.2.2}What is the difference between data and information?}{1580}{subsection.16.2.2}%
+\contentsline {subsection}{\numberline {16.2.3}What is hardware?}{1580}{subsection.16.2.3}%
+\contentsline {subsection}{\numberline {16.2.4}What is software?}{1580}{subsection.16.2.4}%
+\contentsline {subsection}{\numberline {16.2.5}What are the major types of software?}{1580}{subsection.16.2.5}%
+\contentsline {subsection}{\numberline {16.2.6}What is firmware?}{1581}{subsection.16.2.6}%
+\contentsline {subsection}{\numberline {16.2.7}What is an operating system?}{1581}{subsection.16.2.7}%
+\contentsline {subsection}{\numberline {16.2.8}What is a kernel?}{1581}{subsection.16.2.8}%
+\contentsline {subsection}{\numberline {16.2.9}What is a process?}{1581}{subsection.16.2.9}%
+\contentsline {subsection}{\numberline {16.2.10}What is a thread?}{1581}{subsection.16.2.10}%
+\contentsline {subsection}{\numberline {16.2.11}Process vs program?}{1582}{subsection.16.2.11}%
+\contentsline {subsection}{\numberline {16.2.12}What is a CPU?}{1582}{subsection.16.2.12}%
+\contentsline {subsection}{\numberline {16.2.13}What is ALU?}{1582}{subsection.16.2.13}%
+\contentsline {subsection}{\numberline {16.2.14}What is the Control Unit?}{1582}{subsection.16.2.14}%
+\contentsline {subsection}{\numberline {16.2.15}What is a register?}{1582}{subsection.16.2.15}%
+\contentsline {subsection}{\numberline {16.2.16}Why is RAM faster than SSD?}{1583}{subsection.16.2.16}%
+\contentsline {subsection}{\numberline {16.2.17}Why is cache faster than RAM?}{1583}{subsection.16.2.17}%
+\contentsline {subsection}{\numberline {16.2.18}What is cache memory?}{1583}{subsection.16.2.18}%
+\contentsline {subsection}{\numberline {16.2.19}What is locality of reference?}{1583}{subsection.16.2.19}%
+\contentsline {subsubsection}{\numberline {16.2.19.1}Temporal locality}{1583}{subsubsection.16.2.19.1}%
+\contentsline {subsubsection}{\numberline {16.2.19.2}Spatial locality}{1584}{subsubsection.16.2.19.2}%
+\contentsline {subsection}{\numberline {16.2.20}What is ROM?}{1584}{subsection.16.2.20}%
+\contentsline {subsection}{\numberline {16.2.21}RAM vs ROM?}{1584}{subsection.16.2.21}%
+\contentsline {subsection}{\numberline {16.2.22}What is volatile memory?}{1584}{subsection.16.2.22}%
+\contentsline {subsection}{\numberline {16.2.23}What is non-volatile memory?}{1584}{subsection.16.2.23}%
+\contentsline {subsection}{\numberline {16.2.24}What is a bit?}{1585}{subsection.16.2.24}%
+\contentsline {subsection}{\numberline {16.2.25}What is a byte?}{1585}{subsection.16.2.25}%
+\contentsline {subsection}{\numberline {16.2.26}What is ASCII?}{1585}{subsection.16.2.26}%
+\contentsline {subsection}{\numberline {16.2.27}What is Unicode?}{1585}{subsection.16.2.27}%
+\contentsline {subsection}{\numberline {16.2.28}ASCII vs Unicode?}{1585}{subsection.16.2.28}%
+\contentsline {subsection}{\numberline {16.2.29}What is binary?}{1585}{subsection.16.2.29}%
+\contentsline {subsection}{\numberline {16.2.30}Why do computers use binary?}{1586}{subsection.16.2.30}%
+\contentsline {section}{\numberline {16.3}Number Systems \& Digital Logic}{1586}{section.16.3}%
+\contentsline {subsection}{\numberline {16.3.1}What number systems are commonly used in computing?}{1586}{subsection.16.3.1}%
+\contentsline {subsection}{\numberline {16.3.2}Why is hexadecimal useful?}{1586}{subsection.16.3.2}%
+\contentsline {subsection}{\numberline {16.3.3}What is a logic gate?}{1586}{subsection.16.3.3}%
+\contentsline {subsection}{\numberline {16.3.4}Why are NAND and NOR called universal gates?}{1586}{subsection.16.3.4}%
+\contentsline {subsection}{\numberline {16.3.5}AND vs OR?}{1587}{subsection.16.3.5}%
+\contentsline {subsection}{\numberline {16.3.6}XOR?}{1587}{subsection.16.3.6}%
+\contentsline {subsection}{\numberline {16.3.7}Where is XOR useful?}{1587}{subsection.16.3.7}%
+\contentsline {subsection}{\numberline {16.3.8}What is a flip-flop?}{1587}{subsection.16.3.8}%
+\contentsline {subsection}{\numberline {16.3.9}Combinational vs sequential circuit?}{1587}{subsection.16.3.9}%
+\contentsline {section}{\numberline {16.4}Data Structures}{1588}{section.16.4}%
+\contentsline {subsection}{\numberline {16.4.1}What is a data structure?}{1588}{subsection.16.4.1}%
+\contentsline {subsection}{\numberline {16.4.2}Why do we need data structures?}{1588}{subsection.16.4.2}%
+\contentsline {subsection}{\numberline {16.4.3}What are linear data structures?}{1588}{subsection.16.4.3}%
+\contentsline {subsection}{\numberline {16.4.4}What are non-linear data structures?}{1588}{subsection.16.4.4}%
+\contentsline {section}{\numberline {16.5}Arrays}{1588}{section.16.5}%
+\contentsline {subsection}{\numberline {16.5.1}What is an array?}{1588}{subsection.16.5.1}%
+\contentsline {subsection}{\numberline {16.5.2}Why is array access O(1)?}{1589}{subsection.16.5.2}%
+\contentsline {subsection}{\numberline {16.5.3}Array advantages?}{1589}{subsection.16.5.3}%
+\contentsline {subsection}{\numberline {16.5.4}Array disadvantages?}{1589}{subsection.16.5.4}%
+\contentsline {subsection}{\numberline {16.5.5}Array insertion complexity?}{1589}{subsection.16.5.5}%
+\contentsline {section}{\numberline {16.6}Linked Lists}{1589}{section.16.6}%
+\contentsline {subsection}{\numberline {16.6.1}What is a linked list?}{1589}{subsection.16.6.1}%
+\contentsline {subsection}{\numberline {16.6.2}Array vs linked list?}{1590}{subsection.16.6.2}%
+\contentsline {subsection}{\numberline {16.6.3}Types of linked lists?}{1590}{subsection.16.6.3}%
+\contentsline {subsection}{\numberline {16.6.4}What is a doubly linked list?}{1590}{subsection.16.6.4}%
+\contentsline {subsection}{\numberline {16.6.5}What is a circular linked list?}{1590}{subsection.16.6.5}%
+\contentsline {section}{\numberline {16.7}Stack}{1590}{section.16.7}%
+\contentsline {subsection}{\numberline {16.7.1}What is a stack?}{1590}{subsection.16.7.1}%
+\contentsline {subsection}{\numberline {16.7.2}Stack applications?}{1590}{subsection.16.7.2}%
+\contentsline {subsection}{\numberline {16.7.3}What are stack operations?}{1591}{subsection.16.7.3}%
+\contentsline {section}{\numberline {16.8}Queue}{1591}{section.16.8}%
+\contentsline {subsection}{\numberline {16.8.1}What is a queue?}{1591}{subsection.16.8.1}%
+\contentsline {subsection}{\numberline {16.8.2}Queue applications?}{1591}{subsection.16.8.2}%
+\contentsline {subsection}{\numberline {16.8.3}What is a circular queue?}{1591}{subsection.16.8.3}%
+\contentsline {subsection}{\numberline {16.8.4}Stack vs queue?}{1591}{subsection.16.8.4}%
+\contentsline {section}{\numberline {16.9}Hash Table}{1592}{section.16.9}%
+\contentsline {subsection}{\numberline {16.9.1}What is a hash table?}{1592}{subsection.16.9.1}%
+\contentsline {subsection}{\numberline {16.9.2}Average lookup complexity?}{1592}{subsection.16.9.2}%
+\contentsline {subsection}{\numberline {16.9.3}What is a hash collision?}{1592}{subsection.16.9.3}%
+\contentsline {subsection}{\numberline {16.9.4}How can collisions be handled?}{1592}{subsection.16.9.4}%
+\contentsline {subsection}{\numberline {16.9.5}What is a hash function?}{1592}{subsection.16.9.5}%
+\contentsline {section}{\numberline {16.10}Algorithms \& Complexity}{1592}{section.16.10}%
+\contentsline {subsection}{\numberline {16.10.1}What is an algorithm?}{1593}{subsection.16.10.1}%
+\contentsline {subsection}{\numberline {16.10.2}What makes a good algorithm?}{1593}{subsection.16.10.2}%
+\contentsline {subsection}{\numberline {16.10.3}What is time complexity?}{1593}{subsection.16.10.3}%
+\contentsline {subsection}{\numberline {16.10.4}What is space complexity?}{1593}{subsection.16.10.4}%
+\contentsline {subsection}{\numberline {16.10.5}What is Big-O?}{1593}{subsection.16.10.5}%
+\contentsline {subsection}{\numberline {16.10.6}Which is better: O(n) or O(n\textsuperscript {2})?}{1593}{subsection.16.10.6}%
+\contentsline {subsection}{\numberline {16.10.7}What is O(1)?}{1593}{subsection.16.10.7}%
+\contentsline {subsection}{\numberline {16.10.8}What is O(log n)?}{1594}{subsection.16.10.8}%
+\contentsline {subsection}{\numberline {16.10.9}Why is binary search O(log n)?}{1594}{subsection.16.10.9}%
+\contentsline {subsection}{\numberline {16.10.10}What is O(n log n)?}{1594}{subsection.16.10.10}%
+\contentsline {section}{\numberline {16.11}Searching}{1594}{section.16.11}%
+\contentsline {subsection}{\numberline {16.11.1}Linear search?}{1594}{subsection.16.11.1}%
+\contentsline {subsection}{\numberline {16.11.2}Binary search?}{1595}{subsection.16.11.2}%
+\contentsline {subsection}{\numberline {16.11.3}Why must binary search normally use sorted data?}{1595}{subsection.16.11.3}%
+\contentsline {section}{\numberline {16.12}Sorting}{1595}{section.16.12}%
+\contentsline {subsection}{\numberline {16.12.1}What is sorting?}{1595}{subsection.16.12.1}%
+\contentsline {subsection}{\numberline {16.12.2}Bubble sort complexity?}{1595}{subsection.16.12.2}%
+\contentsline {subsection}{\numberline {16.12.3}Selection sort complexity?}{1595}{subsection.16.12.3}%
+\contentsline {subsection}{\numberline {16.12.4}Insertion sort complexity?}{1596}{subsection.16.12.4}%
+\contentsline {subsection}{\numberline {16.12.5}Merge sort complexity?}{1596}{subsection.16.12.5}%
+\contentsline {subsection}{\numberline {16.12.6}Quick sort complexity?}{1596}{subsection.16.12.6}%
+\contentsline {subsection}{\numberline {16.12.7}Heap sort complexity?}{1596}{subsection.16.12.7}%
+\contentsline {subsection}{\numberline {16.12.8}Which sorting algorithm is stable?}{1596}{subsection.16.12.8}%
+\contentsline {subsection}{\numberline {16.12.9}What is a stable sort?}{1597}{subsection.16.12.9}%
+\contentsline {section}{\numberline {16.13}Recursion}{1597}{section.16.13}%
+\contentsline {subsection}{\numberline {16.13.1}What is recursion?}{1597}{subsection.16.13.1}%
+\contentsline {subsection}{\numberline {16.13.2}What happens if there is no base case?}{1597}{subsection.16.13.2}%
+\contentsline {subsection}{\numberline {16.13.3}Recursion vs iteration?}{1597}{subsection.16.13.3}%
+\contentsline {section}{\numberline {16.14}Object-Oriented Programming}{1597}{section.16.14}%
+\contentsline {subsection}{\numberline {16.14.1}What is OOP?}{1597}{subsection.16.14.1}%
+\contentsline {subsection}{\numberline {16.14.2}Four pillars of OOP?}{1597}{subsection.16.14.2}%
+\contentsline {subsection}{\numberline {16.14.3}What is a class?}{1597}{subsection.16.14.3}%
+\contentsline {subsection}{\numberline {16.14.4}What is an object?}{1598}{subsection.16.14.4}%
+\contentsline {subsection}{\numberline {16.14.5}Class vs object?}{1598}{subsection.16.14.5}%
+\contentsline {subsection}{\numberline {16.14.6}What is encapsulation?}{1598}{subsection.16.14.6}%
+\contentsline {subsection}{\numberline {16.14.7}Why use private variables?}{1598}{subsection.16.14.7}%
+\contentsline {subsection}{\numberline {16.14.8}What is abstraction?}{1598}{subsection.16.14.8}%
+\contentsline {subsection}{\numberline {16.14.9}Encapsulation vs abstraction?}{1598}{subsection.16.14.9}%
+\contentsline {subsection}{\numberline {16.14.10}What is inheritance?}{1599}{subsection.16.14.10}%
+\contentsline {subsection}{\numberline {16.14.11}Why use inheritance?}{1599}{subsection.16.14.11}%
+\contentsline {subsection}{\numberline {16.14.12}What is polymorphism?}{1599}{subsection.16.14.12}%
+\contentsline {subsection}{\numberline {16.14.13}Method overloading?}{1599}{subsection.16.14.13}%
+\contentsline {subsection}{\numberline {16.14.14}Method overriding?}{1599}{subsection.16.14.14}%
+\contentsline {subsection}{\numberline {16.14.15}Overloading vs overriding?}{1600}{subsection.16.14.15}%
+\contentsline {subsection}{\numberline {16.14.16}What is a constructor?}{1600}{subsection.16.14.16}%
+\contentsline {subsection}{\numberline {16.14.17}Does a constructor have a return type?}{1600}{subsection.16.14.17}%
+\contentsline {subsection}{\numberline {16.14.18}What is a destructor?}{1600}{subsection.16.14.18}%
+\contentsline {subsection}{\numberline {16.14.19}What is an interface?}{1600}{subsection.16.14.19}%
+\contentsline {subsection}{\numberline {16.14.20}Abstract class vs interface?}{1600}{subsection.16.14.20}%
+\contentsline {subsection}{\numberline {16.14.21}What is composition?}{1601}{subsection.16.14.21}%
+\contentsline {subsection}{\numberline {16.14.22}Inheritance vs composition?}{1601}{subsection.16.14.22}%
+\contentsline {section}{\numberline {16.15}C / C++}{1601}{section.16.15}%
+\contentsline {subsection}{\numberline {16.15.1}What is C?}{1601}{subsection.16.15.1}%
+\contentsline {subsection}{\numberline {16.15.2}What is C++?}{1601}{subsection.16.15.2}%
+\contentsline {subsection}{\numberline {16.15.3}C vs C++?}{1601}{subsection.16.15.3}%
+\contentsline {subsection}{\numberline {16.15.4}What is a pointer?}{1602}{subsection.16.15.4}%
+\contentsline {subsection}{\numberline {16.15.5}What is a reference in C++?}{1602}{subsection.16.15.5}%
+\contentsline {subsection}{\numberline {16.15.6}Pointer vs reference?}{1602}{subsection.16.15.6}%
+\contentsline {subsection}{\numberline {16.15.7}What is a null pointer?}{1602}{subsection.16.15.7}%
+\contentsline {subsection}{\numberline {16.15.8}What is a dangling pointer?}{1602}{subsection.16.15.8}%
+\contentsline {subsection}{\numberline {16.15.9}What is a memory leak?}{1602}{subsection.16.15.9}%
+\contentsline {subsection}{\numberline {16.15.10}Stack vs heap memory?}{1603}{subsection.16.15.10}%
+\contentsline {subsubsection}{\numberline {16.15.10.1}Stack}{1603}{subsubsection.16.15.10.1}%
+\contentsline {subsubsection}{\numberline {16.15.10.2}Heap}{1603}{subsubsection.16.15.10.2}%
+\contentsline {subsection}{\numberline {16.15.11}What is dynamic memory allocation?}{1603}{subsection.16.15.11}%
+\contentsline {subsection}{\numberline {16.15.12}malloc vs calloc?}{1603}{subsection.16.15.12}%
+\contentsline {subsection}{\numberline {16.15.13}malloc vs new?}{1603}{subsection.16.15.13}%
+\contentsline {subsection}{\numberline {16.15.14}What is free()?}{1603}{subsection.16.15.14}%
+\contentsline {subsection}{\numberline {16.15.15}What is delete?}{1604}{subsection.16.15.15}%
+\contentsline {subsection}{\numberline {16.15.16}Why should we not mix malloc/free with new/delete?}{1604}{subsection.16.15.16}%
+\contentsline {subsection}{\numberline {16.15.17}What is a segmentation fault?}{1604}{subsection.16.15.17}%
+\contentsline {subsection}{\numberline {16.15.18}What is a structure?}{1604}{subsection.16.15.18}%
+\contentsline {subsection}{\numberline {16.15.19}Structure vs class in C++?}{1604}{subsection.16.15.19}%
+\contentsline {subsection}{\numberline {16.15.20}What is STL?}{1604}{subsection.16.15.20}%
+\contentsline {subsection}{\numberline {16.15.21}vector vs array?}{1605}{subsection.16.15.21}%
+\contentsline {subsection}{\numberline {16.15.22}vector vs linked list?}{1605}{subsection.16.15.22}%
+\contentsline {subsection}{\numberline {16.15.23}map vs unordered\_map?}{1605}{subsection.16.15.23}%
+\contentsline {subsection}{\numberline {16.15.24}set vs unordered\_set?}{1605}{subsection.16.15.24}%
+\contentsline {section}{\numberline {16.16}Java}{1605}{section.16.16}%
+\contentsline {subsection}{\numberline {16.16.1}Why is Java platform independent?}{1605}{subsection.16.16.1}%
+\contentsline {subsection}{\numberline {16.16.2}What is JVM?}{1606}{subsection.16.16.2}%
+\contentsline {subsection}{\numberline {16.16.3}JDK vs JRE vs JVM?}{1606}{subsection.16.16.3}%
+\contentsline {subsubsection}{\numberline {16.16.3.1}JVM}{1606}{subsubsection.16.16.3.1}%
+\contentsline {subsubsection}{\numberline {16.16.3.2}JRE}{1606}{subsubsection.16.16.3.2}%
+\contentsline {subsubsection}{\numberline {16.16.3.3}JDK}{1606}{subsubsection.16.16.3.3}%
+\contentsline {subsection}{\numberline {16.16.4}Why is Java not purely object-oriented?}{1606}{subsection.16.16.4}%
+\contentsline {subsection}{\numberline {16.16.5}What is garbage collection?}{1606}{subsection.16.16.5}%
+\contentsline {subsection}{\numberline {16.16.6}Can Java have memory leaks?}{1606}{subsection.16.16.6}%
+\contentsline {subsection}{\numberline {16.16.7}What is final?}{1607}{subsection.16.16.7}%
+\contentsline {subsection}{\numberline {16.16.8}What is static?}{1607}{subsection.16.16.8}%
+\contentsline {subsection}{\numberline {16.16.9}What is an exception?}{1607}{subsection.16.16.9}%
+\contentsline {subsection}{\numberline {16.16.10}Checked vs unchecked exception?}{1607}{subsection.16.16.10}%
+\contentsline {section}{\numberline {16.17}Operating Systems}{1607}{section.16.17}%
+\contentsline {subsection}{\numberline {16.17.1}Main functions of an OS?}{1607}{subsection.16.17.1}%
+\contentsline {subsection}{\numberline {16.17.2}What is process scheduling?}{1608}{subsection.16.17.2}%
+\contentsline {subsection}{\numberline {16.17.3}Common CPU scheduling algorithms?}{1608}{subsection.16.17.3}%
+\contentsline {subsection}{\numberline {16.17.4}What is FCFS?}{1608}{subsection.16.17.4}%
+\contentsline {subsection}{\numberline {16.17.5}What is SJF?}{1608}{subsection.16.17.5}%
+\contentsline {subsection}{\numberline {16.17.6}What is Round Robin?}{1608}{subsection.16.17.6}%
+\contentsline {subsection}{\numberline {16.17.7}What happens if the time quantum is too small?}{1608}{subsection.16.17.7}%
+\contentsline {subsection}{\numberline {16.17.8}What if quantum is too large?}{1608}{subsection.16.17.8}%
+\contentsline {subsection}{\numberline {16.17.9}What is context switching?}{1609}{subsection.16.17.9}%
+\contentsline {subsection}{\numberline {16.17.10}What is a PCB?}{1609}{subsection.16.17.10}%
+\contentsline {section}{\numberline {16.18}Threads}{1609}{section.16.18}%
+\contentsline {subsection}{\numberline {16.18.1}Process vs thread?}{1609}{subsection.16.18.1}%
+\contentsline {subsection}{\numberline {16.18.2}What is multithreading?}{1609}{subsection.16.18.2}%
+\contentsline {subsection}{\numberline {16.18.3}Advantage of multithreading?}{1609}{subsection.16.18.3}%
+\contentsline {subsection}{\numberline {16.18.4}Concurrency vs parallelism?}{1609}{subsection.16.18.4}%
+\contentsline {section}{\numberline {16.19}Synchronization}{1610}{section.16.19}%
+\contentsline {subsection}{\numberline {16.19.1}What is a race condition?}{1610}{subsection.16.19.1}%
+\contentsline {subsection}{\numberline {16.19.2}What is a critical section?}{1610}{subsection.16.19.2}%
+\contentsline {subsection}{\numberline {16.19.3}What is a mutex?}{1610}{subsection.16.19.3}%
+\contentsline {subsection}{\numberline {16.19.4}What is a semaphore?}{1610}{subsection.16.19.4}%
+\contentsline {subsection}{\numberline {16.19.5}Mutex vs semaphore?}{1610}{subsection.16.19.5}%
+\contentsline {section}{\numberline {16.20}Deadlock}{1610}{section.16.20}%
+\contentsline {subsection}{\numberline {16.20.1}What is deadlock?}{1610}{subsection.16.20.1}%
+\contentsline {subsection}{\numberline {16.20.2}Four necessary conditions for deadlock?}{1610}{subsection.16.20.2}%
+\contentsline {subsection}{\numberline {16.20.3}How can deadlock be prevented?}{1611}{subsection.16.20.3}%
+\contentsline {subsection}{\numberline {16.20.4}Deadlock vs starvation?}{1611}{subsection.16.20.4}%
+\contentsline {subsection}{\numberline {16.20.5}What is livelock?}{1611}{subsection.16.20.5}%
+\contentsline {section}{\numberline {16.21}Memory Management}{1611}{section.16.21}%
+\contentsline {subsection}{\numberline {16.21.1}What is virtual memory?}{1611}{subsection.16.21.1}%
+\contentsline {subsection}{\numberline {16.21.2}What is paging?}{1611}{subsection.16.21.2}%
+\contentsline {subsection}{\numberline {16.21.3}What is a page fault?}{1611}{subsection.16.21.3}%
+\contentsline {subsection}{\numberline {16.21.4}What is segmentation?}{1612}{subsection.16.21.4}%
+\contentsline {subsection}{\numberline {16.21.5}What is fragmentation?}{1612}{subsection.16.21.5}%
+\contentsline {subsubsection}{\numberline {16.21.5.1}Internal fragmentation}{1612}{subsubsection.16.21.5.1}%
+\contentsline {subsubsection}{\numberline {16.21.5.2}External fragmentation}{1612}{subsubsection.16.21.5.2}%
+\contentsline {section}{\numberline {16.22}DBMS}{1612}{section.16.22}%
+\contentsline {subsection}{\numberline {16.22.1}What is a DBMS?}{1612}{subsection.16.22.1}%
+\contentsline {subsection}{\numberline {16.22.2}What is a database?}{1612}{subsection.16.22.2}%
+\contentsline {subsection}{\numberline {16.22.3}DBMS vs RDBMS?}{1612}{subsection.16.22.3}%
+\contentsline {subsection}{\numberline {16.22.4}What is a table?}{1613}{subsection.16.22.4}%
+\contentsline {subsection}{\numberline {16.22.5}What is a row?}{1613}{subsection.16.22.5}%
+\contentsline {subsection}{\numberline {16.22.6}What is a column?}{1613}{subsection.16.22.6}%
+\contentsline {section}{\numberline {16.23}Keys}{1613}{section.16.23}%
+\contentsline {subsection}{\numberline {16.23.1}What is a primary key?}{1613}{subsection.16.23.1}%
+\contentsline {subsection}{\numberline {16.23.2}What is a foreign key?}{1613}{subsection.16.23.2}%
+\contentsline {subsection}{\numberline {16.23.3}Primary key vs unique key?}{1613}{subsection.16.23.3}%
+\contentsline {subsection}{\numberline {16.23.4}What is a candidate key?}{1613}{subsection.16.23.4}%
+\contentsline {subsection}{\numberline {16.23.5}What is a super key?}{1613}{subsection.16.23.5}%
+\contentsline {section}{\numberline {16.24}Normalization}{1614}{section.16.24}%
+\contentsline {subsection}{\numberline {16.24.1}What is normalization?}{1614}{subsection.16.24.1}%
+\contentsline {subsection}{\numberline {16.24.2}What is 1NF?}{1614}{subsection.16.24.2}%
+\contentsline {subsection}{\numberline {16.24.3}What is 2NF?}{1614}{subsection.16.24.3}%
+\contentsline {subsection}{\numberline {16.24.4}What is 3NF?}{1614}{subsection.16.24.4}%
+\contentsline {subsection}{\numberline {16.24.5}What is BCNF?}{1614}{subsection.16.24.5}%
+\contentsline {subsection}{\numberline {16.24.6}Why normalize databases?}{1614}{subsection.16.24.6}%
+\contentsline {subsection}{\numberline {16.24.7}Can over-normalization be bad?}{1615}{subsection.16.24.7}%
+\contentsline {section}{\numberline {16.25}SQL}{1615}{section.16.25}%
+\contentsline {subsection}{\numberline {16.25.1}What is SQL?}{1615}{subsection.16.25.1}%
+\contentsline {subsection}{\numberline {16.25.2}SQL categories?}{1615}{subsection.16.25.2}%
+\contentsline {subsubsection}{\numberline {16.25.2.1}DDL}{1615}{subsubsection.16.25.2.1}%
+\contentsline {subsubsection}{\numberline {16.25.2.2}DML}{1615}{subsubsection.16.25.2.2}%
+\contentsline {subsubsection}{\numberline {16.25.2.3}DQL}{1615}{subsubsection.16.25.2.3}%
+\contentsline {subsubsection}{\numberline {16.25.2.4}DCL}{1615}{subsubsection.16.25.2.4}%
+\contentsline {subsubsection}{\numberline {16.25.2.5}TCL}{1615}{subsubsection.16.25.2.5}%
+\contentsline {subsection}{\numberline {16.25.3}DELETE vs TRUNCATE vs DROP?}{1616}{subsection.16.25.3}%
+\contentsline {subsubsection}{\numberline {16.25.3.1}DELETE}{1616}{subsubsection.16.25.3.1}%
+\contentsline {subsubsection}{\numberline {16.25.3.2}TRUNCATE}{1616}{subsubsection.16.25.3.2}%
+\contentsline {subsubsection}{\numberline {16.25.3.3}DROP}{1616}{subsubsection.16.25.3.3}%
+\contentsline {subsection}{\numberline {16.25.4}What is a JOIN?}{1616}{subsection.16.25.4}%
+\contentsline {subsection}{\numberline {16.25.5}Types of joins?}{1616}{subsection.16.25.5}%
+\contentsline {subsection}{\numberline {16.25.6}INNER JOIN?}{1616}{subsection.16.25.6}%
+\contentsline {subsection}{\numberline {16.25.7}LEFT JOIN?}{1616}{subsection.16.25.7}%
+\contentsline {subsection}{\numberline {16.25.8}What is a self join?}{1616}{subsection.16.25.8}%
+\contentsline {subsection}{\numberline {16.25.9}WHERE vs HAVING?}{1617}{subsection.16.25.9}%
+\contentsline {subsection}{\numberline {16.25.10}GROUP BY?}{1617}{subsection.16.25.10}%
+\contentsline {subsection}{\numberline {16.25.11}Common aggregate functions?}{1617}{subsection.16.25.11}%
+\contentsline {subsection}{\numberline {16.25.12}What is a subquery?}{1617}{subsection.16.25.12}%
+\contentsline {subsection}{\numberline {16.25.13}JOIN vs subquery?}{1617}{subsection.16.25.13}%
+\contentsline {subsection}{\numberline {16.25.14}What is a view?}{1617}{subsection.16.25.14}%
+\contentsline {subsection}{\numberline {16.25.15}What is an index?}{1617}{subsection.16.25.15}%
+\contentsline {subsection}{\numberline {16.25.16}Why can too many indexes be harmful?}{1618}{subsection.16.25.16}%
+\contentsline {section}{\numberline {16.26}Transactions}{1618}{section.16.26}%
+\contentsline {subsection}{\numberline {16.26.1}What is a transaction?}{1618}{subsection.16.26.1}%
+\contentsline {subsection}{\numberline {16.26.2}ACID properties?}{1618}{subsection.16.26.2}%
+\contentsline {subsubsection}{\numberline {16.26.2.1}Atomicity}{1618}{subsubsection.16.26.2.1}%
+\contentsline {subsubsection}{\numberline {16.26.2.2}Consistency}{1618}{subsubsection.16.26.2.2}%
+\contentsline {subsubsection}{\numberline {16.26.2.3}Isolation}{1618}{subsubsection.16.26.2.3}%
+\contentsline {subsubsection}{\numberline {16.26.2.4}Durability}{1618}{subsubsection.16.26.2.4}%
+\contentsline {subsection}{\numberline {16.26.3}COMMIT?}{1618}{subsection.16.26.3}%
+\contentsline {subsection}{\numberline {16.26.4}ROLLBACK?}{1618}{subsection.16.26.4}%
+\contentsline {subsection}{\numberline {16.26.5}What is a transaction isolation level?}{1618}{subsection.16.26.5}%
+\contentsline {section}{\numberline {16.27}Computer Networks}{1619}{section.16.27}%
+\contentsline {subsection}{\numberline {16.27.1}What is a computer network?}{1619}{subsection.16.27.1}%
+\contentsline {subsection}{\numberline {16.27.2}LAN?}{1619}{subsection.16.27.2}%
+\contentsline {subsection}{\numberline {16.27.3}WAN?}{1619}{subsection.16.27.3}%
+\contentsline {subsection}{\numberline {16.27.4}What is the Internet?}{1619}{subsection.16.27.4}%
+\contentsline {section}{\numberline {16.28}OSI Model}{1619}{section.16.28}%
+\contentsline {subsection}{\numberline {16.28.1}Seven OSI layers?}{1619}{subsection.16.28.1}%
+\contentsline {subsection}{\numberline {16.28.2}TCP/IP model?}{1620}{subsection.16.28.2}%
+\contentsline {subsection}{\numberline {16.28.3}What is the Physical layer?}{1620}{subsection.16.28.3}%
+\contentsline {subsection}{\numberline {16.28.4}Data Link layer?}{1620}{subsection.16.28.4}%
+\contentsline {subsection}{\numberline {16.28.5}Network layer?}{1620}{subsection.16.28.5}%
+\contentsline {subsection}{\numberline {16.28.6}Transport layer?}{1621}{subsection.16.28.6}%
+\contentsline {subsection}{\numberline {16.28.7}Application layer?}{1621}{subsection.16.28.7}%
+\contentsline {section}{\numberline {16.29}TCP / UDP}{1621}{section.16.29}%
+\contentsline {subsection}{\numberline {16.29.1}TCP?}{1621}{subsection.16.29.1}%
+\contentsline {subsection}{\numberline {16.29.2}UDP?}{1621}{subsection.16.29.2}%
+\contentsline {subsection}{\numberline {16.29.3}TCP vs UDP?}{1622}{subsection.16.29.3}%
+\contentsline {subsection}{\numberline {16.29.4}Where is UDP useful?}{1622}{subsection.16.29.4}%
+\contentsline {section}{\numberline {16.30}IP}{1622}{section.16.30}%
+\contentsline {subsection}{\numberline {16.30.1}What is an IP address?}{1622}{subsection.16.30.1}%
+\contentsline {subsection}{\numberline {16.30.2}IPv4?}{1622}{subsection.16.30.2}%
+\contentsline {subsection}{\numberline {16.30.3}IPv6?}{1622}{subsection.16.30.3}%
+\contentsline {subsection}{\numberline {16.30.4}Why was IPv6 introduced?}{1623}{subsection.16.30.4}%
+\contentsline {subsection}{\numberline {16.30.5}Private IPv4 addresses?}{1623}{subsection.16.30.5}%
+\contentsline {subsection}{\numberline {16.30.6}What is NAT?}{1623}{subsection.16.30.6}%
+\contentsline {section}{\numberline {16.31}Subnetting}{1623}{section.16.31}%
+\contentsline {subsection}{\numberline {16.31.1}What is subnetting?}{1623}{subsection.16.31.1}%
+\contentsline {subsection}{\numberline {16.31.2}What does /24 mean?}{1623}{subsection.16.31.2}%
+\contentsline {subsection}{\numberline {16.31.3}/27?}{1623}{subsection.16.31.3}%
+\contentsline {subsection}{\numberline {16.31.4}What is a default gateway?}{1624}{subsection.16.31.4}%
+\contentsline {section}{\numberline {16.32}Network Devices}{1624}{section.16.32}%
+\contentsline {subsection}{\numberline {16.32.1}Hub vs switch?}{1624}{subsection.16.32.1}%
+\contentsline {subsection}{\numberline {16.32.2}Switch vs router?}{1624}{subsection.16.32.2}%
+\contentsline {subsection}{\numberline {16.32.3}What is a MAC address?}{1624}{subsection.16.32.3}%
+\contentsline {subsection}{\numberline {16.32.4}MAC vs IP?}{1624}{subsection.16.32.4}%
+\contentsline {section}{\numberline {16.33}DNS}{1625}{section.16.33}%
+\contentsline {subsection}{\numberline {16.33.1}What is DNS?}{1625}{subsection.16.33.1}%
+\contentsline {subsection}{\numberline {16.33.2}Why is DNS called hierarchical?}{1625}{subsection.16.33.2}%
+\contentsline {subsection}{\numberline {16.33.3}What is DHCP?}{1625}{subsection.16.33.3}%
+\contentsline {section}{\numberline {16.34}HTTP}{1625}{section.16.34}%
+\contentsline {subsection}{\numberline {16.34.1}What is HTTP?}{1625}{subsection.16.34.1}%
+\contentsline {subsection}{\numberline {16.34.2}HTTP vs HTTPS?}{1625}{subsection.16.34.2}%
+\contentsline {subsection}{\numberline {16.34.3}Common HTTP methods?}{1626}{subsection.16.34.3}%
+\contentsline {subsection}{\numberline {16.34.4}GET vs POST?}{1626}{subsection.16.34.4}%
+\contentsline {subsection}{\numberline {16.34.5}What is REST?}{1626}{subsection.16.34.5}%
+\contentsline {subsection}{\numberline {16.34.6}What is an API?}{1626}{subsection.16.34.6}%
+\contentsline {section}{\numberline {16.35}Software Engineering}{1626}{section.16.35}%
+\contentsline {subsection}{\numberline {16.35.1}What is software engineering?}{1627}{subsection.16.35.1}%
+\contentsline {subsection}{\numberline {16.35.2}SDLC?}{1627}{subsection.16.35.2}%
+\contentsline {subsection}{\numberline {16.35.3}Waterfall model?}{1627}{subsection.16.35.3}%
+\contentsline {subsection}{\numberline {16.35.4}Agile?}{1627}{subsection.16.35.4}%
+\contentsline {subsection}{\numberline {16.35.5}Scrum?}{1627}{subsection.16.35.5}%
+\contentsline {subsection}{\numberline {16.35.6}What is version control?}{1628}{subsection.16.35.6}%
+\contentsline {subsection}{\numberline {16.35.7}Git vs GitHub?}{1628}{subsection.16.35.7}%
+\contentsline {subsection}{\numberline {16.35.8}What is debugging?}{1628}{subsection.16.35.8}%
+\contentsline {subsection}{\numberline {16.35.9}Verification vs validation?}{1628}{subsection.16.35.9}%
+\contentsline {subsection}{\numberline {16.35.10}Unit testing?}{1628}{subsection.16.35.10}%
+\contentsline {subsection}{\numberline {16.35.11}Integration testing?}{1628}{subsection.16.35.11}%
+\contentsline {subsection}{\numberline {16.35.12}System testing?}{1628}{subsection.16.35.12}%
+\contentsline {subsection}{\numberline {16.35.13}Acceptance testing?}{1629}{subsection.16.35.13}%
+\contentsline {section}{\numberline {16.36}Computer Architecture}{1629}{section.16.36}%
+\contentsline {subsection}{\numberline {16.36.1}What is instruction cycle?}{1629}{subsection.16.36.1}%
+\contentsline {subsection}{\numberline {16.36.2}What is pipelining?}{1629}{subsection.16.36.2}%
+\contentsline {subsection}{\numberline {16.36.3}What is a pipeline hazard?}{1629}{subsection.16.36.3}%
+\contentsline {subsection}{\numberline {16.36.4}What is RISC?}{1629}{subsection.16.36.4}%
+\contentsline {subsection}{\numberline {16.36.5}What is CISC?}{1630}{subsection.16.36.5}%
+\contentsline {subsection}{\numberline {16.36.6}What is clock speed?}{1630}{subsection.16.36.6}%
+\contentsline {subsection}{\numberline {16.36.7}Why doesn't higher GHz always mean faster CPU?}{1630}{subsection.16.36.7}%
+\contentsline {subsection}{\numberline {16.36.8}What is multicore processing?}{1630}{subsection.16.36.8}%
+\contentsline {section}{\numberline {16.37}Compiler \& Programming Languages}{1630}{section.16.37}%
+\contentsline {subsection}{\numberline {16.37.1}What is a compiler?}{1630}{subsection.16.37.1}%
+\contentsline {subsection}{\numberline {16.37.2}What is an interpreter?}{1630}{subsection.16.37.2}%
+\contentsline {subsection}{\numberline {16.37.3}Compiler vs interpreter?}{1631}{subsection.16.37.3}%
+\contentsline {subsection}{\numberline {16.37.4}Compiler phases?}{1631}{subsection.16.37.4}%
+\contentsline {subsection}{\numberline {16.37.5}What is lexical analysis?}{1631}{subsection.16.37.5}%
+\contentsline {subsection}{\numberline {16.37.6}What is parsing?}{1632}{subsection.16.37.6}%
+\contentsline {subsection}{\numberline {16.37.7}What is semantic analysis?}{1632}{subsection.16.37.7}%
+\contentsline {subsection}{\numberline {16.37.8}Syntax error vs semantic error?}{1632}{subsection.16.37.8}%
+\contentsline {section}{\numberline {16.38}Operating System + File Systems}{1632}{section.16.38}%
+\contentsline {subsection}{\numberline {16.38.1}What is a file system?}{1632}{subsection.16.38.1}%
+\contentsline {subsection}{\numberline {16.38.2}What is a file?}{1632}{subsection.16.38.2}%
+\contentsline {subsection}{\numberline {16.38.3}What is a directory?}{1632}{subsection.16.38.3}%
+\contentsline {subsection}{\numberline {16.38.4}Absolute vs relative path?}{1633}{subsection.16.38.4}%
+\contentsline {subsection}{\numberline {16.38.5}What is a file descriptor?}{1633}{subsection.16.38.5}%
+\contentsline {section}{\numberline {16.39}Cybersecurity}{1633}{section.16.39}%
+\contentsline {subsection}{\numberline {16.39.1}What is cybersecurity?}{1633}{subsection.16.39.1}%
+\contentsline {subsection}{\numberline {16.39.2}CIA triad?}{1633}{subsection.16.39.2}%
+\contentsline {subsubsection}{\numberline {16.39.2.1}Confidentiality}{1633}{subsubsection.16.39.2.1}%
+\contentsline {subsubsection}{\numberline {16.39.2.2}Integrity}{1633}{subsubsection.16.39.2.2}%
+\contentsline {subsubsection}{\numberline {16.39.2.3}Availability}{1633}{subsubsection.16.39.2.3}%
+\contentsline {subsection}{\numberline {16.39.3}Authentication vs authorization?}{1633}{subsection.16.39.3}%
+\contentsline {subsection}{\numberline {16.39.4}Encryption?}{1634}{subsection.16.39.4}%
+\contentsline {subsection}{\numberline {16.39.5}Symmetric encryption?}{1634}{subsection.16.39.5}%
+\contentsline {subsection}{\numberline {16.39.6}Asymmetric encryption?}{1634}{subsection.16.39.6}%
+\contentsline {subsection}{\numberline {16.39.7}Hashing vs encryption?}{1634}{subsection.16.39.7}%
+\contentsline {subsection}{\numberline {16.39.8}Why shouldn't passwords be stored using plain encryption?}{1634}{subsection.16.39.8}%
+\contentsline {subsection}{\numberline {16.39.9}What is SQL injection?}{1635}{subsection.16.39.9}%
+\contentsline {subsection}{\numberline {16.39.10}What is XSS?}{1635}{subsection.16.39.10}%
+\contentsline {subsection}{\numberline {16.39.11}What is CSRF?}{1635}{subsection.16.39.11}%
+\contentsline {subsection}{\numberline {16.39.12}What is a firewall?}{1635}{subsection.16.39.12}%
+\contentsline {subsection}{\numberline {16.39.13}What is malware?}{1635}{subsection.16.39.13}%
+\contentsline {subsection}{\numberline {16.39.14}Virus vs worm?}{1636}{subsection.16.39.14}%
+\contentsline {section}{\numberline {16.40}Web \& Modern Application Architecture}{1636}{section.16.40}%
+\contentsline {subsection}{\numberline {16.40.1}Frontend vs backend?}{1636}{subsection.16.40.1}%
+\contentsline {subsection}{\numberline {16.40.2}What is a database server?}{1636}{subsection.16.40.2}%
+\contentsline {subsection}{\numberline {16.40.3}What is a web server?}{1636}{subsection.16.40.3}%
+\contentsline {subsection}{\numberline {16.40.4}What is a reverse proxy?}{1636}{subsection.16.40.4}%
+\contentsline {subsection}{\numberline {16.40.5}What is load balancing?}{1637}{subsection.16.40.5}%
+\contentsline {subsection}{\numberline {16.40.6}Vertical vs horizontal scaling?}{1637}{subsection.16.40.6}%
+\contentsline {subsubsection}{\numberline {16.40.6.1}Vertical scaling}{1637}{subsubsection.16.40.6.1}%
+\contentsline {subsubsection}{\numberline {16.40.6.2}Horizontal scaling}{1637}{subsubsection.16.40.6.2}%
+\contentsline {section}{\numberline {16.41}Cloud Computing}{1637}{section.16.41}%
+\contentsline {subsection}{\numberline {16.41.1}What is cloud computing?}{1637}{subsection.16.41.1}%
+\contentsline {subsection}{\numberline {16.41.2}IaaS?}{1637}{subsection.16.41.2}%
+\contentsline {subsection}{\numberline {16.41.3}PaaS?}{1638}{subsection.16.41.3}%
+\contentsline {subsection}{\numberline {16.41.4}SaaS?}{1638}{subsection.16.41.4}%
+\contentsline {subsection}{\numberline {16.41.5}Public vs private cloud?}{1638}{subsection.16.41.5}%
+\contentsline {subsection}{\numberline {16.41.6}What is virtualization?}{1638}{subsection.16.41.6}%
+\contentsline {subsection}{\numberline {16.41.7}What is a container?}{1638}{subsection.16.41.7}%
+\contentsline {subsection}{\numberline {16.41.8}Container vs virtual machine?}{1638}{subsection.16.41.8}%
+\contentsline {section}{\numberline {16.42}Artificial Intelligence \& Machine Learning}{1639}{section.16.42}%
+\contentsline {subsection}{\numberline {16.42.1}What is AI?}{1639}{subsection.16.42.1}%
+\contentsline {subsection}{\numberline {16.42.2}Machine learning?}{1639}{subsection.16.42.2}%
+\contentsline {subsection}{\numberline {16.42.3}Deep learning?}{1639}{subsection.16.42.3}%
+\contentsline {subsection}{\numberline {16.42.4}Supervised learning?}{1639}{subsection.16.42.4}%
+\contentsline {subsection}{\numberline {16.42.5}Unsupervised learning?}{1639}{subsection.16.42.5}%
+\contentsline {subsection}{\numberline {16.42.6}Classification vs regression?}{1640}{subsection.16.42.6}%
+\contentsline {subsection}{\numberline {16.42.7}What is overfitting?}{1640}{subsection.16.42.7}%
+\contentsline {subsection}{\numberline {16.42.8}How can overfitting be reduced?}{1640}{subsection.16.42.8}%
+\contentsline {subsection}{\numberline {16.42.9}What is underfitting?}{1640}{subsection.16.42.9}%
+\contentsline {subsection}{\numberline {16.42.10}Bias vs variance?}{1640}{subsection.16.42.10}%
+\contentsline {subsection}{\numberline {16.42.11}What is a neural network?}{1640}{subsection.16.42.11}%
+\contentsline {subsection}{\numberline {16.42.12}What is an activation function?}{1641}{subsection.16.42.12}%
+\contentsline {subsection}{\numberline {16.42.13}Why is ReLU popular?}{1641}{subsection.16.42.13}%
+\contentsline {subsection}{\numberline {16.42.14}What is softmax?}{1641}{subsection.16.42.14}%
+\contentsline {subsection}{\numberline {16.42.15}What is gradient descent?}{1641}{subsection.16.42.15}%
+\contentsline {subsection}{\numberline {16.42.16}What is learning rate?}{1641}{subsection.16.42.16}%
+\contentsline {subsection}{\numberline {16.42.17}What is an epoch?}{1642}{subsection.16.42.17}%
+\contentsline {subsection}{\numberline {16.42.18}What is batch size?}{1642}{subsection.16.42.18}%
+\contentsline {subsection}{\numberline {16.42.19}What is an iteration?}{1642}{subsection.16.42.19}%
+\contentsline {subsection}{\numberline {16.42.20}What is a confusion matrix?}{1642}{subsection.16.42.20}%
+\contentsline {subsection}{\numberline {16.42.21}Accuracy?}{1642}{subsection.16.42.21}%
+\contentsline {subsection}{\numberline {16.42.22}Precision?}{1642}{subsection.16.42.22}%
+\contentsline {subsection}{\numberline {16.42.23}Recall?}{1643}{subsection.16.42.23}%
+\contentsline {subsection}{\numberline {16.42.24}F1-score?}{1643}{subsection.16.42.24}%
+\contentsline {subsection}{\numberline {16.42.25}Why can accuracy be misleading?}{1643}{subsection.16.42.25}%
+\contentsline {subsection}{\numberline {16.42.26}What is transfer learning?}{1643}{subsection.16.42.26}%
+\contentsline {subsection}{\numberline {16.42.27}What is fine-tuning?}{1643}{subsection.16.42.27}%
+\contentsline {section}{\numberline {16.43}Software Design}{1643}{section.16.43}%
+\contentsline {subsection}{\numberline {16.43.1}What is modularity?}{1643}{subsection.16.43.1}%
+\contentsline {subsection}{\numberline {16.43.2}What is cohesion?}{1644}{subsection.16.43.2}%
+\contentsline {subsection}{\numberline {16.43.3}What is coupling?}{1644}{subsection.16.43.3}%
+\contentsline {subsection}{\numberline {16.43.4}High cohesion and low coupling --- why desirable?}{1644}{subsection.16.43.4}%
+\contentsline {subsection}{\numberline {16.43.5}What is SOLID?}{1644}{subsection.16.43.5}%
+\contentsline {subsection}{\numberline {16.43.6}Single Responsibility Principle?}{1644}{subsection.16.43.6}%
+\contentsline {subsection}{\numberline {16.43.7}Open/Closed Principle?}{1644}{subsection.16.43.7}%
+\contentsline {subsection}{\numberline {16.43.8}Liskov Substitution Principle?}{1644}{subsection.16.43.8}%
+\contentsline {subsection}{\numberline {16.43.9}Dependency Inversion Principle?}{1645}{subsection.16.43.9}%
+\contentsline {section}{\numberline {16.44}Git \& Development}{1645}{section.16.44}%
+\contentsline {subsection}{\numberline {16.44.1}What is Git?}{1645}{subsection.16.44.1}%
+\contentsline {subsection}{\numberline {16.44.2}What is a commit?}{1645}{subsection.16.44.2}%
+\contentsline {subsection}{\numberline {16.44.3}What is a branch?}{1645}{subsection.16.44.3}%
+\contentsline {subsection}{\numberline {16.44.4}What is merge?}{1645}{subsection.16.44.4}%
+\contentsline {subsection}{\numberline {16.44.5}What is a merge conflict?}{1645}{subsection.16.44.5}%
+\contentsline {subsection}{\numberline {16.44.6}What is git clone?}{1645}{subsection.16.44.6}%
+\contentsline {subsection}{\numberline {16.44.7}What is git pull?}{1645}{subsection.16.44.7}%
+\contentsline {subsection}{\numberline {16.44.8}What is git fetch?}{1645}{subsection.16.44.8}%
+\contentsline {section}{\numberline {16.45}Common Programming Viva Traps}{1646}{section.16.45}%
+\contentsline {subsection}{\numberline {16.45.1}What is the difference between = and ==?}{1646}{subsection.16.45.1}%
+\contentsline {subsection}{\numberline {16.45.2}What is ++i vs i++?}{1646}{subsection.16.45.2}%
+\contentsline {subsection}{\numberline {16.45.3}What is pass-by-value?}{1646}{subsection.16.45.3}%
+\contentsline {subsection}{\numberline {16.45.4}What is pass-by-reference?}{1646}{subsection.16.45.4}%
+\contentsline {subsection}{\numberline {16.45.5}What is scope?}{1646}{subsection.16.45.5}%
+\contentsline {subsection}{\numberline {16.45.6}What is lifetime?}{1646}{subsection.16.45.6}%
+\contentsline {subsection}{\numberline {16.45.7}What is static variable?}{1646}{subsection.16.45.7}%
+\contentsline {subsection}{\numberline {16.45.8}What is constant?}{1647}{subsection.16.45.8}%
+\contentsline {section}{\numberline {16.46}Important Conceptual Comparisons}{1647}{section.16.46}%
+\contentsline {subsection}{\numberline {16.46.1}Compiler vs interpreter}{1647}{subsection.16.46.1}%
+\contentsline {subsection}{\numberline {16.46.2}Stack vs heap}{1647}{subsection.16.46.2}%
+\contentsline {subsection}{\numberline {16.46.3}TCP vs UDP}{1647}{subsection.16.46.3}%
+\contentsline {subsection}{\numberline {16.46.4}Process vs thread}{1648}{subsection.16.46.4}%
+\contentsline {subsection}{\numberline {16.46.5}Primary key vs foreign key}{1648}{subsection.16.46.5}%
+\contentsline {subsection}{\numberline {16.46.6}WHERE vs HAVING}{1648}{subsection.16.46.6}%
+\contentsline {subsection}{\numberline {16.46.7}DELETE vs TRUNCATE vs DROP}{1648}{subsection.16.46.7}%
+\contentsline {subsection}{\numberline {16.46.8}Array vs linked list}{1648}{subsection.16.46.8}%
+\contentsline {subsection}{\numberline {16.46.9}BFS vs DFS}{1649}{subsection.16.46.9}%
+\contentsline {subsubsection}{\numberline {16.46.9.1}BFS}{1649}{subsubsection.16.46.9.1}%
+\contentsline {subsubsection}{\numberline {16.46.9.2}DFS}{1649}{subsubsection.16.46.9.2}%
+\contentsline {subsection}{\numberline {16.46.10}What is BFS complexity?}{1649}{subsection.16.46.10}%
+\contentsline {subsection}{\numberline {16.46.11}DFS complexity?}{1649}{subsection.16.46.11}%
+\contentsline {subsection}{\numberline {16.46.12}What is a tree?}{1649}{subsection.16.46.12}%
+\contentsline {subsection}{\numberline {16.46.13}What is a binary tree?}{1650}{subsection.16.46.13}%
+\contentsline {subsection}{\numberline {16.46.14}What is a binary search tree?}{1650}{subsection.16.46.14}%
+\contentsline {subsection}{\numberline {16.46.15}BST search complexity?}{1650}{subsection.16.46.15}%
+\contentsline {subsection}{\numberline {16.46.16}What is AVL tree?}{1650}{subsection.16.46.16}%
+\contentsline {subsection}{\numberline {16.46.17}What is a heap?}{1650}{subsection.16.46.17}%
+\contentsline {subsection}{\numberline {16.46.18}Heap applications?}{1651}{subsection.16.46.18}%
+\contentsline {section}{\numberline {16.47}Advanced CS Questions}{1651}{section.16.47}%
+\contentsline {subsection}{\numberline {16.47.1}What is dynamic programming?}{1651}{subsection.16.47.1}%
+\contentsline {subsection}{\numberline {16.47.2}Greedy vs dynamic programming?}{1651}{subsection.16.47.2}%
+\contentsline {subsection}{\numberline {16.47.3}What is divide and conquer?}{1651}{subsection.16.47.3}%
+\contentsline {subsection}{\numberline {16.47.4}What is a graph?}{1651}{subsection.16.47.4}%
+\contentsline {subsection}{\numberline {16.47.5}Directed vs undirected graph?}{1652}{subsection.16.47.5}%
+\contentsline {subsection}{\numberline {16.47.6}Weighted graph?}{1652}{subsection.16.47.6}%
+\contentsline {subsection}{\numberline {16.47.7}Dijkstra's algorithm?}{1652}{subsection.16.47.7}%
+\contentsline {subsection}{\numberline {16.47.8}Can Dijkstra handle negative edges?}{1652}{subsection.16.47.8}%
+\contentsline {subsection}{\numberline {16.47.9}What is a minimum spanning tree?}{1652}{subsection.16.47.9}%
+\contentsline {subsection}{\numberline {16.47.10}What is topological sorting?}{1652}{subsection.16.47.10}%
+\contentsline {subsection}{\numberline {16.47.11}Where is topological sorting used?}{1653}{subsection.16.47.11}%
+\contentsline {section}{\numberline {16.48}Distributed Systems}{1653}{section.16.48}%
+\contentsline {subsection}{\numberline {16.48.1}What is a distributed system?}{1653}{subsection.16.48.1}%
+\contentsline {subsection}{\numberline {16.48.2}Why use distributed systems?}{1653}{subsection.16.48.2}%
+\contentsline {subsection}{\numberline {16.48.3}What is replication?}{1653}{subsection.16.48.3}%
+\contentsline {subsection}{\numberline {16.48.4}What is sharding?}{1653}{subsection.16.48.4}%
+\contentsline {subsection}{\numberline {16.48.5}Replication vs sharding?}{1653}{subsection.16.48.5}%
+\contentsline {subsection}{\numberline {16.48.6}What is CAP theorem?}{1654}{subsection.16.48.6}%
+\contentsline {subsection}{\numberline {16.48.7}What is eventual consistency?}{1654}{subsection.16.48.7}%
+\contentsline {section}{\numberline {16.49}Modern Technology Questions}{1654}{section.16.49}%
+\contentsline {subsection}{\numberline {16.49.1}What is cloud computing?}{1654}{subsection.16.49.1}%
+\contentsline {subsection}{\numberline {16.49.2}What is edge computing?}{1654}{subsection.16.49.2}%
+\contentsline {subsection}{\numberline {16.49.3}What is IoT?}{1654}{subsection.16.49.3}%
+\contentsline {subsection}{\numberline {16.49.4}What is blockchain?}{1655}{subsection.16.49.4}%
+\contentsline {subsection}{\numberline {16.49.5}What is generative AI?}{1655}{subsection.16.49.5}%
+\contentsline {subsection}{\numberline {16.49.6}What is an LLM?}{1655}{subsection.16.49.6}%
+\contentsline {subsection}{\numberline {16.49.7}What is a Transformer?}{1655}{subsection.16.49.7}%
+\contentsline {subsection}{\numberline {16.49.8}What is attention?}{1655}{subsection.16.49.8}%
+\contentsline {subsection}{\numberline {16.49.9}What is Generative AI vs traditional ML?}{1655}{subsection.16.49.9}%
+\contentsline {section}{\numberline {16.50}High-Probability Technical Questions}{1656}{section.16.50}%
+\contentsline {subsection}{\numberline {16.50.1}Why is data structure important for a programmer?}{1656}{subsection.16.50.1}%
+\contentsline {subsection}{\numberline {16.50.2}Which language would you use for system-level programming?}{1656}{subsection.16.50.2}%
+\contentsline {subsection}{\numberline {16.50.3}Which language would you choose for enterprise application development?}{1656}{subsection.16.50.3}%
+\contentsline {subsection}{\numberline {16.50.4}How would you design an employee management system?}{1656}{subsection.16.50.4}%
+\contentsline {subsubsection}{\numberline {16.50.4.1}Entities}{1657}{subsubsection.16.50.4.1}%
+\contentsline {subsection}{\numberline {16.50.5}How would you secure an organization's employee database?}{1657}{subsection.16.50.5}%
+\contentsline {subsection}{\numberline {16.50.6}How would you improve a slow database query?}{1657}{subsection.16.50.6}%
+\contentsline {subsection}{\numberline {16.50.7}How would you troubleshoot a slow application?}{1658}{subsection.16.50.7}%
+\contentsline {subsection}{\numberline {16.50.8}What would you do if a program suddenly crashes?}{1658}{subsection.16.50.8}%
+\contentsline {subsection}{\numberline {16.50.9}What is the most important skill of a programmer?}{1659}{subsection.16.50.9}%
+\contentsline {section}{\numberline {16.51}Very Short Rapid-Fire Round}{1659}{section.16.51}%
+\contentsline {subsubsection}{\numberline {16.51.0.1}What is an algorithm?}{1659}{subsubsection.16.51.0.1}%
+\contentsline {subsubsection}{\numberline {16.51.0.2}What is a data structure?}{1659}{subsubsection.16.51.0.2}%
+\contentsline {subsubsection}{\numberline {16.51.0.3}Stack principle?}{1659}{subsubsection.16.51.0.3}%
+\contentsline {subsubsection}{\numberline {16.51.0.4}Queue principle?}{1659}{subsubsection.16.51.0.4}%
+\contentsline {subsubsection}{\numberline {16.51.0.5}Binary search complexity?}{1659}{subsubsection.16.51.0.5}%
+\contentsline {subsubsection}{\numberline {16.51.0.6}Linear search complexity?}{1659}{subsubsection.16.51.0.6}%
+\contentsline {subsubsection}{\numberline {16.51.0.7}Merge sort?}{1659}{subsubsection.16.51.0.7}%
+\contentsline {subsubsection}{\numberline {16.51.0.8}Worst-case quicksort?}{1659}{subsubsection.16.51.0.8}%
+\contentsline {subsubsection}{\numberline {16.51.0.9}Hash table average lookup?}{1659}{subsubsection.16.51.0.9}%
+\contentsline {subsubsection}{\numberline {16.51.0.10}Tree with no cycles?}{1660}{subsubsection.16.51.0.10}%
+\contentsline {subsubsection}{\numberline {16.51.0.11}Tree with two children maximum?}{1660}{subsubsection.16.51.0.11}%
+\contentsline {subsubsection}{\numberline {16.51.0.12}Sorted binary tree?}{1660}{subsubsection.16.51.0.12}%
+\contentsline {subsubsection}{\numberline {16.51.0.13}Graph shortest path with nonnegative weights?}{1660}{subsubsection.16.51.0.13}%
+\contentsline {subsubsection}{\numberline {16.51.0.14}Graph traversal using queue?}{1660}{subsubsection.16.51.0.14}%
+\contentsline {subsubsection}{\numberline {16.51.0.15}Graph traversal using stack?}{1660}{subsubsection.16.51.0.15}%
+\contentsline {subsubsection}{\numberline {16.51.0.16}SQL full form?}{1660}{subsubsection.16.51.0.16}%
+\contentsline {subsubsection}{\numberline {16.51.0.17}DBMS full form?}{1660}{subsubsection.16.51.0.17}%
+\contentsline {subsubsection}{\numberline {16.51.0.18}Primary key?}{1660}{subsubsection.16.51.0.18}%
+\contentsline {subsubsection}{\numberline {16.51.0.19}Foreign key?}{1660}{subsubsection.16.51.0.19}%
+\contentsline {subsubsection}{\numberline {16.51.0.20}ACID?}{1660}{subsubsection.16.51.0.20}%
+\contentsline {subsubsection}{\numberline {16.51.0.21}OS full form?}{1660}{subsubsection.16.51.0.21}%
+\contentsline {subsubsection}{\numberline {16.51.0.22}CPU?}{1660}{subsubsection.16.51.0.22}%
+\contentsline {subsubsection}{\numberline {16.51.0.23}RAM?}{1661}{subsubsection.16.51.0.23}%
+\contentsline {subsubsection}{\numberline {16.51.0.24}ROM?}{1661}{subsubsection.16.51.0.24}%
+\contentsline {subsubsection}{\numberline {16.51.0.25}HTTP?}{1661}{subsubsection.16.51.0.25}%
+\contentsline {subsubsection}{\numberline {16.51.0.26}HTTPS?}{1661}{subsubsection.16.51.0.26}%
+\contentsline {subsubsection}{\numberline {16.51.0.27}IP?}{1661}{subsubsection.16.51.0.27}%
+\contentsline {subsubsection}{\numberline {16.51.0.28}TCP?}{1661}{subsubsection.16.51.0.28}%
+\contentsline {subsubsection}{\numberline {16.51.0.29}UDP?}{1661}{subsubsection.16.51.0.29}%
+\contentsline {subsubsection}{\numberline {16.51.0.30}DNS?}{1661}{subsubsection.16.51.0.30}%
+\contentsline {subsubsection}{\numberline {16.51.0.31}DHCP?}{1661}{subsubsection.16.51.0.31}%
+\contentsline {subsubsection}{\numberline {16.51.0.32}LAN?}{1661}{subsubsection.16.51.0.32}%
+\contentsline {subsubsection}{\numberline {16.51.0.33}WAN?}{1661}{subsubsection.16.51.0.33}%
+\contentsline {subsubsection}{\numberline {16.51.0.34}API?}{1661}{subsubsection.16.51.0.34}%
+\contentsline {subsubsection}{\numberline {16.51.0.35}OOP pillars?}{1661}{subsubsection.16.51.0.35}%
+\contentsline {subsubsection}{\numberline {16.51.0.36}Git?}{1662}{subsubsection.16.51.0.36}%
+\contentsline {subsubsection}{\numberline {16.51.0.37}Compiler?}{1662}{subsubsection.16.51.0.37}%
+\contentsline {subsubsection}{\numberline {16.51.0.38}Deadlock?}{1662}{subsubsection.16.51.0.38}%
+\contentsline {subsubsection}{\numberline {16.51.0.39}Race condition?}{1662}{subsubsection.16.51.0.39}%
+\contentsline {subsubsection}{\numberline {16.51.0.40}Semaphore?}{1662}{subsubsection.16.51.0.40}%
+\contentsline {subsubsection}{\numberline {16.51.0.41}Mutex?}{1662}{subsubsection.16.51.0.41}%
+\contentsline {subsubsection}{\numberline {16.51.0.42}Virtual memory?}{1662}{subsubsection.16.51.0.42}%
+\contentsline {subsubsection}{\numberline {16.51.0.43}Page fault?}{1662}{subsubsection.16.51.0.43}%
+\contentsline {subsubsection}{\numberline {16.51.0.44}Cache?}{1662}{subsubsection.16.51.0.44}%
+\contentsline {subsubsection}{\numberline {16.51.0.45}AI?}{1662}{subsubsection.16.51.0.45}%
+\contentsline {subsubsection}{\numberline {16.51.0.46}ML?}{1662}{subsubsection.16.51.0.46}%
+\contentsline {subsubsection}{\numberline {16.51.0.47}CNN?}{1662}{subsubsection.16.51.0.47}%
+\contentsline {subsubsection}{\numberline {16.51.0.48}RNN?}{1662}{subsubsection.16.51.0.48}%
+\contentsline {subsubsection}{\numberline {16.51.0.49}Transformer?}{1663}{subsubsection.16.51.0.49}%
+\contentsline {subsubsection}{\numberline {16.51.0.50}Overfitting?}{1663}{subsubsection.16.51.0.50}%
+\contentsline {section}{\numberline {16.52}Questions the Board May Ask After Your Answer}{1663}{section.16.52}%
+\contentsline {section}{\numberline {16.53}Follow-up Chains You Should Practice}{1664}{section.16.53}%
+\contentsline {subsection}{\numberline {16.53.1}Chain 1: Array}{1664}{subsection.16.53.1}%
+\contentsline {section}{\numberline {16.54}Chain 2: Database}{1664}{section.16.54}%
+\contentsline {section}{\numberline {16.55}Chain 3: Networking}{1665}{section.16.55}%
+\contentsline {section}{\numberline {16.56}Chain 4: Operating System}{1665}{section.16.56}%
+\contentsline {section}{\numberline {16.57}Chain 5: OOP}{1666}{section.16.57}%
+\contentsline {section}{\numberline {16.58}Chain 6: Algorithm}{1666}{section.16.58}%
+\contentsline {section}{\numberline {16.59}Chain 7: Security}{1667}{section.16.59}%
+\contentsline {chapter}{\numberline {17}Banking Sector \& Institution Profiles}{1669}{chapter.17}%
+\contentsline {section}{\numberline {17.1}First-Choice Defense: Sonali Bank PLC}{1669}{section.17.1}%
+\contentsline {subsection}{\numberline {17.1.1}Why is Sonali Bank PLC Your First Choice?}{1669}{subsection.17.1.1}%
+\contentsline {subsection}{\numberline {17.1.2}Sonali Bank PLC: Institutional Factsheet}{1670}{subsection.17.1.2}%
+\contentsline {subsection}{\numberline {17.1.3}Managerial Structure and Corporate Governance}{1670}{subsection.17.1.3}%
+\contentsline {subsection}{\numberline {17.1.4}Special Government \& Agency Functions of Sonali Bank}{1671}{subsection.17.1.4}%
+\contentsline {subsection}{\numberline {17.1.5}Sonali Bank's Digital Ecosystem \& IT Initiatives}{1672}{subsection.17.1.5}%
+\contentsline {section}{\numberline {17.2}Key Financial Institutions of Bangladesh}{1672}{section.17.2}%
+\contentsline {subsection}{\numberline {17.2.1}Bangladesh Bank (The Central Bank)}{1672}{subsection.17.2.1}%
+\contentsline {subsection}{\numberline {17.2.2}State-Owned Commercial Banks (SOCBs)}{1673}{subsection.17.2.2}%
+\contentsline {subsection}{\numberline {17.2.3}Specialized Banks \& State-Owned Financial Institutions}{1675}{subsection.17.2.3}%
+\contentsline {section}{\numberline {17.3}How Banks Operate \& Generate Profit (Commercial Mechanics)}{1677}{section.17.3}%
+\contentsline {subsection}{\numberline {17.3.1}A Bank's Balance Sheet: Why Deposits Are Liabilities}{1677}{subsection.17.3.1}%
+\contentsline {subsection}{\numberline {17.3.2}End-to-End Working Procedure of a Commercial Bank}{1679}{subsection.17.3.2}%
+\contentsline {subsection}{\numberline {17.3.3}How Commercial Banks Make Profit}{1679}{subsection.17.3.3}%
+\contentsline {section}{\numberline {17.4}Essential Banking Terms \& Viva Concepts}{1679}{section.17.4}%
+\contentsline {subsection}{\numberline {17.4.1}Central Banking \& Monetary Policy Tools}{1679}{subsection.17.4.1}%
+\contentsline {subsection}{\numberline {17.4.2}Bank Account Types \& Operational Instruments}{1680}{subsection.17.4.2}%
+\contentsline {subsection}{\numberline {17.4.3}Cheques \& The Negotiable Instruments Act, 1881}{1680}{subsection.17.4.3}%
+\contentsline {subsection}{\numberline {17.4.4}Lending, Securities \& Credit Terminology}{1681}{subsection.17.4.4}%
+\contentsline {subsection}{\numberline {17.4.5}Non-Performing Loans (NPL) \& Recovery}{1681}{subsection.17.4.5}%
+\contentsline {subsection}{\numberline {17.4.6}Prudential Standards: Basel III \& CAMELS}{1682}{subsection.17.4.6}%
+\contentsline {subsection}{\numberline {17.4.7}Foreign Exchange, Remittance \& Trade Finance}{1683}{subsection.17.4.7}%
+\contentsline {section}{\numberline {17.5}Information Technology \& Fintech in Banking}{1683}{section.17.5}%
+\contentsline {subsection}{\numberline {17.5.1}Core Banking Solutions (CBS)}{1683}{subsection.17.5.1}%
+\contentsline {subsection}{\numberline {17.5.2}National Payment Systems \& Switches of Bangladesh}{1684}{subsection.17.5.2}%
+\contentsline {subsection}{\numberline {17.5.3}Cybersecurity in Banking \& Lessons from 2016 BB Heist}{1685}{subsection.17.5.3}%
+\contentsline {subsection}{\numberline {17.5.4}Anti-Money Laundering (AML) \& Regulatory Technology}{1685}{subsection.17.5.4}%
+\contentsline {section}{\numberline {17.6}High-Yield Banking IT Viva Questions \& Answers}{1686}{section.17.6}%
+\contentsline {subsection}{\numberline {17.6.1}Why should an IT graduate join a bank instead of a software development firm?}{1686}{subsection.17.6.1}%
+\contentsline {subsection}{\numberline {17.6.2}What happens behind the scenes when a cardholder withdraws money from an ATM?}{1686}{subsection.17.6.2}%
+\contentsline {subsection}{\numberline {17.6.3}How do you prevent insider threats and unauthorized data alterations in a bank's database?}{1686}{subsection.17.6.3}%
+\contentsline {subsection}{\numberline {17.6.4}What is the difference between BEFTN, RTGS, and NPSB in terms of speed, amount, and use cases?}{1687}{subsection.17.6.4}%
+\contentsline {subsection}{\numberline {17.6.5}What is your perspective on Central Bank Digital Currency (CBDC) for Bangladesh?}{1687}{subsection.17.6.5}%
+\contentsline {subsection}{\numberline {17.6.6}How does a commercial bank generate profit, and why are customer deposits considered liabilities?}{1688}{subsection.17.6.6}%
+\contentsline {subsection}{\numberline {17.6.7}How does Bangladesh Bank earn revenue, and what happens to its net profit?}{1688}{subsection.17.6.7}%
+\contentsline {subsection}{\numberline {17.6.8}What is the difference between a Scheduled Bank, a Non-Scheduled Bank, and an NBFI?}{1688}{subsection.17.6.8}%
+\contentsline {subsection}{\numberline {17.6.9}What is the role of the Bankers' Selection Committee (BSC) and the Financial Institutions Division (FID)?}{1689}{subsection.17.6.9}%
+\contentsline {subsection}{\numberline {17.6.10}Why was Sammilito Islami Bank PLC created, and how does the Bank Resolution framework work?}{1689}{subsection.17.6.10}%

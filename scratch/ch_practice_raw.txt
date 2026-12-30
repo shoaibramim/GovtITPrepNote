@@ -1,0 +1,5817 @@
+<USER_REQUEST>
+Add a new chapter in part 1 which will be chapter 14 (Practice Problems and Solutions): "# **Comprehensive Written Examination Question Bank**
+
+Advanced preparation | Technical, analytical, numerical, scenario-based and case-study questions
+
+The questions below are designed around the responsibilities and technical environment of a central bank:
+
+- Banking information systems and mission-critical applications.
+- High-volume, high-availability financial transaction processing.
+- Real-time and interbank payment infrastructure.
+- Cybersecurity, fraud prevention and data confidentiality.
+- Database integrity, consistency and transaction management.
+- Data centres, disaster recovery and business continuity.
+- Financial technology, digital banking and emerging technologies.
+- Regulatory compliance, auditability and operational resilience.
+
+The aim is to prepare for questions that require technical explanations, architecture designs, calculations, comparisons, root-cause analysis and justified recommendations.
+
+## **1. Important Bangladesh Bank-specific examination context**
+
+Before studying the technical questions, understand the following developments. They provide valuable context for creating realistic answers to analytical and case-based questions.
+
+| Area                          | Important facts                                                                                 |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| Payment and settlement        | Payment and Settlement System Act, 2024; BPSSR, 2014                                            |
+| ICT security                  | Bangladesh Bank Guideline on ICT Security, Version 4.0 (2023)                                   |
+| Cybersecurity                 | Cybersecurity Framework, Version 1.0 (2026)                                                     |
+| Cloud                         | Guidelines on Cloud Computing (March 2023)                                                      |
+| Interbank payments            | BD-RTGS, BEFTN, NPSB and BACPS                                                                  |
+| Digital payments              | Bangla QR and Interoperable Digital Transaction Platform (Binimoy)                              |
+| Mobile financial services     | Bangladesh Mobile Financial Services Regulations, 2022                                          |
+| Central bank digital currency | Bangladesh Bank is researching and evaluating CBDC rather than operating a launched retail CBDC |
+| Future payment infrastructure | Instant Interoperable Payment System (IIPS) targeted for deployment by June 2027                |
+
+A particularly important development is the 2026 Cybersecurity Framework. It adopts six functions from the NIST Cybersecurity Framework: **Govern, Identify, Protect, Detect, Respond and Recover**. The framework applies to banks, financial institutions, MFS providers, PSPs, PSOs and other regulated financial service providers. Its implementation deadline is December 31, 2026.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+2
+
+
+
+Bangladesh Bank's payment infrastructure also deserves special attention:
+
+- **BD-RTGS:** Real-time, gross settlement of individual transactions.
+- **BEFTN:** Electronic interbank transfers, including credit and debit transactions.
+- **BACPS:** Automated cheque processing.
+- **NPSB:** Interoperability for ATM, POS and Internet Banking Fund Transfer transactions.
+- **Bangla QR:** National interoperable merchant-presented QR payment standard.
+- **Binimoy:** Interoperable Digital Transaction Platform.
+
+These are not interchangeable systems. Their processing models, use cases, settlement mechanisms and operational risks differ.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+3
+
+
+
+**Examination strategy:** For a question involving a bank or central-bank information system, try to incorporate the following dimensions wherever relevant:
+
+1. Functional and technical requirements.
+2. Architecture and data flow.
+3. Performance, scalability and availability.
+4. Security and access control.
+5. Data integrity and consistency.
+6. Fault tolerance, backup and disaster recovery.
+7. Audit trail, regulatory compliance and accountability.
+8. Cost, operational complexity and maintainability.
+
+## **2. Data Structures**
+
+### **Q1. A financial institution processes millions of transactions daily. Explain how selecting appropriate data structures affects the performance of its banking applications.**
+
+**Answer:**
+
+A data structure determines how information is organized, stored, accessed and modified. The selection of a data structure directly affects the time complexity, space complexity and scalability of an application.
+
+Consider a banking application that needs to retrieve a customer's account information, validate transactions, maintain transaction history and identify suspicious activities.
+
+Different operations require different data structures.
+
+**1. Array**
+
+An array stores elements in contiguous memory locations.
+
+- Random access: O(1).
+- Searching an unsorted array: O(n).
+- Insertion/deletion in the middle: O(n).
+
+Arrays are appropriate for fixed-size collections and situations requiring fast indexed access.
+
+**2. Linked List**
+
+A linked list stores elements as nodes connected through pointers.
+
+- Accessing an arbitrary element: O(n).
+- Insertion/deletion after locating the node: O(1).
+- Dynamic memory allocation.
+
+It is useful for frequently changing collections, although its pointer overhead and poor cache locality can reduce performance.
+
+**3. Hash Table**
+
+A hash table uses a hash function to map keys to array indexes.
+
+- Average search: O(1).
+- Average insertion: O(1).
+- Average deletion: O(1).
+- Worst-case operation: O(n).
+
+A banking application could use a hash table to quickly locate an account using an account identifier.
+
+However, hash collisions must be handled using separate chaining or open addressing.
+
+**4. Binary Search Tree**
+
+A binary search tree supports ordered storage and retrieval.
+
+Its average search, insertion and deletion complexities are O(log n) when reasonably balanced.
+
+An unbalanced BST can degrade to O(n).
+
+**5. Balanced Search Trees**
+
+AVL trees and Red-Black trees maintain balance to provide O(log n) search, insertion and deletion.
+
+They are useful for ordered records and range queries.
+
+**6. Heap/Priority Queue**
+
+A priority queue retrieves elements according to priority rather than insertion order.
+
+For example, a bank might prioritize processing urgent transactions, critical alerts or high-priority background jobs.
+
+A binary heap provides:
+
+- Peek highest-priority element: O(1).
+- Insert: O(log n).
+- Remove highest-priority element: O(log n).
+
+**Conclusion:** No single data structure is optimal for every banking operation. Efficient applications combine hash tables for rapid lookup, trees for ordered retrieval, queues for transaction processing and priority queues for scheduling.
+
+### **Q2. Explain how a hash table works. Why can its performance deteriorate, and how can this be prevented?**
+
+**Answer:**
+
+A hash table stores key-value pairs. A hash function converts a key into an array index.
+
+For example:
+
+\\[ h(k)=k\bmod 10 \\]
+
+Suppose the keys are 123, 135 and 148.
+
+Their indexes are:
+
+\\[ 123\bmod10=3 \\]
+
+\\[ 135\bmod10=5 \\]
+
+\\[ 148\bmod10=8 \\]
+
+Each key is stored at its corresponding index.
+
+**Collision:** A collision occurs when two different keys generate the same hash index.
+
+For example:
+
+\\[ 123\bmod10=3 \\]
+
+\\[ 143\bmod10=3 \\]
+
+Both keys map to index 3.
+
+Collision-resolution techniques include:
+
+**Separate chaining:** Each array position maintains a linked list or another collection of entries.
+
+**Linear probing:** When a collision occurs, the system searches for the next available position.
+
+**Quadratic probing:** The next position is determined using a quadratic function.
+
+**Double hashing:** A second hash function determines the probing sequence.
+
+**Load factor:**
+
+\\[ \alpha=\frac{\text{Number of stored entries}}{\text{Table capacity}} \\]
+
+A high load factor increases collision probability.
+
+A hash table can also be vulnerable to hash-flooding attacks if an attacker deliberately supplies keys that produce collisions.
+
+**Recommended solutions:**
+
+- Use a well-designed hash function.
+- Maintain an appropriate load factor.
+- Resize and rehash when required.
+- Use collision-resistant hashing where adversarial input is possible.
+- Implement input limits and resource controls.
+
+### **Q3. A bank needs to maintain customer account information with efficient searching, insertion and deletion. Should it use a hash table, B-tree or B+ tree? Justify your answer.**
+
+**Answer:**
+
+The decision depends on the type of operations being performed.
+
+| Requirement                | Suitable structure |
+| -------------------------- | ------------------ |
+| Exact key lookup           | Hash table         |
+| Ordered data retrieval     | B-tree             |
+| Efficient range queries    | B+ tree            |
+| Database indexing          | B+ tree            |
+| Frequent ordered traversal | B+ tree            |
+
+A hash table is suitable for retrieving a particular account using its unique account identifier.
+
+However, consider a query that retrieves all transactions between two dates. A hash table does not naturally support ordered range retrieval.
+
+A B+ tree is more appropriate because:
+
+1. Internal nodes contain search keys and child pointers.
+2. Actual records or record pointers are maintained in leaf nodes.
+3. Leaf nodes are linked, enabling efficient sequential traversal.
+4. Its high branching factor reduces tree height.
+5. It minimizes disk I/O compared with many binary-tree structures.
+
+**Conclusion:** Hash indexes are useful for exact-match lookups, whereas B+ tree indexes are generally more suitable for database systems that require both exact-match and range-based queries.
+
+### **Q4. Explain the difference between a stack, queue, circular queue and priority queue. Give practical financial-system applications.**
+
+**Answer:**
+
+A stack follows LIFO (Last In, First Out), whereas a queue follows FIFO (First In, First Out).
+
+| Structure      | Operating principle                 | Example                        |
+| -------------- | ----------------------------------- | ------------------------------ |
+| Stack          | LIFO                                | Function-call management       |
+| Queue          | FIFO                                | Transaction request processing |
+| Circular queue | FIFO with reusable circular storage | Network buffers                |
+| Priority queue | Highest-priority element first      | Critical job scheduling        |
+
+A circular queue solves the space-wastage issue that can occur in a simple array-based queue after several dequeue operations.
+
+For a queue of size \\(N\\), the next position is calculated as:
+
+\\[ rear=(rear+1)\bmod N \\]
+
+A priority queue is particularly useful for processing operational alerts according to severity.
+
+However, a priority queue must not be used to bypass financial settlement rules or transaction ordering requirements.
+
+### **Q5. Explain how graphs are used in banking applications.**
+
+**Answer:**
+
+A graph consists of vertices and edges.
+
+In a banking context:
+
+- Vertices represent customers, accounts, devices or merchants.
+- Edges represent transactions or relationships.
+
+A directed weighted graph can represent money transfers between accounts.
+
+Consider:
+
+\\[ A\rightarrow B,\quad B\rightarrow C,\quad C\rightarrow A \\]
+
+A cycle may represent a circular money-flow pattern.
+
+Graph algorithms can support:
+
+- Fraud investigation.
+- Customer relationship analysis.
+- Suspicious transaction network detection.
+- Financial crime investigation.
+- Dependency analysis of banking services.
+- Network topology management.
+
+**Breadth-First Search (BFS)** identifies nodes based on their distance in terms of edges, while **Depth-First Search (DFS)** explores deeper paths before backtracking.
+
+More advanced algorithms such as PageRank, community detection and graph-based anomaly detection can identify influential accounts and unusual transaction networks.
+
+## **3. Digital Logic and Algorithms**
+
+### **Q6. Explain why NAND and NOR gates are called universal gates. Demonstrate how basic logic gates can be implemented using them.**
+
+**Answer:**
+
+A universal gate can independently implement all basic Boolean operations: NOT, AND and OR.
+
+**Using NAND gates:**
+
+NOT:
+
+\\[ \overline A=A\ NAND\ A \\]
+
+AND:
+
+\\[ A\cdot B=(A\ NAND\ B)\ NAND\ (A\ NAND\ B) \\]
+
+OR:
+
+\\[ A+B=(A\ NAND\ A)\ NAND\ (B\ NAND\ B) \\]
+
+**Using NOR gates:**
+
+NOT:
+
+\\[ \overline A=A\ NOR\ A \\]
+
+OR:
+
+\\[ A+B=(A\ NOR\ B)\ NOR\ (A\ NOR\ B) \\]
+
+AND:
+
+\\[ A\cdot B=(A\ NOR\ A)\ NOR\ (B\ NOR\ B) \\]
+
+Universal gates are important because a complete digital system can be constructed using only one type of gate, which simplifies certain manufacturing and circuit-design processes.
+
+### **Q7. Explain the difference between combinational and sequential logic circuits. Why is a flip-flop important in a computer system?**
+
+**Answer:**
+
+A combinational circuit produces an output based only on its current inputs.
+
+Examples include:
+
+- Adders.
+- Subtractors.
+- Multiplexers.
+- Decoders.
+- Encoders.
+
+A sequential circuit produces outputs based on both current inputs and its previous state.
+
+Examples include:
+
+- Counters.
+- Registers.
+- Flip-flops.
+- Memory circuits.
+
+A flip-flop is a bistable circuit that stores one bit of information.
+
+It is an essential building block of:
+
+- CPU registers.
+- Memory elements.
+- Counters.
+- Control circuits.
+- State machines.
+
+**D flip-flop:** Captures the input value at the triggering clock edge.
+
+\\[ Q\_{next}=D \\]
+
+This enables synchronized operation in digital systems.
+
+### **Q8. Explain how the performance of an algorithm can be assessed. Compare time complexity and space complexity.**
+
+**Answer:**
+
+Time complexity measures how an algorithm's execution time grows with input size.
+
+Space complexity measures how its memory requirements grow with input size.
+
+Big-O notation expresses an asymptotic upper bound.
+
+| Complexity | Example                            |
+| ---------- | ---------------------------------- |
+| O(1)       | Array indexing                     |
+| O(log n)   | Binary search                      |
+| O(n)       | Linear search                      |
+| O(n log n) | Merge sort                         |
+| O(n²)      | Bubble sort                        |
+| O(2ⁿ)      | Naive recursive subset enumeration |
+
+An algorithm with O(n log n) time complexity is generally more scalable than O(n²) for large datasets.
+
+However, actual performance also depends on:
+
+- Hardware capabilities.
+- Cache locality.
+- Memory allocation.
+- Input distribution.
+- I/O operations.
+- Concurrency.
+- Implementation overhead.
+
+For example, an O(n) algorithm that repeatedly accesses slow disk storage may perform worse than an O(n log n) algorithm that works primarily in memory.
+
+### **Q9. A bank needs to sort 50 million transaction records by timestamp. Which sorting algorithm should be selected? Explain your reasoning.**
+
+**Answer:**
+
+Merge sort is a strong candidate, particularly for external sorting.
+
+Its time complexity is:
+
+\\[ O(n\log n) \\]
+
+It is stable, meaning that records with equal sort keys maintain their relative order.
+
+Its predictable complexity makes it preferable to basic quadratic algorithms for large datasets.
+
+However, 50 million records may exceed available memory.
+
+In that case, **external merge sort** should be used:
+
+1. Divide the data into chunks that fit into RAM.
+2. Sort each chunk independently.
+3. Write sorted chunks to disk.
+4. Merge the sorted chunks using buffered I/O.
+5. Produce the final sorted output.
+
+Quick sort may be attractive for in-memory sorting, but ordinary quicksort has a worst-case complexity of O(n²), and standard quicksort is not stable.
+
+For production systems, the final decision should consider available memory, storage speed, data distribution, stability requirements and parallel execution.
+
+### **Q10. A banking application needs to search for a particular transaction among 10 million sorted records. Explain how binary search improves performance.**
+
+**Answer:**
+
+Binary search requires sorted data and random access to the searchable collection.
+
+It repeatedly divides the search interval into two halves.
+
+Its time complexity is:
+
+\\[ O(\log_2 n) \\]
+
+For 10 million records:
+
+\\[ \log_2(10,000,000)\approx23.25 \\]
+
+Therefore, approximately 24 comparisons are sufficient in the worst case.
+
+A linear search could require up to 10 million comparisons.
+
+However, binary search is not always the best database solution. If records are stored on disk, a B+ tree index or an appropriate database index generally provides more practical efficiency.
+
+### **Q11. A financial institution must identify suspicious transactions involving a common set of accounts. Which algorithmic approaches can be used?**
+
+**Answer:**
+
+This problem can be approached through graph algorithms and anomaly detection.
+
+Possible methods include:
+
+**1. Graph traversal**
+
+BFS and DFS can explore connected accounts and identify transaction relationships.
+
+**2. Connected components**
+
+Identify groups of accounts linked through transaction activity.
+
+**3. Cycle detection**
+
+Detect circular transaction paths.
+
+**4. Shortest-path algorithms**
+
+Identify possible paths through which money moves across accounts. Dijkstra's algorithm is suitable for non-negative edge weights, while Bellman-Ford handles negative edge weights and can detect negative cycles.
+
+**5. Machine-learning anomaly detection**
+
+Algorithms such as Isolation Forest and clustering can flag unusual transaction patterns.
+
+**6. Time-window analysis**
+
+Detect rapid sequences of deposits, transfers and withdrawals.
+
+A good fraud-detection design combines graph-based analysis with transaction rules and statistical models. Automated alerts should be followed by appropriate investigation rather than treated as definitive proof of fraud.
+
+### **Q12. Explain dynamic programming and how it differs from greedy algorithms.**
+
+**Answer:**
+
+Dynamic programming solves complex problems by breaking them into overlapping subproblems and storing intermediate results.
+
+It is appropriate when a problem has:
+
+- Optimal substructure.
+- Overlapping subproblems.
+
+For example, a system calculating the minimum cost of processing a sequence of operations may use dynamic programming.
+
+Greedy algorithms make the locally best decision at each step.
+
+Examples include:
+
+- Kruskal's minimum spanning tree algorithm.
+- Prim's minimum spanning tree algorithm.
+- Huffman coding.
+
+A greedy algorithm is not guaranteed to produce an optimal solution for every optimization problem.
+
+**Financial application example:** Suppose a bank wants to determine the minimum-cost combination of certain processing operations under constraints. Dynamic programming may be necessary when locally optimal decisions do not lead to a globally optimal solution.
+
+## **4. Software Engineering and System Design**
+
+### **Q13. A central bank plans to develop a mission-critical payment processing system. Explain how the SDLC should be applied.**
+
+**Answer:**
+
+The Software Development Life Cycle provides a structured approach to developing reliable software.
+
+For a payment processing system, the following stages should be applied.
+
+**1. Requirement analysis**
+
+Identify functional and non-functional requirements.
+
+Functional requirements:
+
+- Initiate transactions.
+- Validate account information.
+- Debit and credit accounts.
+- Generate receipts.
+- Maintain transaction records.
+
+Non-functional requirements:
+
+- High availability.
+- Low latency.
+- Strong security.
+- Data consistency.
+- Fault tolerance.
+- Auditability.
+- Scalability.
+
+**2. System design**
+
+Design the architecture, database schema, application components, APIs, network infrastructure and security controls.
+
+**3. Implementation**
+
+Develop the software using secure coding practices and documented standards.
+
+**4. Testing**
+
+Perform:
+
+- Unit testing.
+- Integration testing.
+- System testing.
+- Regression testing.
+- Performance testing.
+- Security testing.
+- User acceptance testing.
+- Disaster recovery testing.
+
+**5. Deployment**
+
+Deploy through a controlled process with approval, rollback procedures and monitoring.
+
+**6. Maintenance**
+
+Monitor the system, fix defects, apply security patches and upgrade dependencies.
+
+### **Q14. Compare Waterfall, Agile and DevOps. Which approach is appropriate for a banking application?**
+
+**Answer:**
+
+| Feature      | Waterfall                          | Agile                        | DevOps                               |
+| ------------ | ---------------------------------- | ---------------------------- | ------------------------------------ |
+| Approach     | Sequential                         | Iterative                    | Continuous development and operation |
+| Requirements | Defined early                      | Evolve through iterations    | Continuously refined                 |
+| Releases     | Usually at major milestones        | Frequent                     | Automated and frequent               |
+| Testing      | Often concentrated in later stages | Continuous within iterations | Integrated into pipelines            |
+| Feedback     | At defined stages                  | Frequent                     | Continuous operational feedback      |
+
+Waterfall is suitable when requirements are stable and extensive documentation and formal approvals are required.
+
+Agile supports changing requirements and incremental delivery.
+
+DevOps integrates development and operations through automation, continuous integration, continuous delivery and operational monitoring.
+
+**Recommended approach for a bank:**
+
+Use controlled Agile development combined with DevSecOps practices, regulatory approval gates, automated testing, segregation of duties and documented change management.
+
+A banking institution should not deploy unreviewed changes directly into production simply to achieve faster releases.
+
+### **Q15. Explain microservices architecture and compare it with monolithic architecture.**
+
+**Answer:**
+
+In a monolithic architecture, an application is developed and deployed as a unified system.
+
+In microservices architecture, an application consists of multiple independently deployable services communicating through APIs or messaging systems.
+
+Example banking services:
+
+- Customer management.
+- Account management.
+- Transaction processing.
+- Notification service.
+- Fraud detection.
+- Reporting.
+
+**Advantages of microservices:**
+
+1. Independent deployment.
+2. Independent scaling.
+3. Technology flexibility.
+4. Better fault isolation when designed properly.
+5. Easier independent development by multiple teams.
+
+**Disadvantages:**
+
+1. Distributed-system complexity.
+2. Network latency.
+3. Service discovery and communication overhead.
+4. Distributed tracing requirements.
+5. Complex transaction consistency.
+6. Greater operational and monitoring requirements.
+
+A monolithic application may be easier to manage for smaller systems.
+
+A microservices architecture can support large-scale digital banking platforms but requires strong infrastructure and operational maturity.
+
+### **Q16. What is the difference between horizontal and vertical scaling? Which one is preferable for a high-volume financial transaction platform?**
+
+**Answer:**
+
+**Vertical scaling:** Increasing the resources of an existing server.
+
+Examples include adding RAM, CPU capacity or storage performance.
+
+**Horizontal scaling:** Adding more servers or nodes.
+
+Examples include deploying additional application instances behind a load balancer.
+
+Vertical scaling is comparatively straightforward but is limited by hardware capacity and can preserve a single point of failure.
+
+Horizontal scaling improves capacity and resilience, provided the application is designed for distributed operation.
+
+For a high-volume banking platform, horizontal scaling is often preferable for stateless application services.
+
+However, the database and financial ledger require special consideration because distributed writes, transaction ordering and consistency introduce additional complexity.
+
+### **Q17. A software update causes a critical banking application to stop working. Explain the ideal change-management and recovery process.**
+
+**Answer:**
+
+The organization should follow a controlled incident and change-management process.
+
+1. Declare the incident and establish its severity.
+2. Assess customer, financial and operational impact.
+3. Stop further deployment.
+4. Preserve logs and relevant evidence.
+5. Determine whether rollback is safe.
+6. Restore the previous stable release if appropriate.
+7. Validate transaction processing and database consistency.
+8. Reconcile transactions that may have been interrupted.
+9. Communicate with relevant stakeholders.
+10. Conduct root-cause analysis.
+11. Implement preventive controls.
+12. Document the incident and obtain the necessary approval before redeployment.
+
+A major issue is that rolling back application code does not necessarily roll back database changes.
+
+Therefore, database migrations must have explicit backward-compatibility and recovery strategies.
+
+## **5. Structured Programming and Object-Oriented Programming**
+
+### **Q18. Compare procedural programming and object-oriented programming with banking application examples.**
+
+**Answer:**
+
+Procedural programming organizes software around procedures or functions.
+
+Object-oriented programming organizes software around objects that combine data and behavior.
+
+Consider a banking application.
+
+In procedural programming:
+
+- `createAccount()`
+- `deposit()`
+- `withdraw()`
+- `transfer()`
+
+These functions operate on account data passed to them.
+
+In object-oriented programming:
+
+An `Account` class maintains its account data and exposes methods such as `deposit()` and `withdraw()`.
+
+The four primary principles of OOP are:
+
+**Encapsulation:** Combining data and related methods while restricting direct access to internal state.
+
+**Abstraction:** Exposing essential functionality while hiding implementation details.
+
+**Inheritance:** Creating a new class based on an existing class.
+
+**Polymorphism:** Allowing different object types to provide different implementations of a common interface.
+
+For financial software, encapsulation and controlled interfaces are particularly useful because critical account information should not be modified arbitrarily.
+
+### **Q19. Explain how polymorphism, abstraction and interfaces improve a banking payment application.**
+
+**Answer:**
+
+Suppose a banking application supports multiple payment channels:
+
+- Card payment.
+- Mobile financial service payment.
+- Bank transfer.
+- QR payment.
+
+An abstract payment interface can define a common operation:
+
+`processPayment()`
+
+Each payment implementation can provide its own processing logic.
+
+Polymorphism allows the system to invoke the same interface without requiring the calling component to understand the internal implementation.
+
+This provides:
+
+- Extensibility.
+- Loose coupling.
+- Easier testing.
+- Better maintainability.
+- Reduced duplication.
+
+For example, adding a new QR-based payment provider should not require rewriting the entire transaction-processing component.
+
+### **Q20. Explain memory management, pointers and common programming errors in C/C++. Why are these relevant to financial applications?**
+
+**Answer:**
+
+C and C++ provide low-level memory-management capabilities.
+
+Important concepts include:
+
+- Stack memory.
+- Heap memory.
+- Pointers.
+- Dynamic allocation.
+- Memory deallocation.
+- Buffer management.
+
+Common programming errors include:
+
+**Buffer overflow:** Writing beyond an allocated memory boundary.
+
+**Use-after-free:** Accessing memory after it has been deallocated.
+
+**Double free:** Releasing the same memory more than once.
+
+**Memory leak:** Allocated memory is not released when it is no longer required.
+
+**Null pointer dereference:** Attempting to access memory through a null pointer.
+
+These errors can lead to crashes, corruption, information disclosure or security vulnerabilities.
+
+For financial applications, input validation, memory-safe programming practices, static analysis, sanitizers and security testing are critical.
+
+Languages with memory safety features can reduce certain classes of vulnerabilities, although they do not automatically make an entire application secure.
+
+## **6. Database Management Systems and Advanced SQL**
+
+This is one of the most important areas for a banking ICT examination. Expect questions about transaction integrity, concurrent access, database recovery, distributed databases, indexing, performance optimization and database security.
+
+### **Q21. Explain ACID properties of database transactions with a practical banking example. What happens if any of these properties is violated?**
+
+**Answer:**
+
+ACID represents four essential properties of a reliable database transaction.
+
+**1. Atomicity**
+
+A transaction must either complete entirely or have no effect.
+
+Suppose customer A transfers Tk. 10,000 to customer B.
+
+Two operations must happen:
+
+- Debit Tk. 10,000 from A.
+- Credit Tk. 10,000 to B.
+
+If the debit succeeds but the credit fails, the transaction must be rolled back or recovered so that the financial ledger remains correct.
+
+**2. Consistency**
+
+A transaction must preserve all defined database constraints and business invariants.
+
+For example:
+
+\\[ Balance\_{after}=Balance\_{before}-Debit+Credit \\]
+
+The transaction must not leave the database in a state that violates applicable account and ledger rules.
+
+**3. Isolation**
+
+Concurrent transactions should not interfere with one another in a manner that violates the selected isolation guarantees.
+
+Suppose two withdrawal requests independently read an account balance of Tk. 20,000.
+
+Each requests Tk. 15,000.
+
+Without appropriate concurrency control, both might be accepted based on the same initial balance, potentially producing an invalid result.
+
+**4. Durability**
+
+Once a transaction is committed, the committed result must survive failures within the database system's durability guarantees.
+
+This requires mechanisms such as:
+
+- Transaction logs.
+- Write-ahead logging.
+- Persistent storage.
+- Recovery procedures.
+- Replication and backup.
+
+**Important distinction:** ACID guarantees are provided by a transaction-management mechanism, while business consistency also depends on correct application logic and database constraints.
+
+### **Q22. Two customers simultaneously attempt to withdraw money from the same account. Explain the problem and different solutions.**
+
+**Answer:**
+
+This is a concurrency-control problem.
+
+Suppose the account balance is Tk. 10,000.
+
+Two transactions execute concurrently:
+
+- T1 attempts to withdraw Tk. 7,000.
+- T2 attempts to withdraw Tk. 6,000.
+
+Both transactions initially read Tk. 10,000.
+
+If both proceed without appropriate control, the resulting account balance may be incorrect.
+
+This is a lost-update or related concurrency anomaly, depending on the execution sequence.
+
+**Solutions:**
+
+**1. Pessimistic locking**
+
+Lock the relevant account record before performing the operation.
+
+For example:
+
+```sql
+BEGIN;
+
+SELECT balance
+FROM accounts
+WHERE account_id = 1001
+FOR UPDATE;
+
+-- Validate available balance.
+-- Perform the debit.
+-- Record the transaction.
+
+COMMIT;
+```
+
+The second transaction must wait for the conflicting lock to be released.
+
+**2. Optimistic concurrency control**
+
+Allow transactions to proceed and validate whether the underlying record changed before committing.
+
+A version column can be used:
+
+```sql
+UPDATE accounts
+SET balance = balance - 7000,
+    version = version + 1
+WHERE account_id = 1001
+  AND version = 5
+  AND balance >= 7000;
+```
+
+The application should verify the affected-row count.
+
+**3. Atomic conditional update**
+
+```sql
+UPDATE accounts
+SET balance = balance - 7000
+WHERE account_id = 1001
+  AND balance >= 7000;
+```
+
+The transaction is accepted only when the condition is satisfied and one row is updated.
+
+**4. Serializable isolation**
+
+A database can use serializable isolation to prevent execution anomalies that would violate serial equivalence.
+
+**Best practice:** Combine atomic database operations, suitable isolation, transaction-level locking where necessary, sufficient constraints and proper error handling.
+
+### **Q23. Explain database normalization. Why is it important for banking applications?**
+
+**Answer:**
+
+Normalization organizes database tables to reduce redundancy and avoid anomalies.
+
+Consider an unnormalized table:
+
+| Account ID | Customer Name | Branch Name | Branch Address |
+| ---------- | ------------- | ----------- | -------------- |
+| 101        | Rahim         | Motijheel   | Dhaka          |
+| 102        | Karim         | Motijheel   | Dhaka          |
+| 103        | Rahim         | Agrabad     | Chattogram     |
+
+If customer and branch information is repeatedly stored, changes can create inconsistencies.
+
+**First Normal Form (1NF)**
+
+- Values must be atomic.
+- Each column must contain values of a consistent domain.
+- Repeating groups should be eliminated.
+
+**Second Normal Form (2NF)**
+
+- The table must satisfy 1NF.
+- Every non-key attribute must depend on the whole candidate key, not merely part of a composite candidate key.
+
+**Third Normal Form (3NF)**
+
+- The table must satisfy 2NF.
+- Non-key attributes must not depend transitively on candidate keys.
+
+**Boyce-Codd Normal Form (BCNF)**
+
+Every determinant must be a candidate key.
+
+BCNF is stricter than 3NF in certain dependency situations.
+
+**Banking example:**
+
+A normalized design may contain:
+
+- Customers.
+- Accounts.
+- Branches.
+- Transactions.
+- Account ownership relationships.
+
+Instead of repeatedly storing branch details in each account record, the account table references the branch table through a foreign key.
+
+**Benefits:**
+
+- Reduced duplication.
+- Better data integrity.
+- Reduced update anomalies.
+- Easier maintenance.
+- More reliable reporting.
+
+However, highly normalized schemas may require many joins. Carefully controlled denormalization can be appropriate for reporting, analytics or read-intensive systems.
+
+### **Q24. Explain the differences between database indexes, primary keys, foreign keys and unique constraints.**
+
+**Answer:**
+
+**Primary key**
+
+Uniquely identifies each record.
+
+A table has one primary-key constraint, although that key may consist of multiple columns.
+
+**Foreign key**
+
+Maintains referential integrity by referencing a candidate or primary key in another table.
+
+**Unique constraint**
+
+Ensures that values in the constrained column or column combination are unique.
+
+**Index**
+
+Creates an additional data structure to improve data retrieval.
+
+A primary key and many unique constraints are commonly implemented with unique indexes, depending on the database engine.
+
+For example:
+
+```sql
+CREATE TABLE customers (
+    customer_id BIGINT PRIMARY KEY,
+    national_id VARCHAR(30) UNIQUE,
+    customer_name VARCHAR(100)
+);
+```
+
+A transaction table may reference the customer:
+
+```sql
+CREATE TABLE transactions (
+    transaction_id BIGINT PRIMARY KEY,
+    customer_id BIGINT,
+    amount DECIMAL(18,2),
+    FOREIGN KEY (customer_id)
+    REFERENCES customers(customer_id)
+);
+```
+
+An additional index can improve queries that frequently search by customer:
+
+```sql
+CREATE INDEX idx_transaction_customer
+ON transactions(customer_id);
+```
+
+Indexes improve reads but consume storage and increase the cost of INSERT, UPDATE and DELETE operations.
+
+### **Q25. Explain database isolation levels and the anomalies they prevent.**
+
+**Answer:**
+
+Isolation levels determine how concurrent transactions can observe one another's changes.
+
+| Isolation level  | Main characteristics                                |
+| ---------------- | --------------------------------------------------- |
+| Read Uncommitted | May allow dirty reads                               |
+| Read Committed   | Prevents dirty reads                                |
+| Repeatable Read  | Prevents dirty reads and non-repeatable reads       |
+| Serializable     | Provides the strongest standard isolation guarantee |
+
+Important anomalies:
+
+**Dirty read:** A transaction reads data modified by another uncommitted transaction.
+
+**Non-repeatable read:** A transaction reads the same row twice and sees different committed values.
+
+**Phantom read:** Repeating a predicate-based query returns a different set of rows because another transaction inserted or deleted matching records.
+
+**Lost update:** Concurrent transactions overwrite each other's changes.
+
+**Write skew:** Concurrent transactions make individually valid changes that collectively violate a business invariant.
+
+A bank should select isolation levels according to business requirements, consistency needs and performance constraints. Critical financial operations need carefully designed concurrency control.
+
+### **Q26. What is a database deadlock? Explain how it occurs and how it can be prevented.**
+
+**Answer:**
+
+A deadlock occurs when two or more transactions wait indefinitely for resources held by one another.
+
+Example:
+
+- T1 locks Account A.
+- T2 locks Account B.
+- T1 requests Account B.
+- T2 requests Account A.
+
+Neither transaction can proceed.
+
+The four necessary conditions for deadlock are:
+
+1. Mutual exclusion.
+2. Hold and wait.
+3. No preemption.
+4. Circular wait.
+
+**Prevention and mitigation:**
+
+- Acquire locks in a consistent order.
+- Keep transactions short.
+- Avoid unnecessary user interaction within transactions.
+- Maintain suitable indexes to minimize locking.
+- Use deadlock detection.
+- Configure sensible lock timeouts.
+- Retry aborted transactions using bounded exponential backoff and jitter.
+
+Importantly, a database deadlock victim is not necessarily a failed business transaction permanently. The application must handle the abort and retry safely, preferably using idempotency controls.
+
+### **Q27. A bank's transaction database is becoming increasingly slow despite having adequate CPU and RAM. How would you investigate and solve the problem?**
+
+**Answer:**
+
+The problem may be related to query execution, indexing, locking, storage I/O or database configuration.
+
+A systematic investigation should include:
+
+**Step 1: Identify slow queries**
+
+Use database monitoring and query-performance statistics.
+
+**Step 2: Examine execution plans**
+
+Use `EXPLAIN` or the relevant execution-plan tool.
+
+Look for:
+
+- Full table scans.
+- Inefficient joins.
+- Missing indexes.
+- Expensive sorting.
+- Poor cardinality estimates.
+- Excessive temporary-table usage.
+
+**Step 3: Inspect index design**
+
+Create indexes that support frequent filtering, joining and ordering operations.
+
+Avoid indiscriminately adding indexes because excessive indexes increase write overhead.
+
+**Step 4: Check lock contention**
+
+Identify transactions waiting for locks, long-running transactions and deadlocks.
+
+**Step 5: Analyze disk I/O**
+
+A system with adequate CPU and RAM may still be bottlenecked by storage latency or IOPS.
+
+**Step 6: Review database configuration**
+
+Check buffer-pool size, connection limits, query plans, checkpoint activity and transaction-log performance.
+
+**Step 7: Introduce architectural improvements**
+
+Depending on the workload, consider:
+
+- Read replicas.
+- Caching.
+- Table partitioning.
+- Archiving historical records.
+- Connection pooling.
+- Query optimization.
+- Workload separation between OLTP and analytics.
+
+The solution should be based on measured bottlenecks rather than simply increasing hardware resources.
+
+### **Q28. Explain database replication, sharding and partitioning. How are they different?**
+
+**Answer:**
+
+**Replication**
+
+Maintains copies of data on multiple database servers.
+
+It improves availability and can support read scaling.
+
+Replication may be synchronous or asynchronous.
+
+- Synchronous replication generally offers stronger consistency guarantees but may increase latency.
+- Asynchronous replication reduces commit latency but creates replication lag and a potential recovery-point gap.
+
+**Sharding**
+
+Divides a database horizontally across multiple independent database nodes.
+
+For example, accounts may be distributed according to account identifiers.
+
+Advantages include increased storage capacity and write scalability.
+
+However, cross-shard transactions, distributed joins and rebalancing become more complex.
+
+**Partitioning**
+
+Divides a large table into smaller logical or physical portions, usually based on a partition key.
+
+Example: Partition transaction records by month.
+
+Partition pruning allows queries to access only the relevant partitions.
+
+**Comparison:**
+
+| Feature           | Replication                   | Sharding                            | Partitioning                  |
+| ----------------- | ----------------------------- | ----------------------------------- | ----------------------------- |
+| Main objective    | Availability and read scaling | Distributed capacity                | Manage large data efficiently |
+| Data distribution | Copies                        | Different subsets                   | Different table partitions    |
+| Fault tolerance   | Can improve it                | Depends on replication and topology | Not inherently                |
+| Query performance | Read scaling                  | Parallel/distributed processing     | Partition pruning             |
+
+### **Q29. Explain how database backups and transaction logs help recover a financial database after a crash.**
+
+**Answer:**
+
+Database recovery commonly uses backups and transaction logs.
+
+**Full backup:** Copies the database at a particular point.
+
+**Incremental backup:** Copies changes since the preceding backup.
+
+**Differential backup:** Copies changes since the last full backup.
+
+**Transaction log:** Records database changes that can be used to recover transactions.
+
+Many database systems use write-ahead logging (WAL).
+
+The central principle is that relevant log records must be persisted before corresponding modified database pages are written to the data files.
+
+After a crash, recovery may involve:
+
+- Redoing committed transactions.
+- Undoing incomplete transactions.
+- Restoring a backup.
+- Applying archived logs.
+- Recovering to a specified point in time.
+
+**Point-in-time recovery (PITR)** is especially useful when a logical error or accidental deletion occurs.
+
+For a financial database, backups must be encrypted, protected from unauthorized modification, tested through actual restoration exercises and reconciled with transaction records.
+
+### **Q30. Explain the difference between SQL and NoSQL databases. Can a bank replace its traditional relational database with MongoDB or Cassandra?**
+
+**Answer:**
+
+SQL databases are generally relational systems that use structured schemas and support relational query operations and transactional functionality.
+
+Examples include PostgreSQL, Oracle Database, Microsoft SQL Server and MySQL.
+
+NoSQL databases support different data models, including:
+
+- Document databases.
+- Key-value databases.
+- Wide-column databases.
+- Graph databases.
+
+Examples:
+
+| Database  | Type                | Common use                              |
+| --------- | ------------------- | --------------------------------------- |
+| MongoDB   | Document            | Flexible application records            |
+| Cassandra | Wide-column         | Large distributed write workloads       |
+| Redis     | Key-value/in-memory | Caching and low-latency access          |
+| Neo4j     | Graph               | Relationship and network analysis       |
+| DynamoDB  | Key-value/document  | Managed distributed application storage |
+
+A bank should not automatically replace a relational database for core ledger processing with NoSQL.
+
+Core financial ledgers generally require robust transactional guarantees, consistency constraints, auditability and controlled update semantics.
+
+NoSQL technologies can complement relational systems for:
+
+- Customer activity tracking.
+- Device telemetry.
+- Large-scale operational logs.
+- Caching.
+- Fraud analytics.
+- Flexible document storage.
+
+The appropriate technology depends on the data model, consistency requirements, query patterns, availability requirements and recovery objectives.
+
+## **7. Client-Server Architecture and Web Programming**
+
+### **Q31. Explain the three-tier architecture of a banking application. Why is it preferable to a two-tier architecture for enterprise systems?**
+
+**Answer:**
+
+Three-tier architecture separates an application into three logical layers.
+
+**1. Presentation layer**
+
+Provides the user interface.
+
+Examples:
+
+- Internet banking portal.
+- Mobile application.
+- Administrative dashboard.
+
+**2. Application/business logic layer**
+
+Processes requests, applies business rules, validates operations and coordinates database access.
+
+Examples:
+
+- Authentication service.
+- Transaction processing service.
+- Account validation.
+- Fraud detection.
+
+**3. Database layer**
+
+Stores persistent information.
+
+Examples:
+
+- Customer records.
+- Account information.
+- Transaction history.
+- Audit records.
+
+**Advantages:**
+
+- Separation of concerns.
+- Centralized business logic.
+- Better scalability.
+- Improved security boundaries.
+- Easier maintenance.
+- Independent application and database scaling.
+
+The presentation layer should not directly access the banking database.
+
+Database access should be mediated through controlled application services.
+
+### **Q32. Explain the differences between REST and SOAP APIs. Which is suitable for an interbank integration system?**
+
+**Answer:**
+
+REST is an architectural style commonly used for web APIs. It frequently uses HTTP methods and JSON representations.
+
+SOAP is a formal messaging protocol that uses XML-based envelopes and standardized message-processing mechanisms.
+
+| Feature     | REST                                  | SOAP                                           |
+| ----------- | ------------------------------------- | ---------------------------------------------- |
+| Nature      | Architectural style                   | Messaging protocol                             |
+| Data format | Commonly JSON; others possible        | XML                                            |
+| Transport   | Commonly HTTP                         | HTTP and other transports                      |
+| Contract    | OpenAPI commonly used                 | WSDL                                           |
+| Overhead    | Usually lower                         | Generally higher                               |
+| Security    | Commonly TLS and OAuth-based controls | WS-Security and transport security can be used |
+
+REST may be suitable for modern application integration.
+
+SOAP can be appropriate where formal contracts, message-level security and legacy enterprise integration are required.
+
+For interbank communications, the decision should consider regulatory and scheme-specific specifications, interoperability, authentication, non-repudiation, message integrity and transaction-reconciliation requirements.
+
+### **Q33. Explain how HTTPS works. What role do digital certificates and TLS play in secure online banking?**
+
+**Answer:**
+
+HTTPS is HTTP protected by TLS.
+
+TLS provides:
+
+- Confidentiality.
+- Integrity.
+- Server authentication.
+- Optional client authentication.
+
+A typical TLS handshake involves:
+
+1. The client sends a ClientHello message.
+2. The server responds with a ServerHello.
+3. The server provides its certificate.
+4. The client validates the certificate chain, hostname, validity and trust.
+5. The parties establish shared cryptographic secrets through key exchange.
+6. A symmetric session key is used for efficient encrypted communication.
+7. Protected application data is exchanged.
+
+Modern TLS commonly uses TLS 1.3 or appropriately configured TLS 1.2.
+
+Public-key cryptography supports authentication and key establishment, while symmetric cryptography protects subsequent traffic.
+
+A digital certificate binds an identity to a public key through a trusted certificate authority.
+
+**Important:** HTTPS does not automatically prevent phishing, SQL injection, malicious browser extensions, compromised endpoints or account takeover. It protects the communication channel, not the entire application ecosystem.
+
+### **Q34. Explain cookies, sessions, JWT and OAuth 2.0. What security issues should be considered in an internet banking application?**
+
+**Answer:**
+
+**Cookies**
+
+Small pieces of data stored by a browser and sent to a website under applicable cookie rules.
+
+Security attributes include:
+
+- `HttpOnly`
+- `Secure`
+- `SameSite`
+
+**Sessions**
+
+Maintain server-side state associated with a user's authenticated interaction.
+
+Session identifiers should be random, unpredictable and regenerated after authentication and privilege changes.
+
+**JWT**
+
+JSON Web Token is a compact token format that can carry claims.
+
+It is often digitally signed and can optionally be encrypted.
+
+A signed JWT does not provide confidentiality.
+
+**OAuth 2.0**
+
+An authorization framework that allows clients to obtain limited access to protected resources.
+
+OpenID Connect adds an authentication layer on top of OAuth 2.0.
+
+**Security considerations for banking applications:**
+
+- Use strong authentication and appropriate MFA.
+- Apply secure session management.
+- Prevent session fixation.
+- Protect against CSRF.
+- Enforce access control on the server.
+- Validate token issuer, audience, signature and expiry.
+- Rotate and revoke credentials where necessary.
+- Avoid placing sensitive information in browser storage without appropriate risk controls.
+- Apply rate limiting and anomaly detection.
+
+### **Q35. What are load balancers and reverse proxies? Explain how they support a high-availability banking application.**
+
+**Answer:**
+
+A load balancer distributes incoming traffic across multiple application servers.
+
+Common algorithms include:
+
+- Round Robin.
+- Weighted Round Robin.
+- Least Connections.
+- IP Hash.
+
+A reverse proxy receives client requests and forwards them to backend servers.
+
+It may provide:
+
+- TLS termination.
+- Request routing.
+- Compression.
+- Caching.
+- Access control.
+- Rate limiting.
+- Web Application Firewall integration.
+
+Example:
+
+Suppose a banking portal operates four application servers.
+
+Instead of connecting users directly to one server, a load balancer distributes requests among the healthy servers.
+
+If one server becomes unavailable, health checks allow the load balancer to stop routing new requests to it.
+
+This improves availability, although it does not guarantee uninterrupted transaction processing. Shared database failure, network failure or faulty application logic may still disrupt the service.
+
+## **8. Secure Programming and Application Security**
+
+### **Q36. A banking web application is vulnerable to SQL injection. Explain how the attack occurs and how it should be prevented.**
+
+**Answer:**
+
+SQL injection occurs when untrusted input is incorporated into SQL statements in a manner that changes the intended query structure.
+
+Consider an unsafe query:
+
+```python
+query = (
+    "SELECT * FROM users WHERE username = '"
+    + username
+    + "'"
+)
+```
+
+The user-controlled input may modify the SQL statement.
+
+**Best prevention: Parameterized queries**
+
+```python
+cursor.execute(
+    "SELECT * FROM users WHERE username = %s",
+    (username,)
+)
+```
+
+The database treats the supplied value as data rather than executable SQL syntax.
+
+Other controls:
+
+- Input validation.
+- Least-privilege database accounts.
+- Avoid dynamic SQL where unnecessary.
+- Secure error handling.
+- Database activity monitoring.
+- Regular security testing.
+- Avoid exposing detailed SQL errors to users.
+
+Input validation is useful, but it does not replace parameterized queries.
+
+### **Q37. Explain XSS, CSRF, SSRF and command injection. How are they different?**
+
+**Answer:**
+
+| Vulnerability     | Explanation                                                              | Main protection                                                |
+| ----------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| XSS               | Attacker-controlled script executes in a user's browser                  | Context-aware output encoding, sanitization and CSP            |
+| CSRF              | An authenticated user's browser is induced to perform an unwanted action | Anti-CSRF tokens, SameSite cookies and origin validation       |
+| SSRF              | Server-side application makes unauthorized requests to other resources   | Strict destination allowlists and network egress controls      |
+| Command injection | Untrusted input changes an operating-system command                      | Avoid shell execution and use safe APIs with strict validation |
+
+**Banking example:**
+
+A stored XSS vulnerability in a payment application's customer details page could expose session-related information to a malicious script.
+
+A CSRF weakness could cause an authenticated user to submit an unwanted request.
+
+These are different vulnerability classes and require different defensive mechanisms.
+
+### **Q38. Explain the principle of least privilege and role-based access control in a banking institution.**
+
+**Answer:**
+
+The principle of least privilege states that every user or system should receive only the minimum permissions necessary to perform its authorized duties.
+
+Role-Based Access Control (RBAC) assigns permissions according to predefined roles.
+
+Example:
+
+| Role                   | Permissions                        |
+| ---------------------- | ---------------------------------- |
+| Cash officer           | Initiate permitted transactions    |
+| Supervisor             | Approve specified transactions     |
+| Database administrator | Administer database infrastructure |
+| Auditor                | Read audit information             |
+| Security administrator | Manage approved security controls  |
+
+A critical banking control is **segregation of duties (SoD)**.
+
+For example, the individual who initiates a high-value transaction should not be able to independently authorize and release that same transaction.
+
+Other important controls include:
+
+- Multi-factor authentication.
+- Privileged Access Management (PAM).
+- Periodic access review.
+- Temporary privilege elevation.
+- Logging privileged actions.
+- Immediate revocation of unnecessary access.
+
+### **Q39. A bank's API allows a customer to retrieve another customer's account information by changing an account ID in the request. Identify the vulnerability and propose solutions.**
+
+**Answer:**
+
+This is an object-level authorization failure, commonly associated with Broken Object Level Authorization (BOLA).
+
+The API may authenticate the user correctly but fail to verify whether the user has permission to access the requested account.
+
+Authentication establishes identity.
+
+Authorization determines what the authenticated identity may do.
+
+**Solutions:**
+
+1. Check authorization for every requested object.
+2. Derive accessible customer and account relationships from trusted server-side data.
+3. Do not rely on account IDs being secret or unpredictable.
+4. Apply tenant and customer isolation.
+5. Implement centralized authorization policies.
+6. Log and monitor unauthorized access attempts.
+7. Test APIs with different customer identities.
+
+An account identifier is not a substitute for access control.
+
+### **Q40. What is DevSecOps? Explain how security can be integrated into the software development pipeline.**
+
+**Answer:**
+
+DevSecOps integrates security practices into development and operations rather than treating security as a separate final-stage activity.
+
+A secure CI/CD pipeline may include:
+
+1. Secure source-code management.
+2. Peer code review.
+3. Static Application Security Testing (SAST).
+4. Software Composition Analysis (SCA).
+5. Secrets detection.
+6. Dependency vulnerability scanning.
+7. Container image scanning.
+8. Infrastructure-as-Code security checks.
+9. Dynamic Application Security Testing (DAST).
+10. Deployment approval and security gates.
+11. Runtime monitoring.
+12. Continuous vulnerability management.
+
+**SAST** examines source code or compiled representations without executing the application.
+
+**DAST** tests a running application by interacting with it.
+
+**SCA** identifies vulnerable third-party libraries and dependencies.
+
+For a bank, deployment automation must be combined with approval workflows, segregation of duties, audit evidence and rollback mechanisms.
+
+### **Q41. What are buffer overflow, race condition and TOCTOU vulnerabilities? Why are they important in secure programming?**
+
+**Answer:**
+
+**Buffer overflow**
+
+Occurs when a program writes more data to a memory buffer than it can hold.
+
+It can cause crashes, memory corruption or security compromise.
+
+**Race condition**
+
+Occurs when the result of an operation depends on the timing or ordering of concurrent events.
+
+**Time-of-check to time-of-use (TOCTOU)**
+
+Occurs when a resource's state changes between the time the program checks it and the time it uses it.
+
+For example, an application may verify a file's access permission but later operate on a different file because a path or file reference has been changed.
+
+**Prevention:**
+
+- Use memory-safe programming practices.
+- Use atomic operations where appropriate.
+- Apply synchronization.
+- Avoid unsafe shared mutable state.
+- Use secure file-handling APIs.
+- Minimize the interval between validation and operation.
+- Apply security analysis and testing.
+
+## **9. Internet, Web Technology and Cybersecurity**
+
+### **Q42. Explain the TCP/IP model and OSI model. How does data travel from a banking application to another server?**
+
+**Answer:**
+
+The OSI model contains seven layers:
+
+1. Physical.
+2. Data Link.
+3. Network.
+4. Transport.
+5. Session.
+6. Presentation.
+7. Application.
+
+The TCP/IP model is commonly represented through four layers:
+
+1. Network Access.
+2. Internet.
+3. Transport.
+4. Application.
+
+A banking application's HTTPS request passes through the following conceptual process:
+
+- Application layer: HTTP request.
+- Transport layer: TCP segment.
+- Internet layer: IP packet.
+- Network access layer: Ethernet or Wi-Fi frame.
+
+At the receiver, the process is reversed.
+
+Each layer provides services to the layer above it and uses the services of the layer below it.
+
+### **Q43. Compare TCP and UDP. Why is TCP commonly used for financial transaction applications?**
+
+**Answer:**
+
+TCP is connection-oriented and provides reliable, ordered byte-stream delivery.
+
+UDP is connectionless and provides datagram delivery without built-in guarantees of reliable delivery or ordering.
+
+| Feature            | TCP                     | UDP                                      |
+| ------------------ | ----------------------- | ---------------------------------------- |
+| Connection         | Connection-oriented     | Connectionless                           |
+| Reliability        | Built-in retransmission | Not inherent                             |
+| Ordering           | Ordered byte stream     | No inherent ordering                     |
+| Flow control       | Yes                     | No built-in TCP-style flow control       |
+| Congestion control | Yes                     | No built-in TCP-style congestion control |
+| Overhead           | Generally higher        | Generally lower                          |
+
+TCP is commonly used for online banking applications because reliable and ordered communication is important.
+
+However, TCP reliability does not guarantee exactly-once financial processing.
+
+For example, a client may send a payment request, the server may commit the transaction, and the response may get lost. If the client retries without idempotency controls, a duplicate payment may occur.
+
+Therefore, financial applications require transaction identifiers, idempotency, duplicate detection and reconciliation in addition to reliable transport.
+
+### **Q44. Explain DNS resolution and diagnose a case where a banking website can be accessed through its IP address but not through its domain name.**
+
+**Answer:**
+
+DNS translates a domain name into an IP address.
+
+The resolution process may involve:
+
+1. Browser cache.
+2. Operating-system DNS cache.
+3. Configured recursive DNS resolver.
+4. Root DNS server.
+5. Top-level domain DNS server.
+6. Authoritative DNS server.
+
+The resolver obtains the relevant record, such as an A or AAAA record.
+
+If a website is accessible through its IP address but not its domain, possible causes include:
+
+- Incorrect DNS records.
+- DNS propagation or caching problems.
+- Unavailable authoritative DNS servers.
+- Resolver failure.
+- Incorrect DNS forwarding.
+- Firewall restrictions on DNS.
+- Domain expiry or misconfiguration.
+
+**Troubleshooting:**
+
+```bash
+nslookup example.com
+```
+
+```bash
+dig example.com
+```
+
+```bash
+ipconfig /flushdns
+```
+
+The administrator should verify authoritative records, TTL settings, resolver connectivity, DNSSEC validation where enabled and the correct web-server configuration.
+
+A key consideration is that accessing a website through an IP address may fail HTTPS certificate or virtual-host validation even when basic IP connectivity works.
+
+### **Q45. Explain the difference between a firewall, IDS and IPS.**
+
+**Answer:**
+
+**Firewall**
+
+Controls network traffic according to configured security policies.
+
+It may filter traffic using IP addresses, ports, protocols, connection state and application information.
+
+**Intrusion Detection System (IDS)**
+
+Monitors network or host activity and generates alerts when suspicious patterns are identified.
+
+It primarily detects rather than blocks.
+
+**Intrusion Prevention System (IPS)**
+
+Monitors traffic and can automatically prevent detected malicious activity.
+
+| Feature            | Firewall                   | IDS                | IPS                      |
+| ------------------ | -------------------------- | ------------------ | ------------------------ |
+| Main function      | Access control             | Detection          | Detection and prevention |
+| Traffic blocking   | Yes                        | Usually no         | Yes                      |
+| Alerting           | Depending on configuration | Yes                | Yes                      |
+| Typical deployment | Network boundary or host   | Passive monitoring | Inline or host-based     |
+
+Banks commonly use all three as components of a broader defence-in-depth architecture.
+
+### **Q46. Explain the CIA triad and how it applies to banking information systems.**
+
+**Answer:**
+
+CIA represents Confidentiality, Integrity and Availability.
+
+**Confidentiality**
+
+Only authorized individuals or systems may access information.
+
+Example: Preventing unauthorized access to customers' account balances.
+
+Controls:
+
+- Encryption.
+- Access control.
+- MFA.
+- Data classification.
+
+**Integrity**
+
+Information must remain accurate, complete and protected against unauthorized modification.
+
+Example: Preventing unauthorized changes to financial ledger entries.
+
+Controls:
+
+- Digital signatures.
+- Hash verification.
+- Access restrictions.
+- Audit trails.
+- Database integrity constraints.
+
+**Availability**
+
+Information systems must remain accessible when needed.
+
+Example: Ensuring banking payment platforms remain operational during peak transaction periods.
+
+Controls:
+
+- Redundancy.
+- Disaster recovery.
+- Load balancing.
+- DDoS mitigation.
+- Backup systems.
+
+These three objectives often require balancing. For example, very restrictive access controls should not make essential emergency banking operations impossible.
+
+### **Q47. Compare encryption, hashing and digital signatures. Explain their importance in financial applications.**
+
+**Answer:**
+
+**Encryption**
+
+Converts readable plaintext into ciphertext using a cryptographic algorithm and key.
+
+Its primary purpose is confidentiality.
+
+**Hashing**
+
+Maps data of arbitrary length to a fixed-length digest.
+
+It is used for integrity checking, password verification and digital-signature workflows.
+
+A secure password-storage system should use a password-hashing algorithm such as Argon2id, bcrypt or scrypt, with appropriate salts and cost parameters, rather than ordinary fast hashing.
+
+**Digital signature**
+
+Uses asymmetric cryptography to provide authenticity and integrity, and can support non-repudiation within an appropriate legal and operational framework.
+
+| Technology        | Primary purpose              |
+| ----------------- | ---------------------------- |
+| AES               | Symmetric encryption         |
+| RSA               | Asymmetric cryptography      |
+| SHA-256           | Cryptographic hashing        |
+| Digital signature | Authentication and integrity |
+
+A hybrid cryptographic system combines asymmetric cryptography for authentication and key establishment with symmetric encryption for efficient data protection.
+
+### **Q48. Explain symmetric and asymmetric encryption. Why is hybrid encryption preferred in modern secure communications?**
+
+**Answer:**
+
+**Symmetric encryption** uses the same secret key for encryption and decryption.
+
+AES is a widely used symmetric cipher.
+
+Advantages:
+
+- High speed.
+- Efficient for large data volumes.
+- Relatively low computational overhead.
+
+Disadvantage:
+
+Secure key distribution is required.
+
+**Asymmetric encryption** uses a public-private key pair.
+
+Examples include RSA and elliptic-curve cryptography.
+
+Advantages:
+
+- Supports public-key authentication.
+- Helps establish shared secrets.
+- Supports digital signatures.
+
+Disadvantages:
+
+- More computationally expensive than symmetric encryption for bulk data.
+- Requires appropriate public-key infrastructure and key management.
+
+**Hybrid encryption:**
+
+1. Establish or agree on a symmetric session key using an appropriate asymmetric mechanism.
+2. Authenticate the communicating parties as required.
+3. Encrypt bulk data using the symmetric key.
+4. Protect message integrity and authenticity using authenticated encryption.
+
+Modern TLS follows this general hybrid approach.
+
+### **Q49. What is a zero-day vulnerability? How should a central bank respond when one is discovered in a critical banking application?**
+
+**Answer:**
+
+A zero-day vulnerability is a security weakness for which effective defensive mitigation may not yet be available or widely deployed when it is discovered or exploited.
+
+A response should include:
+
+1. Activate the incident response process.
+2. Assess the vulnerability's severity and exposure.
+3. Identify affected systems and dependencies.
+4. Obtain and evaluate vendor advisories.
+5. Apply available mitigations.
+6. Restrict vulnerable functionality where necessary.
+7. Increase monitoring and logging.
+8. Conduct vulnerability validation.
+9. Deploy a verified patch when available.
+10. Perform post-remediation testing.
+11. Review potential compromise and preserve evidence.
+12. Report the incident under applicable regulatory requirements.
+
+The organization should not assume that applying a patch alone resolves all consequences of a previously exploited vulnerability.
+
+### **Q50. Explain SIEM, SOC and SOAR. How do they improve a bank's cyber-defence capabilities?**
+
+**Answer:**
+
+**SIEM — Security Information and Event Management**
+
+Collects, correlates and analyzes security logs from multiple systems.
+
+Examples of log sources:
+
+- Firewalls.
+- Servers.
+- Databases.
+- Authentication systems.
+- Applications.
+- Endpoint security tools.
+
+**SOC — Security Operations Centre**
+
+A dedicated function responsible for monitoring, detecting, investigating and coordinating responses to security incidents.
+
+**SOAR — Security Orchestration, Automation and Response**
+
+Automates parts of incident handling through predefined workflows.
+
+Example:
+
+If a user account generates suspicious login activity:
+
+1. SIEM correlates abnormal login events.
+2. SOC analysts investigate.
+3. SOAR may initiate an approved account-isolation or session-revocation workflow.
+4. Investigators examine supporting evidence.
+5. The incident is documented and escalated.
+
+The primary benefit is faster detection and coordinated response, but automation should include safeguards to avoid incorrectly blocking legitimate banking operations.
+
+## **10. Data Communication and Computer Networking**
+
+Networking questions should be approached from the perspective of an enterprise network connecting branches, data centres, payment switches, service providers and external financial institutions.
+
+### **Q51. Explain the difference between a switch, router, hub and gateway. How are they used in a banking network?**
+
+**Answer:**
+
+**Hub**
+
+- Operates at the Physical Layer (Layer 1).
+- Broadcasts incoming signals to all connected ports.
+- Does not intelligently forward frames.
+- Creates a shared collision domain.
+
+**Switch**
+
+- Primarily operates at the Data Link Layer (Layer 2).
+- Uses MAC addresses to forward Ethernet frames.
+- Maintains a MAC address table.
+- Each switch port forms a separate collision domain.
+
+Layer 3 switches can also perform routing.
+
+**Router**
+
+- Operates primarily at the Network Layer (Layer 3).
+- Uses IP addresses and routing tables.
+- Connects different IP networks.
+- Selects paths using static or dynamic routing.
+
+**Gateway**
+
+A gateway connects systems or networks that may use different protocols, architectures or application interfaces.
+
+In a banking environment:
+
+- Switches connect devices within local networks.
+- Routers connect branch networks to headquarters and data centres.
+- Gateways facilitate communication between different banking or payment systems.
+- Firewalls enforce network security policies.
+
+### **Q52. Explain VLANs, inter-VLAN routing and network segmentation. Why should a bank not place all its devices in one network?**
+
+**Answer:**
+
+A Virtual Local Area Network (VLAN) logically divides a physical switched network into separate broadcast domains.
+
+For example, a bank may configure:
+
+| VLAN    | Purpose             |
+| ------- | ------------------- |
+| VLAN 10 | Administration      |
+| VLAN 20 | Finance             |
+| VLAN 30 | IT operations       |
+| VLAN 40 | Servers             |
+| VLAN 50 | Guest Wi-Fi         |
+| VLAN 60 | Security monitoring |
+
+**Advantages:**
+
+- Reduced broadcast traffic.
+- Improved network organization.
+- Better access control.
+- Logical separation.
+- Reduced lateral movement opportunities.
+
+Inter-VLAN communication requires a Layer 3 device, such as a router or Layer 3 switch.
+
+A firewall may be placed between sensitive network segments to enforce granular access policies.
+
+**Why segmentation matters:**
+
+Suppose a guest Wi-Fi device becomes compromised.
+
+If the guest network is properly isolated, the attacker should not be able to directly communicate with core banking database servers.
+
+A recommended architecture separates:
+
+- User networks.
+- Application networks.
+- Database networks.
+- Administrative networks.
+- Payment processing networks.
+- External-facing services.
+- Backup and management networks.
+
+Network segmentation is effective only when routing, firewall policies, identity controls and monitoring also enforce the intended boundaries.
+
+### **Q53. Explain the difference between static routing, RIP, OSPF and BGP. Which is suitable for a large banking network?**
+
+**Answer:**
+
+**Static routing**
+
+Routes are manually configured.
+
+Advantages:
+
+- Simple.
+- Predictable.
+- No routing-protocol overhead.
+
+Disadvantages:
+
+- Manual maintenance.
+- Poor adaptation to changing topology.
+
+**RIP**
+
+Routing Information Protocol is a distance-vector protocol.
+
+- Uses hop count.
+- Maximum usable hop count is 15.
+- Suitable only for relatively small and simple networks.
+
+**OSPF**
+
+Open Shortest Path First is a link-state routing protocol.
+
+- Uses Dijkstra's SPF algorithm.
+- Calculates shortest-path routes.
+- Supports hierarchical areas.
+- Converges faster than traditional RIP in suitably designed networks.
+
+**BGP**
+
+Border Gateway Protocol is a path-vector routing protocol.
+
+- Exchanges routing information between autonomous systems.
+- Uses attributes and routing policies.
+- Essential for Internet-scale routing.
+
+**Banking network recommendation:**
+
+A large private banking network may use OSPF or an appropriate enterprise routing protocol internally.
+
+BGP may be used for connections with multiple Internet service providers or external autonomous systems.
+
+Static routes remain useful for selected fixed paths and default routes.
+
+### **Q54. What is subnetting? A bank is assigned the network 192.168.10.0/24. It needs four equally sized subnets. Calculate the subnet addresses, usable hosts and broadcast addresses.**
+
+**Answer:**
+
+The original network is:
+
+\\[ 192.168.10.0/24 \\]
+
+A /24 network contains:
+
+\\[ 2^{32-24}=256 \\]
+
+Total addresses.
+
+Four equal subnets require borrowing two host bits:
+
+\\[ 2^2=4 \\]
+
+The new prefix is:
+
+\\[ /24+2=/26 \\]
+
+Each subnet has:
+
+\\[ 2^{32-26}=64 \\]
+
+Total addresses.
+
+Usable IPv4 host addresses:
+
+\\[ 64-2=62 \\]
+
+The subnet mask is:
+
+`255.255.255.192`
+
+Calculated subnet allocation
+
+| Subnet | Network address   | Usable host range | Broadcast |
+| ------ | ----------------- | ----------------- | --------- |
+| 1      | 192.168.10.0/26   | .1 – .62          | .63       |
+| 2      | 192.168.10.64/26  | .65 – .126        | .127      |
+| 3      | 192.168.10.128/26 | .129 – .190       | .191      |
+| 4      | 192.168.10.192/26 | .193 – .254       | .255      |
+
+Each subnet contains 62 usable host addresses.
+
+### **Q55. A bank has four departments requiring 100, 50, 25 and 10 host addresses respectively. Design an efficient VLSM allocation using 192.168.1.0/24.**
+
+**Answer:**
+
+Variable Length Subnet Masking (VLSM) allocates different subnet sizes according to actual requirements.
+
+The largest network should be allocated first.
+
+**Department A: 100 hosts**
+
+A /25 subnet has:
+
+\\[ 2^{7}-2=126 \\]
+
+Usable addresses.
+
+Allocation:
+
+`192.168.1.0/25`
+
+**Department B: 50 hosts**
+
+A /26 subnet has:
+
+\\[ 2^6-2=62 \\]
+
+Allocation:
+
+`192.168.1.128/26`
+
+**Department C: 25 hosts**
+
+A /27 subnet has:
+
+\\[ 2^5-2=30 \\]
+
+Allocation:
+
+`192.168.1.192/27`
+
+**Department D: 10 hosts**
+
+A /28 subnet has:
+
+\\[ 2^4-2=14 \\]
+
+Allocation:
+
+`192.168.1.224/28`
+
+Final allocation:
+
+| Department | Network          | Usable range | Broadcast |
+| ---------- | ---------------- | ------------ | --------- |
+| A          | 192.168.1.0/25   | .1 – .126    | .127      |
+| B          | 192.168.1.128/26 | .129 – .190  | .191      |
+| C          | 192.168.1.192/27 | .193 – .222  | .223      |
+| D          | 192.168.1.224/28 | .225 – .238  | .239      |
+
+Addresses from 192.168.1.240 to 192.168.1.255 remain unused.
+
+### **Q56. Explain NAT, PAT, Static NAT and Dynamic NAT. Why are they used in enterprise networks?**
+
+**Answer:**
+
+Network Address Translation (NAT) modifies IP address information when packets move between network domains.
+
+**Static NAT**
+
+Maps one private IP address to one public IP address.
+
+**Dynamic NAT**
+
+Allocates addresses from a configured public IP address pool.
+
+**PAT (Port Address Translation)**
+
+Allows multiple internal devices to share one public IP address using different port mappings.
+
+Example:
+
+| Internal address  | Translated address |
+| ----------------- | ------------------ |
+| 192.168.1.10:5000 | 203.0.113.1:40001  |
+| 192.168.1.11:5000 | 203.0.113.1:40002  |
+
+**Advantages:**
+
+- Conserves public IPv4 addresses.
+- Allows private addressing internally.
+- Simplifies certain aspects of network addressing.
+
+However, NAT is not a replacement for a firewall or a comprehensive security architecture.
+
+### **Q57. Explain how Spanning Tree Protocol prevents switching loops. What happens if STP is incorrectly configured?**
+
+**Answer:**
+
+Ethernet switching networks can suffer from Layer 2 loops when redundant physical paths create circular forwarding paths.
+
+Broadcast frames may circulate repeatedly, resulting in:
+
+- Broadcast storms.
+- MAC address table instability.
+- Duplicate frame delivery.
+- Network congestion.
+- Service disruption.
+
+STP prevents loops by logically disabling selected redundant paths.
+
+Its main process involves:
+
+1. Selecting a Root Bridge.
+2. Calculating Root Ports.
+3. Selecting Designated Ports.
+4. Placing redundant paths into a non-forwarding state.
+
+RSTP improves convergence compared with traditional STP.
+
+**Banking network example:**
+
+Two switches connect through multiple redundant links.
+
+Without loop prevention, a broadcast frame may circulate continuously.
+
+With STP/RSTP, one path is blocked logically while another remains available. If the active path fails, the topology can reconverge.
+
+Important configuration considerations include root bridge placement, edge-port configuration and protections against accidental or malicious topology changes.
+
+### **Q58. Explain DHCP snooping and Dynamic ARP Inspection. How do they improve LAN security?**
+
+**Answer:**
+
+**DHCP snooping**
+
+Acts as a Layer 2 security mechanism that distinguishes trusted DHCP server-facing ports from untrusted client-facing ports.
+
+It builds a binding database containing information such as:
+
+- IP address.
+- MAC address.
+- VLAN.
+- Interface.
+- Lease information.
+
+It helps prevent rogue DHCP servers from assigning unauthorized network configuration.
+
+**Dynamic ARP Inspection (DAI)**
+
+Validates ARP packets against trusted information, often using the DHCP snooping binding database.
+
+It helps prevent ARP spoofing and certain man-in-the-middle attacks.
+
+**Banking example:**
+
+An attacker connects an unauthorized device to an internal switch and attempts to impersonate a gateway.
+
+DAI can detect ARP information that does not match the trusted binding database and reject the invalid packet.
+
+Other complementary controls include port security, 802.1X, VLAN segmentation and endpoint monitoring.
+
+### **Q59. Compare IPv4 and IPv6. What are the major challenges in migrating a banking network from IPv4 to IPv6?**
+
+**Answer:**
+
+| Feature        | IPv4                                | IPv6                               |
+| -------------- | ----------------------------------- | ---------------------------------- |
+| Address length | 32 bits                             | 128 bits                           |
+| Notation       | Dotted decimal                      | Hexadecimal, colon-separated       |
+| Address space  | Approximately 4.3 billion addresses | \\(2^{128}\\) addresses            |
+| Broadcast      | Supported                           | No broadcast; multicast is used    |
+| Header         | Variable length                     | Fixed 40-byte base header          |
+| Configuration  | Manual/DHCP                         | SLAAC and/or DHCPv6                |
+| Fragmentation  | Routers and hosts can fragment      | Source host performs fragmentation |
+
+IPv6 migration challenges:
+
+- Legacy application compatibility.
+- Firewall rule migration.
+- Address planning.
+- DNS configuration.
+- Monitoring-tool support.
+- Staff training.
+- Security policy updates.
+- Dual-stack complexity.
+
+IPv6 uses Neighbor Discovery Protocol (NDP) rather than IPv4 ARP for local-link neighbor discovery.
+
+### **Q60. A branch office cannot access the central banking server, but all local systems are working. Describe a structured troubleshooting approach.**
+
+**Answer:**
+
+The issue may involve local network configuration, routing, WAN connectivity, DNS, firewalls or the central server.
+
+A structured troubleshooting process is essential.
+
+**Step 1: Check physical connectivity**
+
+Inspect cables, switch port status, wireless links and router interfaces.
+
+**Step 2: Verify IP configuration**
+
+```bash
+ipconfig /all
+```
+
+or:
+
+```bash
+ip addr
+```
+
+Check IP address, subnet mask, gateway and DNS configuration.
+
+**Step 3: Test local connectivity**
+
+Ping the default gateway.
+
+**Step 4: Test remote reachability**
+
+```bash
+ping <server-ip>
+```
+
+**Step 5: Analyze network path**
+
+```bash
+tracert <server-ip>
+```
+
+or:
+
+```bash
+traceroute <server-ip>
+```
+
+**Step 6: Test DNS**
+
+```bash
+nslookup <server-domain>
+```
+
+**Step 7: Verify the service port**
+
+For example:
+
+```bash
+Test-NetConnection <server-ip> -Port 443
+```
+
+**Step 8: Inspect security controls**
+
+Check VPN tunnels, firewall policies, routing ACLs, IPS alerts and network segmentation rules.
+
+**Step 9: Coordinate with the data-centre team**
+
+Check whether the service is running, whether its load balancer is healthy and whether the relevant backend is accessible.
+
+**Step 10: Preserve evidence and document the resolution.**
+
+The objective is to isolate the fault rather than randomly restart devices.
+
+## **11. Operating Systems and System Administration**
+
+### **Q61. Explain processes, threads and context switching. Why are they important in high-volume transaction processing?**
+
+**Answer:**
+
+A process is an executing program with its own address space and system resources.
+
+A thread is an execution unit within a process.
+
+Threads within a process generally share:
+
+- Code.
+- Data.
+- Heap.
+- Process resources.
+
+Each thread maintains its own execution context, including registers and stack.
+
+**Context switching** occurs when the CPU switches execution from one process or thread to another.
+
+It involves saving and restoring execution state.
+
+Context switching is necessary for multitasking but introduces overhead.
+
+For a banking transaction platform, concurrency allows many requests to be processed simultaneously.
+
+However, too many threads can increase:
+
+- Context-switch overhead.
+- Memory consumption.
+- Lock contention.
+- Scheduling overhead.
+
+The number of execution threads should therefore be selected according to available CPU cores, workload characteristics and downstream system capacity.
+
+### **Q62. Compare FCFS, SJF, Round Robin and Priority Scheduling. Calculate average waiting time for a scheduling scenario.**
+
+**Answer:**
+
+Four major CPU scheduling algorithms are:
+
+**FCFS:** First-Come, First-Served.
+
+Processes execute in arrival order.
+
+**SJF:** Shortest Job First.
+
+The process with the smallest burst time is selected first.
+
+**Round Robin:** Each process receives a fixed time quantum.
+
+**Priority Scheduling:** The highest-priority process executes first.
+
+Consider three processes arriving at time zero:
+
+| Process | Burst time |
+| ------- | ---------- |
+| P1      | 6 ms       |
+| P2      | 2 ms       |
+| P3      | 4 ms       |
+
+Using non-preemptive SJF:
+
+Execution order:
+
+\\[ P2\rightarrow P3\rightarrow P1 \\]
+
+Waiting times:
+
+- P2 = 0 ms.
+- P3 = 2 ms.
+- P1 = 6 ms.
+
+Average waiting time:
+
+\\[ \frac{0+2+6}{3} =2.67\text{ ms} \\]
+
+Now consider FCFS:
+
+\\[ P1\rightarrow P2\rightarrow P3 \\]
+
+Waiting times:
+
+- P1 = 0 ms.
+- P2 = 6 ms.
+- P3 = 8 ms.
+
+Average waiting time:
+
+\\[ \frac{0+6+8}{3} =4.67\text{ ms} \\]
+
+SJF provides a lower average waiting time in this example, but it may cause starvation of long processes.
+
+### **Q63. What is deadlock in operating systems? Explain the Banker's Algorithm.**
+
+**Answer:**
+
+Deadlock occurs when processes are unable to proceed because each waits for resources held by another.
+
+The four necessary conditions are:
+
+1. Mutual exclusion.
+2. Hold and wait.
+3. No preemption.
+4. Circular wait.
+
+The Banker's Algorithm is a deadlock-avoidance algorithm.
+
+It evaluates whether granting a resource request will leave the system in a safe state.
+
+Important data structures:
+
+- Available: Currently available resources.
+- Max: Maximum resource demand.
+- Allocation: Resources already allocated.
+- Need: Remaining resource requirement.
+
+\\[ Need=Max-Allocation \\]
+
+**Example:**
+
+Suppose three processes require resources:
+
+| Process | Allocation | Maximum |
+| ------- | ---------- | ------- |
+| P1      | 1          | 3       |
+| P2      | 2          | 4       |
+| P3      | 1          | 2       |
+
+Assume total resources = 10.
+
+Allocated resources:
+
+\\[ 1+2+1=4 \\]
+
+Available resources:
+
+\\[ 10-4=6 \\]
+
+Remaining needs:
+
+- P1 = 2.
+- P2 = 2.
+- P3 = 1.
+
+A possible safe sequence is:
+
+\\[ P1\rightarrow P2\rightarrow P3 \\]
+
+The exact safe sequence may vary, but a system is safe when at least one complete sequence exists in which all processes can finish.
+
+### **Q64. Explain virtual memory, paging, segmentation, page faults and thrashing.**
+
+**Answer:**
+
+Virtual memory provides each process with a logical address space that can be mapped to physical memory.
+
+It enables a system to execute processes whose total virtual memory requirements exceed available physical RAM.
+
+**Paging**
+
+Divides virtual memory into fixed-sized pages and physical memory into frames.
+
+**Segmentation**
+
+Divides memory into logical variable-sized segments such as code, data and stack.
+
+**Page fault**
+
+Occurs when a process accesses a virtual page that is not currently mapped to a valid resident physical frame.
+
+The operating system must resolve the fault or terminate the process if the access is invalid.
+
+**Thrashing**
+
+Occurs when a system spends excessive time transferring pages between memory and secondary storage rather than executing useful processes.
+
+Causes include:
+
+- Insufficient RAM.
+- Excessive process concurrency.
+- Poor working-set management.
+- High memory pressure.
+
+Solutions include:
+
+- Increasing physical memory.
+- Reducing memory-intensive workloads.
+- Optimizing applications.
+- Reviewing process concurrency.
+- Using appropriate memory-management policies.
+
+### **Q65. A bank's Linux server becomes unusually slow. Explain how you would investigate the problem using Linux commands.**
+
+**Answer:**
+
+A systematic investigation should examine CPU, memory, storage, processes, networking and system logs.
+
+**CPU and process utilization**
+
+```bash
+top
+```
+
+```bash
+htop
+```
+
+**Memory usage**
+
+```bash
+free -h
+```
+
+**Disk utilization**
+
+```bash
+df -h
+```
+
+**Disk I/O**
+
+```bash
+iostat -xz 1
+```
+
+**Process listing**
+
+```bash
+ps aux
+```
+
+**System load**
+
+```bash
+uptime
+```
+
+**Network connections**
+
+```bash
+ss -tulnp
+```
+
+**System logs**
+
+```bash
+journalctl -p err
+```
+
+**Failed services**
+
+```bash
+systemctl --failed
+```
+
+Interpretation:
+
+- High CPU utilization: Identify CPU-intensive processes.
+- High memory pressure: Investigate memory consumption and swapping.
+- High disk latency: Investigate storage performance.
+- High load average: Examine runnable and uninterruptible processes.
+- Failed services: Review logs and dependencies.
+- Network saturation: Investigate bandwidth, retransmissions and connection counts.
+
+The correct solution depends on the measured bottleneck.
+
+### **Q66. Explain RAID levels and recommend a suitable arrangement for a critical database server.**
+
+**Answer:**
+
+RAID combines multiple physical disks into a logical storage arrangement to improve performance, availability or both.
+
+| RAID    | Technique                 | Minimum disks | Fault tolerance                      |
+| ------- | ------------------------- | ------------- | ------------------------------------ |
+| RAID 0  | Striping                  | 2             | None                                 |
+| RAID 1  | Mirroring                 | 2             | One disk per mirror pair             |
+| RAID 5  | Distributed single parity | 3             | One disk failure                     |
+| RAID 6  | Distributed dual parity   | 4             | Two disk failures                    |
+| RAID 10 | Mirroring + striping      | 4             | Depends on mirror-group distribution |
+
+**RAID 0:** High performance but no redundancy.
+
+**RAID 1:** Provides redundancy through mirrored disks.
+
+**RAID 5:** Uses one distributed parity block per stripe.
+
+**RAID 6:** Uses two independent parity blocks per stripe.
+
+**RAID 10:** Combines mirrored pairs with striping.
+
+For a critical transaction-processing database, RAID 10 may be suitable where high write performance and redundancy are priorities.
+
+RAID is not a substitute for backups, replication or disaster recovery.
+
+A database administrator must also consider controller redundancy, drive endurance, storage latency and backup recovery requirements.
+
+## **12. Emerging Technologies and Modern System Architecture**
+
+This section deserves considerable attention because it tests whether a candidate understands contemporary systems and can justify adopting new technology.
+
+The important distinction is that modern technologies do not necessarily make all previous technologies obsolete. They often solve specific limitations while introducing new complexity and operational requirements.
+
+### **Q67. What is Docker? Explain how containerization differs from traditional virtualization.**
+
+**Answer:**
+
+Docker is a platform and ecosystem for building, distributing and running containerized applications.
+
+A container packages an application with its dependencies and configuration into a portable unit.
+
+Traditional virtual machines use a hypervisor to virtualize hardware.
+
+Each virtual machine typically runs its own guest operating system.
+
+Containers generally share the host operating system kernel.
+
+| Feature              | Virtual Machine              | Container                                    |
+| -------------------- | ---------------------------- | -------------------------------------------- |
+| Virtualization       | Hardware-level               | Operating-system-level                       |
+| Guest OS             | Usually separate per VM      | Shares host kernel                           |
+| Resource consumption | Generally higher             | Generally lower                              |
+| Startup              | Usually slower               | Usually faster                               |
+| Isolation            | Stronger OS-level separation | Process and namespace-based isolation        |
+| Portability          | VM image portability         | Image portability across compatible runtimes |
+
+**Why containers are preferred in many environments:**
+
+- Faster application startup.
+- Consistent environments.
+- Better resource utilization.
+- Easier deployment.
+- Simplified application packaging.
+- Support for microservices.
+
+**Banking application example:**
+
+A bank develops a transaction-reporting application.
+
+The development environment uses one version of a library, while production uses another.
+
+Containerization packages the application and its dependencies into an image, reducing such environmental inconsistencies.
+
+However, containers still need secure configuration, resource limits, image scanning, network isolation and controlled access.
+
+### **Q68. What is Kubernetes? Why is it needed when Docker already exists?**
+
+**Answer:**
+
+Kubernetes is a container orchestration platform.
+
+Docker or another container runtime can run containers individually, but managing hundreds or thousands of containers across multiple machines requires additional orchestration.
+
+Kubernetes manages:
+
+- Container deployment.
+- Scheduling.
+- Scaling.
+- Service discovery.
+- Load balancing.
+- Health checking.
+- Self-healing.
+- Rolling updates.
+- Configuration and secrets management.
+
+Important Kubernetes components:
+
+**Control Plane**
+
+- API Server.
+- Scheduler.
+- Controller Manager.
+- etcd.
+
+**Worker Node**
+
+- Kubelet.
+- Container runtime.
+- Network components.
+
+Important resources:
+
+- Pod.
+- Deployment.
+- Service.
+- ConfigMap.
+- Secret.
+- StatefulSet.
+- Persistent Volume.
+- Horizontal Pod Autoscaler.
+
+**Banking application example:**
+
+A mobile banking API receives a sudden increase in traffic during a salary-payment period.
+
+Kubernetes can increase the number of application replicas based on configured scaling metrics.
+
+When a container fails its health checks, the platform can restart or replace it.
+
+However, Kubernetes cannot automatically solve:
+
+- Database consistency problems.
+- Duplicate payment processing.
+- Incorrect application logic.
+- Poorly designed external dependencies.
+
+It improves application orchestration, not business correctness.
+
+### **Q69. Compare Docker Compose, Kubernetes and virtual machines. When should each be used?**
+
+**Answer:**
+
+**Docker Compose**
+
+Used to define and run multi-container applications, especially in development, testing and smaller deployments.
+
+**Kubernetes**
+
+Used for orchestrating container workloads across clusters, including larger production environments.
+
+**Virtual Machines**
+
+Used to run complete operating systems and isolate workloads at the virtual hardware level.
+
+| Scenario                                   | Suitable technology                                     |
+| ------------------------------------------ | ------------------------------------------------------- |
+| Local development environment              | Docker Compose                                          |
+| Small application deployment               | Containers with appropriate orchestration               |
+| Large microservices platform               | Kubernetes                                              |
+| Different operating systems on one host    | Virtual machines                                        |
+| Legacy application requiring a complete OS | Virtual machine                                         |
+| Highly isolated infrastructure workload    | VM and/or appropriately hardened container architecture |
+
+The choice should depend on complexity, scale, security, skill availability and operational cost.
+
+### **Q70. What is Infrastructure as Code (IaC)? Explain its importance in financial-sector IT infrastructure.**
+
+**Answer:**
+
+Infrastructure as Code enables infrastructure to be provisioned and managed through machine-readable configuration.
+
+Examples include:
+
+- Terraform.
+- Ansible.
+- Pulumi.
+- CloudFormation.
+
+Instead of manually configuring servers, networks and cloud resources, administrators describe the desired configuration in code.
+
+**Advantages:**
+
+1. Repeatable infrastructure deployment.
+2. Version control.
+3. Reduced configuration drift.
+4. Faster disaster recovery.
+5. Standardized environments.
+6. Better auditability.
+7. Automated compliance checking.
+
+**Scenario:**
+
+A bank has 30 branch-server environments that require consistent configuration.
+
+Manual configuration may result in inconsistent firewall rules, package versions and permissions.
+
+IaC enables standardized configurations to be deployed and validated repeatedly.
+
+For financial institutions, IaC should include peer review, approval, secure state management, secret protection and controlled production deployment.
+
+### **Q71. Compare monolithic architecture, microservices, serverless computing and event-driven architecture.**
+
+**Answer:**
+
+**Monolithic architecture**
+
+The application is developed as a unified deployment.
+
+**Microservices**
+
+The application is divided into independently deployable services.
+
+**Serverless computing**
+
+Cloud providers manage the underlying infrastructure, while developers deploy functions or services that execute on demand.
+
+Examples include Function as a Service (FaaS).
+
+**Event-driven architecture**
+
+Components communicate through events.
+
+For example:
+
+1. A payment service publishes a `PaymentInitiated` event.
+2. A fraud-detection service consumes the event.
+3. A notification service processes the relevant result.
+4. A reporting service updates operational information.
+
+An event-driven architecture often uses message brokers such as:
+
+- Apache Kafka.
+- RabbitMQ.
+- Apache Pulsar.
+
+**Comparison:**
+
+| Feature          | Monolith                     | Microservices                        | Serverless                             | Event-driven                  |
+| ---------------- | ---------------------------- | ------------------------------------ | -------------------------------------- | ----------------------------- |
+| Deployment       | Unified                      | Independent services                 | Functions/services                     | Event consumers and producers |
+| Scaling          | Application-wide             | Service-specific                     | Provider-managed scaling               | Consumer/partition scaling    |
+| Complexity       | Lower initially              | Higher                               | Platform-dependent                     | Asynchronous flow complexity  |
+| State management | Usually centralized          | Distributed                          | Often externalized                     | Event and state management    |
+| Best suited for  | Smaller unified applications | Large independently evolving systems | Event-driven or intermittent workloads | Loosely coupled systems       |
+
+For banking, event-driven architecture is valuable for notifications, audit events and asynchronous reporting.
+
+It requires careful handling of duplicate delivery, message ordering, retries and eventual consistency.
+
+### **Q72. Explain Apache Kafka. Why would a central bank or financial institution use it?**
+
+**Answer:**
+
+Apache Kafka is a distributed event-streaming platform.
+
+It enables applications to publish, store and consume event streams.
+
+Important concepts:
+
+**Producer:** Publishes messages.
+
+**Consumer:** Reads messages.
+
+**Topic:** Logical category of events.
+
+**Partition:** A topic's ordered subset of messages.
+
+**Offset:** Position of a record within a partition.
+
+**Broker:** A Kafka server.
+
+**Consumer Group:** A set of consumers coordinating message processing.
+
+**Replication:** Maintains copies of partitions across brokers for fault tolerance.
+
+**Banking use cases:**
+
+- Transaction event streaming.
+- Fraud detection.
+- Audit event distribution.
+- Real-time monitoring.
+- Data integration.
+- Financial reporting.
+- Customer notification workflows.
+
+**Important distinction:** Kafka is not a core financial ledger or an automatic guarantee of exactly-once business processing.
+
+A consumer may receive a message more than once, especially during retries or rebalancing.
+
+Therefore, payment-related event consumers should use idempotency, transactional boundaries and reconciliation.
+
+### **Q73. Compare Apache Kafka and RabbitMQ. Which should be selected for a banking transaction environment?**
+
+**Answer:**
+
+Apache Kafka is primarily designed for distributed event streaming and durable, replayable event logs.
+
+RabbitMQ is a message broker that supports flexible routing and traditional message-queue patterns.
+
+| Feature            | Kafka                           | RabbitMQ                                      |
+| ------------------ | ------------------------------- | --------------------------------------------- |
+| Primary model      | Distributed event log           | Message broker                                |
+| Message replay     | Native offset-based replay      | Different acknowledgement and retention model |
+| Throughput         | Very high in suitable workloads | Depends on workload and configuration         |
+| Routing            | Topic/partition based           | Rich exchange and routing-key model           |
+| Common application | Event streaming                 | Task queues and message routing               |
+| Consumer tracking  | Offsets                         | Message acknowledgements                      |
+
+Kafka is especially suitable for large-scale event streams and analytics pipelines.
+
+RabbitMQ can be appropriate for task queues, command distribution and workflow messaging.
+
+A financial institution may use both for different functions.
+
+Neither technology should replace the controls required by a transaction-processing or settlement ledger.
+
+### **Q74. Explain Redis. How can caching improve a banking application's performance, and what risks must be considered?**
+
+**Answer:**
+
+Redis is an in-memory data store that supports multiple data structures and common caching patterns.
+
+It supports:
+
+- Strings.
+- Hashes.
+- Lists.
+- Sets.
+- Sorted sets.
+- Streams.
+
+A bank may use Redis for:
+
+- Session information.
+- Frequently accessed reference data.
+- Temporary authentication information.
+- API rate limiting.
+- Frequently requested dashboard data.
+
+**Caching benefits:**
+
+Without caching, repeated requests may query the database unnecessarily.
+
+With caching:
+
+1. The application checks the cache.
+2. If data is available, it returns the cached value.
+3. Otherwise, it retrieves the data from the database.
+4. It optionally stores the result in the cache.
+
+**Risks:**
+
+- Stale data.
+- Cache invalidation problems.
+- Memory exhaustion.
+- Unauthorized cache access.
+- Cache poisoning.
+- Data leakage.
+- Inconsistent state between cache and database.
+
+**Critical banking principle:** A cache should not become the authoritative source of financial ledger balances unless the complete architecture explicitly provides the necessary consistency and durability guarantees.
+
+### **Q75. Explain the difference between Elasticsearch, OpenSearch and traditional relational database search.**
+
+**Answer:**
+
+Elasticsearch and OpenSearch are distributed search and analytics engines commonly used for full-text search, log analysis and operational observability.
+
+Relational databases are designed to manage structured records and transactions.
+
+| Feature           | Relational DB                       | Elasticsearch/OpenSearch                     |
+| ----------------- | ----------------------------------- | -------------------------------------------- |
+| Primary use       | Transactional data                  | Search and analytics                         |
+| Query model       | SQL                                 | Search/query DSL                             |
+| Full-text search  | Supported                           | Core capability                              |
+| ACID transactions | Depends on engine, generally strong | Not equivalent to relational OLTP guarantees |
+| Best suited for   | Banking records, ledgers            | Logs, searchable documents and monitoring    |
+
+A bank may store transaction records in a relational database and send selected searchable information to a search engine.
+
+The search engine should not be treated as the authoritative financial ledger.
+
+### **Q76. What is Infrastructure Monitoring and Observability? Explain metrics, logs and traces.**
+
+**Answer:**
+
+Observability is the ability to understand a system's internal state based on its externally available outputs.
+
+It generally relies on three major data types.
+
+**Metrics**
+
+Numerical measurements collected over time.
+
+Examples:
+
+- CPU usage.
+- Memory usage.
+- Request latency.
+- Request rate.
+- Error rate.
+
+**Logs**
+
+Timestamped records of events.
+
+Examples:
+
+- Login failures.
+- Database errors.
+- Transaction processing failures.
+- Configuration changes.
+
+**Traces**
+
+Track the execution of a request across distributed components.
+
+For example, one payment request may travel through:
+
+- API gateway.
+- Authentication service.
+- Payment service.
+- Account service.
+- Database.
+
+Distributed tracing helps identify which component introduces latency or errors.
+
+**Important tools:**
+
+- Prometheus.
+- Grafana.
+- OpenTelemetry.
+- Jaeger.
+- ELK/OpenSearch stacks.
+
+For a central bank, observability is particularly important because a transaction failure may involve multiple systems, service providers and network paths.
+
+### **Q77. Explain Zero Trust Architecture. Why is the traditional perimeter-based security model insufficient?**
+
+**Answer:**
+
+Traditional perimeter-based security assumes that users and devices inside an organizational network are relatively trustworthy.
+
+This is insufficient because internal networks can be compromised through:
+
+- Stolen credentials.
+- Malicious insiders.
+- Compromised endpoints.
+- Supply-chain attacks.
+- Lateral movement.
+
+Zero Trust Architecture follows the principle of:
+
+**Never trust implicitly; verify explicitly.**
+
+Its important principles include:
+
+- Continuous authentication and authorization.
+- Least-privilege access.
+- Device posture verification.
+- Micro-segmentation.
+- Continuous monitoring.
+- Strong identity management.
+- Context-aware access decisions.
+
+**Banking example:**
+
+An employee working inside the headquarters network should not automatically receive access to a core banking database.
+
+Access must be authorized according to job responsibility, device health, authentication status and the intended operation.
+
+### **Q78. A bank wants to modernize its legacy systems using containers and microservices. Explain a suitable migration strategy and its risks.**
+
+**Answer:**
+
+A complete rewrite is not always necessary or advisable.
+
+A controlled modernization approach is preferable.
+
+**Phase 1: Assessment**
+
+Identify:
+
+- Legacy application dependencies.
+- Database relationships.
+- Business-critical functionality.
+- Performance bottlenecks.
+- Security risks.
+- Integration interfaces.
+
+**Phase 2: Prioritization**
+
+Select relatively independent and lower-risk components first.
+
+Examples:
+
+- Notification services.
+- Reporting APIs.
+- Document processing.
+- Customer-facing information services.
+
+**Phase 3: Architecture modernization**
+
+Introduce:
+
+- API gateways.
+- Containerization.
+- Centralized logging.
+- Observability.
+- Automated deployment pipelines.
+- Secure identity management.
+
+**Phase 4: Gradual migration**
+
+Apply the Strangler Fig pattern, where new services progressively replace selected functions of the legacy system.
+
+**Phase 5: Validation**
+
+Perform:
+
+- Functional testing.
+- Data reconciliation.
+- Performance testing.
+- Security testing.
+- Failover testing.
+- User acceptance testing.
+
+**Major risks:**
+
+- Distributed transaction complexity.
+- Increased operational overhead.
+- Poor service boundaries.
+- Inadequate monitoring.
+- Data inconsistency.
+- Security misconfiguration.
+- Vendor dependency.
+
+The objective is not simply to adopt fashionable technology. It is to achieve measurable improvements in resilience, maintainability, security and performance.
+
+## **13. Fintech, Digital Banking and Payment Systems**
+
+High priority for Bangladesh Bank
+
+This subject deserves particular emphasis because it directly relates to Bangladesh Bank's functions as a central bank, regulator and operator of important financial infrastructure.
+
+### **Q79. Explain the different payment systems operated or facilitated by Bangladesh Bank. Compare their purposes, working mechanisms and applications.**
+
+**Answer:**
+
+Bangladesh Bank has established and operates or oversees multiple payment infrastructure systems to facilitate domestic interbank transactions.
+
+The important systems include:
+
+**1. Bangladesh Automated Cheque Processing System (BACPS)**
+
+BACPS processes paper-based payment instruments electronically.
+
+It uses Cheque Imaging and Truncation (CIT) technology.
+
+Instead of physically transporting cheques between banks for every clearing operation, cheque images and related information are exchanged electronically.
+
+Applications:
+
+- Cheque clearing.
+- Pay orders.
+- Dividend warrants.
+- Refund warrants.
+
+BACPS operates using batch processing.
+
+**2. Bangladesh Electronic Funds Transfer Network (BEFTN)**
+
+BEFTN facilitates electronic credit and debit transfers between participating institutions.
+
+Examples:
+
+- Salary payments.
+- Government allowances.
+- Domestic remittances.
+- Dividend payments.
+- Utility bills.
+- Insurance premiums.
+- Corporate payments.
+
+BEFTN is particularly useful for bulk electronic transfers.
+
+**3. National Payment Switch Bangladesh (NPSB)**
+
+NPSB facilitates interoperability among participating financial institutions.
+
+Its services include:
+
+- Interbank ATM transactions.
+- POS transactions.
+- Internet Banking Fund Transfer.
+
+The key advantage is that customers can access participating institutions' services without requiring every financial institution to build a separate bilateral connection with every other institution.
+
+**4. Bangladesh Real Time Gross Settlement (BD-RTGS)**
+
+BD-RTGS processes individual payments in real time and on a gross basis.
+
+Each transaction is settled individually rather than waiting for multiple payments to be netted in a batch.
+
+It is designed for high-value and time-critical transactions.
+
+**5. Bangla QR**
+
+Bangla QR is the national interoperable QR-based merchant payment standard.
+
+It allows participating banks, mobile financial services providers and other payment institutions to support merchant payments using a common standardized QR code.
+
+Its major benefit is interoperability and reduced merchant acquisition complexity.
+
+**6. Interoperable Digital Transaction Platform (Binimoy)**
+
+Binimoy is an Interoperable Digital Transaction Platform (IDTP).
+
+Bangladesh Bank issued operating rules for the platform in 2024.
+
+Its objective is to facilitate interoperable digital transactions across participating financial service providers.
+
+**Comparison:**
+
+| System    | Main purpose                       | Processing characteristic                   |
+| --------- | ---------------------------------- | ------------------------------------------- |
+| BACPS     | Cheque clearing                    | Image-based batch processing                |
+| BEFTN     | Electronic funds transfer          | Batch-oriented electronic transfers         |
+| NPSB      | Interbank interoperability         | Transaction switching                       |
+| BD-RTGS   | High-value payment settlement      | Real-time gross settlement                  |
+| Bangla QR | Merchant payments                  | Interoperable QR payments                   |
+| Binimoy   | Interoperable digital transactions | Cross-provider digital transaction platform |
+
+**Important examination distinction:** A payment switch, clearing system and settlement system perform different functions. A system may facilitate transaction routing without independently providing final settlement.
+
+Bangladesh Bank's official payment-system documentation provides descriptions of these platforms and their roles.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+3
+
+
+
+### **Q80. Explain the difference between payment, clearing and settlement. Why is this distinction important in an interbank payment system?**
+
+**Answer:**
+
+These are three related but separate stages of a payment process.
+
+**Payment**
+
+The transfer instruction initiated by a payer to transfer money to a beneficiary.
+
+**Clearing**
+
+The process of transmitting, validating, reconciling and calculating obligations arising from payment instructions.
+
+In a multilateral clearing arrangement, the system may calculate the net amount each participant owes or is entitled to receive.
+
+**Settlement**
+
+The actual discharge of financial obligations between participants through the transfer of funds.
+
+Consider three banks:
+
+- Bank A owes Bank B Tk. 10 million.
+- Bank B owes Bank C Tk. 7 million.
+- Bank C owes Bank A Tk. 5 million.
+
+Under gross settlement, the system settles each obligation individually.
+
+Under multilateral net settlement:
+
+Bank A's net position:
+
+\\[ 10-5=5\text{ million payable} \\]
+
+Bank B's net position:
+
+\\[ 7-10=-3\text{ million} \\]
+
+Bank C's net position:
+
+\\[ 5-7=-2\text{ million} \\]
+
+Therefore:
+
+- Bank A pays Tk. 5 million.
+- Bank B receives Tk. 3 million.
+- Bank C receives Tk. 2 million.
+
+The net obligations are settled through smaller transfers.
+
+**Importance:**
+
+- Reduces settlement liquidity requirements.
+- Improves payment efficiency.
+- Establishes clear financial obligations.
+- Helps manage settlement risk.
+- Supports reconciliation and auditability.
+
+However, netting introduces settlement exposure because the final settlement may occur later than the original payment instructions.
+
+### **Q81. Compare Real Time Gross Settlement (RTGS) with Deferred Net Settlement (DNS). Why does RTGS reduce settlement risk?**
+
+**Answer:**
+
+**RTGS**
+
+Each payment is individually settled in real time.
+
+Characteristics:
+
+- Individual transaction settlement.
+- Immediate settlement, subject to system and liquidity conditions.
+- No dependence on end-of-cycle netting.
+- Suitable for high-value and time-critical payments.
+
+**DNS**
+
+Transactions accumulate during a settlement cycle.
+
+The system calculates net obligations and settles them at predetermined times.
+
+Characteristics:
+
+- Batch-based clearing.
+- Multilateral or bilateral netting.
+- Lower overall liquidity requirement.
+- Exposure may accumulate before settlement.
+
+| Feature               | RTGS                                 | DNS                           |
+| --------------------- | ------------------------------------ | ----------------------------- |
+| Settlement            | Gross                                | Net                           |
+| Timing                | Real time                            | Deferred                      |
+| Liquidity requirement | Generally higher                     | Generally lower               |
+| Settlement exposure   | Reduced through immediate settlement | Accumulates before settlement |
+| Suitable for          | High-value transactions              | High-volume retail payments   |
+
+RTGS reduces the risk that unsettled obligations will accumulate and create wider financial disruptions.
+
+However, it introduces liquidity management challenges.
+
+Banks must maintain sufficient settlement balances or have access to appropriate intraday liquidity facilities.
+
+### **Q82. What is settlement finality? Why is it critical for a central bank-operated payment system?**
+
+**Answer:**
+
+Settlement finality means that a completed settlement is definitive and irrevocable under the applicable system rules and legal framework.
+
+It establishes when a payment obligation has been conclusively discharged.
+
+Suppose Bank A transfers Tk. 50 million to Bank B through a central bank settlement system.
+
+Once settlement becomes final:
+
+- Bank A's relevant settlement obligation is discharged.
+- Bank B receives the corresponding settlement funds.
+- The payment should not be treated as an outstanding unsettled obligation.
+
+Settlement finality is important because it:
+
+1. Reduces uncertainty among participating institutions.
+2. Limits settlement and counterparty risk.
+3. Supports confidence in the payment system.
+4. Enables accurate accounting and reconciliation.
+5. Reduces the possibility of cascading financial disruptions.
+
+Legal protection, system rules, operational controls and settlement-account management must work together to support finality.
+
+### **Q83. Describe the architecture of an interbank electronic payment system. What security and reliability controls should be implemented?**
+
+**Answer:**
+
+An interbank payment system generally involves the following components:
+
+**1. Participant interface**
+
+Banks connect through a standardized interface or participant module.
+
+**2. Authentication and authorization**
+
+Verifies that the sending institution is an authorized participant.
+
+**3. Payment message validation**
+
+Validates:
+
+- Sending and receiving institution.
+- Account information.
+- Transaction amount.
+- Message structure.
+- Transaction reference.
+- Applicable business rules.
+
+**4. Transaction processing engine**
+
+Processes eligible transaction instructions.
+
+**5. Clearing and settlement components**
+
+Calculate or settle financial obligations according to the applicable scheme.
+
+**6. Database and audit infrastructure**
+
+Maintains transaction states, financial records and operational evidence.
+
+**7. Reconciliation engine**
+
+Compares transaction records between participants and the central system.
+
+**8. Monitoring and reporting**
+
+Tracks performance, availability, transaction status and anomalies.
+
+**Necessary controls:**
+
+- Mutual authentication.
+- Strong encryption in transit.
+- Digital signatures or equivalent message-authentication controls where specified.
+- Message replay protection.
+- Unique transaction identifiers.
+- Idempotent processing.
+- Access control.
+- Dual authorization for sensitive operations.
+- Immutable or tamper-evident audit records.
+- Redundant infrastructure.
+- Backup and disaster recovery.
+
+### **Q84. A customer's account is debited, but the beneficiary's bank reports that no money was received. How should the bank investigate the transaction?**
+
+**Answer:**
+
+This is a critical payment reconciliation and transaction-state problem.
+
+First, the bank should avoid initiating a duplicate transfer without establishing the original transaction's status.
+
+**Step 1: Obtain the transaction identifier**
+
+Identify the original instruction using a unique end-to-end transaction reference.
+
+**Step 2: Check the originating bank's ledger**
+
+Confirm whether the debit was posted.
+
+**Step 3: Inspect the transaction state**
+
+Possible states include:
+
+- Initiated.
+- Validated.
+- Submitted.
+- Accepted.
+- Settled.
+- Rejected.
+- Pending.
+- Reversed.
+
+**Step 4: Check payment-switch records**
+
+Determine whether the message was accepted and forwarded.
+
+**Step 5: Verify settlement status**
+
+Determine whether the originating and receiving institutions' settlement obligations were completed.
+
+**Step 6: Check beneficiary-side records**
+
+Identify whether the beneficiary bank received, rejected or failed to post the transaction.
+
+**Step 7: Reconcile all records**
+
+Compare:
+
+- Originating bank ledger.
+- Payment-system logs.
+- Settlement records.
+- Beneficiary bank ledger.
+- Transaction reference numbers.
+
+**Step 8: Take corrective action**
+
+Depending on the confirmed state:
+
+- Retry a safely rejected transaction.
+- Credit the beneficiary if settlement completed but posting failed.
+- Reverse an eligible unsettled transaction under system rules.
+- Initiate an appropriate dispute-resolution process.
+
+**Important principle:** A timeout does not necessarily mean that a financial transaction failed. The operation may have completed successfully while the response was lost.
+
+This is why financial transaction processing requires idempotency, transaction-state management and reconciliation.
+
+### **Q85. Explain idempotency. Why is it essential in digital payment systems?**
+
+**Answer:**
+
+An operation is idempotent when repeating the same operation produces the same effective result as executing it once.
+
+Consider a payment request:
+
+Customer A transfers Tk. 5,000 to Customer B.
+
+The payment server processes the request successfully, but its response is lost due to a network problem.
+
+The customer's application assumes that the transaction failed and submits the request again.
+
+Without idempotency controls, the customer may be charged twice.
+
+**Solution: Idempotency key**
+
+The client generates a unique transaction identifier and sends it with the payment request.
+
+The server:
+
+1. Checks whether the identifier was already processed.
+2. Returns the previously recorded result if it exists.
+3. Processes the request if it is new.
+4. Stores the transaction result under that identifier.
+
+The idempotency record and financial transaction must be handled safely and consistently.
+
+Idempotency is particularly important in:
+
+- Mobile banking.
+- Internet banking.
+- Payment gateways.
+- QR transactions.
+- API-based money transfers.
+- Distributed transaction processing.
+
+### **Q86. Explain Mobile Financial Services (MFS), Payment Service Providers (PSPs) and Payment System Operators (PSOs). Differentiate them with examples.**
+
+**Answer:**
+
+**Mobile Financial Services (MFS)**
+
+Provide financial transaction services through mobile-enabled platforms.
+
+Examples of functionality:
+
+- Cash-in.
+- Cash-out.
+- Person-to-person transfers.
+- Merchant payments.
+- Utility bill payments.
+- Government disbursements.
+
+Bangladesh's MFS ecosystem operates under Bangladesh Bank's regulatory framework, including the MFS Regulations, 2022.
+
+**Payment Service Provider (PSP)**
+
+A PSP facilitates payment services or payment processing for customers.
+
+It may operate an e-wallet or other approved payment service and arrange settlement through a scheduled bank or financial institution.
+
+**Payment System Operator (PSO)**
+
+A PSO operates payment-system infrastructure or services that enable transactions between participating parties.
+
+**Key distinction:**
+
+| Feature               | MFS                                      | PSP                          | PSO                                       |
+| --------------------- | ---------------------------------------- | ---------------------------- | ----------------------------------------- |
+| Main function         | Mobile-enabled financial services        | Payment services             | Payment system operation                  |
+| Customer interaction  | Usually direct                           | May be direct                | Often institutional                       |
+| Typical functionality | Wallet, transfers, cash-in/out           | Payment processing, e-wallet | Switching, clearing or network operations |
+| Regulatory framework  | MFS regulations and applicable licensing | Payment-system regulations   | Payment-system regulations                |
+
+The specific legal classification depends on the licensing framework and approved business activities.
+
+### **Q87. Explain Financial Technology (Fintech). How can emerging financial technologies improve banking operations and financial inclusion in Bangladesh?**
+
+**Answer:**
+
+Fintech refers to the application of technology to improve or transform financial services.
+
+Major areas include:
+
+**1. Digital banking**
+
+Customers perform banking operations through websites and mobile applications without depending entirely on physical branches.
+
+**2. Mobile financial services**
+
+Enable financial transactions through mobile devices and agent networks.
+
+**3. Artificial Intelligence**
+
+Supports fraud detection, credit risk assessment, customer service and operational automation.
+
+**4. Blockchain and Distributed Ledger Technology**
+
+Can support shared transaction records, digital asset infrastructure and selected forms of cross-institution settlement.
+
+**5. Open APIs**
+
+Enable secure, controlled interoperability among banks and external service providers.
+
+**6. Cloud computing**
+
+Provides scalable infrastructure for selected financial workloads.
+
+**7. Digital identity**
+
+Facilitates remote identification and authentication under appropriate KYC and regulatory controls.
+
+**8. QR payments**
+
+Reduce the cost and complexity of digital merchant acceptance.
+
+**Financial inclusion benefits:**
+
+- Reduced geographical barriers.
+- Lower transaction costs.
+- Better access to payment infrastructure.
+- More efficient government disbursement.
+- Improved small-merchant participation.
+- Faster access to financial services.
+
+The technologies must be supported by cybersecurity, consumer protection, privacy, fraud management and operational resilience.
+
+### **Q88. Explain open banking and API banking. What risks should Bangladesh's financial institutions consider when adopting them?**
+
+**Answer:**
+
+Open banking enables authorized third-party providers to access selected banking services or customer-authorized financial data through standardized APIs.
+
+API banking exposes selected banking functionality to other authorized systems.
+
+Example:
+
+A customer may authorize a financial management application to retrieve account information from multiple participating banks.
+
+**Benefits:**
+
+- Better interoperability.
+- Faster financial innovation.
+- Improved customer experience.
+- Easier integration.
+- Competition in financial services.
+- More personalized financial products.
+
+**Risks:**
+
+1. Unauthorized data access.
+2. API credential theft.
+3. Broken object-level authorization.
+4. Excessive permissions.
+5. Third-party compromise.
+6. API abuse.
+7. Inadequate customer consent management.
+8. Weak token management.
+
+**Necessary controls:**
+
+- Strong authentication.
+- OAuth 2.0 and appropriate authorization profiles.
+- TLS and certificate management.
+- Granular scopes.
+- Consent lifecycle management.
+- API rate limiting.
+- Transaction signing where appropriate.
+- Continuous monitoring.
+- Third-party risk assessment.
+
+## **14. Big Data, Distributed Databases and Data Engineering**
+
+### **Q89. What is Big Data? Explain the 5Vs and their relevance to central-bank operations.**
+
+**Answer:**
+
+Big Data refers to datasets whose size, complexity or rate of generation makes traditional data-management approaches inadequate or inefficient for a particular use case.
+
+The 5Vs are:
+
+**1. Volume**
+
+The amount of generated data.
+
+A central bank may receive enormous transaction datasets from banks and payment operators.
+
+**2. Velocity**
+
+The speed at which information is generated and must be processed.
+
+Example: Real-time transaction monitoring.
+
+**3. Variety**
+
+Different data formats:
+
+- Structured transaction records.
+- Semi-structured JSON messages.
+- Unstructured documents.
+- Text.
+- Images.
+- Network logs.
+
+**4. Veracity**
+
+The quality, reliability and accuracy of data.
+
+Inaccurate or duplicated financial information can produce incorrect regulatory reports and analytics.
+
+**5. Value**
+
+The useful insights obtained from data.
+
+Examples:
+
+- Fraud detection.
+- Monetary and financial analysis.
+- Payment-system monitoring.
+- Liquidity forecasting.
+- Financial stability research.
+
+### **Q90. Explain the architecture of a Big Data processing platform.**
+
+**Answer:**
+
+A typical Big Data architecture contains multiple processing layers.
+
+**1. Data ingestion**
+
+Collect information from different sources.
+
+Tools:
+
+- Apache Kafka.
+- Apache NiFi.
+- APIs.
+- Database connectors.
+
+**2. Storage**
+
+Store large datasets in distributed storage systems or data lakes.
+
+Technologies:
+
+- Hadoop Distributed File System (HDFS).
+- Cloud object storage.
+- Distributed databases.
+
+**3. Processing**
+
+Process structured and unstructured information.
+
+Technologies:
+
+- Apache Spark.
+- Hadoop MapReduce.
+- Apache Flink.
+
+**4. Data management**
+
+Manage data quality, metadata, lineage, access control and retention.
+
+**5. Analytics**
+
+Perform:
+
+- Statistical analysis.
+- Machine learning.
+- Data mining.
+- Fraud detection.
+- Trend analysis.
+
+**6. Visualization**
+
+Present results through dashboards and reports.
+
+Technologies:
+
+- Power BI.
+- Tableau.
+- Grafana.
+- Other analytical platforms.
+
+A reliable data platform must also provide encryption, backup, governance, access control and reproducible data-processing pipelines.
+
+### **Q91. Explain Hadoop and Spark. Why is Apache Spark generally preferred over traditional MapReduce for many analytical workloads?**
+
+**Answer:**
+
+**Apache Hadoop** is an ecosystem for distributed storage and processing.
+
+Its major components include:
+
+- HDFS.
+- YARN.
+- MapReduce.
+
+**HDFS**
+
+A distributed file system that stores large files across multiple machines.
+
+It provides block replication and fault tolerance.
+
+**MapReduce**
+
+Processes distributed datasets through two main stages.
+
+Map:
+
+Transforms input records into intermediate key-value pairs.
+
+Reduce:
+
+Aggregates intermediate results sharing the same key.
+
+**Apache Spark**
+
+A distributed processing engine that supports:
+
+- Batch processing.
+- SQL analytics.
+- Streaming workloads.
+- Machine learning.
+- Graph processing.
+
+**Comparison:**
+
+| Feature                 | Hadoop MapReduce             | Apache Spark             |
+| ----------------------- | ---------------------------- | ------------------------ |
+| Processing model        | Disk-oriented stages         | DAG-based execution      |
+| Intermediate processing | Usually materialized to disk | Can use memory and disk  |
+| Iterative algorithms    | Often slower                 | Generally more efficient |
+| SQL analytics           | Hadoop ecosystem tools       | Spark SQL                |
+| Streaming               | Additional components        | Structured Streaming     |
+
+Spark is often preferred for iterative machine-learning and interactive analytical workloads because of its more flexible execution model.
+
+However, it can still spill data to disk and requires adequate memory and cluster resources.
+
+### **Q92. Compare MongoDB and Apache Cassandra. Why are these databases preferred for specific distributed-data workloads?**
+
+**Answer:**
+
+**MongoDB**
+
+A document-oriented NoSQL database.
+
+Data is stored as document-like structures, generally using BSON.
+
+Example:
+
+A customer profile may contain:
+
+- Customer information.
+- Preferences.
+- Contact details.
+- KYC document metadata.
+- Application-specific attributes.
+
+MongoDB is useful when the data structure is flexible or evolves frequently.
+
+**Apache Cassandra**
+
+A distributed wide-column database.
+
+It is designed for high availability and large-scale distributed workloads, with data placement and replication controlled through partitioning and replication strategies.
+
+It is useful for:
+
+- Large-scale event data.
+- Time-series records.
+- Operational telemetry.
+- High-write workloads.
+- Geographically distributed applications.
+
+**Comparison:**
+
+| Feature          | MongoDB                   | Cassandra                         |
+| ---------------- | ------------------------- | --------------------------------- |
+| Data model       | Document                  | Wide-column                       |
+| Query style      | Document queries          | CQL                               |
+| Data schema      | Flexible                  | Query-driven table design         |
+| Distribution     | Replica sets and sharding | Peer-to-peer architecture         |
+| Typical workload | Flexible application data | Large distributed write workloads |
+
+Neither is a universal replacement for relational banking databases.
+
+### **Q93. What is a data lake? Compare a data lake, data warehouse and data lakehouse.**
+
+**Answer:**
+
+**Data Lake**
+
+Stores large amounts of raw or processed data in different formats.
+
+It can contain:
+
+- Structured data.
+- Semi-structured data.
+- Unstructured data.
+
+**Data Warehouse**
+
+Stores structured, integrated and curated data for reporting and business intelligence.
+
+**Data Lakehouse**
+
+Combines selected data-lake capabilities with data-warehouse-style data management, transactional table formats and analytical querying.
+
+| Feature         | Data Lake                  | Data Warehouse           | Data Lakehouse                 |
+| --------------- | -------------------------- | ------------------------ | ------------------------------ |
+| Data            | Raw and processed          | Curated                  | Both                           |
+| Schema approach | Often schema-on-read       | Often schema-on-write    | Supports managed table schemas |
+| Primary usage   | Data science, exploration  | BI and reporting         | Mixed analytics                |
+| Governance      | Requires strong governance | Traditionally structured | Must be explicitly designed    |
+
+A central bank may use a data lake to store information from different regulated entities and a warehouse to produce standardized regulatory reports.
+
+### **Q94. Explain the concept of a vector database. What are Pinecone and vector embeddings? How are they different from traditional database search?**
+
+**Answer:**
+
+A vector database stores and searches high-dimensional numerical representations of data.
+
+These numerical representations are called **embeddings**.
+
+An embedding model converts information such as text into a vector.
+
+For example:
+
+The text:
+
+"Digital payments through mobile applications"
+
+may be converted into a numerical vector representing its semantic meaning.
+
+A vector database searches for vectors that are similar to a query vector.
+
+Similarity may be measured through:
+
+- Cosine similarity.
+- Euclidean distance.
+- Dot product.
+
+**Pinecone** is a managed vector database platform.
+
+Other vector-storage and retrieval options include:
+
+- Milvus.
+- Weaviate.
+- Qdrant.
+- pgvector.
+
+**Traditional database search**
+
+A traditional SQL query may search using exact values, filters or text matching.
+
+**Vector search**
+
+Retrieves semantically similar information, even when the words differ.
+
+For example, a search for "electronic money transfer" may retrieve documents containing "digital funds movement."
+
+**Banking applications:**
+
+- Searching internal regulatory documents.
+- Retrieving relevant circulars.
+- Customer-support knowledge systems.
+- Searching policy manuals.
+- Financial document analysis.
+
+A vector database does not establish the truth or regulatory authority of retrieved information. Source verification and access controls remain essential.
+
+### **Q95. Explain Retrieval-Augmented Generation (RAG). How can a central bank use it for internal knowledge management?**
+
+**Answer:**
+
+Retrieval-Augmented Generation combines information retrieval with a generative language model.
+
+Rather than depending exclusively on information learned during model training, the system retrieves relevant documents from an external knowledge base and uses them as context when generating an answer.
+
+**Working process:**
+
+1. Collect authorized documents.
+2. Extract and preprocess their text.
+3. Divide documents into smaller chunks.
+4. Generate embeddings for the chunks.
+5. Store embeddings and document metadata in a vector database.
+6. Convert a user query into an embedding.
+7. Retrieve relevant document chunks.
+8. Supply the retrieved content to the language model.
+9. Generate an answer with references to the source documents.
+
+**Bangladesh Bank applications:**
+
+- Searching circulars.
+- Internal policy assistance.
+- Regulatory document retrieval.
+- Technical documentation.
+- IT troubleshooting knowledge bases.
+- Staff knowledge management.
+
+**Security requirements:**
+
+- Role-based document access.
+- Document-level authorization.
+- Protection of confidential information.
+- Source citations.
+- Version control.
+- Protection against prompt injection in retrieved documents.
+- Logging of queries and document access.
+
+RAG reduces reliance on unaided model recall, but does not eliminate hallucinations or incorrect interpretation.
+
+### **Q96. Explain Artificial Intelligence, Machine Learning, Deep Learning and Generative AI. How can these technologies support central-bank operations?**
+
+**Answer:**
+
+**Artificial Intelligence (AI)**
+
+A broad field focused on systems performing tasks that normally require intelligent reasoning.
+
+**Machine Learning (ML)**
+
+A subset of AI in which models learn patterns from data.
+
+**Deep Learning (DL)**
+
+A subset of ML using multilayer neural networks.
+
+**Generative AI**
+
+Models capable of generating new content such as text, code, images or structured outputs.
+
+Applications in financial institutions:
+
+- Fraud detection.
+- Transaction anomaly detection.
+- Credit risk analysis.
+- Document classification.
+- Regulatory reporting assistance.
+- Cybersecurity event analysis.
+- Forecasting and trend analysis.
+- Customer-service automation.
+
+**Example: Fraud detection**
+
+A traditional system may flag transactions based on predefined thresholds.
+
+An ML system can analyze historical transaction behaviour, device patterns, transaction timing and other available features.
+
+An anomalous transaction can then be assigned a risk score.
+
+However:
+
+- False positives need management.
+- Model bias must be assessed.
+- Sensitive information must be protected.
+- Decisions must be explainable where required.
+- Human review may be necessary.
+
+### **Q97. Explain the differences among supervised learning, unsupervised learning and reinforcement learning.**
+
+**Answer:**
+
+**Supervised Learning**
+
+Uses labelled training data.
+
+Examples:
+
+- Fraud versus legitimate transaction classification.
+- Customer default prediction.
+- Email spam classification.
+
+Common algorithms:
+
+- Logistic regression.
+- Decision trees.
+- Random forests.
+- Support Vector Machines.
+- Neural networks.
+
+**Unsupervised Learning**
+
+Uses data without predefined labels.
+
+Examples:
+
+- Customer segmentation.
+- Transaction clustering.
+- Anomaly detection.
+
+Common algorithms:
+
+- K-means.
+- DBSCAN.
+- Hierarchical clustering.
+- Isolation Forest.
+
+**Reinforcement Learning**
+
+An agent learns through interaction with an environment and receives rewards or penalties.
+
+Applications can include experimental resource optimization and simulated decision-making.
+
+The key difference is that supervised learning learns from labelled examples, unsupervised learning identifies patterns without labels, and reinforcement learning learns through sequential interaction and feedback.
+
+## **15. Data Security, Privacy and Cryptographic Infrastructure**
+
+### **Q98. Explain the data security lifecycle. How should a bank protect sensitive customer information throughout its lifecycle?**
+
+**Answer:**
+
+Data security must be maintained throughout the information lifecycle.
+
+**1. Data creation and collection**
+
+Collect only necessary information.
+
+Apply appropriate:
+
+- Consent and legal basis.
+- Input validation.
+- Identity verification.
+- Data classification.
+
+**2. Data storage**
+
+Protect information through:
+
+- Encryption at rest.
+- Access control.
+- Database security.
+- Backup.
+- Secure key management.
+
+**3. Data processing**
+
+Apply:
+
+- Least privilege.
+- Secure processing environments.
+- Audit logging.
+- Integrity validation.
+- Data masking in non-production environments.
+
+**4. Data transmission**
+
+Use encrypted channels and authenticated communications.
+
+**5. Data sharing**
+
+Apply:
+
+- Authorized APIs.
+- Data minimization.
+- Third-party risk assessment.
+- Contractual controls.
+- Secure transfer procedures.
+
+**6. Data retention**
+
+Maintain data according to legal, regulatory and business requirements.
+
+**7. Data disposal**
+
+Securely delete information when retention is no longer required, subject to applicable legal obligations.
+
+A bank should also maintain data ownership, classification, lineage and access-review mechanisms.
+
+### **Q99. Compare data encryption, tokenization and data masking. When should each be used?**
+
+**Answer:**
+
+**Encryption**
+
+Transforms readable information into ciphertext using a cryptographic key.
+
+Example: Encrypting a customer database at rest.
+
+**Tokenization**
+
+Replaces sensitive information with a surrogate value called a token.
+
+The original value is maintained in a protected mapping system, where applicable.
+
+Example: Replacing a payment-card identifier with a token for use by a downstream application.
+
+**Data masking**
+
+Hides or transforms sensitive information to prevent exposure.
+
+Example:
+
+Original:
+
+`123456789012`
+
+Masked:
+
+`XXXXXXXX9012`
+
+| Feature           | Encryption                  | Tokenization                                              | Masking                   |
+| ----------------- | --------------------------- | --------------------------------------------------------- | ------------------------- |
+| Reversible        | With appropriate key        | Through protected token mapping                           | Depends on masking method |
+| Primary objective | Confidentiality             | Reduce exposure of original sensitive data                | Restrict visibility       |
+| Common use        | Stored and transmitted data | Payment and identity systems                              | Testing and reporting     |
+| Requires key      | Yes                         | Usually uses a protected token vault or mapping mechanism | Not necessarily           |
+
+These controls solve different problems and can be combined.
+
+### **Q100. What is a Hardware Security Module (HSM)? Why is it important for banks?**
+
+**Answer:**
+
+A Hardware Security Module is a specialized hardware device designed to securely generate, store, manage and use cryptographic keys.
+
+An HSM can perform cryptographic operations while protecting sensitive key material against unauthorized extraction.
+
+Applications include:
+
+- Payment-card cryptography.
+- PIN processing.
+- Digital-signature operations.
+- Certificate authority operations.
+- Key generation.
+- Secure key management.
+
+**Importance:**
+
+1. Protects critical cryptographic keys.
+2. Reduces direct exposure of secrets to general-purpose operating systems.
+3. Supports controlled cryptographic operations.
+4. Can provide tamper-resistance features.
+5. Supports auditability and key lifecycle management.
+
+An HSM does not eliminate the need for strong operational processes.
+
+Banks must also maintain:
+
+- Key rotation.
+- Key backup.
+- Key recovery.
+- Dual control.
+- Split knowledge.
+- Separation of duties.
+- Access logging.
+
+### **Q101. Explain Data Loss Prevention (DLP). How does it help prevent sensitive information from leaving a banking institution?**
+
+**Answer:**
+
+Data Loss Prevention refers to technologies and policies designed to identify, monitor and prevent unauthorized transfer or disclosure of sensitive information.
+
+DLP systems may monitor:
+
+- Email.
+- Web uploads.
+- USB storage.
+- Cloud applications.
+- Endpoint activity.
+- Network traffic.
+
+Example:
+
+An employee attempts to send a spreadsheet containing sensitive customer information to an unauthorized external email address.
+
+A DLP solution can:
+
+1. Identify the file's sensitive content.
+2. Compare it with configured policy.
+3. Block or quarantine the transfer.
+4. Generate an alert.
+5. Record an audit event.
+
+DLP should be combined with access control, encryption, data classification, employee awareness and incident response.
+
+### **Q102. Explain the differences between authentication, authorization, identification and accounting in network security.**
+
+**Answer:**
+
+These functions are often represented through the AAA framework.
+
+**Identification**
+
+A user claims an identity.
+
+Example: Entering a username.
+
+**Authentication**
+
+The system verifies the claimed identity.
+
+Example: Password and OTP.
+
+**Authorization**
+
+The system determines what the authenticated user can access or perform.
+
+Example: An officer can view permitted records but cannot approve a particular transaction.
+
+**Accounting**
+
+Records system activity for monitoring, auditing and accountability.
+
+Example: Recording which user accessed a transaction and when.
+
+A secure banking architecture needs all four functions.
+
+### **Q103. What is the difference between symmetric encryption, asymmetric encryption, hashing, digital certificates and digital signatures in a PKI environment?**
+
+**Answer:**
+
+A Public Key Infrastructure (PKI) is a framework for managing digital certificates and public-key relationships.
+
+**Symmetric encryption:** Uses a shared secret key for both encryption and decryption.
+
+**Asymmetric cryptography:** Uses public-private key pairs.
+
+**Hashing:** Produces a fixed-length digest to support integrity-related operations.
+
+**Digital certificate:** Associates an identity with a public key and is digitally signed by a certificate authority.
+
+**Digital signature:** A cryptographic mechanism that provides authenticity and integrity, with non-repudiation properties depending on implementation and legal context.
+
+PKI components include:
+
+- Certificate Authority (CA).
+- Registration Authority (RA).
+- Digital certificates.
+- Public/private key pairs.
+- Certificate revocation mechanisms.
+- Certificate policies.
+
+PKI is particularly useful for secure inter-institution communications and digital trust management.
+
+### **Q104. A bank discovers that an employee has accessed and copied confidential customer data without authorization. Explain how the incident should be investigated and managed.**
+
+**Answer:**
+
+This is an insider threat and potential data-breach incident.
+
+The bank should first contain the risk while preserving investigation evidence.
+
+**1. Incident identification**
+
+Determine the affected system, user account, data categories and time window.
+
+**2. Access restriction**
+
+Suspend or restrict the compromised account as appropriate, ensuring continuity of critical operations.
+
+**3. Evidence preservation**
+
+Preserve:
+
+- Authentication logs.
+- Database access logs.
+- File-access records.
+- Endpoint logs.
+- Network activity.
+- Relevant access-control changes.
+
+Maintain evidence integrity and chain of custody.
+
+**4. Impact assessment**
+
+Identify:
+
+- Records accessed.
+- Records copied or exported.
+- Possible external disclosure.
+- Affected customers.
+- Business and regulatory impact.
+
+**5. Root-cause analysis**
+
+Determine why the user had access and why monitoring or preventive controls did not prevent the incident.
+
+**6. Corrective action**
+
+Revoke unnecessary permissions, strengthen access controls and address process weaknesses.
+
+**7. Reporting**
+
+Report according to applicable regulatory and internal incident-reporting requirements.
+
+**8. Prevention**
+
+Implement tighter privileged access management, data classification, DLP, access reviews, monitoring and segregation of duties.
+
+## **16. Central Bank Digital Currency (CBDC)**
+
+This is a significant subject because CBDC combines monetary-system knowledge with blockchain, cryptography, distributed systems, payment architecture and cybersecurity.
+
+### **Q105. What is Central Bank Digital Currency? How does it differ from cryptocurrency, commercial bank money and mobile financial services?**
+
+**Answer:**
+
+A Central Bank Digital Currency is a digital form of central bank money.
+
+It represents a direct liability of the central bank in digital form.
+
+It should be distinguished from other monetary instruments.
+
+| Feature          | CBDC                               | Cryptocurrency                                          | Commercial bank deposit           | MFS balance                             |
+| ---------------- | ---------------------------------- | ------------------------------------------------------- | --------------------------------- | --------------------------------------- |
+| Issuer           | Central bank                       | Usually decentralized/private ecosystem                 | Commercial bank                   | Licensed MFS provider arrangement       |
+| Value            | Denominated in sovereign currency  | Market-dependent                                        | Denominated in sovereign currency | Denominated in sovereign currency       |
+| Liability        | Central bank                       | Depends on system; generally not central-bank liability | Commercial bank                   | Depends on underlying legal arrangement |
+| Monetary backing | Central bank money                 | No inherent sovereign backing                           | Bank's liability                  | Provider/bank regulatory arrangement    |
+| Legal status     | Determined by issuing jurisdiction | Varies by jurisdiction                                  | Established banking framework     | Established regulatory framework        |
+
+CBDC is not simply another mobile payment application.
+
+It is a new digital form of central bank money.
+
+### **Q106. Differentiate retail CBDC and wholesale CBDC.**
+
+**Answer:**
+
+**Retail CBDC**
+
+Designed for general public usage.
+
+Potential use cases:
+
+- Person-to-person payments.
+- Merchant payments.
+- Government payments.
+- Digital cash-like transactions.
+
+**Wholesale CBDC**
+
+Designed primarily for transactions involving financial institutions.
+
+Potential use cases:
+
+- Interbank settlement.
+- Securities settlement.
+- Institutional payments.
+- Cross-border financial transactions.
+
+| Feature            | Retail CBDC                  | Wholesale CBDC                          |
+| ------------------ | ---------------------------- | --------------------------------------- |
+| Users              | Public and businesses        | Banks and financial institutions        |
+| Main objective     | Digital form of cash         | Improve institutional settlement        |
+| Transaction volume | Potentially very high        | Lower number of high-value transactions |
+| Privacy concerns   | Significant                  | Institutional confidentiality           |
+| Infrastructure     | Wallet/account-based systems | Interbank settlement platforms          |
+
+A central bank may consider one model or both, depending on policy objectives.
+
+### **Q107. Explain account-based and token-based CBDC models. How do they differ?**
+
+**Answer:**
+
+**Account-based CBDC**
+
+Ownership is determined through an authenticated account record.
+
+A transaction updates the balance associated with accounts.
+
+Verification generally depends on establishing the authorized identity of the account holder.
+
+**Token-based CBDC**
+
+Ownership is associated with possession of a valid digital monetary token or cryptographic credential, subject to the design of the system.
+
+Validation focuses on determining whether the presented token or credential is genuine and has not already been spent.
+
+**Comparison:**
+
+| Feature                    | Account-based                                | Token-based                                            |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------ |
+| Ownership model            | Account association                          | Digital token or credential                            |
+| Verification               | Account identity and authorization           | Token validity and applicable credentials              |
+| Similarity                 | Bank-account model                           | More cash-like conceptual model                        |
+| Privacy design             | Depends on account and identity architecture | Can potentially support different privacy arrangements |
+| Double-spending prevention | Transaction-state controls                   | Token-spend validation and state controls              |
+
+Actual CBDC designs may combine characteristics of both models.
+
+### **Q108. Should a CBDC use blockchain? Discuss the advantages and disadvantages of using Distributed Ledger Technology.**
+
+**Answer:**
+
+Not necessarily.
+
+A CBDC can use a conventional centrally managed database or Distributed Ledger Technology (DLT).
+
+The choice depends on requirements.
+
+**Potential advantages of DLT:**
+
+- Shared transaction records.
+- Distributed validation.
+- Greater transparency among authorized participants.
+- Potential reduction of reconciliation across institutions.
+- Programmability through smart contracts.
+
+**Potential disadvantages:**
+
+- Additional architectural complexity.
+- Throughput and latency constraints in some designs.
+- Difficulties with privacy.
+- Key-management complexity.
+- Governance challenges.
+- Difficulties with error correction and transaction reversibility.
+- Operational complexity.
+
+A centralized architecture may be preferable where the central bank requires tightly controlled transaction processing, established database technologies and predictable performance.
+
+**Conclusion:** Blockchain is one possible CBDC implementation technology, not an essential defining requirement of CBDC.
+
+### **Q109. What are the major cybersecurity and privacy risks associated with CBDC?**
+
+**Answer:**
+
+CBDC infrastructure introduces risks across multiple layers.
+
+**1. Wallet security**
+
+Compromised devices or credentials may result in unauthorized access.
+
+**2. Identity theft**
+
+Fraudulent identity verification may enable unauthorized wallet creation or account access.
+
+**3. Key compromise**
+
+Cryptographic private keys or authentication secrets may be stolen.
+
+**4. Double spending**
+
+A design weakness could permit the same digital monetary value to be spent more than once.
+
+**5. Availability attacks**
+
+DDoS attacks or infrastructure failures could interrupt CBDC services.
+
+**6. Insider threats**
+
+Privileged personnel may misuse administrative or operational access.
+
+**7. Privacy**
+
+Transaction histories may expose highly sensitive financial information.
+
+**8. Smart-contract vulnerabilities**
+
+Incorrectly designed programmable functionality may create financial or operational risks.
+
+**9. Third-party dependency**
+
+Cloud providers, telecom operators, hardware vendors and wallet operators introduce additional attack surfaces.
+
+**Mitigations:**
+
+- Strong identity and authentication.
+- Cryptographic key protection.
+- Hardware Security Modules.
+- Secure wallet architecture.
+- Transaction limits where appropriate.
+- Real-time fraud monitoring.
+- Encryption.
+- Independent security testing.
+- Resilient infrastructure.
+- Privacy-by-design.
+- Offline-payment risk controls.
+
+### **Q110. What are the potential economic and monetary-policy implications of CBDC?**
+
+**Answer:**
+
+CBDC could influence the relationship between the central bank, commercial banks and the public.
+
+**Potential advantages:**
+
+1. Reduced dependence on physical cash.
+2. Greater payment efficiency.
+3. Improved financial inclusion.
+4. Faster government disbursements.
+5. Greater competition in payment services.
+6. Potentially more efficient cross-border payment arrangements.
+
+**Potential risks:**
+
+**Bank disintermediation**
+
+If customers shift substantial commercial-bank deposits into CBDC, commercial banks may lose a portion of their deposit funding.
+
+**Bank runs**
+
+During financial stress, customers might move deposits into CBDC more rapidly than they could withdraw physical cash.
+
+**Monetary-policy transmission**
+
+The relationship between central-bank money, bank deposits and interest-rate transmission could change.
+
+**Privacy concerns**
+
+Excessive monitoring of individual transactions could undermine financial privacy.
+
+**Operational risks**
+
+The central bank would need reliable infrastructure for identity, wallet, settlement, cybersecurity and resilience.
+
+Therefore, CBDC design requires monetary, legal, technological and financial-stability assessments.
+
+### **Q111. What is the current position of Bangladesh regarding CBDC? Discuss the feasibility of introducing a digital Taka.**
+
+**Answer:**
+
+Bangladesh Bank's February 2026 working paper, *Central Bank Digital Currency (CBDC): Concepts and Prospects in Bangladesh*, examines international developments and the potential implications of CBDC for Bangladesh.
+
+The paper discusses the need for a clear policy roadmap, further research, market surveys and a possible prototype or trial programme before considering implementation.
+
+The paper is a research contribution and should not be interpreted as an announcement that Bangladesh has issued a retail CBDC.
+
+The H1 FY27 Monetary Policy Statement also indicates that Bangladesh Bank is monitoring international CBDC developments to evaluate their opportunities and operational risks.
+
+Therefore, for examination purposes, distinguish between CBDC research and an actual CBDC launch.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+1
+
+
+
+**Potential benefits for Bangladesh:**
+
+- Financial inclusion.
+- Efficient government payments.
+- Reduced cash-handling costs.
+- Improved payment interoperability.
+- Faster settlement.
+- Potential improvement in selected cross-border payment arrangements.
+
+**Challenges:**
+
+- Digital literacy.
+- Internet and telecom reliability.
+- Cybersecurity.
+- Privacy.
+- Bank disintermediation.
+- Infrastructure investment.
+- Legal recognition.
+- Offline transaction security.
+- Interoperability with existing payment systems.
+
+**Suggested implementation approach:**
+
+1. Conduct economic and technical feasibility studies.
+2. Define monetary and policy objectives.
+3. Evaluate retail and wholesale models.
+4. Develop a prototype.
+5. Test transaction scalability and privacy.
+6. Engage banks, MFS providers and payment institutions.
+7. Conduct a controlled pilot.
+8. Assess operational and financial-stability risks.
+9. Develop the necessary legal and regulatory framework.
+10. Decide on implementation based on verified outcomes.
+
+## **17. Data Centre Infrastructure and Disaster Recovery**
+
+### **Q112. Explain the components of an enterprise data centre. Why is a data centre critical for a central bank?**
+
+**Answer:**
+
+A data centre is a specialized facility designed to operate computing infrastructure, networking, storage and supporting systems.
+
+Its major components include:
+
+**1. Compute infrastructure**
+
+- Physical servers.
+- Virtual machines.
+- Container platforms.
+- Application servers.
+
+**2. Storage infrastructure**
+
+- SAN.
+- NAS.
+- SSD storage.
+- Backup devices.
+- Object storage.
+
+**3. Network infrastructure**
+
+- Core switches.
+- Distribution switches.
+- Routers.
+- Firewalls.
+- Load balancers.
+- Network monitoring devices.
+
+**4. Power infrastructure**
+
+- Utility power.
+- UPS.
+- Backup generators.
+- Power distribution units.
+
+**5. Cooling infrastructure**
+
+- Precision air conditioning.
+- Hot-aisle and cold-aisle containment.
+- Environmental monitoring.
+
+**6. Fire protection**
+
+- Smoke detection.
+- Fire suppression.
+- Emergency procedures.
+
+**7. Physical security**
+
+- Access-control systems.
+- CCTV.
+- Biometric authentication where appropriate.
+- Visitor management.
+
+**8. Operational monitoring**
+
+- Infrastructure health monitoring.
+- Environmental monitoring.
+- Network monitoring.
+- Incident management.
+
+For a central bank, data centres may host or support critical systems associated with payment settlement, banking operations, regulatory reporting, financial data and internal services.
+
+### **Q113. Compare Tier I, Tier II, Tier III and Tier IV data centres.**
+
+**Answer:**
+
+Data-centre tiers classify infrastructure according to redundancy, maintainability and fault tolerance.
+
+| Tier     | General characteristics                                              |
+| -------- | -------------------------------------------------------------------- |
+| Tier I   | Basic infrastructure, limited redundancy                             |
+| Tier II  | Redundant capacity components                                        |
+| Tier III | Concurrently maintainable infrastructure                             |
+| Tier IV  | Fault-tolerant infrastructure with stronger redundancy and isolation |
+
+**Tier I**
+
+Basic power and cooling infrastructure.
+
+Maintenance may require service interruption.
+
+**Tier II**
+
+Includes redundant capacity components such as selected UPS and cooling components.
+
+**Tier III**
+
+Designed for concurrent maintenance.
+
+Certain infrastructure maintenance can occur without disrupting IT operations.
+
+**Tier IV**
+
+Designed for fault tolerance and stronger redundancy.
+
+It minimizes single points of failure.
+
+**Bangladesh Bank ICT Security Guideline relevance:**
+
+The 2023 guideline specifies availability and power-protection criteria for higher-rated data-centre environments. Its relevant Tier 4 criteria include:
+
+- Zero single points of failure.
+- 99.995% annual uptime.
+- 2N+1 infrastructure.
+- A maximum of approximately 26.3 minutes of annual downtime.
+- 96-hour power outage protection.
+
+These are important reference points when discussing high-availability infrastructure under the applicable guideline.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+1
+
+
+
+### **Q114. Explain the differences between hot, warm and cold disaster recovery sites. Which should be used for a core banking application?**
+
+**Answer:**
+
+**Hot Site**
+
+A fully equipped backup facility that remains operational and receives regular data replication.
+
+It can take over critical services within a short time.
+
+**Warm Site**
+
+Contains infrastructure such as servers, networking and storage, but may require additional configuration or activation.
+
+**Cold Site**
+
+Primarily provides physical space and basic facilities.
+
+Equipment and systems need to be installed or activated after a disaster.
+
+| Feature                  | Hot                            | Warm                                       | Cold                     |
+| ------------------------ | ------------------------------ | ------------------------------------------ | ------------------------ |
+| Infrastructure readiness | High                           | Partial                                    | Low                      |
+| Data replication         | Usually continuous or frequent | Usually periodic                           | May be absent or limited |
+| Recovery time            | Short                          | Moderate                                   | Long                     |
+| Cost                     | High                           | Moderate                                   | Low                      |
+| Best use                 | Critical services              | Important but less time-sensitive services | Lower-priority workloads |
+
+For a core banking or critical settlement system, a geographically separated hot disaster recovery site is generally appropriate.
+
+The exact configuration should depend on RTO, RPO, regulatory requirements and business criticality.
+
+### **Q115. Explain RTO and RPO. Calculate their implications using a practical banking disaster scenario.**
+
+**Answer:**
+
+**Recovery Time Objective (RTO)**
+
+The maximum acceptable time required to restore a service after disruption.
+
+**Recovery Point Objective (RPO)**
+
+The maximum acceptable amount of data loss measured in time.
+
+Example:
+
+A payment system has:
+
+- RTO = 30 minutes.
+- RPO = 5 minutes.
+
+Suppose the primary data centre becomes unavailable at 10:00 AM.
+
+The recovery objective is:
+
+- Resume the service by 10:30 AM.
+- Recover data to a point no earlier than approximately 9:55 AM.
+
+An RPO of five minutes does not mean that every transaction inside the preceding five minutes will necessarily be lost. It represents the maximum acceptable recovery-point gap.
+
+**Illustrative comparison:**
+
+| Service                   | Example RTO | Example RPO |
+| ------------------------- | ----------- | ----------- |
+| Core payment processing   | 15 minutes  | Near-zero   |
+| Critical banking database | 30 minutes  | 5 minutes   |
+| Regulatory reporting      | 8 hours     | 4 hours     |
+| Internal document archive | 24 hours    | 24 hours    |
+
+These values are illustrative service-specific targets, not universal Bangladesh Bank-prescribed values.
+
+### **Q116. A bank's primary data centre becomes unavailable due to an electrical failure. Describe the disaster recovery procedure.**
+
+**Answer:**
+
+The procedure should be governed by a tested Disaster Recovery Plan.
+
+**Step 1: Incident declaration**
+
+Confirm the outage and assess its severity.
+
+**Step 2: Activate the DR team**
+
+Notify infrastructure, application, database, networking, security and business teams.
+
+**Step 3: Evaluate DR readiness**
+
+Check:
+
+- Replication status.
+- Database consistency.
+- Backup availability.
+- Network connectivity.
+- Application dependencies.
+
+**Step 4: Obtain failover authorization**
+
+Follow established business and technical approval procedures.
+
+**Step 5: Activate the DR infrastructure**
+
+Bring up required application and supporting services.
+
+**Step 6: Validate critical services**
+
+Check application health, database integrity, authentication, network access and dependent systems.
+
+**Step 7: Validate financial integrity**
+
+Perform transaction reconciliation to identify any missing, duplicated or partially processed operations.
+
+**Step 8: Resume operations**
+
+Restore services according to business priority.
+
+**Step 9: Monitor the DR site**
+
+Observe transaction performance, system capacity and security alerts.
+
+**Step 10: Plan failback**
+
+Once the primary site is safe, synchronize data, validate infrastructure and execute a controlled return to primary operations.
+
+### **Q117. Explain the difference between backup, replication and high availability.**
+
+**Answer:**
+
+**Backup**
+
+Creates recoverable historical copies of data.
+
+Its primary purpose is recovery from accidental deletion, corruption, ransomware or disaster.
+
+**Replication**
+
+Copies data between systems or locations.
+
+It can support availability and recovery but may also replicate accidental data corruption or unauthorized changes.
+
+**High Availability**
+
+Uses redundant infrastructure and failover mechanisms to minimize service interruption.
+
+| Feature                               | Backup                      | Replication              | High Availability    |
+| ------------------------------------- | --------------------------- | ------------------------ | -------------------- |
+| Purpose                               | Data recovery               | Data synchronization     | Service continuity   |
+| Historical recovery                   | Yes, depending on retention | Usually not by itself    | Not its main purpose |
+| Failover                              | Not inherently              | Can support it           | Designed for it      |
+| Protection against logical corruption | Historical copies may help  | May reproduce corruption | Not inherently       |
+| Recovery speed                        | Depends on restoration      | Usually faster           | Usually shortest     |
+
+A robust banking architecture requires all three in combination.
+
+It should also maintain immutable or offline backup copies and periodically test restoration.
+
+## **18. Cloud Computing and Virtualization**
+
+### **Q118. Explain cloud computing and compare IaaS, PaaS and SaaS with banking applications.**
+
+**Answer:**
+
+Cloud computing provides on-demand access to computing resources over a network.
+
+Its key characteristics include:
+
+- On-demand self-service.
+- Broad network access.
+- Resource pooling.
+- Rapid elasticity.
+- Measured service.
+
+**Infrastructure as a Service (IaaS)**
+
+Provides virtual infrastructure such as:
+
+- Virtual machines.
+- Storage.
+- Networking.
+
+The customer manages the operating system, middleware, applications and much of the configuration.
+
+Example: Hosting a banking application on cloud virtual machines.
+
+**Platform as a Service (PaaS)**
+
+Provides an application platform managed by a service provider.
+
+The customer focuses on application development and deployment.
+
+Example: Hosting a customer-service application on a managed application platform.
+
+**Software as a Service (SaaS)**
+
+Provides ready-to-use applications.
+
+Example: An institution using a managed enterprise collaboration platform.
+
+| Model | Customer responsibility                        | Provider responsibility                    |
+| ----- | ---------------------------------------------- | ------------------------------------------ |
+| IaaS  | OS, applications, data and configuration       | Physical infrastructure and virtualization |
+| PaaS  | Application and data configuration             | Infrastructure and platform                |
+| SaaS  | User configuration, data governance and access | Application platform and infrastructure    |
+
+The precise division of responsibility depends on the service agreement.
+
+### **Q119. Differentiate public, private, hybrid and community cloud deployment models.**
+
+**Answer:**
+
+**Public Cloud**
+
+Infrastructure is operated by a cloud service provider and shared among multiple customers through logical isolation.
+
+**Private Cloud**
+
+Cloud infrastructure is dedicated to a single organization.
+
+**Hybrid Cloud**
+
+Combines public and private cloud environments.
+
+**Community Cloud**
+
+Infrastructure is shared by organizations with common requirements, such as security, regulatory or operational objectives.
+
+| Model     | Cost                                 | Control               | Scalability         | Typical concern                 |
+| --------- | ------------------------------------ | --------------------- | ------------------- | ------------------------------- |
+| Public    | Often lower initial cost             | Less direct control   | High                | Vendor and data-governance risk |
+| Private   | Higher infrastructure responsibility | Greater control       | Depends on capacity | Cost and management             |
+| Hybrid    | Variable                             | Flexible              | High potential      | Integration complexity          |
+| Community | Shared                               | Collective governance | Depends on design   | Shared responsibility           |
+
+A bank may consider private or hybrid deployments for selected workloads while evaluating public-cloud use under applicable regulatory and risk controls.
+
+### **Q120. Explain the different types of virtualization and how a bank can benefit from them.**
+
+**Answer:**
+
+Virtualization abstracts physical computing resources and creates logical resources.
+
+Important types include:
+
+**1. Server virtualization**
+
+Runs multiple VMs on physical servers.
+
+**2. Storage virtualization**
+
+Combines physical storage resources into logical storage pools.
+
+**3. Network virtualization**
+
+Creates logical networks independently of physical network topology.
+
+**4. Desktop virtualization**
+
+Provides centrally managed desktop environments.
+
+**5. Application virtualization**
+
+Allows applications to run in isolated or abstracted environments.
+
+**6. Containerization**
+
+Provides process isolation and application packaging while sharing the host operating-system kernel.
+
+**Banking benefits:**
+
+- Better resource utilization.
+- Faster provisioning.
+- Simplified infrastructure management.
+- Easier environment standardization.
+- Improved workload isolation.
+- Reduced hardware dependency.
+- Better support for DR planning.
+
+### **Q121. Compare hypervisor Type 1 and Type 2. Which is more suitable for an enterprise data centre?**
+
+**Answer:**
+
+**Type 1 hypervisor (Bare-metal)**
+
+Runs directly on physical hardware.
+
+Examples:
+
+- VMware ESXi.
+- Microsoft Hyper-V in its hypervisor-based deployment.
+- KVM.
+
+**Type 2 hypervisor (Hosted)**
+
+Runs on top of a host operating system.
+
+Examples:
+
+- Oracle VirtualBox.
+- VMware Workstation.
+
+| Feature      | Type 1                                 | Type 2                                   |
+| ------------ | -------------------------------------- | ---------------------------------------- |
+| Installation | Directly on hardware                   | On a host OS                             |
+| Overhead     | Generally lower                        | Additional host-OS overhead              |
+| Performance  | More suitable for enterprise workloads | Suitable for development and desktop use |
+| Management   | Enterprise virtualization platforms    | Host-OS-based management                 |
+| Typical use  | Data centres                           | Developer machines and testing           |
+
+Type 1 hypervisors are generally preferred for enterprise server virtualization.
+
+### **Q122. Compare virtualization and containerization. Can containers completely replace virtual machines in a central-bank data centre?**
+
+**Answer:**
+
+No. The two technologies serve overlapping but different requirements.
+
+Virtualization provides hardware abstraction and supports separate guest operating systems.
+
+Containerization isolates application processes while sharing the host kernel.
+
+**VMs are preferable when:**
+
+- Separate operating systems are required.
+- Stronger OS-level separation is desired.
+- Legacy workloads need complete guest OS environments.
+- Specific infrastructure-level isolation is required.
+
+**Containers are preferable when:**
+
+- Applications need portability.
+- Rapid deployment is important.
+- Microservices are used.
+- Resource efficiency is a priority.
+- Application environments must be standardized.
+
+A central bank may operate both.
+
+For example:
+
+- Core legacy banking applications may run in VMs.
+- Modern API services may run in containers.
+- Kubernetes may orchestrate selected container workloads within a virtualized infrastructure.
+
+A mixed architecture is often more practical than replacing all infrastructure with one technology.
+
+### **Q123. A bank wants to migrate customer-facing applications to cloud infrastructure. Explain how to conduct a secure cloud migration.**
+
+**Answer:**
+
+Cloud migration should begin with business and risk analysis rather than technology selection.
+
+**1. Workload classification**
+
+Identify:
+
+- Public information.
+- Internal business information.
+- Confidential customer information.
+- Highly sensitive financial information.
+
+**2. Cloud suitability assessment**
+
+Evaluate whether each workload should remain on-premises, move to private cloud or use an approved public-cloud arrangement.
+
+**3. Provider due diligence**
+
+Evaluate:
+
+- Security certifications.
+- Data-centre locations.
+- Subcontractors.
+- Access controls.
+- Incident management.
+- Backup and restoration.
+- Availability.
+- Exit arrangements.
+
+**4. Architecture design**
+
+Design:
+
+- Network segmentation.
+- Identity management.
+- Encryption.
+- Logging.
+- Backup.
+- Disaster recovery.
+- Monitoring.
+
+**5. Secure data migration**
+
+Protect data during transfer and validate its integrity after migration.
+
+**6. Application testing**
+
+Perform functional, performance, security and recovery tests.
+
+**7. Controlled deployment**
+
+Use approval gates, rollback plans and a phased migration.
+
+**8. Continuous monitoring**
+
+Monitor cloud configuration, vulnerabilities, privileged access and service availability.
+
+### **Q124. What are the major security risks of cloud computing? Explain the shared responsibility model.**
+
+**Answer:**
+
+Cloud computing introduces several risks:
+
+- Misconfigured storage.
+- Excessive IAM permissions.
+- Stolen credentials.
+- Insecure APIs.
+- Data leakage.
+- Inadequate encryption.
+- Weak key management.
+- Vulnerable virtual machine images.
+- Supply-chain compromises.
+- Cloud-provider outages.
+- Vendor lock-in.
+
+The **shared responsibility model** divides security responsibilities between the cloud service provider and its customer.
+
+For example:
+
+In IaaS, the provider manages physical infrastructure and underlying virtualization, while the customer is generally responsible for guest operating systems, applications, access controls and data protection.
+
+In SaaS, the provider manages more of the technical stack, but the customer remains responsible for appropriate usage, identity management, data governance and access permissions.
+
+Bangladesh Bank's March 2023 Cloud Computing Guidelines require financial institutions to perform risk assessment, assess providers and subcontractors, establish appropriate technical controls and protect information through encryption and access management.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+2
+
+
+
+### **Q125. Explain cloud lock-in and how a financial institution can avoid excessive dependency on a particular cloud service provider.**
+
+**Answer:**
+
+Cloud lock-in occurs when an organization becomes heavily dependent on a specific provider's technology, services, interfaces or data formats.
+
+Switching providers becomes difficult or expensive.
+
+**Potential causes:**
+
+- Proprietary databases.
+- Proprietary APIs.
+- Unique managed services.
+- Large data-transfer costs.
+- Complex infrastructure dependencies.
+
+**Mitigation:**
+
+1. Use open standards where practical.
+2. Maintain documented architecture.
+3. Maintain portable data formats.
+4. Plan data export and migration.
+5. Design appropriate application abstractions.
+6. Maintain tested backup and recovery.
+7. Include exit clauses in contracts.
+8. Assess provider concentration risk.
+
+However, forcing every application into a fully cloud-agnostic architecture may add unnecessary cost and complexity.
+
+The goal should be manageable exit risk rather than absolute independence from every provider-specific service.
+
+## **19. Bangladesh Bank's ICT Governance, Cybersecurity Regulations and Operational Resilience**
+
+These questions are particularly important because an Assistant Director (ICT) may need to evaluate, monitor or manage the technology infrastructure supporting Bangladesh Bank's operations.
+
+### **Q126. Explain Bangladesh Bank's ICT Security Governance Framework. What governance mechanisms should a financial institution establish?**
+
+**Answer:**
+
+ICT governance ensures that technology resources, risks and investments are aligned with organizational objectives.
+
+Important components include:
+
+**1. ICT governance structure**
+
+Establish clearly defined responsibilities for:
+
+- Board and senior management.
+- ICT Steering Committee.
+- ICT Security Committee.
+- ICT Risk Management Committee.
+- Chief Information Security Officer (CISO).
+- Internal audit.
+- ICT operations.
+
+**2. ICT risk management**
+
+Identify, assess, treat, monitor and report technology risks.
+
+Examples:
+
+- Hardware failure.
+- Software vulnerabilities.
+- Insider threats.
+- Cyberattacks.
+- Data breaches.
+- Third-party failures.
+- Disaster recovery deficiencies.
+
+**3. Security policies**
+
+Maintain documented policies for:
+
+- Access management.
+- Passwords and authentication.
+- Network security.
+- Data protection.
+- Encryption.
+- Backup and recovery.
+- Incident response.
+- Change management.
+
+**4. ICT audits**
+
+Conduct internal and external ICT security audits, vulnerability assessments and penetration testing.
+
+**5. Business continuity**
+
+Maintain Business Continuity Plans (BCP) and Disaster Recovery Plans (DRP).
+
+**6. Third-party risk management**
+
+Monitor outsourced services, cloud providers and other critical technology partners.
+
+Bangladesh Bank's ICT Security Guideline, Version 4.0 (2023), establishes requirements for these areas.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+2
+
+
+
+### **Q127. Explain the six core functions of the NIST Cybersecurity Framework. How can Bangladesh Bank's 2026 Cybersecurity Framework be applied?**
+
+**Answer:**
+
+The six functions are:
+
+**1. Govern**
+
+Establish cybersecurity strategy, accountability, policies and risk governance.
+
+Example: Establishing a CISO and defining cyber-risk reporting responsibilities.
+
+**2. Identify**
+
+Identify critical assets, vulnerabilities, threats and business dependencies.
+
+Example: Maintaining an inventory of payment-processing servers and databases.
+
+**3. Protect**
+
+Apply safeguards to reduce the likelihood and impact of cyber incidents.
+
+Example: MFA, encryption, network segmentation and patch management.
+
+**4. Detect**
+
+Identify suspicious activities and security incidents.
+
+Example: SIEM monitoring, endpoint detection and network anomaly detection.
+
+**5. Respond**
+
+Contain and manage detected incidents.
+
+Example: Isolating a compromised server and initiating forensic investigation.
+
+**6. Recover**
+
+Restore services and improve resilience.
+
+Example: Recovering the payment system using a verified DR environment.
+
+**Practical application:**
+
+Suppose a bank discovers unauthorized access to its internet banking platform.
+
+| Function | Action                                           |
+| -------- | ------------------------------------------------ |
+| Govern   | Activate incident governance and escalation      |
+| Identify | Identify compromised assets and accounts         |
+| Protect  | Restrict affected access and strengthen controls |
+| Detect   | Monitor further suspicious activity              |
+| Respond  | Investigate, contain and remediate               |
+| Recover  | Restore affected services and validate integrity |
+
+The 2026 Bangladesh Bank framework is based on these six functions. It also establishes specific cybersecurity governance and incident-reporting expectations.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+1
+
+
+
+### **Q128. What is the difference between vulnerability assessment and penetration testing?**
+
+**Answer:**
+
+**Vulnerability Assessment (VA)**
+
+A systematic process of identifying, classifying and prioritizing security weaknesses.
+
+It answers:
+
+"What vulnerabilities exist in the system?"
+
+**Penetration Testing (PT)**
+
+An authorized security-testing exercise that attempts to validate whether identified weaknesses can be exploited and what impact could result.
+
+It answers:
+
+"Can these weaknesses actually be exploited, and what could the resulting impact be?"
+
+| Feature   | Vulnerability Assessment | Penetration Testing                |
+| --------- | ------------------------ | ---------------------------------- |
+| Objective | Identify weaknesses      | Validate exploitability and impact |
+| Nature    | Broad assessment         | Controlled attack simulation       |
+| Output    | Vulnerability report     | Exploitation and impact report     |
+| Focus     | Coverage                 | Practical risk validation          |
+
+Both are necessary.
+
+A bank should conduct testing on applications, networks, APIs, databases, cloud infrastructure and other critical assets according to risk and applicable regulatory requirements.
+
+### **Q129. Explain incident response and the importance of a Computer Incident Response Team (CIRT).**
+
+**Answer:**
+
+Incident response is the organized process of managing security incidents.
+
+A CIRT coordinates detection, investigation, containment, eradication, recovery and post-incident analysis.
+
+Its major responsibilities include:
+
+1. Receiving security alerts.
+2. Assessing incident severity.
+3. Coordinating investigations.
+4. Containing affected systems.
+5. Preserving forensic evidence.
+6. Coordinating technical remediation.
+7. Restoring services.
+8. Preparing incident reports.
+9. Recommending preventive controls.
+
+**Example:**
+
+A bank discovers suspicious outbound network traffic from an application server.
+
+The CIRT should coordinate with the security operations team, network administrators, application owners and relevant management personnel to identify the source, contain the incident and assess potential data compromise.
+
+**Important Bangladesh Bank update:**
+
+The Cybersecurity Framework, Version 1.0 (2026), requires critical cyber incidents to be reported to relevant internal and external stakeholders, including Bangladesh Bank and BGD-CIRT, within 72 hours from occurrence. It also provides for cybersecurity audits at least annually and after a cyber incident.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.bb.org.bd\&sz=32)
+
+bb.org.bd+1
+
+
+
+# **20. Advanced Scenario-Based and Case-Study Questions**
+
+The following cases are particularly useful for written examinations requiring diagnosis, technical reasoning, prioritization and recommended corrective actions.
+
+These are original examination-style scenarios rather than claims about actual Bangladesh Bank incidents.
+
+## **Case 1. Payment transaction processing failure**
+
+### **Q130. A bank's mobile banking platform reports that a large number of transactions have timed out. Customers complain that money has been deducted, but beneficiaries have not received their payments. What could be the causes, and how should the bank resolve the situation?**
+
+**Answer:**
+
+This is a distributed transaction-processing failure.
+
+Possible causes:
+
+- Network interruption.
+- Payment-switch unavailability.
+- Application-server failure.
+- Database connectivity problems.
+- Delayed interbank response.
+- Message-queue backlog.
+- Settlement-system disruption.
+- Beneficiary-bank posting failure.
+
+**Resolution strategy:**
+
+**1. Establish transaction status**
+
+Retrieve every affected transaction using its unique transaction reference.
+
+**2. Categorize transactions**
+
+Separate transactions into:
+
+- Successfully settled.
+- Rejected.
+- Pending.
+- Reversed.
+- Unknown or indeterminate.
+
+**3. Identify the failure point**
+
+Analyze logs from the mobile application, API gateway, payment service, payment switch and relevant settlement infrastructure.
+
+**4. Prevent duplicate processing**
+
+Use idempotency keys and transaction-state validation.
+
+**5. Reconcile financial records**
+
+Compare debit entries, credit entries, payment messages and settlement records.
+
+**6. Correct inconsistencies**
+
+Credit, reverse or retry eligible transactions according to confirmed status and applicable payment-system rules.
+
+**7. Resolve root cause**
+
+Investigate service capacity, network issues, database locks and timeout configuration.
+
+**8. Improve resilience**
+
+Introduce better monitoring, request correlation, automated reconciliation and controlled retry mechanisms.
+
+**Most important point:** A timeout represents an unknown outcome until the system verifies the transaction state. Blindly retrying a financial transaction is dangerous.
+
+## **Case 2. Database corruption and financial inconsistency**
+
+### **Q131. A database server crashes during a peak transaction period. After restarting, the system discovers discrepancies between transaction records and account balances. Explain how you would recover the database while preserving financial integrity.**
+
+**Answer:**
+
+The primary objective is to recover a consistent and auditable database state.
+
+**Step 1: Isolate the affected system**
+
+Prevent further uncontrolled write operations.
+
+**Step 2: Preserve evidence**
+
+Retain database logs, transaction logs, system logs and error records.
+
+**Step 3: Assess database consistency**
+
+Identify damaged tables, incomplete transactions and possible corruption.
+
+**Step 4: Recover using transaction logs**
+
+Use database recovery mechanisms to redo committed operations and undo incomplete transactions.
+
+**Step 5: Restore backups if necessary**
+
+Restore the latest valid full backup and apply appropriate incremental, differential or transaction-log backups.
+
+**Step 6: Reconcile financial data**
+
+Compare:
+
+- Customer account balances.
+- Debit entries.
+- Credit entries.
+- Transaction records.
+- General ledger records.
+- Interbank settlement records.
+
+**Step 7: Validate accounting invariants**
+
+For a double-entry ledger, verify that the total debits and credits balance within the applicable accounting scope.
+
+\\[ \text{Total Debits}=\text{Total Credits} \\]
+
+This is necessary but not sufficient to establish correctness; individual accounts and transactions must also be reconciled.
+
+**Step 8: Resume operations**
+
+Resume processing after validation and approval.
+
+**Step 9: Root-cause analysis**
+
+Determine whether the crash resulted from hardware failure, software defects, storage issues, database configuration or another cause.
+
+**Step 10: Prevent recurrence**
+
+Improve database resilience, backup testing, replication, monitoring and recovery procedures.
+
+## **Case 3. Ransomware attack on the primary data centre**
+
+### **Q132. A ransomware incident disrupts a bank's primary data centre. What steps should be taken to restore banking services while protecting the integrity of financial records?**
+
+**Answer:**
+
+This is a major cybersecurity and business-continuity incident.
+
+**Phase 1: Incident response**
+
+- Declare the incident.
+- Activate the CIRT.
+- Isolate affected environments from compromised network segments.
+- Preserve relevant forensic evidence.
+- Identify affected systems and information.
+
+**Phase 2: Damage assessment**
+
+Determine:
+
+- Whether the core banking system is affected.
+- Whether databases were modified.
+- Whether backup repositories are compromised.
+- Whether credentials or encryption keys were exposed.
+- Whether the DR environment remains trustworthy.
+
+**Phase 3: Recovery preparation**
+
+Verify the integrity of:
+
+- Offline backups.
+- Immutable backups.
+- Database backups.
+- Application binaries.
+- Operating-system images.
+- Configuration files.
+
+**Phase 4: DR activation**
+
+Use the authorized disaster-recovery environment.
+
+Do not reconnect potentially compromised systems without appropriate validation.
+
+**Phase 5: System restoration**
+
+Restore critical services according to their business priority.
+
+**Phase 6: Financial reconciliation**
+
+Validate ledger balances, transaction records, settlement positions and pending requests.
+
+**Phase 7: Secure return to operations**
+
+Restore identity management, privileged access, network security and monitoring.
+
+**Phase 8: Reporting and lessons learned**
+
+Document the incident, assess impact, report as required and strengthen preventive controls.
+
+A clean backup is critical. Replication alone is insufficient because ransomware-related corruption can propagate to replicated systems.
+
+## **Case 4. Severe performance degradation in internet banking**
+
+### **Q133. A bank's internet banking service works normally during regular hours but becomes extremely slow during salary-payment periods. Explain how you would identify the bottleneck and redesign the architecture.**
+
+**Answer:**
+
+This is primarily a scalability and performance-management problem.
+
+Possible causes include:
+
+- Application-server saturation.
+- Database connection exhaustion.
+- Poorly optimized SQL queries.
+- Storage I/O bottlenecks.
+- Network bandwidth limitations.
+- Third-party service latency.
+- Excessive synchronous API calls.
+- Poor connection-pool configuration.
+
+**Diagnosis:**
+
+1. Measure request latency.
+2. Analyze CPU and memory utilization.
+3. Inspect database slow-query logs.
+4. Review connection-pool usage.
+5. Monitor network throughput.
+6. Analyze load-balancer statistics.
+7. Examine distributed traces.
+8. Identify the slowest application component.
+
+**Proposed architecture improvements:**
+
+- Horizontal scaling of stateless application services.
+- Proper load balancing.
+- Database query optimization.
+- Appropriate indexing.
+- Connection pooling.
+- Caching of safe, frequently accessed reference data.
+- Asynchronous processing for non-critical tasks.
+- Queue-based workload management.
+- Capacity planning.
+- Load and stress testing.
+
+**Important:** Caching and asynchronous processing must not compromise financial consistency or transaction-status accuracy.
+
+The bank should define performance targets using metrics such as p95 and p99 request latency rather than relying only on average response time.
+
+## **Case 5. Unauthorized access to a payment-processing network**
+
+### **Q134. A bank detects that an unauthorized device has connected to its internal payment-processing network. Explain the security risks and immediate corrective actions.**
+
+**Answer:**
+
+Potential risks include:
+
+- Unauthorized network access.
+- Traffic interception.
+- ARP spoofing.
+- Credential theft.
+- Lateral movement.
+- Unauthorized database access.
+- Malicious configuration changes.
+- Payment-message manipulation.
+
+**Immediate actions:**
+
+1. Identify the device and its switch port.
+2. Isolate the unauthorized device according to incident procedures.
+3. Inspect network logs.
+4. Check DHCP snooping records.
+5. Review MAC address tables.
+6. Examine authentication records.
+7. Assess whether sensitive systems were accessed.
+8. Verify firewall and segmentation policies.
+9. Reset affected credentials where compromise is suspected.
+10. Conduct a forensic investigation.
+
+**Preventive measures:**
+
+- 802.1X network authentication.
+- NAC (Network Access Control).
+- Port security.
+- VLAN segmentation.
+- DHCP snooping.
+- Dynamic ARP Inspection.
+- Centralized monitoring.
+- Least-privilege network access.
+
+## **Case 6. Fraudulent or disputed QR payment**
+
+### **Q135. A merchant claims that a customer made a Bangla QR payment, but the merchant's account has not been credited. The customer has received a successful payment notification. How should the financial institutions investigate?**
+
+**Answer:**
+
+This is a payment-status and reconciliation issue.
+
+The customer notification alone is not sufficient evidence that the merchant's account has been correctly credited.
+
+**Step 1: Identify the transaction**
+
+Obtain the transaction reference, merchant identifier, amount, timestamp and participating institutions.
+
+**Step 2: Check the issuing side**
+
+Verify whether the payer's account was debited and whether the transaction was accepted.
+
+**Step 3: Check the acquiring side**
+
+Verify whether the merchant-side institution received the payment instruction and recorded the corresponding status.
+
+**Step 4: Inspect NPSB/payment infrastructure records**
+
+Determine whether the request was successfully routed and whether the response was returned correctly.
+
+**Step 5: Verify merchant settlement**
+
+Examine the merchant's account ledger and applicable real-time or settlement records.
+
+**Step 6: Determine the actual transaction status**
+
+Classify the transaction as successful, pending, failed, reversed or otherwise disputed according to the relevant scheme rules.
+
+**Step 7: Resolve the dispute**
+
+Apply the applicable dispute-resolution
+<truncated 25600 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.
